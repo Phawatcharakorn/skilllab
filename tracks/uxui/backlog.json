@@ -422,10 +422,12 @@
       "title": "Icon",
       "category": "visual",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "icon + label, ชุด icon ที่สม่ำเสมอ (stroke/size), เมื่อไหร่ไม่ควรใช้ icon, ไม่ใช้ emoji แทน icon",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:13Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-iconography.html"
+      ]
     },
     {
       "slug": "imagery-illustration",

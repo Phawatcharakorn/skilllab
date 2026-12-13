@@ -210,6 +210,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ใช้ CSS custom properties: นิยามที่ `:root` สลับธีมด้วยการ override ตัวแปร (var() ใช้ใน media query ไม่ได้), ค่าผิดชนิดตกเงียบๆ ใช้ `@property` ถ้าต้องการ fallback; ตรวจ contrast ของคู่ token ทุกธีม
 - DTCG ยังเป็น draft ของ Community Group; design system ต้องมี owner/governance และไม่รับประกัน accessibility เอง
 
+## 25. Icon และ Iconography: `references/iconography.md` (ปุ่ม `buttons-ctas.md`, contrast `contrast-wcag.md`)
+- ค่าเริ่มต้นคือ **icon + label ที่เห็นตลอด** ไม่ซ่อนใน hover/tooltip (NN/g); icon เดี่ยวใช้เฉพาะความหมายเกือบสากล (home, search, print, close) และมีชื่อ; คิด icon ไม่ออกใน 5 วินาที หรือความหมายนามธรรม/อันตราย = ใช้ข้อความ
+- ใช้ชุดเดียว: ขนาด (เช่น 16/20/24), stroke, มุม, outline/filled เหมือนกันทั้งระบบ; `stroke: currentColor` ให้สีตามข้อความ; จัดกึ่งกลางแนวตั้งกับข้อความ ไม่ใช่ baseline
+- icon ที่จำเป็นต่อความเข้าใจ contrast ≥ 3:1 (WCAG 1.4.11); เป้ากด ≥ 24px (WCAG 2.5.8) แนะนำ 44px บนมือถือ เติมด้วย padding
+- ปุ่ม icon อย่างเดียวมี accessible name บอกหน้าที่ (`aria-label`); icon ตกแต่งคู่ label ใส่ `aria-hidden="true"` (ห้ามใส่กับ element ที่ focus ได้); accessible name ต้องมีข้อความที่เห็น (2.5.3)
+- ห้ามใช้ emoji แทน icon (ขนาด/สไตล์/contrast คุมไม่ได้ ต้องมี text alternative) ใช้ SVG ชุดเดียว
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -230,6 +237,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] usability test: task ไม่มีคำใบ้, มี pilot, ปัญหามี severity จากหลายคน, SUS ไม่ถูกอ่านเป็น %
 - [ ] การตัดสินใจจาก research: ตรงกับคำถาม (say vs do), test ทำซ้ำหลังแก้, ไม่อ้าง "5 คน = 85%" เป็นการรับประกัน
 - [ ] ค่าสี/spacing/radius มาจาก token ตามบทบาท ไม่ hard-code และคู่ token ผ่าน contrast ทุกธีม
+- [ ] icon: ชุดเดียว ขนาด/stroke สม่ำเสมอ, มี label เห็นตลอด (หรือเป็น icon สากลที่มีชื่อ), contrast 3:1, ปุ่ม icon มี aria-label, ไม่ใช้ emoji แทน icon
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

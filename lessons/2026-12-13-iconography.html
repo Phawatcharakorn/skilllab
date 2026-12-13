@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); }
+  .bar { display: flex; gap: var(--s2); flex-wrap: wrap; }
+  .tb { font: inherit; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-width: 44px; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: transparent; color: var(--ink); cursor: pointer; }
+  .tb.sm { min-width: 24px; min-height: 24px; padding: 0 2px; border-color: transparent; }
+  .tb[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .ctl { display: flex; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
+  .status { font-size: .9375rem; color: var(--ink-2); min-height: 1.7em; margin: var(--s3) 0 0; }
+  .swatch { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius); background: #fff; }
+  .row2 { display: flex; gap: var(--s4); align-items: center; flex-wrap: wrap; }
+  .ratio { font-family: var(--mono); font-weight: 600; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v7h14v-7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ภาพและ visual · คืนวันที่ 2026-12-13</p>
+  <h1>Icon</h1>
+  <p class="lede">Icon ทำให้ UI สแกนเร็วและประหยัดที่ แต่ส่วนใหญ่ไม่มีความหมายตายตัว คนเดาไม่ตรงกัน บทนี้ตอบสามเรื่อง: ใส่ label คู่ไหม ทำชุด icon ให้สม่ำเสมออย่างไร และเมื่อไหร่ไม่ควรใช้ icon เลย</p>
+
+  <h2>หลักการ</h2>
+  <p><b>1. ค่าเริ่มต้นคือ icon + label.</b> NN/g บอกว่า icon ส่วนใหญ่ไม่มีมาตรฐาน มีแค่ home, print, search (แว่นขยาย) ที่เกือบสากล ส่วน hamburger "กำลังจะสากล" แต่ยังถูกใช้ทั้งเป็นเมนูและเป็นรายการ label ต้อง<b>เห็นตลอด</b> ไม่รอ hover เพราะจอสัมผัสไม่มี hover</p>
+  <p><b>2. ชุดเดียว กติกาเดียว.</b> ขนาด stroke มุม และสไตล์ (outline หรือ filled) ต้องเหมือนกันทั้งระบบ Carbon ใช้ 16 px เป็นหลักและย้ำว่าขนาดต้องสม่ำเสมอ Material วาดบนกริด 24 dp โดยเนื้อหาอยู่ในพื้นที่ 20 dp เว้นขอบ 2 dp</p>
+  <p><b>3. ต้องมีชื่อและ contrast.</b> icon ที่จำเป็นต่อการเข้าใจต้องมี contrast อย่างน้อย 3:1 (WCAG 1.4.11) และปุ่ม icon อย่างเดียวต้องมีชื่อที่บอกหน้าที่ (WCAG 1.1.1)</p>
+  <p><b>4. emoji ไม่ใช่ icon.</b> WCAG นับ emoji เป็น non-text content ที่ต้องมี text alternative และคุมขนาด สไตล์ หรือ contrast ไม่ได้ เพราะหน้าตาเปลี่ยนตามเครื่อง</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>icon เร็วเมื่อ "รู้อยู่แล้ว" ว่าหมายถึงอะไร ถ้าไม่รู้ คนต้องเดา ลองกด หรือข้ามไป NN/g เล่าการทดสอบที่ใช้ icon นาฬิกาเป็นประวัติการเข้าชม ไม่มีผู้ร่วมทดสอบคนไหนกดเลย สรุปว่า "obscure icon = wasted feature" label ช่วยตัดการเดา ส่วนความสม่ำเสมอช่วยให้สายตาจับรูปแบบได้ icon ที่หนาบางไม่เท่ากันดูเหมือนหลายระบบมาต่อกัน</p>
+  <p>ข้อควรรู้: แหล่งเหล่านี้เป็นแนวทางจากงานทดสอบของ NN/g และ design system ไม่ใช่การทดลองควบคุม ตัวเลข "5 วินาที" ก็เป็น heuristic ผู้เขียนไม่พบแหล่งไทยที่เป็นงานวิจัย จึงอย่าเดาว่าผู้ใช้ไทยคุ้นกับ icon ไหน ให้ทดสอบ</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">1. เดา icon แล้วเทียบกับแบบมี label</h3>
+    <p>เลือกโหมดแล้วลองบอกตัวเองว่าปุ่มแต่ละปุ่มทำอะไร ปุ่มหัวใจกับรูปแชร์คือตัวที่มักเดาต่างกัน</p>
+    <div class="ctl" role="radiogroup" aria-label="โหมดแสดงปุ่ม">
+      <label><input type="radio" name="m" value="icon" checked> icon อย่างเดียว</label>
+      <label><input type="radio" name="m" value="both"> icon + label</label>
+    </div>
+    <div class="mock"><div class="bar" id="bar1"></div></div>
+    <p class="status" id="st1" role="status">กดปุ่มเพื่อดูว่าแต่ละปุ่มถูกตั้งชื่อว่าอะไร</p>
+
+    <h3>2. ขนาดเป้ากดและช่องว่าง</h3>
+    <p>แถบนี้มีปุ่มกว้าง 24 px ลองสลับขนาดและช่องว่างแล้วอ่านผลตาม WCAG 2.5.8 (ขั้นต่ำ 24 px หรือวงกลม 24 px รอบเป้าไม่ทับกัน)</p>
+    <div class="ctl">
+      <label>ขนาด
+        <select id="sz"><option value="20">20 px</option><option value="24">24 px</option><option value="44" selected>44 px</option></select></label>
+      <label>ช่องว่าง
+        <select id="gp"><option value="0">0 px</option><option value="4" selected>4 px</option><option value="8">8 px</option></select></label>
+    </div>
+    <div class="mock"><div class="bar" id="bar2" style="flex-wrap:nowrap"></div></div>
+    <p class="status" id="st2" role="status"></p>
+
+    <h3>3. contrast ของ icon</h3>
+    <p>ปรับความเข้มของสี icon บนพื้นขาว icon ที่จำเป็นต่อความเข้าใจต้องไม่ต่ำกว่า 3:1</p>
+    <div class="row2">
+      <label for="lv">ความเข้ม (ค่าเทา 0–255)</label>
+      <input type="range" id="lv" min="60" max="230" value="160" style="min-height:44px">
+      <span class="swatch" id="sw"><svg class="i" style="width:32px;height:32px" aria-hidden="true" focusable="false"><use href="#i-share"/></svg></span>
+      <span>contrast = <span class="ratio" id="rt"></span> <span id="rv"></span></span>
+    </div>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock"><div class="bar">
+        <button type="button" class="tb"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>หน้าแรก</button>
+        <button type="button" class="tb"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>ค้นหา</button>
+        <button type="button" class="tb"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>ส่งต่อ</button>
+        <button type="button" class="tb" aria-label="ปิดหน้าต่าง"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+      </div></div>
+      <p class="small">ชุดเดียว stroke 2 px ขนาด 20 px สีตามข้อความ ปุ่มหลักมี label ส่วนปุ่มปิด (สากล) มี aria-label และเป้า 44 px</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock"><div class="bar">
+        <span class="tb sm" style="font-size:20px" role="img" aria-label="ถูกใจ">❤️</span>
+        <span class="tb sm" style="font-size:20px">🗑️</span>
+        <span class="tb sm" style="font-size:20px">📤</span>
+        <button type="button" class="tb sm" style="color:#bbb"><svg class="i" style="width:14px;height:14px;stroke-width:1" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>
+      </div></div>
+      <p class="small">emoji หน้าตาไม่เหมือนกันในแต่ละเครื่อง icon เล็กเส้นบางสีจาง ไม่มี label ไม่มีชื่อ เป้ากดเล็ก และหัวใจกำกวมว่าถูกใจหรือบันทึก</p>
+    </div>
+  </div>
+
+  <h2>เมื่อไหร่ไม่ควรใช้ icon</h2>
+  <ul>
+    <li>ความหมายนามธรรมหรือเฉพาะโดเมน เช่น ซิงก์, สิทธิ์, ส่งออก ใช้ข้อความ</li>
+    <li>คิด icon ไม่ออกใน 5 วินาที (heuristic ของ NN/g)</li>
+    <li>icon เดียวต้องแบกสองความหมาย เช่น หัวใจ = ถูกใจ หรือ บันทึก</li>
+    <li>action อันตรายหรือย้อนไม่ได้ ต้องบอกผลเป็นคำ (ดู <a href="2026-12-13-buttons-ctas.html">ปุ่มและ CTA</a>)</li>
+    <li>ใช้ตกแต่งหัวข้อทุกบรรทัดโดยไม่ให้ข้อมูล เป็น noise</li>
+  </ul>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>"icon เป็นภาษาสากล"</b> ไม่จริงกับส่วนใหญ่ มีไม่กี่ตัวที่ใกล้เคียง</li>
+    <li><b>"label ทำให้รก"</b> ถ้าที่ไม่พอ ให้ลดจำนวน action ก่อนตัด label</li>
+    <li><b>tooltip ไม่ใช่ label</b> ไม่มีบนจอสัมผัส</li>
+    <li><b>ค่า stroke 2 px</b> เป็น convention ของชุด icon ไม่ใช่ข้อบังคับ ผู้เขียนหา stroke 2 dp ของ Material จากแหล่งที่เปิดได้ไม่เจอ สิ่งที่สำคัญคือทุกตัวเท่ากัน</li>
+    <li><b>Apple HIG</b> หน้า icon เปิดอ่านไม่ได้ในรอบนี้ จึงไม่ได้อ้างตัวเลขจากแหล่งนั้น</li>
+    <li>Carbon ใช้ contrast 4.5:1 กับ icon ซึ่งเข้มกว่าขั้นต่ำ 3:1 ของ WCAG เลือกตามความเสี่ยงของงาน</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>action หลักและ navigation เป็น icon + label ที่เห็นตลอด</li>
+    <li>ใช้ชุด SVG เดียว ขนาดและ stroke เท่ากัน สีใช้ <code>currentColor</code></li>
+    <li>icon ที่จำเป็นต่อความเข้าใจ contrast ≥ 3:1</li>
+    <li>เป้ากด ≥ 24 px (ขั้นต่ำ) และ 44 px บนมือถือ เติมด้วย padding</li>
+    <li>ปุ่ม icon อย่างเดียวมี <code>aria-label</code> บอกหน้าที่ และชื่อต้องมีข้อความที่เห็น</li>
+    <li>icon ตกแต่งคู่ label ใส่ <code>aria-hidden="true"</code> (ไม่ใส่กับ element ที่ focus ได้)</li>
+    <li>ไม่ใช้ emoji แทน icon และไม่ใช้ icon ที่คิดไม่ออกใน 5 วินาที</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/icon-usability/">Icon Usability</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Understanding SC 1.4.11 Non-text Contrast</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Understanding SC 2.5.8 Target Size (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html">Understanding SC 2.5.3 Label in Name</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html">Understanding SC 1.1.1 Non-text Content</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden">aria-hidden</a> — MDN</li>
+    <li><a href="https://carbondesignsystem.com/elements/icons/usage/">Icons usage</a> — IBM Carbon Design System</li>
+    <li><a href="https://material.io/design/iconography/system-icons.html">System icons</a> — Google Material Design</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var items = [
+    { id: 'i-home', name: 'หน้าแรก' }, { id: 'i-search', name: 'ค้นหา' },
+    { id: 'i-share', name: 'ส่งต่อ' }, { id: 'i-heart', name: 'ถูกใจหรือบันทึก? (กำกวม)' },
+    { id: 'i-trash', name: 'ลบ' }
+  ];
+  function icon(id) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('focusable', 'false');
+    var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    u.setAttribute('href', '#' + id); s.appendChild(u); return s;
+  }
+  var bar1 = document.getElementById('bar1'), st1 = document.getElementById('st1');
+  var short = { 'i-home': 'หน้าแรก', 'i-search': 'ค้นหา', 'i-share': 'ส่งต่อ', 'i-heart': 'ถูกใจ', 'i-trash': 'ลบ' };
+  function render1() {
+    var both = document.querySelector('input[name=m]:checked').value === 'both';
+    bar1.textContent = '';
+    items.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tb';
+      b.appendChild(icon(it.id));
+      if (both) b.appendChild(document.createTextNode(short[it.id]));
+      else b.setAttribute('aria-label', short[it.id]);
+      b.addEventListener('click', function () { st1.textContent = 'ปุ่มนี้คือ: ' + it.name; });
+      bar1.appendChild(b);
+    });
+  }
+  document.querySelectorAll('input[name=m]').forEach(function (r) { r.addEventListener('change', render1); });
+  render1();
+
+  var bar2 = document.getElementById('bar2'), st2 = document.getElementById('st2');
+  var sz = document.getElementById('sz'), gp = document.getElementById('gp');
+  function render2() {
+    var s = +sz.value, g = +gp.value;
+    bar2.textContent = ''; bar2.style.gap = g + 'px';
+    ['i-home', 'i-search', 'i-share', 'i-trash'].forEach(function (id) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tb';
+      b.style.width = b.style.minWidth = b.style.height = b.style.minHeight = s + 'px'; b.style.padding = '0';
+      b.setAttribute('aria-label', short[id]); b.appendChild(icon(id)); bar2.appendChild(b);
+    });
+    var pass = s >= 24 || (s + g >= 24);
+    var msg = s >= 24 ? 'ผ่าน 2.5.8: เป้าอย่างน้อย 24×24 px' :
+      pass ? 'ผ่าน 2.5.8 ด้วยข้อยกเว้นระยะห่าง: วงกลม 24 px ของแต่ละปุ่มไม่ทับกัน' :
+      'ไม่ผ่าน 2.5.8: เป้าเล็กกว่า 24 px และวงกลม 24 px ทับกัน';
+    st2.textContent = msg + (s < 44 ? ' (แนะนำ 44 px บนมือถือ)' : '');
+  }
+  sz.addEventListener('change', render2); gp.addEventListener('change', render2); render2();
+
+  var lv = document.getElementById('lv'), sw = document.getElementById('sw'), rt = document.getElementById('rt'), rv = document.getElementById('rv');
+  function lum(v) { var c = v / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function upd() {
+    var v = +lv.value, L = lum(v), r = 1.05 / (L + 0.05);
+    sw.style.color = 'rgb(' + v + ',' + v + ',' + v + ')';
+    rt.textContent = r.toFixed(2) + ':1';
+    rv.textContent = r >= 3 ? '(ผ่าน 3:1)' : '(ต่ำกว่า 3:1 ไม่ผ่าน)';
+  }
+  lv.addEventListener('input', upd); upd();
+})();
+</script>
+</body>
+</html>

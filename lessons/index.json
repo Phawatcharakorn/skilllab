@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-iconography.html",
+    "track": "uxui",
+    "slug": "iconography",
+    "title": "Icon",
+    "category": "visual",
+    "night": "2026-12-13",
+    "summary": "icon + label ที่เห็นตลอดเป็นค่าเริ่มต้น ชุด icon เดียวที่ขนาด/stroke สม่ำเสมอ contrast 3:1 เป้ากด 24/44px ไม่ใช้ emoji แทน icon และเมื่อไหร่ไม่ควรใช้ icon"
+  },
+  {
     "file": "lessons/2026-12-13-design-tokens-systems.html",
     "track": "uxui",
     "slug": "design-tokens-systems",

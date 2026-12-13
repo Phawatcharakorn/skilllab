@@ -264,10 +264,12 @@
       "title": "Form design",
       "category": "forms",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "label อยู่บน, placeholder เป็นคำสั่ง ไม่ใช่ข้อมูลตัวอย่าง, single column, จัดกลุ่ม, mark optional, input type/autocomplete",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:04:11Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-form-design.html"
+      ]
     },
     {
       "slug": "validation-errors",

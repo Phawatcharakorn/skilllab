@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-form-design.html",
+    "track": "uxui",
+    "slug": "form-design",
+    "title": "Form design",
+    "category": "forms",
+    "night": "2026-12-13",
+    "summary": "ฟอร์มที่ดี: label เหนือช่อง, placeholder เป็นคำสั่ง, คอลัมน์เดียว, จัดกลุ่ม, ติดป้ายช่องไม่บังคับ, ตั้ง type/autocomplete ให้ถูก"
+  },
+  {
     "file": "lessons/2026-12-13-states-feedback.html",
     "track": "uxui",
     "slug": "states-feedback",

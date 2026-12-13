@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form design · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--paper); }
+  .mock label { display: block; font-weight: 600; margin: var(--s3) 0 var(--s1); }
+  .mock label:first-child { margin-top: 0; }
+  .mock .opt { font-weight: 400; color: var(--ink-3); }
+  .mock .hint { font-size: .875rem; color: var(--ink-3); margin: 0 0 var(--s1); }
+  .mock input, .mock select { font: inherit; width: 100%; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); box-sizing: border-box; }
+  .mock input:focus-visible, .mock select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .mock input::placeholder { color: #767676; opacity: 1; }
+  .mock fieldset { border: 0; padding: 0; margin: 0 0 var(--s5); }
+  .mock legend { font-weight: 700; padding: 0; margin-bottom: var(--s2); }
+  .pair { display: grid; grid-template-columns: 1fr 9rem; gap: var(--s3); }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+  @media (max-width: 640px) { .two, .twocol, .pair { grid-template-columns: 1fr; } }
+  .ph-only input { margin-bottom: var(--s3); }
+  .mb { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; }
+  .mb:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .out { font-family: var(--mono); font-size: .875rem; background: var(--paper-2); padding: var(--s3); border-radius: var(--radius); overflow-x: auto; white-space: pre-wrap; margin: var(--s3) 0 0; }
+  .note { font-size: .9375rem; color: var(--ink-2); margin: var(--s3) 0 0; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ฟอร์ม · คืนวันที่ 2026-12-13</p>
+  <h1>Form design</h1>
+  <p class="lede">ฟอร์มคือจุดที่ผู้ใช้ต้องลงแรงมากที่สุดในแอป ถ้าออกแบบไม่ดี คนจะกรอกผิดหรือเลิกกลางทาง บทนี้สรุปหลักที่ทำได้ทันที: label อยู่บน, placeholder เป็นคำสั่ง, คอลัมน์เดียว, จัดกลุ่ม, ติดป้ายช่องไม่บังคับ และตั้ง input type กับ autocomplete ให้ถูก</p>
+
+  <h2>หลักการ</h2>
+  <p><b>Label อยู่เหนือช่อง และมองเห็นตลอด.</b> NN/g แนะนำ label เหนือช่องสำหรับมือถือและฟอร์มสั้น ส่วน label ด้านซ้ายยอมรับได้เฉพาะฟอร์มยาวมากบนเดสก์ท็อป และ label ควรยาวใกล้กัน อยู่ชิดช่อง</p>
+  <p><b>Placeholder ไม่ใช่ label.</b> placeholder หายเมื่อเริ่มพิมพ์ ทำให้ตรวจคำตอบก่อนส่งไม่ได้ และมักเป็นสีเทาจางจนอ่านยาก ถ้าจะใส่ ให้เป็นคำสั่งสั้นๆ เช่น "กรอกชื่อตามบัตรประชาชน" ไม่ใช่ข้อมูลตัวอย่างอย่าง "สมชาย" เพราะผู้ใช้อาจคิดว่ากรอกไว้แล้ว ส่วนข้อมูลที่ต้องเห็นตลอดให้วางเป็น hint นอกช่อง</p>
+  <p><b>คอลัมน์เดียว.</b> Baymard พบว่าฟอร์มหลายคอลัมน์ทำให้คนข้ามช่องบังคับหรือกรอกช่องที่ไม่ต้องกรอก เพราะไม่รู้ว่าต้องกรอกคอลัมน์เดียวหรือทุกคอลัมน์ ข้อยกเว้นคือช่องสั้นที่สัมพันธ์กันจริง เช่น วัน/เดือน/ปี หรือจังหวัด/รหัสไปรษณีย์</p>
+  <p><b>จัดกลุ่มด้วยระยะห่าง.</b> label ต้องใกล้ช่องของมันมากกว่าช่องอื่น และเว้นระหว่างกลุ่มให้มากกว่าในกลุ่ม ชุดตัวเลือกใช้ <code>fieldset</code> กับ <code>legend</code></p>
+  <p><b>ติดป้ายช่องไม่บังคับ.</b> NN/g แนะนำให้เหลือช่องไม่บังคับน้อยที่สุด (1–2 ช่อง) และบอกชัดว่า "ไม่บังคับ" ส่วนอีกแนวคือใส่ดอกจันที่ช่องบังคับ (web.dev) เลือกแบบเดียวทั้งฟอร์ม และบอกความหมายไว้ตอนต้น</p>
+  <p><b>บอกชนิดข้อมูลให้เบราว์เซอร์.</b> ใช้ <code>type</code> เลือกคีย์บอร์ดมือถือกับการตรวจเบื้องต้น และ <code>autocomplete</code> ให้ autofill ทำงาน</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>งานวิจัย CHI 2014 ของ Seckler และคณะ (ที่ NN/g อ้าง) เทียบฟอร์มที่ทำตามแนวปฏิบัติกับฟอร์มที่ฝ่าฝืน ฟอร์มกลุ่มแรกส่งผ่านโดยไม่มี error ในครั้งแรก 78% เทียบกับ 42% และใช้เวลาน้อยกว่า</p>
+  <p>เรื่อง placeholder NN/g อธิบายเหตุผลจากการทดสอบผู้ใช้ เช่น ต้องจำเองเมื่อข้อความหาย, ตรวจ autofill ไม่ได้, และผู้ใช้คีย์บอร์ดที่ tab เร็วอ่านไม่ทัน เรื่อง <code>autocomplete</code> WCAG 1.3.5 (ระดับ AA) กำหนดให้ช่องที่เก็บข้อมูลของผู้ใช้ตามรายการ input purposes ต้องบอก purpose ที่เครื่องอ่านได้ ซึ่งช่วยทั้ง autofill และคนที่ไม่เข้าใจ label</p>
+  <p>ข้อควรรู้: ตัวเลข 78%/42% เป็นผลจากฟอร์มชุดหนึ่งที่ทดสอบ ไม่ใช่ค่าที่รับประกันกับทุกฟอร์ม และสถิติ "placeholder เพิ่ม error กี่เปอร์เซ็นต์" ที่บล็อกรองอ้างกัน ผมหาไม่เจอในหน้า NN/g จึงไม่นำมาใช้</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">1. กรอกแล้วตรวจทาน</h3>
+    <p>ทั้งสองฟอร์มกรอกครบแล้ว ลองดูว่าช่องที่สองและสามคือข้อมูลอะไร ฟอร์มซ้ายใช้ placeholder แทน label ฟอร์มขวามี label กดปุ่มเพื่อจำลองว่าผู้ใช้พิมพ์เสร็จแล้ว ข้อความ placeholder หายไป</p>
+    <p><button class="mb" id="fill" aria-pressed="false">จำลองว่ากรอกเสร็จแล้ว</button></p>
+    <div class="two">
+      <div class="mock ph-only" aria-label="ฟอร์มที่ใช้ placeholder แทน label" role="group">
+        <p class="note" style="margin-top:0"><b>placeholder แทน label</b></p>
+        <input id="a1" placeholder="ชื่อ-นามสกุล" aria-label="ชื่อ-นามสกุล">
+        <input id="a2" placeholder="อีเมล" aria-label="อีเมล">
+        <input id="a3" placeholder="เบอร์โทร" aria-label="เบอร์โทร">
+      </div>
+      <div class="mock" role="group" aria-label="ฟอร์มที่มี label">
+        <p class="note" style="margin-top:0"><b>มี label อยู่บน</b></p>
+        <label for="b1">ชื่อ-นามสกุล</label>
+        <input id="b1" placeholder="กรอกชื่อตามบัตรประชาชน">
+        <label for="b2">อีเมล</label>
+        <input id="b2" type="email" placeholder="กรอกอีเมลที่ใช้รับใบเสร็จ">
+        <label for="b3">เบอร์โทร <span class="opt">(ไม่บังคับ)</span></label>
+        <input id="b3" type="tel">
+      </div>
+    </div>
+    <p class="note" id="fillnote" role="status"></p>
+
+    <h3>2. เลือกช่อง แล้วดู attribute ที่ควรใช้</h3>
+    <div class="mock">
+      <label for="kind">ชนิดข้อมูล</label>
+      <select id="kind">
+        <option value="email">อีเมล</option>
+        <option value="tel">เบอร์โทร</option>
+        <option value="zip">รหัสไปรษณีย์</option>
+        <option value="otp">รหัส OTP</option>
+        <option value="card">เลขบัตรเครดิต</option>
+        <option value="newpw">รหัสผ่านใหม่</option>
+      </select>
+    </div>
+    <pre class="out" id="code" role="status" aria-live="polite"></pre>
+    <p class="note" id="why"></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <fieldset>
+          <legend>ข้อมูลติดต่อ</legend>
+          <label for="g1">ชื่อ-นามสกุล</label>
+          <input id="g1" placeholder="กรอกชื่อตามบัตรประชาชน" autocomplete="name">
+          <label for="g2">อีเมล</label>
+          <p class="hint" id="g2h">ใช้รับใบเสร็จและลิงก์ยืนยัน</p>
+          <input id="g2" type="email" autocomplete="email" aria-describedby="g2h">
+          <label for="g3">เบอร์โทร <span class="opt">(ไม่บังคับ)</span></label>
+          <input id="g3" type="tel" autocomplete="tel">
+        </fieldset>
+        <fieldset style="margin-bottom:0">
+          <legend>ที่อยู่จัดส่ง</legend>
+          <div class="pair">
+            <div><label for="g4" style="margin-top:0">จังหวัด</label><input id="g4" autocomplete="address-level1"></div>
+            <div><label for="g5" style="margin-top:0">รหัสไปรษณีย์</label><input id="g5" inputmode="numeric" autocomplete="postal-code"></div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <div class="twocol">
+          <input placeholder="สมชาย" aria-label="ชื่อ">
+          <input placeholder="somchai@example.com" aria-label="อีเมล">
+          <input placeholder="081-234-5678" aria-label="เบอร์โทร">
+          <input placeholder="10110" aria-label="รหัสไปรษณีย์">
+        </div>
+        <p class="note">สองคอลัมน์, ไม่มี label, placeholder เป็นข้อมูลตัวอย่าง, ไม่มีกลุ่ม, ไม่รู้ว่าช่องไหนบังคับ</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>Floating label ไม่ได้แก้ทุกอย่าง.</b> NN/g บอกว่าดีกว่า placeholder-only แต่ยังมีปัญหาบางส่วน ใช้เมื่อพื้นที่จำกัดจริงๆ ไม่ใช่ค่าเริ่มต้น</li>
+    <li><b>คอลัมน์เดียวไม่ใช่ทุกช่องแยกบรรทัด.</b> Baymard และ NN/g ยอมให้ช่องที่สัมพันธ์กันมากอยู่แถวเดียวกัน ที่ห้ามคือแบ่งทั้งฟอร์มเป็นสองคอลัมน์</li>
+    <li><b>Placeholder แสดงตัวอย่างข้อมูลได้ไหม?</b> web.dev และบล็อกไทยบางแห่งยอมรับ แต่ NN/g ให้ใช้เป็นข้อมูลเสริมเท่านั้น และกฎของโปรเจกต์นี้เข้มกว่า คือต้องเป็นคำสั่ง รูปแบบที่ต้องเห็นตลอดให้เขียนเป็น hint นอกช่อง</li>
+    <li><b>เลขบัตรหรือเลขบัญชีอย่าใช้ <code>type="number"</code>.</b> web.dev ให้ใช้ text กับ <code>inputmode="numeric"</code> (ข้อสรุปเรื่องเลขบัตรประชาชนและรหัสไปรษณีย์ไทยเป็นการต่อยอดจากหลักเดียวกัน)</li>
+    <li><b>Autofill ไม่ได้แทน label.</b> Baymard พบว่าผู้ทดสอบส่วนใหญ่ยังตรวจสิ่งที่ autofill ใส่ จึงต้องมี label ให้ตรวจ</li>
+    <li><b>แหล่งไทย:</b> ไม่พบแนวทางทางการของไทยเรื่องฟอร์ม มีบทความชุมชนของ BorntoDev (2022) ที่สอดคล้องกับ NN/g ในหลักการ เรื่องเฉพาะไทยเช่นที่อยู่และชื่อควรทดสอบกับผู้ใช้จริง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ทุกช่องมี <code>&lt;label for&gt;</code> ที่มองเห็นตลอด อยู่เหนือช่อง</li>
+    <li>placeholder เป็นคำสั่งสั้นๆ หรือไม่ใส่ ไม่มีข้อมูลตัวอย่าง และสี ≥ 4.5:1 (เช่น <code>#767676</code> บนขาว พร้อม <code>opacity: 1</code>)</li>
+    <li>รูปแบบที่ต้องเห็นตลอดอยู่ใน hint นอกช่อง ผูกด้วย <code>aria-describedby</code></li>
+    <li>คอลัมน์เดียว ยกเว้นช่องสั้นที่สัมพันธ์กัน และบนจอแคบพับเป็นแถวเดียว</li>
+    <li>จัดกลุ่มช่องที่เกี่ยวข้อง ระยะระหว่างกลุ่มมากกว่าในกลุ่ม ชุด radio/checkbox ใช้ <code>fieldset</code> + <code>legend</code></li>
+    <li>ช่องไม่บังคับมีป้าย "(ไม่บังคับ)" (หรือใช้ดอกจันแบบเดียวทั้งฟอร์ม พร้อมอธิบาย) ไม่ใช้สีอย่างเดียว</li>
+    <li>ทุกช่องข้อมูลผู้ใช้มี <code>autocomplete</code> ที่ถูกต้อง และ <code>type</code>/<code>inputmode</code> ตรงกับข้อมูล</li>
+    <li>เลขที่ไม่ได้เพิ่ม/ลด (บัตร บัญชี) ไม่ใช้ <code>type="number"</code></li>
+    <li><code>name</code> และ <code>id</code> ของช่องคงที่ข้ามการ deploy</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/web-form-design/">Website Forms Usability: Top 10 Recommendations</a> — NN/g (อ้าง Seckler et al., CHI 2014)</li>
+    <li><a href="https://www.nngroup.com/articles/form-design-placeholders/">Placeholders in Form Fields Are Harmful</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/form-design-white-space/">Group Form Elements Effectively Using White Space</a> — NN/g</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html">SC 1.3.5 Identify Input Purpose</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html">SC 3.3.2 Labels or Instructions</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/tutorials/forms/instructions/">Forms Tutorial: Instructions</a> — W3C WAI</li>
+    <li><a href="https://web.dev/articles/payment-and-address-form-best-practices">Payment and address form best practices</a> — Google web.dev</li>
+    <li><a href="https://baymard.com/blog/avoid-multi-column-forms">Avoid Multi-Column Forms</a> — Baymard Institute</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete">HTML attribute: autocomplete</a> — MDN Web Docs</li>
+    <li><a href="https://www.borntodev.com/2022/02/10/%E0%B9%80%E0%B8%97%E0%B8%84%E0%B8%99%E0%B8%B4%E0%B8%84%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B9%81%E0%B8%9A%E0%B8%9A-text-field/">แนะนำ เทคนิคการออกแบบ Text field ที่ผู้ใช้ต้องชอบ</a> — Thanatorn Prangsrithong, BorntoDev, 2022</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var fill = document.getElementById('fill'), note = document.getElementById('fillnote');
+  var vals = { a1: 'วิชัย ใจดี', a2: 'wichai@mail.example', a3: '0812345678', b1: 'วิชัย ใจดี', b2: 'wichai@mail.example', b3: '0812345678' };
+  var on = false;
+  fill.addEventListener('click', function () {
+    on = !on;
+    Object.keys(vals).forEach(function (id) { document.getElementById(id).value = on ? vals[id] : ''; });
+    fill.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fill.textContent = on ? 'ล้างค่า' : 'จำลองว่ากรอกเสร็จแล้ว';
+    note.textContent = on ? 'ฟอร์มซ้ายไม่เหลือสิ่งบอกว่าแต่ละช่องคืออะไร ฟอร์มขวายังตรวจทานได้' : '';
+  });
+
+  var K = {
+    email: ['<input type="email" autocomplete="email">', 'type="email" ให้คีย์บอร์ดมีปุ่ม @ และตรวจรูปแบบเบื้องต้น'],
+    tel: ['<input type="tel" autocomplete="tel">', 'type="tel" ให้ปุ่มตัวเลขสำหรับโทรศัพท์ เป็นช่องที่ควรติดป้าย "(ไม่บังคับ)" ถ้าไม่จำเป็น'],
+    zip: ['<input inputmode="numeric" autocomplete="postal-code">', 'ใช้ text + inputmode="numeric" ไม่ใช้ type="number" เพราะไม่ได้ใช้เพิ่ม/ลดค่า (web.dev)'],
+    otp: ['<input inputmode="numeric" autocomplete="one-time-code">', 'one-time-code ให้เบราว์เซอร์เสนอรหัสจาก SMS (ดู MDN)'],
+    card: ['<input inputmode="numeric" autocomplete="cc-number">', 'เลขบัตรไม่ใช้ type="number"; web.dev แนะนำ cc-number, cc-exp, cc-csc'],
+    newpw: ['<input type="password" autocomplete="new-password">', 'new-password ให้เบราว์เซอร์ไม่เติมรหัสเดิมและเสนอรหัสที่แข็งแรง (MDN) ช่องรหัสผ่านเดิมใช้ current-password']
+  };
+  var sel = document.getElementById('kind'), code = document.getElementById('code'), why = document.getElementById('why');
+  function show() { var k = K[sel.value]; code.textContent = k[0]; why.textContent = k[1]; }
+  sel.addEventListener('change', show); show();
+})();
+</script>
+</body>
+</html>

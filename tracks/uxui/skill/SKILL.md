@@ -104,7 +104,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - **label อยู่เหนือช่อง**เสมอ ห้ามใช้ placeholder แทน label
 - **placeholder ต้องเป็นคำสั่งหรือคำแนะนำ** เช่น "กรอกชื่อจริง" ห้ามใส่ข้อมูลตัวอย่าง เช่น "สมชาย" (กฎของเจ้าของ)
 - ฟอร์มใช้คอลัมน์เดียว จัดกลุ่มช่องที่เกี่ยวข้อง และทำเครื่องหมายช่องที่ **ไม่บังคับ** (ถ้าช่องส่วนใหญ่บังคับ)
-- ใช้ `type`, `inputmode` และ `autocomplete` ให้ถูก (email, tel, one-time-code, postal-code)
+- ช่องสั้นที่สัมพันธ์กันจริง (วัน/เดือน/ปี, จังหวัด/รหัสไปรษณีย์) อยู่แถวเดียวกันได้ แต่ห้ามแบ่งทั้งฟอร์มเป็น 2 คอลัมน์ ชุด radio/checkbox ใช้ `fieldset` + `legend` รูปแบบที่ต้องเห็นตลอดเขียนเป็น hint นอกช่อง (`aria-describedby`)
+- ใช้ `type`, `inputmode` และ `autocomplete` ให้ถูก (email, tel, one-time-code, postal-code) เลขบัตร/บัญชี/รหัสไปรษณีย์ใช้ text + `inputmode="numeric"` ไม่ใช้ `type="number"`
 - validate ตอน blur หรือตอน submit ไม่ใช่ทุกครั้งที่พิมพ์ ข้อความ error อยู่ใต้ช่องนั้น บอกวิธีแก้ และไม่โทษผู้ใช้
 - รับ input แบบยืดหยุ่น (เบอร์มีขีดหรือไม่มีขีดก็ได้) แล้วค่อย normalize เอง (Postel's law)
 

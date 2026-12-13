@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-validation-errors.html",
+    "track": "uxui",
+    "slug": "validation-errors",
+    "title": "Validation และ Error messages",
+    "category": "forms",
+    "night": "2026-12-13",
+    "summary": "ตรวจตอน blur/submit, error ใต้ช่องพร้อม aria-describedby, summary + focus เมื่อหลายข้อ, ข้อความบอกวิธีแก้ไม่โทษผู้ใช้ (WCAG 3.3.1/3.3.3/3.3.4)"
+  },
+  {
     "file": "lessons/2026-12-13-form-design.html",
     "track": "uxui",
     "slug": "form-design",

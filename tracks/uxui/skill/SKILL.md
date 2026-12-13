@@ -109,7 +109,10 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ฟอร์มใช้คอลัมน์เดียว จัดกลุ่มช่องที่เกี่ยวข้อง และทำเครื่องหมายช่องที่ **ไม่บังคับ** (ถ้าช่องส่วนใหญ่บังคับ)
 - ช่องสั้นที่สัมพันธ์กันจริง (วัน/เดือน/ปี, จังหวัด/รหัสไปรษณีย์) อยู่แถวเดียวกันได้ แต่ห้ามแบ่งทั้งฟอร์มเป็น 2 คอลัมน์ ชุด radio/checkbox ใช้ `fieldset` + `legend` รูปแบบที่ต้องเห็นตลอดเขียนเป็น hint นอกช่อง (`aria-describedby`)
 - ใช้ `type`, `inputmode` และ `autocomplete` ให้ถูก (email, tel, one-time-code, postal-code) เลขบัตร/บัญชี/รหัสไปรษณีย์ใช้ text + `inputmode="numeric"` ไม่ใช้ `type="number"`
-- validate ตอน blur หรือตอน submit ไม่ใช่ทุกครั้งที่พิมพ์ ข้อความ error อยู่ใต้ช่องนั้น บอกวิธีแก้ และไม่โทษผู้ใช้
+- validate ตอน blur หรือ submit ไม่ใช่ทุก keystroke และไม่ flag ตอน focus (เมื่อ error ค้างอยู่ตรวจซ้ำทุก keystroke ให้หายทันทีที่ถูก) server ต้องตรวจซ้ำเสมอ
+- error อยู่**ใต้ช่องนั้น**เป็นข้อความ (ไม่ใช่สี/tooltip อย่างเดียว) ผูกด้วย `aria-describedby` + `aria-invalid="true"` เฉพาะหลังตรวจแล้วผิด และไม่ล้างค่าที่กรอก (WCAG 3.3.1)
+- ฟอร์มยาว/หลายข้อ: เพิ่ม error summary บนสุดที่ลิงก์ไปแต่ละช่อง ข้อความตรงกับ inline แล้วย้าย focus ไป summary หรือช่องแรกที่ผิด (เลือกแบบเดียวทั้งระบบ) ไม่ disable ปุ่มส่งทั้งที่ยังไม่บอกว่าผิดอะไร
+- ข้อความ error = เกิดอะไร + แก้อย่างไร (3.3.3) ใช้คำเดียวกับ label ไม่ใช้ "invalid/ไม่ถูกต้อง" ไม่โทษผู้ใช้ ธุรกรรมเงิน/ลบข้อมูลต้อง undo, ตรวจทาน หรือยืนยันได้ (3.3.4)
 - รับ input แบบยืดหยุ่น (เบอร์มีขีดหรือไม่มีขีดก็ได้) แล้วค่อย normalize เอง (Postel's law)
 
 ## 11. Accessibility: `references/accessibility-foundations.md`

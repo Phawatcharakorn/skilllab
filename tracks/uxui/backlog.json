@@ -278,10 +278,12 @@
       "title": "Validation และ Error messages",
       "category": "forms",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "validate on blur, inline vs summary, ภาษาที่ไม่โทษผู้ใช้, aria-describedby, การ focus ไปที่ error แรก",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:04:11Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-validation-errors.html"
+      ]
     },
     {
       "slug": "accessibility-foundations",

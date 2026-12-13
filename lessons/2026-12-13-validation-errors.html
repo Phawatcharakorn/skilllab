@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation และ Error messages · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--paper); }
+  .mock label { display: block; font-weight: 600; margin: var(--s3) 0 var(--s1); }
+  .mock label:first-of-type { margin-top: 0; }
+  .mock .hint { font-size: .875rem; color: var(--ink-3); margin: 0 0 var(--s1); }
+  .mock input { font: inherit; width: 100%; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); }
+  .mock input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .mock input[aria-invalid="true"] { border: 3px solid var(--bad); }
+  .err { color: var(--bad); font-weight: 500; margin: var(--s1) 0 0; font-size: .9375rem; }
+  .err[hidden] { display: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .summary { border: 3px solid var(--bad); border-radius: var(--radius); padding: var(--s3) var(--s4); margin-bottom: var(--s4); background: var(--card); }
+  .summary h4 { margin: 0 0 var(--s2); font-size: 1rem; }
+  .summary ul { margin: 0; padding-left: var(--s5); }
+  .summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .mb { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; }
+  .mb.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mb:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .modes { border: 0; padding: 0; margin: 0 0 var(--s4); }
+  .modes legend { font-weight: 600; padding: 0; margin-bottom: var(--s2); }
+  .log { font-family: var(--mono); font-size: .875rem; background: var(--paper-2); padding: var(--s3); border-radius: var(--radius); margin: var(--s3) 0 0; min-height: 3.5em; white-space: pre-wrap; }
+  .tbl { overflow-x: auto; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ฟอร์ม · คืนวันที่ 2026-12-13</p>
+  <h1>Validation และ Error messages</h1>
+  <p class="lede">ฟอร์มพังได้ทุกจุด แต่สิ่งที่ผู้ใช้จำคือ "ตอนมันบอกว่าผิด" บทนี้ดูสามเรื่อง คือ ตรวจตอนไหน, แสดง error ตรงไหน, และพูดอย่างไรให้คนแก้ได้ทันทีโดยไม่รู้สึกว่าโดนว่า</p>
+
+  <h2>หลักการ</h2>
+  <p><b>1. ตรวจตอนผู้ใช้ออกจากช่อง (blur) หรือตอนกดส่ง.</b> Baymard และ NN/g ตรงกันว่าอย่าฟ้อง error ก่อนผู้ใช้พิมพ์เสร็จ เช่นขึ้น "อีเมลไม่ถูกต้อง" ตั้งแต่พิมพ์ตัวแรก ข้อยกเว้นคือเมื่อ error ขึ้นอยู่แล้ว ให้ตรวจซ้ำทุกตัวอักษร เพื่อให้ข้อความหายทันทีที่แก้ถูก ไม่ค้างเก่า</p>
+  <p><b>2. error ต้องเป็นข้อความ อยู่ใกล้ช่อง.</b> WCAG 3.3.1 (Level A) บังคับให้ระบุช่องที่ผิดและอธิบายเป็นข้อความ สี icon เป็นตัวเสริมได้ แต่แทนไม่ได้ NN/g ให้วางใต้ช่องที่ผิด และไม่ใช้ tooltip ที่ต้อง hover</p>
+  <p><b>3. ผูกข้อความกับช่องให้เครื่องอ่านรู้.</b> ใส่ id ที่ข้อความ แล้วใส่ <code>aria-describedby</code> ที่ช่อง screen reader จะอ่าน label แล้วตามด้วย error ตั้ง <code>aria-invalid="true"</code> หลังตรวจแล้วผิดเท่านั้น MDN เตือนว่าอย่าตั้งกับช่องบังคับที่ยังว่างก่อนผู้ใช้พยายามส่ง</p>
+  <p><b>4. ฟอร์มหลายข้อ: เพิ่ม summary และย้าย focus.</b> GOV.UK วาง summary ไว้บนสุดของ <code>main</code> พร้อมลิงก์ไปแต่ละช่อง และข้อความต้องตรงกับที่อยู่ใต้ช่อง W3C ใช้อีกแบบคือย้าย focus ไปช่องแรกที่ผิด ทั้งสองแบบใช้ได้ แต่ต้องเลือกแบบเดียวทั้งระบบ NN/g เตือนว่า summary อย่างเดียวไม่พอ เพราะผู้ใช้ต้องไล่หาช่องเอง</p>
+  <p><b>5. ข้อความ = เกิดอะไร + แก้อย่างไร.</b> WCAG 3.3.3 (AA) ถ้าระบบรู้วิธีแก้ ต้องบอก (ยกเว้นกรณีที่การบอกกระทบความปลอดภัย เช่น หน้า login) GOV.UK ให้ใช้คำเดียวกับ label และเลี่ยง "invalid", "oops" และมุก</p>
+  <p><b>6. action ที่ย้อนไม่ได้.</b> WCAG 3.3.4 (AA) สำหรับการเงิน กฎหมาย ลบหรือแก้ข้อมูล ต้องมีอย่างน้อยหนึ่งอย่าง: ย้อนกลับได้, ตรวจและให้แก้ก่อนส่ง หรือมีหน้ายืนยัน</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Luke Wroblewski ร่วมกับบริษัท Etre ทดสอบฟอร์มสมัคร 6 เวอร์ชันกับผู้ใช้ 22 คน (A List Apart, 2009) เวอร์ชัน inline ที่ดีที่สุดเทียบกับแบบรอ submit ได้ success สูงขึ้น 22%, error ลด 22%, ความพอใจเพิ่ม 31%, เวลาลด 42% และการกรอกตาลดลง 47% เวอร์ชันที่ตรวจ "หลังออกจากช่อง" เร็วกว่าแบบตรวจระหว่างพิมพ์ 7–10 วินาที ส่วนแบบที่ฟ้องตั้งแต่ focus มี error สูงสุดและความพอใจต่ำสุด</p>
+  <p>อ่านตัวเลขอย่างระวัง: ตัวอย่างเล็ก ทุกคนทำทั้ง 6 เวอร์ชัน (เรียนรู้ข้ามเวอร์ชันได้) นับเฉพาะ error ที่เหลือตอนส่ง ไม่ได้ทดสอบผู้ใช้ screen reader และเกือบทั้งหมดของประโยชน์มาจากช่องยากอย่าง username และ password ช่องง่ายคนแทบไม่สนใจข้อความ ถือเป็นทิศทาง ไม่ใช่ค่าที่รับประกัน</p>
+  <p>เหตุผลเชิงพฤติกรรมง่ายๆ: ถ้า error อยู่ไกลช่อง ผู้ใช้ต้องจำข้อความแล้วเดินกลับไปแก้ (NN/g) และถ้าบอกผิดก่อนพิมพ์เสร็จ ผู้ใช้ในการทดสอบของ Baymard พูดตรงๆ ว่า "ทำไมบอกว่าอีเมลผิด ฉันยังกรอกไม่เสร็จ"</p>
+  <p>แหล่งไม่ตรงกันในเรื่องจังหวะ: HSE (ไอร์แลนด์) ให้แสดง error ตอนผู้ใช้พยายามไปต่อ และ GOV.UK ใช้รูปแบบตรวจตอน submit ส่วน Baymard/NN/g ให้ตรวจตอน blur ทางที่ปลอดภัยคือ blur สำหรับช่องที่ตรวจได้ทันที และมี submit เป็นด่านสุดท้ายเสมอ</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p style="margin-top:0">เลือกจังหวะการตรวจ แล้วลองพิมพ์อีเมลในช่องทีละตัวอักษร จากนั้นกดส่งทั้งที่ยังผิด สังเกตว่า focus ไปอยู่ที่ไหนและ error ขึ้นเมื่อไหร่ (ใช้ Tab และ Enter ได้ทั้งหมด)</p>
+    <fieldset class="modes">
+      <legend>ตรวจเมื่อ</legend>
+      <label class="check"><input type="radio" name="mode" value="key"> ทุกตัวอักษรที่พิมพ์</label>
+      <label class="check"><input type="radio" name="mode" value="blur" checked> ออกจากช่อง (blur)</label>
+      <label class="check"><input type="radio" name="mode" value="submit"> ตอนกดส่งเท่านั้น</label>
+    </fieldset>
+    <form id="demo" class="mock" novalidate>
+      <div id="sum" class="summary" tabindex="-1" role="alert" hidden>
+        <h4 id="sum-h">มีช่องที่ต้องแก้</h4>
+        <ul id="sum-l"></ul>
+      </div>
+      <label for="em">อีเมล</label>
+      <p id="em-h" class="hint">ใช้รับใบเสร็จและลิงก์ยืนยัน</p>
+      <input id="em" type="email" autocomplete="email" aria-describedby="em-h em-e">
+      <p id="em-e" class="err" hidden></p>
+
+      <label for="pw">รหัสผ่าน</label>
+      <p id="pw-h" class="hint">อย่างน้อย 8 ตัวอักษร</p>
+      <input id="pw" type="password" autocomplete="new-password" aria-describedby="pw-h pw-e">
+      <p id="pw-e" class="err" hidden></p>
+
+      <p style="margin:var(--s4) 0 0"><button class="mb primary" type="submit">สร้างบัญชี</button></p>
+    </form>
+    <p class="log" id="log" aria-live="polite">บันทึกเหตุการณ์จะขึ้นตรงนี้</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <label for="g1">อีเมล</label>
+        <input id="g1" type="email" value="somchai@gmail" aria-invalid="true" aria-describedby="g1e">
+        <p id="g1e" class="err"><span class="sr">ข้อผิดพลาด: </span>กรอกอีเมลให้ครบ เช่น ชื่อ@ตัวอย่าง.com (ยังไม่มี .com หรือโดเมนต่อท้าย)</p>
+      </div>
+      <p class="small muted">อยู่ใต้ช่อง มีทั้งขอบหนาและข้อความ บอกว่าขาดอะไร</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <label for="b1">อีเมล</label>
+        <input id="b1" type="email" value="somchai@gmail" style="border-color:var(--bad)">
+        <p class="err" style="margin-top:var(--s3)">คุณกรอกข้อมูลไม่ถูกต้อง กรุณาลองใหม่</p>
+      </div>
+      <p class="small muted">ไม่บอกว่าช่องไหน ไม่บอกวิธีแก้ โทษผู้ใช้ และอาศัยสีแดงที่ขอบเป็นหลัก</p>
+    </div>
+  </div>
+
+  <h3>ตัวอย่างการเขียนข้อความ</h3>
+  <div class="tbl">
+  <table class="data">
+    <thead><tr><th>สถานการณ์</th><th>แย่</th><th>ดีกว่า</th></tr></thead>
+    <tbody>
+      <tr><td>ช่องว่าง</td><td>This field is required</td><td>กรอกชื่อ-นามสกุล</td></tr>
+      <tr><td>รูปแบบผิด</td><td>อีเมลไม่ถูกต้อง</td><td>กรอกอีเมลในรูปแบบ name@example.com</td></tr>
+      <tr><td>เงื่อนไขรหัสผ่าน</td><td>คุณตั้งรหัสผ่านผิด</td><td>รหัสผ่านต้องยาวอย่างน้อย 8 ตัวอักษร</td></tr>
+      <tr><td>วันที่</td><td>Invalid date</td><td>วันที่ออกบัตรต้องเป็นวันที่ผ่านมาแล้ว</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">GOV.UK ใช้ "คำสั่ง" กับช่องว่าง และ "คำอธิบายเงื่อนไข" กับกรณีอื่น ส่วนเรื่องคำว่า "กรุณา/ขออภัย" แหล่งอังกฤษแนะให้เลี่ยง ส่วนภาษาไทยผมค้นแล้วไม่พบแนวปฏิบัติทางการให้ยืนยัน จึงให้เลือกระดับสุภาพแล้วคงที่ทั้งแอป</p>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>"Validate ทุก keystroke ดีที่สุด" ไม่จริง.</b> ใช้เมื่อ error ค้างอยู่แล้ว หรือกับ password strength meter เท่านั้น</li>
+    <li><b>เครื่องหมายถูกสีเขียวไม่ได้ช่วยเสมอ.</b> Wroblewski พบว่าคนบางคนอ่านเป็น "ถูกต้องแล้ว" จนสับสน Baymard ว่ามีประโยชน์กับช่องที่ผู้ใช้อยากมั่นใจ ใช้เฉพาะจุด</li>
+    <li><b><code>role="alert"</code> ไม่ใช่ของฟรี.</b> หลาย alert พร้อมกันแย่งกันอ่าน ใช้กับ summary อันเดียว ส่วนข้อความใต้ช่องผูกด้วย <code>aria-describedby</code></li>
+    <li><b>อย่า disable ปุ่มส่งเพราะข้อมูลยังไม่ครบ.</b> web.dev ว่าผู้ใช้จะกดซ้ำแล้วคิดว่าพัง ให้กดได้แล้วบอกว่าผิดอะไร (disable หลังกดครั้งแรกเพื่อกันส่งซ้ำได้)</li>
+    <li><b>ฝั่ง client ไม่แทน server.</b> ต้องตรวจซ้ำที่ server และเมื่อตีกลับ อย่าล้างค่าที่กรอกไว้</li>
+    <li><b>ไม่ใช่ทุกอย่างคือ error ของช่อง.</b> เรื่องสิทธิ์ ระบบล่ม หรือไม่ผ่านเงื่อนไข ใช้หน้าหรือ state แยก (GOV.UK)</li>
+    <li><b>ถ้า error เดิมเกิด ≥3 ครั้งในรอบเดียว</b> NN/g ว่าเป็นสัญญาณปัญหาของ UI ไม่ใช่ผู้ใช้ ให้เสนอทางช่วยและแก้ที่ต้นเหตุ</li>
+    <li><b>ที่ยังไม่แน่ใจ:</b> ไม่ได้ยืนยันสถานะ support ของ <code>aria-errormessage</code> จากแหล่งหลัก จึงใช้ <code>aria-describedby</code> ตาม W3C และ GOV.UK</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ตรวจตอน blur หรือ submit ไม่ flag ตอน focus หรือพิมพ์ตัวแรก</li>
+    <li>error อยู่ใต้ช่องที่ผิด เป็นข้อความ ไม่ใช่สีหรือ tooltip อย่างเดียว</li>
+    <li>ช่องมี <code>aria-describedby</code> ชี้ข้อความ error และ <code>aria-invalid="true"</code> หลังตรวจแล้วผิด</li>
+    <li>ขอบ/ข้อความ error ต่างจากพื้น (ข้อความ ≥ 4.5:1, ขอบช่อง ≥ 3:1)</li>
+    <li>ฟอร์มหลายข้อมี summary บนสุด ลิงก์ไปช่อง ข้อความตรงกับ inline และ focus ย้ายไปหาตอน submit ไม่ผ่าน</li>
+    <li>ข้อความบอก "เกิดอะไร + แก้อย่างไร" ไม่ใช้ invalid/ไม่ถูกต้อง ไม่โทษผู้ใช้</li>
+    <li>ไม่ล้างค่าที่กรอก และ server ตรวจซ้ำ</li>
+    <li>ปุ่มส่งไม่ถูก disable ทั้งที่ยังไม่บอกเหตุผล</li>
+    <li>ธุรกรรมเงิน/ลบข้อมูลมี undo, ตรวจทาน หรือยืนยัน</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">WCAG 2.2 Understanding SC 3.3.1 Error Identification</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html">WCAG 2.2 Understanding SC 3.3.3 Error Suggestion</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html">WCAG 2.2 Understanding SC 3.3.4 Error Prevention</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/tutorials/forms/notifications/">Forms Tutorial: User Notifications</a> — W3C WAI</li>
+    <li><a href="https://www.nngroup.com/articles/errors-forms-design-guidelines/">Error-Message Guidelines</a> — Nielsen Norman Group</li>
+    <li><a href="https://design-system.service.gov.uk/components/error-summary/">Error summary</a> — GOV.UK Design System</li>
+    <li><a href="https://design-system.service.gov.uk/components/error-message/">Error message</a> — GOV.UK Design System</li>
+    <li><a href="https://baymard.com/blog/inline-form-validation">Inline Form Validation</a> — Baymard Institute</li>
+    <li><a href="https://alistapart.com/article/inline-validation-in-web-forms/">Inline Validation in Web Forms</a> — Luke Wroblewski, A List Apart, 2009</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid">ARIA: aria-invalid</a> — MDN</li>
+    <li><a href="https://web.dev/articles/payment-and-address-form-best-practices">Payment and address form best practices</a> — Google web.dev</li>
+    <li><a href="https://service-manual.hse.ie/guides/ux-writing-for-digital-services/error-messages">UX Writing for Digital Services: Error messages</a> — HSE Ireland (อ่านจากผลสรุปการค้นหา)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var form = document.getElementById('demo');
+  var log = document.getElementById('log');
+  var sum = document.getElementById('sum');
+  var sumL = document.getElementById('sum-l');
+  var fields = {
+    em: { label: 'อีเมล', check: function (v) {
+      if (!v.trim()) return 'กรอกอีเมล';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'กรอกอีเมลในรูปแบบ name@example.com';
+      return ''; } },
+    pw: { label: 'รหัสผ่าน', check: function (v) {
+      if (!v) return 'ตั้งรหัสผ่าน';
+      if (v.length < 8) return 'รหัสผ่านต้องยาวอย่างน้อย 8 ตัวอักษร (ตอนนี้ ' + v.length + ' ตัว)';
+      return ''; } }
+  };
+  function mode() { return form.ownerDocument.querySelector('input[name=mode]:checked').value; }
+  function say(t) { log.textContent = t; }
+  function validate(id) {
+    var f = fields[id], input = document.getElementById(id), box = document.getElementById(id + '-e');
+    var msg = f.check(input.value);
+    if (msg) {
+      box.textContent = '';
+      var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = 'ข้อผิดพลาด: ';
+      box.appendChild(sr); box.appendChild(document.createTextNode(msg));
+      box.hidden = false; input.setAttribute('aria-invalid', 'true');
+    } else {
+      box.hidden = true; box.textContent = ''; input.removeAttribute('aria-invalid');
+    }
+    return msg;
+  }
+  Object.keys(fields).forEach(function (id) {
+    var input = document.getElementById(id);
+    input.addEventListener('input', function () {
+      var m = mode();
+      if (m === 'key') { var r = validate(id); say('พิมพ์ "' + input.value + '" → ' + (r || 'ผ่าน')); }
+      else if (input.getAttribute('aria-invalid') === 'true') { var r2 = validate(id); say('error ค้างอยู่ จึงตรวจซ้ำทุกตัวอักษร → ' + (r2 || 'ผ่าน หายทันที')); }
+    });
+    input.addEventListener('blur', function () {
+      if (mode() === 'blur' && input.value !== '') { var r = validate(id); say('ออกจากช่อง ' + fields[id].label + ' → ' + (r || 'ผ่าน')); }
+    });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errs = [];
+    Object.keys(fields).forEach(function (id) { var m = validate(id); if (m) errs.push({ id: id, msg: m }); });
+    sumL.textContent = '';
+    if (errs.length) {
+      document.getElementById('sum-h').textContent = 'มี ' + errs.length + ' ช่องที่ต้องแก้';
+      errs.forEach(function (x) {
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + x.id; a.textContent = fields[x.id].label + ': ' + x.msg;
+        a.addEventListener('click', function (ev) { ev.preventDefault(); document.getElementById(x.id).focus(); });
+        li.appendChild(a); sumL.appendChild(li);
+      });
+      sum.hidden = false;
+      sum.focus();
+      say('กดส่ง: ผิด ' + errs.length + ' ช่อง → ย้าย focus ไปที่ summary (กด Tab เพื่อไปลิงก์ แล้ว Enter เพื่อกระโดดไปช่อง)');
+    } else {
+      sum.hidden = true;
+      say('ผ่านทุกช่อง (ในเดโมนี้ไม่ได้ส่งข้อมูลจริง)');
+    }
+  });
+  document.querySelectorAll('input[name=mode]').forEach(function (r) {
+    r.addEventListener('change', function () { say('เปลี่ยนจังหวะตรวจเป็น: ' + r.parentNode.textContent.trim()); });
+  });
+})();
+</script>
+</body>
+</html>

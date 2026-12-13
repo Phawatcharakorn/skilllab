@@ -140,10 +140,8 @@
       "title": "จิตวิทยาสีและวัฒนธรรม",
       "category": "color",
       "priority": 3,
-      "status": "in-progress",
-      "hint": "แยกสิ่งที่มีงานวิจัยรองรับออกจากความเชื่อ, ความหมายสีในบริบทไทย (สีประจำวัน, แดง=ราคา/ลด)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:18Z"
+      "status": "todo",
+      "hint": "แยกสิ่งที่มีงานวิจัยรองรับออกจากความเชื่อ, ความหมายสีในบริบทไทย (สีประจำวัน, แดง=ราคา/ลด)"
     },
     {
       "slug": "dark-mode",
@@ -342,20 +340,16 @@
       "title": "Tesler's Law และ Postel's Law",
       "category": "laws",
       "priority": 3,
-      "status": "in-progress",
-      "hint": "conservation of complexity, รับ input ยืดหยุ่น ส่งออกเข้มงวด (เช่น รับเบอร์โทรหลายรูปแบบ)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:18Z"
+      "status": "todo",
+      "hint": "conservation of complexity, รับ input ยืดหยุ่น ส่งออกเข้มงวด (เช่น รับเบอร์โทรหลายรูปแบบ)"
     },
     {
       "slug": "goal-gradient-zeigarnik",
       "title": "Goal-Gradient และ Zeigarnik Effect",
       "category": "laws",
       "priority": 3,
-      "status": "in-progress",
-      "hint": "progress bar, checklist onboarding, ข้อควรระวังเรื่อง dark pattern",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:18Z"
+      "status": "todo",
+      "hint": "progress bar, checklist onboarding, ข้อควรระวังเรื่อง dark pattern"
     },
     {
       "slug": "dark-patterns-ethics",
@@ -470,30 +464,24 @@
       "title": "Search และ Filter",
       "category": "patterns",
       "priority": 2,
-      "status": "in-progress",
-      "hint": "autocomplete, faceted filter, no-results state, ค้นภาษาไทย (ตัดคำ/สะกดผิด)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:18Z"
+      "status": "todo",
+      "hint": "autocomplete, faceted filter, no-results state, ค้นภาษาไทย (ตัดคำ/สะกดผิด)"
     },
     {
       "slug": "landing-pages",
       "title": "Landing page และ Marketing page",
       "category": "patterns",
       "priority": 2,
-      "status": "in-progress",
-      "hint": "hero ที่บอกคุณค่าใน 5 วินาที, social proof, โครงสร้าง section, สิ่งที่ทำให้ดูเป็น AI template และวิธีหลีกเลี่ยง",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:18Z"
+      "status": "todo",
+      "hint": "hero ที่บอกคุณค่าใน 5 วินาที, social proof, โครงสร้าง section, สิ่งที่ทำให้ดูเป็น AI template และวิธีหลีกเลี่ยง"
     },
     {
       "slug": "mobile-patterns-gestures",
       "title": "Mobile patterns และ Gesture",
       "category": "patterns",
       "priority": 2,
-      "status": "in-progress",
-      "hint": "Apple HIG vs Material, bottom sheet, swipe ที่ต้องมีทางเลือก, safe area",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:18Z"
+      "status": "todo",
+      "hint": "Apple HIG vs Material, bottom sheet, swipe ที่ต้องมีทางเลือก, safe area"
     },
     {
       "slug": "ux-writing",
@@ -512,20 +500,16 @@
       "title": "บริบทผู้ใช้ไทย",
       "category": "thai",
       "priority": 2,
-      "status": "in-progress",
-      "hint": "LINE login, PromptPay/QR, วันที่ พ.ศ./ค.ศ., รูปแบบเบอร์โทร/ที่อยู่/เลขบัตร, ความคาดหวังต่อแอปไทย",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:18Z"
+      "status": "todo",
+      "hint": "LINE login, PromptPay/QR, วันที่ พ.ศ./ค.ศ., รูปแบบเบอร์โทร/ที่อยู่/เลขบัตร, ความคาดหวังต่อแอปไทย"
     },
     {
       "slug": "design-critique-checklist",
       "title": "วิธีรีวิวงานดีไซน์ (Design critique)",
       "category": "research",
       "priority": 2,
-      "status": "in-progress",
-      "hint": "รีวิวตามเป้าหมายไม่ใช่รสนิยม, checklist ก่อนส่งงาน, ลำดับการแก้ (spacing → color → type → ...)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:18Z"
+      "status": "todo",
+      "hint": "รีวิวตามเป้าหมายไม่ใช่รสนิยม, checklist ก่อนส่งงาน, ลำดับการแก้ (spacing → color → type → ...)"
     }
   ]
 }

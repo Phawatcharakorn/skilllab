@@ -470,10 +470,12 @@
       "title": "Search และ Filter",
       "category": "patterns",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "autocomplete, faceted filter, no-results state, ค้นภาษาไทย (ตัดคำ/สะกดผิด)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:05:46Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-search-filter.html"
+      ]
     },
     {
       "slug": "landing-pages",

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search และ Filter · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .sb { position: relative; max-width: 420px; }
+  .sb input { max-width: none; }
+  .sb ul { list-style: none; margin: 2px 0 0; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); position: absolute; left: 0; right: 0; z-index: 2; }
+  .sb li { padding: var(--s2) var(--s3); min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+  .sb li[aria-selected="true"] { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
+  .sb li b { font-weight: 700; }
+  .chips { display: flex; gap: var(--s2); flex-wrap: wrap; margin: var(--s3) 0; }
+  .chip { font: inherit; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .res { list-style: none; padding: 0; margin: var(--s3) 0; }
+  .res li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .res .tag { color: var(--ink-3); font-size: .875rem; }
+  .empty { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--paper); }
+  .out { font-family: var(--mono); font-size: .9rem; word-break: break-all; }
+  .mock { font-size: .9375rem; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Patterns · คืนวันที่ 2026-12-13</p>
+  <h1>Search และ Filter</h1>
+  <p class="lede">คนเปิด search ตอนหลงหรือรู้ว่าจะหาอะไร ส่วน filter ช่วยให้เลือกแทนการต้องเดาคำ บทนี้ดู 4 เรื่อง: autocomplete ที่ใช้คีย์บอร์ดได้, filter ที่บอกจำนวนผล, หน้าไม่พบที่ไม่ทิ้งผู้ใช้ และการค้นภาษาไทยที่ไม่มีช่องว่างระหว่างคำ</p>
+
+  <h2>หลักการ</h2>
+  <p><b>1. ช่องค้นหาเป็นกล่องพิมพ์ และมีทุกหน้า.</b> NN/g (Jakob Nielsen) แนะนำให้วางบนสุดของหน้า มักขวาบน เพราะคนจะหาช่องที่พิมพ์ได้เลย และใช้ search ตอนหลงซึ่งเดาไม่ได้ว่าจะหลงหน้าไหน</p>
+  <p><b>2. Autocomplete ช่วยสร้างคำค้น ไม่ใช่หน้าผลลัพธ์ย่อ.</b> Baymard ชี้ว่าเว็บ e-commerce 80% มี autocomplete แต่มีแค่ 19% ที่ทำครบรายละเอียด จุดสำคัญ: แสดงไม่เกิน ~10 รายการบน desktop และ ~4–8 บนมือถือ, ไฮไลต์ส่วนที่ทำนายเพิ่ม, ไม่ใช้ scrollbar, เมื่อเลือกให้คัดลอกลงช่องเพื่อแก้ต่อได้</p>
+  <p><b>3. Filter แปลง search เป็น navigation.</b> NN/g: facet ช่วยให้คนที่ไม่รู้ศัพท์ของโดเมนเห็นว่ามีมิติอะไรให้เลือก (recognition แทน recall) ต้องเห็นว่ากรองอะไรอยู่ ล้างได้ และรู้จำนวนผล</p>
+  <p><b>4. ไม่พบผล ต้องมีทางไปต่อ.</b> Baymard: Home Depot ค้น 2 attribute ได้ 0 ผล ทั้งที่มี 45 รายการตรง ผู้ใช้สรุปว่าร้านไม่มีของ</p>
+  <p><b>5. ภาษาไทยไม่เว้นวรรค.</b> ค้นแบบแยกด้วยช่องว่างหรือ substring อย่างเดียวจะพลาด ต้องตัดคำ (word segmentation) ก่อน index</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Search เป็นการ recall: ผู้ใช้ต้องคิดคำเอง ถ้าเดาศัพท์ผิดก็ไม่เจอ Autocomplete และ facet เปลี่ยนเป็น recognition จึงเบากว่า ฝั่งข้อมูลมีตัวเลขจาก Baymard 2026 ว่าเว็บ 56% ไม่รองรับงานค้นหาของผู้ใช้อย่างเพียงพอ และ query ที่ไม่ใช่สินค้า (เช่น นโยบายคืนของ) มีปัญหาถึง 66% ของเว็บ ข้อควรรู้: เลข 91% ของ NN/g (เปลี่ยนจากลิงก์เป็นกล่องค้นหา) เป็นกรณีเดียวของเว็บเก่า ไม่ใช่กฎทั่วไป และ Baymard เขียนเรื่อง exact search ไว้สองตัวเลขที่ดูขัดกัน (12% กับ "หนึ่งในสาม") น่าจะวัดคนละอย่าง</p>
+  <p>ฝั่งไทย: Elastic มี ICU tokenizer (ใช้ dictionary ตัดคำไทย ตามเอกสารเวอร์ชันเก่า) และ PyThaiNLP มี <code>newmm</code> แบบ maximum matching ส่วนฝั่งเบราว์เซอร์ใช้ <code>Intl.Segmenter</code> ได้ (รอบนี้ยังไม่ได้ตรวจกับ MDN)</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">1. Autocomplete + filter + ไม่พบผล</h3>
+    <p>พิมพ์ "เสื้อ" แล้วลองลูกศรขึ้น/ลง, Enter, Esc ลองกด filter จนไม่เหลือผล แล้วดูหน้าไม่พบ</p>
+    <div class="sb">
+      <label for="q" style="font-weight:600">ค้นหาสินค้า</label>
+      <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-activedescendant="" autocomplete="off">
+      <ul id="sug" role="listbox" aria-label="คำที่แนะนำ" hidden></ul>
+    </div>
+    <div class="chips" role="group" aria-label="กรองตามหมวด">
+      <button type="button" class="chip" aria-pressed="false" data-f="เสื้อผ้า">เสื้อผ้า</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="รองเท้า">รองเท้า</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="กระเป๋า">กระเป๋า</button>
+      <button type="button" class="chip" id="clr">ล้างตัวกรอง</button>
+    </div>
+    <p role="status" id="cnt" style="font-weight:600"></p>
+    <ul class="res" id="res"></ul>
+    <div class="empty" id="none" hidden>
+      <p style="font-weight:600;margin-bottom:var(--s2)" id="nonet"></p>
+      <button type="button" class="btn ghost" id="nonebtn">ล้างตัวกรอง</button>
+    </div>
+
+    <h3>2. ตัดคำไทย</h3>
+    <p>พิมพ์ประโยคไม่เว้นวรรค แล้วดูว่า <code>Intl.Segmenter('th')</code> ในเบราว์เซอร์ของคุณตัดอย่างไร เทียบกับการตัดด้วยช่องว่าง</p>
+    <div class="field"><label for="th">ข้อความ</label><input id="th" type="text" value="เสื้อยืดคอกลมสีขาว"></div>
+    <p>ตัดด้วยช่องว่าง: <span class="out" id="o1"></span></p>
+    <p>Intl.Segmenter: <span class="out" id="o2"></span></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p style="font-weight:600;margin:0 0 var(--s1)">ไม่พบ "กระเป๋าสีแดง" ในหมวดรองเท้า</p>
+        <p style="margin:0 0 var(--s2)">มี 12 รายการเมื่อล้างตัวกรองหมวด หรือลองคำใกล้เคียง: กระเป๋าสะพาย</p>
+        <button type="button" class="btn ghost">ล้างตัวกรองหมวด</button>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p style="font-weight:600;margin:0">ไม่พบผลลัพธ์</p>
+      </div>
+      <p class="small">ไม่บอกว่าค้นอะไร ไม่บอกว่าตัวกรองไหนทำให้ว่าง และไม่มีปุ่มทำต่อ</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>placeholder ไม่ใช่ label.</b> ใส่ label จริงให้ช่องค้นหา (ซ่อนด้วย visually-hidden ได้)</li>
+    <li><b>รายการผลลัพธ์ไม่ใช่ status message.</b> แต่ข้อความสรุปอย่าง "พบ 18 รายการ" ใช่ และต้องประกาศได้โดยไม่ย้าย focus (WCAG 4.1.3, AA)</li>
+    <li><b>ยัดทุกอย่างใน autocomplete.</b> สินค้า รูป trending ทำให้รก Baymard แนะนำแยก auto-results ออกจาก query suggestion</li>
+    <li><b>ตัวเลข "จำนวน suggestion"</b> เป็นแนวทางจากงานทดสอบของ Baymard ไม่ใช่มาตรฐาน</li>
+    <li><b>ภาษาไทย:</b> ไม่พบแหล่งปฐมภูมิไทยด้าน UX ของ search ส่วนข้อมูล Elastic และ PyThaiNLP อ่านจากสรุปผลค้น ควรตรวจกับเวอร์ชันที่ใช้จริง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ช่องค้นหาเป็น <code>&lt;form role="search"&gt;</code> มี label จริง และมีทุกหน้า</li>
+    <li>autocomplete: <code>role="combobox"</code>, <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-activedescendant</code>; ใช้ ลูกศร/Enter/Esc ได้</li>
+    <li>suggestion ไม่เกิน ~10 (desktop) / 4–8 (mobile) และเลือกแล้วคัดลอกลงช่อง</li>
+    <li>filter ที่ใช้อยู่เห็นเป็น chip, ล้างทั้งหมดได้, เป้ากด ≥ 44 px</li>
+    <li>จำนวนผลอยู่ใน <code>role="status"</code></li>
+    <li>ไม่พบผล: บอก query, ชี้ตัวกรองที่ทำให้ว่าง, มีปุ่มทำต่อ, ไม่ขึ้นก่อนโหลดเสร็จ</li>
+    <li>ค้นไทย: ตัดคำ + normalize + synonym ทับศัพท์ และเก็บ query ที่ได้ 0 ผลมาปรับ</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://baymard.com/blog/autocomplete-design">9 UX Best Practice Design Patterns for Autocomplete Suggestions</a> — Baymard Institute</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">Combobox Pattern</a> — W3C WAI ARIA Authoring Practices Guide</li>
+    <li><a href="https://www.nngroup.com/articles/search-visible-and-simple/">Search: Visible and Simple</a> — Jakob Nielsen, NN/g</li>
+    <li><a href="https://baymard.com/blog/ecommerce-search-query-types">Ecommerce Search UX Best Practices 2026</a> — Baymard Institute</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">Understanding SC 4.1.3 Status Messages</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.nngroup.com/articles/search-not-enough/">Search Is Not Enough</a> — NN/g</li>
+    <li><a href="https://www.elastic.co/guide/en/elasticsearch/plugins/current/analysis-icu-tokenizer.html">ICU tokenizer</a> — Elastic</li>
+    <li><a href="https://arxiv.org/abs/2312.04649">PyThaiNLP: Thai Natural Language Processing in Python</a> — PyThaiNLP, 2023</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var items = [
+    { n: "เสื้อยืดคอกลม", c: "เสื้อผ้า" }, { n: "เสื้อเชิ้ตขาว", c: "เสื้อผ้า" },
+    { n: "เสื้อกันฝน", c: "เสื้อผ้า" }, { n: "รองเท้าผ้าใบ", c: "รองเท้า" },
+    { n: "รองเท้าแตะ", c: "รองเท้า" }, { n: "กระเป๋าสะพาย", c: "กระเป๋า" },
+    { n: "กระเป๋าเป้", c: "กระเป๋า" }
+  ];
+  var q = document.getElementById("q"), sug = document.getElementById("sug");
+  var res = document.getElementById("res"), cnt = document.getElementById("cnt");
+  var none = document.getElementById("none"), nonet = document.getElementById("nonet");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-f]"));
+  var active = -1, opts = [];
+
+  function filters() { return chips.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; }).map(function (c) { return c.dataset.f; }); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+  function render() {
+    var t = q.value.trim(), f = filters();
+    var r = items.filter(function (i) { return (!t || i.n.indexOf(t) > -1) && (!f.length || f.indexOf(i.c) > -1); });
+    res.innerHTML = r.map(function (i) { return "<li>" + esc(i.n) + ' <span class="tag">' + esc(i.c) + "</span></li>"; }).join("");
+    cnt.textContent = r.length ? "พบ " + r.length + " รายการ" : "ไม่พบรายการ";
+    none.hidden = r.length > 0;
+    if (!r.length) {
+      nonet.textContent = "ไม่พบ “" + t + "”" + (f.length ? " ในหมวด " + f.join(", ") : "");
+    }
+  }
+  function closeList() { sug.hidden = true; q.setAttribute("aria-expanded", "false"); q.setAttribute("aria-activedescendant", ""); active = -1; }
+  function setActive(i) {
+    opts.forEach(function (o, k) { o.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    active = i;
+    q.setAttribute("aria-activedescendant", i > -1 ? opts[i].id : "");
+  }
+  function openList() {
+    var t = q.value.trim();
+    var m = t ? items.filter(function (i) { return i.n.indexOf(t) === 0; }).slice(0, 6) : [];
+    if (!m.length) { closeList(); return; }
+    sug.innerHTML = m.map(function (i, k) { return '<li role="option" id="o' + k + '" aria-selected="false" data-v="' + esc(i.n) + '">' + esc(t) + "<b>" + esc(i.n.slice(t.length)) + "</b></li>"; }).join("");
+    opts = Array.prototype.slice.call(sug.children);
+    sug.hidden = false; q.setAttribute("aria-expanded", "true"); active = -1;
+  }
+  function pick(i) { q.value = opts[i].dataset.v; closeList(); render(); }
+  q.addEventListener("input", function () { openList(); render(); });
+  q.addEventListener("keydown", function (e) {
+    var open = !sug.hidden;
+    if (e.key === "ArrowDown") { e.preventDefault(); if (!open) openList(); if (opts.length) setActive((active + 1) % opts.length); }
+    else if (e.key === "ArrowUp" && open) { e.preventDefault(); setActive((active - 1 + opts.length) % opts.length); }
+    else if (e.key === "Escape" && open) { e.preventDefault(); closeList(); }
+    else if (e.key === "Enter" && open && active > -1) { e.preventDefault(); pick(active); }
+  });
+  sug.addEventListener("mousedown", function (e) { var li = e.target.closest("li"); if (li) { e.preventDefault(); pick(opts.indexOf(li)); } });
+  q.addEventListener("blur", closeList);
+  chips.forEach(function (c) { c.addEventListener("click", function () { c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true"); render(); }); });
+  function clear() { chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); render(); }
+  document.getElementById("clr").addEventListener("click", clear);
+  document.getElementById("nonebtn").addEventListener("click", clear);
+  render();
+
+  var th = document.getElementById("th"), o1 = document.getElementById("o1"), o2 = document.getElementById("o2");
+  function seg() {
+    var v = th.value;
+    o1.textContent = "[" + v.split(/\s+/).filter(Boolean).join(" | ") + "]";
+    if (window.Intl && Intl.Segmenter) {
+      var s = new Intl.Segmenter("th", { granularity: "word" });
+      o2.textContent = "[" + Array.from(s.segment(v)).filter(function (x) { return x.isWordLike; }).map(function (x) { return x.segment; }).join(" | ") + "]";
+    } else { o2.textContent = "เบราว์เซอร์นี้ไม่รองรับ Intl.Segmenter"; }
+  }
+  th.addEventListener("input", seg); seg();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-search-filter.html",
+    "track": "uxui",
+    "slug": "search-filter",
+    "title": "Search และ Filter",
+    "category": "patterns",
+    "night": "2026-12-13",
+    "summary": "Search และ Filter: autocomplete แบบ combobox, facet ที่บอกจำนวนผล, no-results ที่มีทางไปต่อ และการตัดคำไทย"
+  },
+  {
     "file": "lessons/2026-12-13-onboarding-empty-first-run.html",
     "track": "uxui",
     "slug": "onboarding-empty-first-run",

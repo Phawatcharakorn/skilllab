@@ -224,6 +224,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ขอ permission ตอนผู้ใช้เรียกฟังก์ชันที่ต้องใช้ พร้อมอธิบายประโยชน์ (pre-prompt ก่อน prompt ระบบ) และมีทางเลือกที่ไม่ต้องให้สิทธิ์; ขอ rating/ซื้อหลังได้ใช้จริง
 - ตัวเลขตายตัว (กี่ขั้น/กี่วินาที) ไม่มีแหล่งยืนยัน อย่าอ้าง; ตรวจด้วยการทดสอบกับคนใหม่ว่าทำงานแรกได้โดยไม่ใช้ tutorial
 
+## 27. Search และ Filter: `references/search-filter.md` (states `states-feedback.md`, ARIA `screen-readers-aria.md`, ภาษาไทย `thai-typography.md`)
+- ช่องค้นหาเป็นกล่องพิมพ์ใน `<form role="search">` มี label จริง (ไม่ใช่ placeholder) วางบนสุดและมีทุกหน้า
+- autocomplete = ARIA combobox: focus อยู่ที่ input, `aria-expanded`/`aria-controls`/`aria-activedescendant`, Down/Up/Esc/Enter; แสดง ≤ ~10 (desktop) / 4–8 (mobile), เลือกแล้วคัดลอกลงช่อง, ไม่ยัดสินค้า/รูปปน
+- filter: chip ของตัวที่ใช้อยู่ + ล้างทั้งหมด + จำนวนผลใน `role="status"` (WCAG 4.1.3); option ที่ได้ 0 ผลให้ปิด/บอก
+- no-results: บอก query, ชี้ตัวกรองที่ทำให้ว่าง, เสนอทางต่อ (ล้างตัวกรอง/แก้สะกด/คำใกล้เคียง) ห้ามขึ้นก่อนโหลดเสร็จ
+- ค้นไทย: ไม่มีช่องว่างระหว่างคำ ต้องตัดคำ (ICU/newmm/`Intl.Segmenter`) + normalize + synonym ทับศัพท์ และเก็บ query ที่ได้ 0 ผลมาปรับ
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -246,6 +253,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ค่าสี/spacing/radius มาจาก token ตามบทบาท ไม่ hard-code และคู่ token ผ่าน contrast ทุกธีม
 - [ ] icon: ชุดเดียว ขนาด/stroke สม่ำเสมอ, มี label เห็นตลอด (หรือเป็น icon สากลที่มีชื่อ), contrast 3:1, ปุ่ม icon มี aria-label, ไม่ใช้ emoji แทน icon
 - [ ] first-run: ทำ action แรกได้โดยไม่ต้องสมัคร/tutorial, flow นำ (ถ้ามี) ข้ามได้, empty state มีสถานะ + คำสอน + ปุ่มหลัก 1 อัน, permission ขอตามบริบท
+- [ ] search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

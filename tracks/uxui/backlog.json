@@ -164,24 +164,30 @@
       "title": "Typography พื้นฐานสำหรับจอ",
       "category": "type",
       "priority": 1,
-      "status": "todo",
-      "hint": "ขนาด body 16px+, line-height, measure 45–75 ตัวอักษร, type scale (1.2/1.25/1.333), weight, การจับคู่ฟอนต์"
+      "status": "in-progress",
+      "hint": "ขนาด body 16px+, line-height, measure 45–75 ตัวอักษร, type scale (1.2/1.25/1.333), weight, การจับคู่ฟอนต์",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:04:11Z"
     },
     {
       "slug": "thai-typography",
       "title": "Typography ภาษาไทย",
       "category": "thai",
       "priority": 1,
-      "status": "todo",
-      "hint": "ฟอนต์มีหัว/ไม่มีหัว, line-height สำหรับสระบน-ล่างและวรรณยุกต์, ห้าม letter-spacing, word-break/การตัดคำ, ฟอนต์ไทยฟรีที่ดี (IBM Plex Sans Thai, Noto, Anuphan, Sarabun, LINE Seed)"
+      "status": "in-progress",
+      "hint": "ฟอนต์มีหัว/ไม่มีหัว, line-height สำหรับสระบน-ล่างและวรรณยุกต์, ห้าม letter-spacing, word-break/การตัดคำ, ฟอนต์ไทยฟรีที่ดี (IBM Plex Sans Thai, Noto, Anuphan, Sarabun, LINE Seed)",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:04:11Z"
     },
     {
       "slug": "spacing-grid",
       "title": "Spacing system และ Grid",
       "category": "layout",
       "priority": 1,
-      "status": "todo",
-      "hint": "4/8pt grid, internal ≤ external rule, 12-column grid, baseline, การใช้ whitespace"
+      "status": "in-progress",
+      "hint": "4/8pt grid, internal ≤ external rule, 12-column grid, baseline, การใช้ whitespace",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:04:11Z"
     },
     {
       "slug": "responsive-layout",
@@ -196,16 +202,20 @@
       "title": "ปุ่มและ Call to Action",
       "category": "interaction",
       "priority": 1,
-      "status": "todo",
-      "hint": "primary/secondary/tertiary, label เป็นคำกริยา, ตำแหน่งปุ่มยืนยัน/ยกเลิก, disabled vs ไม่แสดง, destructive"
+      "status": "in-progress",
+      "hint": "primary/secondary/tertiary, label เป็นคำกริยา, ตำแหน่งปุ่มยืนยัน/ยกเลิก, disabled vs ไม่แสดง, destructive",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:04:11Z"
     },
     {
       "slug": "states-feedback",
       "title": "States: loading, empty, error, success",
       "category": "interaction",
       "priority": 1,
-      "status": "todo",
-      "hint": "ครบทุก state ของ component (hover/focus/active/disabled), empty state ที่ชวนทำต่อ, error ที่บอกวิธีแก้"
+      "status": "in-progress",
+      "hint": "ครบทุก state ของ component (hover/focus/active/disabled), empty state ที่ชวนทำต่อ, error ที่บอกวิธีแก้",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:04:11Z"
     },
     {
       "slug": "microinteractions-motion",
@@ -228,24 +238,30 @@
       "title": "Form design",
       "category": "forms",
       "priority": 1,
-      "status": "todo",
-      "hint": "label อยู่บน, placeholder เป็นคำสั่ง ไม่ใช่ข้อมูลตัวอย่าง, single column, จัดกลุ่ม, mark optional, input type/autocomplete"
+      "status": "in-progress",
+      "hint": "label อยู่บน, placeholder เป็นคำสั่ง ไม่ใช่ข้อมูลตัวอย่าง, single column, จัดกลุ่ม, mark optional, input type/autocomplete",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:04:11Z"
     },
     {
       "slug": "validation-errors",
       "title": "Validation และ Error messages",
       "category": "forms",
       "priority": 1,
-      "status": "todo",
-      "hint": "validate on blur, inline vs summary, ภาษาที่ไม่โทษผู้ใช้, aria-describedby, การ focus ไปที่ error แรก"
+      "status": "in-progress",
+      "hint": "validate on blur, inline vs summary, ภาษาที่ไม่โทษผู้ใช้, aria-describedby, การ focus ไปที่ error แรก",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:04:11Z"
     },
     {
       "slug": "accessibility-foundations",
       "title": "Accessibility พื้นฐาน (WCAG 2.2)",
       "category": "a11y",
       "priority": 1,
-      "status": "todo",
-      "hint": "POUR, semantic HTML, keyboard, focus visible (2.4.7/2.4.11), target size 2.5.8, alt text, ARIA rule ข้อ 1"
+      "status": "in-progress",
+      "hint": "POUR, semantic HTML, keyboard, focus visible (2.4.7/2.4.11), target size 2.5.8, alt text, ARIA rule ข้อ 1",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:04:11Z"
     },
     {
       "slug": "screen-readers-aria",

@@ -104,8 +104,12 @@
       "title": "Visual Hierarchy",
       "category": "visual",
       "priority": 1,
-      "status": "todo",
-      "hint": "size, weight, color, contrast, position, whitespace; F/Z pattern จาก eye-tracking ของ NN/g; squint test"
+      "status": "done",
+      "hint": "size, weight, color, contrast, position, whitespace; F/Z pattern จาก eye-tracking ของ NN/g; squint test",
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-visual-hierarchy.html"
+      ]
     },
     {
       "slug": "color-theory-ui",

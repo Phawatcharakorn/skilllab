@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-visual-hierarchy.html",
+    "track": "uxui",
+    "slug": "visual-hierarchy",
+    "title": "Visual Hierarchy",
+    "category": "visual",
+    "night": "2026-12-13",
+    "summary": "Visual hierarchy ทำด้วย scale, color/contrast และ grouping ตรวจด้วย squint test; F-pattern คือ default ตอนไม่มีสัญญาณนำสายตา ส่วน Z-pattern ไม่มี eye-tracking ยืนยัน"
+  },
+  {
     "file": "lessons/2026-12-13-nielsen-10-heuristics.html",
     "track": "uxui",
     "slug": "nielsen-10-heuristics",

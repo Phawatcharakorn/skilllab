@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Hierarchy · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .ctl { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; margin-bottom: var(--s3); }
+  .ctl label { min-width: 140px; font-weight: 600; }
+  .ctl input[type=range] { flex: 1; min-width: 160px; min-height: 44px; }
+  .ctl output { font-family: var(--mono); min-width: 56px; }
+  .stage { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: var(--s5); overflow: hidden; }
+  .stage .page { transition: filter .15s; }
+  .mock h4 { margin: 0 0 var(--s2); }
+  .mock .t { font-size: 1.5rem; font-weight: 700; line-height: 1.35; margin: 0 0 var(--s2); }
+  .mock .b { color: var(--ink-2); margin: 0 0 var(--s3); }
+  .mock .m { color: var(--ink-3); font-size: .875rem; margin: 0 0 var(--s4); }
+  .mock .acts { display: flex; gap: var(--s3); flex-wrap: wrap; }
+  .mock .acts button { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); cursor: pointer; }
+  .mock .a1 { background: var(--accent); color: #fff; border: 1px solid var(--accent); font-weight: 600; }
+  .mock .a2 { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+  /* flat = everything shouted */
+  .stage.flat .t { font-size: 1.125rem; font-weight: 700; color: var(--accent); }
+  .stage.flat .b { font-weight: 700; color: var(--accent); }
+  .stage.flat .m { font-size: 1.125rem; font-weight: 700; color: var(--accent); }
+  .stage.flat .a2 { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; margin-bottom: var(--s3); }
+  .seg button { font: inherit; min-height: 44px; padding: 0 var(--s4); border: 0; background: var(--card); color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .mini { font-size: .9375rem; }
+  .mini .t { font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--s1); }
+  .mini .g { display: grid; gap: var(--s1); margin-bottom: var(--s5); }
+  .mini .g2 { display: grid; gap: var(--s4); margin-bottom: var(--s2); }
+  .mini .tight p, .mini .loose p { margin: 0; color: var(--ink-2); }
+  .mini .even p { margin: 0 0 var(--s4); color: var(--ink-2); }
+  .mini .even .h { font-weight: 700; color: var(--ink); }
+  .mini .grp { margin-bottom: var(--s5); }
+  .mini .grp p { margin: 0; color: var(--ink-2); }
+  .mini .grp .h { font-weight: 700; color: var(--ink); margin-bottom: var(--s1); }
+  table.ref { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.ref th, table.ref td { text-align: left; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ลำดับความสำคัญทางสายตา · คืนวันที่ 2026-12-13</p>
+  <h1>Visual Hierarchy</h1>
+  <p class="lede">Visual hierarchy คือการจัดหน้าให้สายตาผู้ใช้ไล่ดูทีละอย่างตามลำดับความสำคัญที่เราตั้งใจ ไม่ใช่ให้ทุกอย่างตะโกนพร้อมกัน เป้าหมายคือให้คนมองปุ๊บรู้ว่า "นี่คือหน้าอะไร ต้องทำอะไรต่อ" โดยยังไม่ทันอ่านตัวหนังสือ</p>
+
+  <h2>หลักการ</h2>
+  <p>NN/g (Gordon, 2021) นิยามว่าเป็นการจัดองค์ประกอบให้สายตารับรู้ตาม "ลำดับความสำคัญที่ตั้งใจไว้" และบอกเครื่องมือหลักไว้ 3 กลุ่ม:</p>
+  <ul>
+    <li><strong>Scale (ขนาด):</strong> ของใหญ่ถูกมองก่อน ใช้ประมาณ 3 ระดับ แล้วให้ของสำคัญที่สุดใหญ่ที่สุด</li>
+    <li><strong>Color และ contrast:</strong> ความต่างของความสว่างและความอิ่มสีกับพื้นหลัง รวมถึงตัวหนา/เอียง จำกัดจำนวนสี และอย่าใช้สีอย่างเดียว</li>
+    <li><strong>Grouping:</strong> ระยะห่าง (proximity), whitespace และกรอบ บอกว่าอะไรอยู่พวกเดียวกัน</li>
+  </ul>
+  <p>IxDF (2016) เพิ่ม alignment, repetition และ <strong>ตำแหน่ง</strong> แต่เตือนว่า "ความเด่นทางสายตา" สำคัญกว่าแค่การอยู่ข้างบน ของที่ใหญ่และ contrast สูงที่อยู่ล่างหน้าจอยังชนะได้</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>คนไม่ได้อ่านหน้าเว็บทีละคำ แต่สแกนหาจุดที่ "ต่าง" ก่อน Hedwig von Restorff (1933) พบว่าในรายการที่คล้ายกัน สิ่งที่ต่างจากพวกจะถูกจำได้ดีกว่า (isolation effect) ดังนั้นการทำให้ของสำคัญ "ต่าง" จึงได้ผล แต่ถ้าทำให้ทุกอย่างต่าง ก็ไม่มีอะไรต่างอีกต่อไป (Laws of UX)</p>
+  <p>อีกด้านคือ proximity: NN/g (Harley, 2020) ชี้ว่าระยะห่างแรงพอจะ "overpower" สัญญาณอย่างสีหรือรูปร่างได้ ของที่วางไกลถูกมองว่าไม่เกี่ยวกัน คนที่กำลังโฟกัสงานอาจมองข้ามไปเลย</p>
+
+  <h3>F-pattern, Z-pattern และสิ่งที่งานวิจัยบอกจริงๆ</h3>
+  <table class="ref">
+    <thead><tr><th>Pattern</th><th>เกิดเมื่อไหร่</th><th>หลักฐาน</th></tr></thead>
+    <tbody>
+      <tr><td>F-pattern</td><td>หน้าที่ไม่มี heading/bullet, ผู้ใช้อยากประหยัดแรง, ไม่ได้ตั้งใจอ่านทุกคำ</td><td>eye tracking ของ NN/g (พบครั้งแรกปี 2006) NN/g เองบอกว่าเป็น default ไม่ใช่เป้าหมายให้ออกแบบตาม</td></tr>
+      <tr><td>Layer-cake</td><td>มี heading และ subheading ชัด คนดูหัวข้อก่อนแล้วอ่านใต้หัวข้อที่ต้องการ</td><td>NN/g (Pernice, 2019) ถือเป็นการสแกนที่มีประสิทธิภาพที่สุด</td></tr>
+      <tr><td>Spotted</td><td>สายตาหยุดที่คำเด่น ลิงก์ ตัวเลข ตัวหนา</td><td>NN/g 2019</td></tr>
+      <tr><td>Commitment</td><td>ผู้ใช้มีแรงจูงใจสูง อ่านเกือบทุกคำ</td><td>NN/g 2019</td></tr>
+      <tr><td>Z-pattern</td><td>ตำราบอกว่าเหมาะกับหน้าที่มีข้อความน้อย</td><td>ที่ค้นเจอ <strong>ไม่มี eye-tracking study ยืนยันตรงๆ</strong> และ NN/g ไม่ได้เสนอ ถือเป็น heuristic</td></tr>
+    </tbody>
+  </table>
+  <p>ข้อสรุปที่ใช้ได้: F เกิดตอน "ไม่มีสัญญาณนำสายตา" วิธีแก้จึงเป็นการใส่สัญญาณ (heading ที่บอกข้อมูล, bullet, bold คำสำคัญ, ใส่ข้อมูลสำคัญไว้ 2 ย่อหน้าแรก) ไม่ใช่การเอาของไปวางตามรูปตัว F หรือ Z นอกจากนี้ F ใช้กับพื้นที่เนื้อหา ไม่ใช่ navigation และภาษาที่เขียนขวาไปซ้ายจะเป็น F กลับด้าน</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>การ์ดนี้มี 2 แบบ: <strong>แบบจัดลำดับ</strong> กับ <strong>แบบตะโกนทุกอย่าง</strong> ลากแถบ "หรี่ตา" เพื่อเบลอภาพ (squint test) แล้วดูว่าตอนเบลอยังเห็นอะไรเด่นอยู่ ลองสลับสองแบบเทียบกัน</p>
+    <div class="seg" role="group" aria-label="เลือกแบบการ์ด">
+      <button type="button" id="b-good" aria-pressed="true">จัดลำดับ</button>
+      <button type="button" id="b-flat" aria-pressed="false">ตะโกนทุกอย่าง</button>
+    </div>
+    <div class="ctl">
+      <label for="blur">หรี่ตา (blur)</label>
+      <input type="range" id="blur" min="0" max="12" step="1" value="0">
+      <output id="blur-o" for="blur">0px</output>
+    </div>
+    <div class="stage" id="stage">
+      <div class="page mock" id="page">
+        <p class="t">ต่ออายุแพ็กเกจก่อนวันที่ 31 ธ.ค.</p>
+        <p class="b">แพ็กเกจปัจจุบันของคุณจะหมดอายุ ต่ออายุตอนนี้เพื่อใช้งานต่อเนื่อง</p>
+        <p class="m">ราคาเดิม ไม่มีค่าธรรมเนียมเพิ่ม</p>
+        <div class="acts">
+          <button type="button" class="a1">ต่ออายุตอนนี้</button>
+          <button type="button" class="a2">ไว้ทีหลัง</button>
+        </div>
+      </div>
+    </div>
+    <p class="small muted" id="demo-note" aria-live="polite" style="margin-top: var(--s3);">ตอนนี้: จัดลำดับ ขนาด/น้ำหนัก/สีลดหลั่นกันตามความสำคัญ ปุ่ม "ต่ออายุตอนนี้" เป็น primary เพียงอันเดียว</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good">
+      <p class="lab">ทำแบบนี้</p>
+      <div class="mini">
+        <div class="grp"><p class="h">ที่อยู่จัดส่ง</p><p>บ้านเลขที่ ถนน เขต</p><p>จังหวัด รหัสไปรษณีย์</p></div>
+        <div class="grp"><p class="h">วิธีชำระเงิน</p><p>บัตรเครดิต หรือพร้อมเพย์</p></div>
+      </div>
+      <p class="small">ระยะใน (4px) น้อยกว่าระยะระหว่างกลุ่ม (24px) หัวข้อชิดเนื้อหาของตัวเองมากกว่าเนื้อหาข้างบน เห็นเป็น 2 กลุ่มทันทีแม้ไม่มีกรอบ</p>
+    </div>
+    <div class="bad">
+      <p class="lab">อย่าทำแบบนี้</p>
+      <div class="mini even">
+        <p class="h">ที่อยู่จัดส่ง</p><p>บ้านเลขที่ ถนน เขต</p><p>จังหวัด รหัสไปรษณีย์</p>
+        <p class="h">วิธีชำระเงิน</p><p>บัตรเครดิต หรือพร้อมเพย์</p>
+      </div>
+      <p class="small">ทุกบรรทัดห่างเท่ากัน (16px) หัวข้อจึงไม่ชิดเนื้อหาของมัน ต้องอ่านทุกบรรทัดเพื่อรู้ว่าอะไรเป็นพวกเดียวกัน</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>เน้นทุกอย่าง = ไม่มีอะไรเด่น</strong> ถ้าเน้นสามจุดขึ้นไป จุดเน้นจะแย่งกันเอง (NN/g, IxDF, Laws of UX)</li>
+    <li><strong>อย่าอ้างว่า "งานวิจัยบอกให้วางตามรูป F/Z"</strong> F เป็นพฤติกรรมตอนไม่มีสัญญาณนำสายตา ส่วน Z ที่ค้นเจอไม่มี eye-tracking ยืนยัน</li>
+    <li><strong>ตัวเลข "whitespace ช่วยให้เข้าใจเพิ่ม 20%"</strong> พบในบล็อกหลายแห่งแต่หาต้นฉบับไม่เจอ อย่าเอาไปอ้าง</li>
+    <li><strong>ลดความเด่นไม่ใช่ลดจนอ่านไม่ออก</strong> ข้อความรองยังต้อง contrast ≥ 4.5:1 (WCAG 1.4.3) ข้อความใหญ่ (≥ 18pt หรือ ≥ 14pt ตัวหนา ราว 24px / 18.5px) ใช้ ≥ 3:1</li>
+    <li><strong>อย่าใช้สีอย่างเดียว</strong> คนตาบอดสีหรือ low vision อาจพลาด และอย่าใช้การเคลื่อนไหวดึงสายตาโดยไม่นึกถึงคนที่ไวต่อ motion</li>
+    <li><strong>ของที่เด่นเกินไปอาจถูกมองเป็นโฆษณา</strong> แล้วถูกข้ามไป (Laws of UX)</li>
+    <li>squint test บอกว่าอะไร "เด่น" แต่ไม่บอกว่าเด่นถูกอันหรือไม่ และไม่แทน usability test; ค่า blur ~20px ใน NN/g เป็นแค่ตัวอย่าง</li>
+    <li>ข้อความไทย: สร้างลำดับด้วยขนาดและน้ำหนัก ไม่ใช้ uppercase หรือ letter-spacing</li>
+    <li>ข้อจำกัดของแหล่ง: ไม่พบแหล่งภาษาไทยที่เป็นต้นฉบับของหัวข้อนี้ในการค้นรอบนี้ และคำแนะนำอย่าง "3 ระดับขนาด" เป็นแนวปฏิบัติของผู้เชี่ยวชาญ ไม่ใช่ผลทดลอง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>เขียนลำดับ 1-2-3 ของหน้าก่อนออกแบบ และมี primary action เดียว</li>
+    <li>ขนาดตัวอักษรใช้ ~3 ระดับสำหรับลำดับความสำคัญ ของสำคัญที่สุดใหญ่ที่สุด</li>
+    <li>ใช้หลายสัญญาณ (ขนาด, contrast, whitespace) ชี้จุดเด่นเดียวกัน ใช้ accent สีเดียว</li>
+    <li>ข้อความรองจางลงด้วย value/weight แต่ยังผ่าน 4.5:1 และ body ≥ 16px</li>
+    <li>ระยะภายในกลุ่ม &lt; ระยะระหว่างกลุ่ม ตรวจซ้ำที่ 320px</li>
+    <li>หน้าเนื้อหามี heading ที่บอกข้อมูล, bullet, bold คำสำคัญ และข้อมูลสำคัญอยู่ใน 2 ย่อหน้าแรก</li>
+    <li>ทำ squint test ด้วยเนื้อหาจริง: สิ่งที่ยังเห็นตอนเบลอคือสิ่งที่ตั้งใจให้เด่น</li>
+    <li>ไม่สื่อความสำคัญด้วยสีอย่างเดียว</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/">Visual Hierarchy in UX: Definition</a> — Kelley Gordon, NN/g, 2021</li>
+    <li><a href="https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/">F-Shaped Pattern of Reading on the Web</a> — Kara Pernice, NN/g, 2017</li>
+    <li><a href="https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/">Text Scanning Patterns: Eyetracking Evidence</a> — Kara Pernice, NN/g, 2019</li>
+    <li><a href="https://www.nngroup.com/articles/gestalt-proximity/">Proximity Principle in Visual Design</a> — Aurora Harley, NN/g, 2020</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding SC 1.4.3 Contrast (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://lawsofux.com/von-restorff-effect/">Von Restorff Effect</a> — Laws of UX (อ้าง von Restorff, 1933)</li>
+    <li><a href="https://ixdf.org/literature/topics/visual-hierarchy">Visual Hierarchy</a> — Interaction Design Foundation, 2016</li>
+    <li><a href="https://www.nngroup.com/videos/squint-test/">Squint Test</a> — NN/g (วิดีโอ)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var page = document.getElementById('page');
+  var stage = document.getElementById('stage');
+  var blur = document.getElementById('blur');
+  var out = document.getElementById('blur-o');
+  var bg = document.getElementById('b-good');
+  var bf = document.getElementById('b-flat');
+  var note = document.getElementById('demo-note');
+  function setBlur() {
+    page.style.filter = blur.value === '0' ? 'none' : 'blur(' + blur.value + 'px)';
+    out.textContent = blur.value + 'px';
+  }
+  function setMode(flat) {
+    stage.classList.toggle('flat', flat);
+    bg.setAttribute('aria-pressed', String(!flat));
+    bf.setAttribute('aria-pressed', String(flat));
+    note.textContent = flat
+      ? 'ตอนนี้: ตะโกนทุกอย่าง ทุกบรรทัดตัวหนาสีเดียวกัน และปุ่มสองปุ่มเหมือนกัน เบลอแล้วไม่เหลืออะไรเด่น'
+      : 'ตอนนี้: จัดลำดับ ขนาด/น้ำหนัก/สีลดหลั่นกันตามความสำคัญ ปุ่ม "ต่ออายุตอนนี้" เป็น primary เพียงอันเดียว';
+  }
+  blur.addEventListener('input', setBlur);
+  bg.addEventListener('click', function () { setMode(false); });
+  bf.addEventListener('click', function () { setMode(true); });
+  setBlur();
+})();
+</script>
+</body>
+</html>

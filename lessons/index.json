@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-states-feedback.html",
+    "track": "uxui",
+    "slug": "states-feedback",
+    "title": "States: loading, empty, error, success",
+    "category": "interaction",
+    "night": "2026-12-13",
+    "summary": "แยก interaction states กับ data states: focus-visible ≥3:1, empty 3 แบบพร้อมทางทำต่อ, error บอกวิธีแก้ (WCAG 3.3.1/3.3.3), loading ตามเวลารอ, success แบบ passive ด้วย role=status"
+  },
+  {
     "file": "lessons/2026-12-13-buttons-ctas.html",
     "track": "uxui",
     "slug": "buttons-ctas",

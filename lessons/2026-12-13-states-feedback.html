@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States: loading, empty, error, success · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--paper); }
+  .mock .mt { font-weight: 600; margin: 0 0 var(--s2); }
+  .mb { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; }
+  .mb.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mb:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .mb:active { transform: translateY(1px); }
+  .mb[aria-disabled="true"] { background: var(--paper-2); color: var(--ink-2); border-color: var(--line-strong); cursor: not-allowed; }
+  .ctl { display: flex; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s3); }
+  .stage { min-height: 150px; }
+  .sk { display: block; height: 14px; border-radius: 4px; background: var(--paper-2); margin: 0 0 var(--s2); }
+  .sk.w1 { width: 60%; } .sk.w2 { width: 90%; } .sk.w3 { width: 75%; }
+  .note { font-size: .9375rem; color: var(--ink-2); margin: var(--s3) 0 0; }
+  .err { border-left: 4px solid var(--bad); padding-left: var(--s3); }
+  .row3 { display: flex; gap: var(--s3); flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · States และ feedback · คืนวันที่ 2026-12-13</p>
+  <h1>States: loading, empty, error, success</h1>
+  <p class="lede">หน้าจอส่วนใหญ่ถูกออกแบบแค่ตอนที่ "ทุกอย่างปกติ" แต่ผู้ใช้เจอ state อื่นบ่อยกว่าที่คิด: กำลังโหลด ไม่มีข้อมูล พัง หรือสำเร็จ บทนี้สรุปว่าแต่ละ state ต้องบอกอะไร จากงานของ NN/g, WCAG และ MDN</p>
+
+  <h2>หลักการ</h2>
+  <p><b>สองชุดที่ต้องแยก.</b> (1) interaction states ของ component เดียว: default, hover, focus-visible, active, disabled (2) data states ของหน้าหรือส่วนข้อมูล: loading, empty, error, success</p>
+  <p><b>Empty ไม่ใช่ loading ไม่ใช่ error.</b> NN/g (Kaplan, 2021) เตือนว่า container ว่างทำให้ผู้ใช้ไม่รู้ว่าระบบยังโหลด พัง หรือไม่มีข้อมูลจริง ตัวอย่างที่แย่คือขึ้น "No records" หลายวินาทีแล้วรายการค่อยโผล่มา ผู้ใช้จะเลิกเชื่อหน้านั้น</p>
+  <p><b>Empty state ทำ 3 อย่าง:</b> บอกสถานะ, ให้ learning cue ("กดดาวที่รายการโปรดเพื่อให้มาอยู่ตรงนี้"), และให้ทางทำต่อ (ปุ่มสร้าง ลิงก์เรียนรู้เพิ่ม หรือโหลดข้อมูลตัวอย่าง)</p>
+  <p><b>Error ต้องบอกวิธีแก้.</b> WCAG 3.3.1 (A) ให้ระบุว่าช่องไหนผิดเป็นข้อความ 3.3.3 (AA) ถ้าระบบรู้วิธีแก้ ต้องบอก ยกเว้นกระทบความปลอดภัย</p>
+  <p><b>Success อย่าขัดจังหวะ.</b> ยืนยันที่ทำบ่อยควรเป็นแบบ passive ไม่ต้องกดปิด</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ทุก state คือคำตอบของคำถาม "ตอนนี้เกิดอะไรขึ้น และฉันทำอะไรต่อได้" ซึ่งตรงกับ Nielsen heuristic ข้อ 1 (visibility of system status) และข้อ 9 (recover from errors) NN/g ระบุว่า error ที่ดีต้องมองเห็น สื่อสารตรง และรักษางานที่ผู้ใช้ทำไว้ การเตือนเรื่องสีสนับสนุนด้วยตัวเลขที่ NN/g อ้างว่า ~350 ล้านคนมี color-vision deficiency ส่วนเรื่อง focus WCAG 2.4.7 กำหนดว่า keyboard focus ต้องมองเห็น เพราะคนที่ใช้คีย์บอร์ดไม่มีเมาส์ชี้ตำแหน่งให้</p>
+  <p>ข้อควรรู้: ส่วนใหญ่เป็นแนวปฏิบัติจากผู้เชี่ยวชาญและ spec ไม่ใช่การทดลองควบคุม และ NN/g ไม่ได้ให้ตัวเลขระยะเวลาที่ toast ควรค้าง</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">1. สลับ data state</h3>
+    <p>กดแต่ละปุ่มเพื่อดูว่าแต่ละ state ควรบอกอะไร ปุ่มเหล่านี้ใช้คีย์บอร์ดได้ (Tab แล้ว Enter) และข้อความด้านล่างประกาศผ่าน <code>role="status"</code></p>
+    <div class="ctl" role="group" aria-label="เลือก state">
+      <button class="mb" data-s="loading">Loading</button>
+      <button class="mb" data-s="empty-first">Empty: ยังไม่มีข้อมูล</button>
+      <button class="mb" data-s="empty-search">Empty: ค้นหาไม่พบ</button>
+      <button class="mb" data-s="error">Error</button>
+      <button class="mb" data-s="success">Success</button>
+    </div>
+    <div class="mock stage" id="stage" aria-busy="false"></div>
+    <p class="note" id="live" role="status"></p>
+
+    <h3>2. ปุ่มครบทุก state</h3>
+    <p>ลองชี้เมาส์, กด Tab ให้ focus มาที่ปุ่ม, กดค้าง และกดปุ่มที่สาม (disabled แบบ <code>aria-disabled</code> ยัง focus ได้ และบอกเหตุผล)</p>
+    <div class="row3">
+      <button class="mb pri" id="save">บันทึกโปรเจกต์</button>
+      <button class="mb" id="share" aria-disabled="true" aria-describedby="why">แชร์โปรเจกต์</button>
+    </div>
+    <p class="note" id="why">แชร์ไม่ได้จนกว่าจะบันทึกโปรเจกต์อย่างน้อยหนึ่งครั้ง</p>
+    <p class="note" id="btnlive" role="status"></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock"><p class="mt">ยังไม่มีโปรเจกต์</p><p style="margin:0 0 var(--s3)">โปรเจกต์ที่คุณสร้างจะแสดงที่นี่ เริ่มจากอันแรกได้เลย</p><button class="mb pri">สร้างโปรเจกต์</button></div>
+      <div class="mock err" style="margin-top:var(--s3)"><p class="mt">ชำระเงินไม่สำเร็จ</p><p style="margin:0 0 var(--s3)">บัตรหมดอายุแล้ว ลองใช้บัตรใบอื่น ข้อมูลที่กรอกยังอยู่ครบ</p><button class="mb">เลือกบัตรใบอื่น</button></div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock"><p style="margin:0">No records</p></div>
+      <div class="mock" style="margin-top:var(--s3)"><p style="margin:0">อุ๊ปส์! เกิดข้อผิดพลาด (Error 500)</p></div>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>ลบ outline เพราะไม่สวย</b> เป็นความล้มเหลวของ 2.4.7 ถ้าไม่มีตัวทดแทน ใช้ <code>:focus-visible</code> ซึ่ง MDN ระบุว่าไม่แสดงตอนคลิกเมาส์บนปุ่ม จึงเก็บความสวยได้</li>
+    <li><b>Focus ring ต้อง ≥ 3:1</b> กับสีข้างเคียง (1.4.11) ไม่ปัดเศษ ส่วน disabled ได้รับการยกเว้น และ hover เป็นส่วนเสริม ไม่ต้องผ่าน 3:1 แต่ไม่ควรเป็นสัญญาณเดียว</li>
+    <li><b>Toast สำหรับ error</b> ไม่เหมาะ NN/g (2024) เล่าว่ามีผู้ใช้พลาด error ที่หายไปใน 5 วินาที ไม่มีแหล่งให้ตัวเลขระยะเวลาที่ถูกต้อง</li>
+    <li><b>Loading:</b> NN/g (2023) ว่าต่ำกว่า 1 วินาทีไม่ต้องมี skeleton/spinner ต่ำกว่า 10 วินาทีใช้ได้ทั้งคู่ เกินนั้นใช้ progress bar และอย่าทำ skeleton ที่เห็นแค่ header กับ footer</li>
+    <li><b>role="alert"</b> ใช้กับเรื่องเร่งด่วนเท่านั้น WCAG 4.1.3 ถือว่าการใช้กับเนื้อหาที่ไม่สำคัญเป็น failure ค่าเริ่มต้นใช้ <code>role="status"</code></li>
+    <li><b>ตัวเลข state layer ของ Material</b> (เช่น hover 8%) ผมยืนยันจากหน้าทางการรอบนี้ไม่ได้ ถือเป็นตัวอย่าง ไม่ใช่มาตรฐาน และไม่พบแหล่งไทยทางการเรื่องนี้</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ทุกองค์ประกอบที่กดได้มี default, hover (ไม่ใช่ตัวเดียวที่บอกว่ากดได้), focus-visible, active, disabled</li>
+    <li>focus ring contrast ≥ 3:1 กับพื้น และไม่ถูก parent ตัด</li>
+    <li>ไม่แสดง empty ก่อนโหลดเสร็จ</li>
+    <li>empty แยก 3 แบบ (ยังไม่มีข้อมูล / ค้นหาไม่พบ / ล้างครบ) ที่เหลือมีปุ่มหรือทางทำต่อ</li>
+    <li>error บอกว่าช่องไหนผิด ทำไม และแก้อย่างไร มีข้อความ (ไม่สีอย่างเดียว) และเก็บ input เดิม</li>
+    <li>error ระดับระบบมีปุ่ม "ลองใหม่"</li>
+    <li>loading เลือกตามเวลารอ (&lt;1 s ไม่มี, &lt;10 s skeleton/spinner, &gt;10 s progress bar)</li>
+    <li>success ใกล้จุดที่กด ไม่ต้องกดปิด มี undo ถ้าย้อนได้ และประกาศด้วย <code>role="status"</code></li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/empty-state-interface-design/">Designing Empty States in Complex Applications: 3 Guidelines</a> — Kate Kaplan, NN/g, 2021</li>
+    <li><a href="https://www.nngroup.com/articles/error-message-guidelines/">Error-Message Guidelines</a> — Neusesser และ Sunwall, NN/g, 2023</li>
+    <li><a href="https://www.nngroup.com/articles/skeleton-screens/">Skeleton Screens 101</a> — Samhita Tankala, NN/g, 2023</li>
+    <li><a href="https://www.nngroup.com/articles/indicators-validations-notifications/">Indicators, Validations, and Notifications</a> — Kim Flaherty, NN/g, 2024</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">SC 3.3.1 Error Identification</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html">SC 3.3.3 Error Suggestion</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">SC 2.4.7 Focus Visible</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">SC 1.4.11 Non-text Contrast</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">SC 4.1.3 Status Messages</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible">:focus-visible</a> — MDN Web Docs</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), live = document.getElementById('live');
+  var T = {
+    'loading': ['<span class="sk w1"></span><span class="sk w2"></span><span class="sk w3"></span><span class="sk w2"></span>', 'กำลังโหลดโปรเจกต์', true],
+    'empty-first': ['<p class="mt">ยังไม่มีโปรเจกต์</p><p style="margin:0 0 12px">โปรเจกต์ที่คุณสร้างจะแสดงที่นี่ เริ่มจากอันแรกได้เลย</p><button class="mb pri">สร้างโปรเจกต์</button>', 'ยังไม่มีโปรเจกต์'],
+    'empty-search': ['<p class="mt">ไม่พบโปรเจกต์ที่ตรงกับ "ร้านกาแฟ" + ตัวกรอง "ปี 2025"</p><p style="margin:0 0 12px">ลองลดตัวกรอง หรือค้นด้วยคำอื่น</p><button class="mb">ล้างตัวกรอง</button>', 'ไม่พบผลลัพธ์'],
+    'error': ['<div class="err"><p class="mt">โหลดโปรเจกต์ไม่สำเร็จ</p><p style="margin:0 0 12px">เชื่อมต่ออินเทอร์เน็ตไม่ได้ ข้อมูลที่คุณแก้ไว้ยังไม่หาย</p><button class="mb pri">ลองใหม่</button></div>', 'โหลดโปรเจกต์ไม่สำเร็จ ลองใหม่ได้'],
+    'success': ['<p class="mt">บันทึกแล้ว</p><p style="margin:0 0 12px">โปรเจกต์ "ร้านกาแฟ" อัปเดตเรียบร้อย</p><button class="mb">เลิกทำ</button>', 'บันทึกแล้ว']
+  };
+  document.querySelectorAll('[data-s]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = T[b.dataset.s];
+      stage.innerHTML = t[0];
+      stage.setAttribute('aria-busy', t[2] ? 'true' : 'false');
+      live.textContent = '';
+      setTimeout(function () { live.textContent = t[1]; }, 30);
+    });
+  });
+  stage.innerHTML = '<p class="note">เลือก state ด้านบน</p>';
+  var save = document.getElementById('save'), share = document.getElementById('share'), bl = document.getElementById('btnlive');
+  save.addEventListener('click', function () { bl.textContent = 'บันทึกแล้ว'; share.removeAttribute('aria-disabled'); });
+  share.addEventListener('click', function (e) {
+    if (share.getAttribute('aria-disabled') === 'true') { e.preventDefault(); bl.textContent = 'แชร์ไม่ได้ ต้องบันทึกก่อน'; }
+    else bl.textContent = 'คัดลอกลิงก์แชร์แล้ว';
+  });
+})();
+</script>
+</body>
+</html>

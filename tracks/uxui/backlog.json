@@ -230,10 +230,12 @@
       "title": "States: loading, empty, error, success",
       "category": "interaction",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ครบทุก state ของ component (hover/focus/active/disabled), empty state ที่ชวนทำต่อ, error ที่บอกวิธีแก้",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:04:11Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-states-feedback.html"
+      ]
     },
     {
       "slug": "microinteractions-motion",

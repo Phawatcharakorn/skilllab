@@ -10,7 +10,7 @@
   "model": "sonnet",
   "max_units_per_run": 1,
   "default_percent_per_unit": 5,
-  "force_until": "2026-12-13T14:26:36Z",
+  "force_until": "2026-12-13T15:28:27Z",
   "tracks": {
     "uxui": {
       "enabled": true,

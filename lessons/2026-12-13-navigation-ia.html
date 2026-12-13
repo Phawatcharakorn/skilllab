@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation และ Information Architecture · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .tree { border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: var(--s3); }
+  .tree ul { list-style: none; margin: 0; padding-left: var(--s5); }
+  .tree > ul { padding-left: 0; }
+  .tree button { font: inherit; color: var(--ink); background: none; border: 0; min-height: 44px; padding: 0 var(--s3); cursor: pointer; text-align: left; border-radius: var(--radius); }
+  .tree button:hover { background: var(--paper-2); }
+  .tree button[aria-expanded="true"] { font-weight: 600; }
+  .tree .leaf { color: var(--accent); }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: var(--s3); }
+  .tabbar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--line-strong); margin-top: var(--s3); }
+  .tabbar span { min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: .875rem; }
+  .tabbar .on { font-weight: 700; border-top: 3px solid var(--accent); }
+  .crumbs { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; font-size: .9375rem; }
+  .crumbs li + li::before { content: ">"; margin: 0 var(--s2); color: var(--ink-3); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · UX research และกระบวนการ · คืนวันที่ 2026-12-13</p>
+  <h1>Navigation และ Information Architecture</h1>
+  <p class="lede">Information Architecture (IA) คือการจัดกลุ่มและตั้งชื่อเนื้อหาให้ตรงกับที่ผู้ใช้คิด ส่วน navigation คือหน้าตาของโครงนั้น ถ้าโครงหรือชื่อผิด เมนูสวยแค่ไหนก็ยังหาของไม่เจอ บทนี้เล่าวิธีหาโครงที่ถูก วิธีพิสูจน์ และการเลือกรูปแบบเมนูบนเว็บกับมือถือ</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>ทำ IA ก่อนออกแบบเมนู</strong> ลำดับที่ NN/g และแหล่งอื่นแนะนำ: หาการจัดกลุ่มด้วย card sorting แล้วร่าง sitemap แล้วตรวจด้วย tree testing จากนั้นค่อยออกแบบหน้าตา</p>
+  <ul>
+    <li><strong>Card sorting = ค้นพบ</strong> ให้ผู้ใช้จัดการ์ดเนื้อหาเป็นกลุ่มแล้วตั้งชื่อกลุ่ม <em>open sort</em> (กลุ่มและชื่อมาจากผู้ใช้) พบบ่อยที่สุด <em>closed sort</em> (กำหนดกลุ่มไว้ก่อน) NN/g แนะนำให้ใช้ tree test แทน ส่วน <em>hybrid</em> ไม่แนะนำโดยทั่วไป เพราะกลุ่มที่ให้ไว้ชักนำคำตอบ</li>
+    <li><strong>Tree testing = ประเมิน</strong> ให้ผู้ใช้หาของบนโครงเมนูที่เป็นข้อความล้วน ไม่มีสี ตำแหน่ง หรือรูป วัด success, directness (เข้าถูกทางตรงๆ หรือลองหลายหมวดก่อน), เวลา และหมวดผิดที่คนเลือกบ่อย</li>
+    <li><strong>Information scent</strong> ผู้ใช้กด label เพราะเดาว่าข้างในมีสิ่งที่ตามหา label ที่ดีจึงบอกล่วงหน้าได้</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>คนในทีมรู้โครงภายในองค์กรดีเกินไป จึงตั้งชื่อตามแผนกหรือชื่อ feature ภายใน ผู้ใช้ไม่ได้คิดแบบนั้น Card sorting ดึง mental model ของผู้ใช้ออกมา และ tree test เป็นการสอบโครงโดยตัด visual ออก ทำให้รู้ว่าปัญหาอยู่ที่โครงหรือ label ไม่ใช่ที่ดีไซน์ ข้อจำกัดที่ NN/g ระบุคือ tree test ไม่มี context ทางภาพ จึงบอกอะไรไม่ได้เรื่อง mega menu หรือ layout</p>
+  <p>เรื่องเมนูซ่อน NN/g ทดสอบผู้ใช้ 179 คนบน 6 เว็บ พบว่าเมนูที่ซ่อน (เช่น hamburger) ถูกใช้น้อยลง: บนมือถือ 57% เทียบกับ 86% ของแบบ combo (ที่มีทั้งเห็นและซ่อน) บน desktop 27% เทียบกับ 48% ของแบบที่เห็น งานช้าลง 15% (มือถือ) ถึงอย่างน้อย 39% (desktop) และคนให้คะแนนว่ายากกว่า 21% (2.6 เทียบ 2.1 จาก 7) ตัวเลขมาจาก 6 เว็บเท่านั้น และบนมือถือไม่ได้ทดสอบแบบเห็นอย่างเดียว</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>จำลอง tree test: โครงเมนูของร้านค้าเป็นข้อความล้วน กดหมวดเพื่อเปิด หาข้อมูลตามโจทย์ แล้วกดหัวข้อปลายทาง ใช้ Tab และ Enter ได้ สลับ label ระหว่างแบบที่ผู้ใช้เข้าใจกับแบบชื่อภายในองค์กร แล้วดูจำนวนคลิกและจำนวนหมวดที่เปิดผิด นี่เป็นของเล่นให้รู้สึกถึง scent ไม่ใช่ผลวิจัย (คุณรู้คำตอบอยู่แล้วว่าอยู่ตรงไหน)</p>
+    <div class="row">
+      <label for="lab">ชุด label</label>
+      <select id="lab"><option value="user">ภาษาผู้ใช้</option><option value="internal">ชื่อภายในองค์กร</option></select>
+      <button class="btn" id="reset" type="button">เริ่มโจทย์ใหม่</button>
+    </div>
+    <p><strong>โจทย์:</strong> คุณสั่งของไปแล้ว อยากรู้ว่าพัสดุถึงไหน หัวข้อนี้อยู่ตรงไหน</p>
+    <p id="msg" aria-live="polite">เลือกหมวดที่คิดว่าใช่</p>
+    <div class="tree" id="tree"></div>
+    <p class="small" id="stat"></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <ol class="crumbs" aria-label="ตัวอย่าง breadcrumb"><li>หน้าแรก</li><li>รองเท้า</li><li><strong>รองเท้าวิ่ง</strong></li></ol>
+        <div class="tabbar" aria-hidden="true"><span class="on">หน้าแรก</span><span>ค้นหา</span><span>ตะกร้า</span><span>บัญชี</span></div>
+      </div>
+      <p class="small">ปลายทางหลัก 4 ที่เห็นตลอด มี label ข้อความ บอกตำแหน่งปัจจุบัน breadcrumb บอกตำแหน่งในโครงสร้าง</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p style="margin:0;min-height:44px;display:flex;align-items:center;justify-content:space-between"><span>ร้านตัวอย่าง</span><span aria-hidden="true" style="font-size:1.5rem">≡</span></p>
+        <p class="small" style="margin:var(--s2) 0 0">เมนู: บริการ · ข้อมูล · อื่นๆ · Solutions</p>
+      </div>
+      <p class="small">ทุกอย่างซ่อนหลังไอคอนเดียว label กว้างและเป็นถังรวม ผู้ใช้ไม่มีเบาะแสว่าข้างในมีอะไร</p>
+    </div>
+  </div>
+
+  <h3>ตัวอย่างโค้ด breadcrumb</h3>
+  <pre><code>&lt;nav aria-label="Breadcrumb"&gt;
+  &lt;ol class="crumbs"&gt;
+    &lt;li&gt;&lt;a href="/"&gt;หน้าแรก&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/shoes/"&gt;รองเท้า&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/shoes/running/" aria-current="page"&gt;รองเท้าวิ่ง&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+
+  <h2>เลือกรูปแบบเมนู</h2>
+  <ul>
+    <li><strong>Tab bar (มือถือ):</strong> ปลายทางหลัก 3–5 ที่ใช้บ่อย เห็นตลอด มี label ข้อความ ใช้เพื่อนำทางเท่านั้น เกิน 5 รายการจะใส่ในขนาดแตะที่เหมาะสมได้ยาก (NN/g) ตัวเลข 3–5 ของ Material 3 และ Apple HIG ผมอ่านได้เพียงหัวข้อหน้า ให้ตรวจกับหน้าจริงก่อนอ้างตรงตัว</li>
+    <li><strong>Hamburger:</strong> ใส่ได้เยอะแต่ discoverability ต่ำสุด เหมาะกับเว็บเนื้อหามากที่ท่องดู หรือรายการรองที่ใช้นานๆ ครั้ง อย่าซ่อนทางหลักไว้ในนั้น</li>
+    <li><strong>Breadcrumb:</strong> บอกตำแหน่งในโครงสร้างเว็บ ไม่ใช่ประวัติการท่อง วางใต้ global nav หน้าปัจจุบันเป็นตัวสุดท้ายและไม่เป็นลิงก์ เว็บที่ลึกแค่ 1–2 ระดับไม่ต้องมี มือถือแสดง 1–2 ระดับท้ายและไม่ให้ตัดขึ้นหลายบรรทัด</li>
+    <li><strong>Mega menu / dropdown (web):</strong> Baymard พบว่า 62% ของเว็บ 180+ แห่งไม่มี hover delay (แนะนำ 300–500 ms) และ 31% ปล่อยหัว dropdown เป็นข้อความที่กดไม่ได้ เกิน ~10 subcategory ผู้ใช้เริ่มล้น</li>
+  </ul>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>myth: ทุกอย่างต้องไม่เกิน 3 คลิก</strong> ไม่พบหลักฐานในแหล่งที่ตรวจ สิ่งที่สำคัญกว่าคือ label ชัดจนรู้ว่ากำลังเข้าใกล้</li>
+    <li><strong>myth: hamburger ผิดเสมอ</strong> มันเป็นการแลกกัน: ได้พื้นที่เนื้อหา เสีย discoverability ผลของ NN/g วัดบน 6 เว็บ</li>
+    <li><strong>card sort ไม่ได้ให้เมนูสำเร็จรูป</strong> ผู้เข้าร่วมมักจัดไม่ตรงกัน ผู้ออกแบบต้องตัดสินเองแล้วตรวจด้วย tree test</li>
+    <li><strong>tree test ตรวจได้แค่ใบ</strong> เครื่องมือมักให้เลือกเฉพาะรายการล่างสุด และโจทย์ที่ใช้คำเดียวกับ label จะ "ใบ้คำตอบ"</li>
+    <li><strong>บริบทไทย:</strong> ค้นแล้วไม่พบแหล่งภาษาไทยที่น่าเชื่อถือ ตัวเลขทั้งหมดมาจากงานภาษาอังกฤษ ควรทำ card sort ด้วยคำไทยจริง เพราะคนไทยอาจใช้คำทับศัพท์ต่างจากคำไทยในหมวดเดียวกัน</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>หาการจัดกลุ่มด้วย open card sort (อย่างน้อย 15 คนเชิงคุณภาพ, 30–50 เชิงปริมาณ) แล้วตรวจด้วย tree test ก่อนทำ UI</li>
+    <li>label ใช้คำของผู้ใช้ เฉพาะเจาะจง ไม่ใช้ "บริการ/ข้อมูล/อื่นๆ"</li>
+    <li>มือถือ: ปลายทางหลัก 3–5 ใน tab bar ที่เห็นตลอด พร้อม label ข้อความ</li>
+    <li>ใช้ hamburger กับรายการรองเท่านั้น และมีป้าย "เมนู"</li>
+    <li>breadcrumb ใช้ nav + aria-label + aria-current="page" และเป้าแตะ ≥ 44 px</li>
+    <li>เมนูที่ซ้ำเรียงเหมือนเดิมทุกหน้า (WCAG 3.2.3 AA) และหาหน้าได้อย่างน้อย 2 วิธี (WCAG 2.4.5 AA)</li>
+    <li>dropdown บน desktop มี hover delay 300–500 ms และหัวหมวดกดได้</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/card-sorting-definition/">Card Sorting: Definition</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/card-sorting-tree-testing-differences/">Card Sorting vs. Tree Testing</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/tree-testing/">Tree Testing</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/mobile-navigation-patterns/">Mobile-Navigation Patterns</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/hamburger-menus/">Hamburger Menus and Hidden Navigation Hurt UX Metrics</a> — Pernice, Budiu, NN/g, 2016</li>
+    <li><a href="https://www.nngroup.com/articles/breadcrumbs/">Breadcrumbs: 11 Design Guidelines</a> — NN/g</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/">Breadcrumb Pattern</a> — W3C WAI ARIA APG</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways.html">Understanding SC 2.4.5 Multiple Ways</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html">Understanding SC 3.2.3 Consistent Navigation</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://baymard.com/blog/ecommerce-navigation-best-practice">Homepage and Category Navigation</a> — Baymard Institute, 2026</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var sets = {
+    user: [
+      ['บัญชีของฉัน', ['ข้อมูลส่วนตัว', 'ที่อยู่จัดส่ง']],
+      ['คำสั่งซื้อ', ['ติดตามพัสดุ', 'ขอคืนสินค้า'], 'ติดตามพัสดุ'],
+      ['ช่วยเหลือ', ['วิธีชำระเงิน', 'ติดต่อเรา']]
+    ],
+    internal: [
+      ['บริการลูกค้า', ['ข้อมูลส่วนตัว', 'ที่อยู่จัดส่ง']],
+      ['Fulfillment', ['Shipment status', 'ขอคืนสินค้า'], 'Shipment status'],
+      ['ข้อมูลองค์กร', ['วิธีชำระเงิน', 'ติดต่อเรา']]
+    ]
+  };
+  var tree = document.getElementById('tree'), lab = document.getElementById('lab');
+  var msg = document.getElementById('msg'), stat = document.getElementById('stat');
+  var clicks, wrong, done;
+  function build() {
+    clicks = 0; wrong = 0; done = false;
+    msg.textContent = 'เลือกหมวดที่คิดว่าใช่'; stat.textContent = '';
+    tree.innerHTML = '';
+    var ul = document.createElement('ul');
+    sets[lab.value].forEach(function (g) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = g[0]; b.setAttribute('aria-expanded', 'false');
+      var sub = document.createElement('ul'); sub.hidden = true;
+      g[1].forEach(function (name) {
+        var s = document.createElement('li'), l = document.createElement('button');
+        l.type = 'button'; l.className = 'leaf'; l.textContent = name;
+        l.addEventListener('click', function () {
+          if (done) return; clicks++;
+          if (g[2] === name) {
+            done = true;
+            msg.textContent = 'เจอแล้ว';
+            stat.textContent = 'คลิก ' + clicks + ' ครั้ง, เปิดหมวดผิด ' + wrong + ' หมวด' + (wrong === 0 ? ' (ตรงทาง)' : ' (ลังเลหลายหมวด)');
+          } else { msg.textContent = '"' + name + '" ไม่ใช่ ลองหมวดอื่น'; wrong++; }
+        });
+        s.appendChild(l); sub.appendChild(s);
+      });
+      b.addEventListener('click', function () {
+        if (done) return; clicks++;
+        var open = b.getAttribute('aria-expanded') === 'true';
+        b.setAttribute('aria-expanded', open ? 'false' : 'true'); sub.hidden = open;
+        if (!open && g[2] === undefined) { wrong++; msg.textContent = 'เปิด "' + g[0] + '" แล้ว ไม่เจอ'; }
+      });
+      li.appendChild(b); li.appendChild(sub); ul.appendChild(li);
+    });
+    tree.appendChild(ul);
+  }
+  lab.addEventListener('change', build);
+  document.getElementById('reset').addEventListener('click', build);
+  build();
+})();
+</script>
+</body>
+</html>

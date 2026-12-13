@@ -256,10 +256,12 @@
       "title": "Navigation และ Information Architecture",
       "category": "research",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "card sorting, tree testing, breadcrumbs, tab bar vs hamburger, labeling",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:05:47Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-navigation-ia.html"
+      ]
     },
     {
       "slug": "form-design",

@@ -150,6 +150,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - disabled: ค่าเริ่มต้นคือปล่อยให้กดได้แล้ว validate + บอกว่าขาดอะไร; ถ้าต้อง disable ให้มีข้อความเหตุผลที่เห็นตลอด (ไม่ซ่อนใน tooltip) และใช้ `aria-disabled` ถ้าปุ่มต้องค้นเจอด้วยคีย์บอร์ด; ไม่มีสิทธิ์ตลอดไป = ไม่แสดง
 - destructive: ห้ามเป็น primary/default, ไม่พึ่งสีแดงอย่างเดียว, ป้ายระบุสิ่งที่ลบ ("ลบโปรเจกต์"/"เก็บไว้"); action ที่ทำบ่อยและ undo ได้ใช้ undo แทน confirm, dialog เฉพาะของย้อนไม่ได้/หายาก
 
+## 16. Navigation และ IA: `references/navigation-ia.md`
+- ทำ IA ก่อน UI: open card sort หาการจัดกลุ่ม/ชื่อ (≥15 คน) แล้ว tree test พิสูจน์โครง; card sort ไม่ใช่การพิสูจน์ hierarchy
+- label ใช้คำของผู้ใช้ เฉพาะเจาะจง ไม่ใช้ถังรวม ("อื่นๆ/บริการ") ไม่ซ้ำกันข้ามหมวด
+- มือถือ: ปลายทางหลัก 3–5 ใส่ tab bar ที่เห็นตลอด + label ข้อความ; อย่าซ่อนทางหลักใน hamburger (NN/g: ใช้เมนูลดลง งานช้าลง) ถ้าใช้ให้มีป้าย "เมนู"
+- breadcrumb = ตำแหน่งในโครงสร้าง (ไม่ใช่ประวัติ) ใช้ `nav aria-label` + `aria-current="page"` ไม่ทำบนเว็บ 1–2 ระดับ; มือถือแสดง 1–2 ระดับท้าย
+- บอกตำแหน่งปัจจุบันด้วยมากกว่าสี; เมนูซ้ำเรียงเหมือนเดิมทุกหน้า (WCAG 3.2.3) และหาหน้าได้ ≥ 2 วิธี (2.4.5)
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -161,6 +168,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ใช้คีย์บอร์ดได้ทั้งหน้า และ `prefers-reduced-motion` ใช้งานได้
 - [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท
 - [ ] ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก
+- [ ] navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่
 - [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 

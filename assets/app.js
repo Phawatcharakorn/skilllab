@@ -12,7 +12,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const state = { config: null, configSha: null, log: [], calib: [], calibSha: null, backlogs: {}, backlogShas: {}, lessons: [] };
+const state = { config: null, configSha: null, log: [], calib: [], calibSha: null, backlogs: {}, backlogShas: {}, lessons: [], skills: {} };
 
 // ---------- GitHub I/O ----------
 const token = () => localStorage.getItem("skilllab_token") || "";
@@ -73,8 +73,15 @@ async function loadAll() {
   state.lessons = lessons.text ? JSON.parse(lessons.text) : [];
   const tracks = Object.keys(state.config.tracks || {});
   await Promise.all(tracks.map(async (t) => {
-    const f = await readFile(`tracks/${t}/backlog.json`);
+    const [f, sk, ix] = await Promise.all([
+      readFile(`tracks/${t}/backlog.json`), readFile(`tracks/${t}/skill/SKILL.md`), readFile(`tracks/${t}/skill/references/INDEX.md`),
+    ]);
     if (f.text) { state.backlogs[t] = JSON.parse(f.text); state.backlogShas[t] = f.sha; }
+    if (sk.text) state.skills[t] = {
+      rules: sk.text.split("\n").filter((l) => /^\s*- /.test(l) && !/^\s*- \[[ x]\]/.test(l)).length,
+      lines: sk.text.split("\n").length,
+      refs: (ix.text || "").split("\n").filter((l) => /^- \[/.test(l)).length,
+    };
   }));
 }
 
@@ -120,6 +127,69 @@ function flash(msg, kind = "") {
 }
 
 // ---------- views ----------
+function windowStatus() {
+  const c = state.config;
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: c.timezone || "Asia/Bangkok", hour: "2-digit", minute: "2-digit", hour12: false });
+  const [h, m] = fmt.format(new Date()).split(":").map(Number);
+  const now = h * 60 + m;
+  const toMin = (t) => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
+  const s = toMin(c.window.start), e = toMin(c.window.end);
+  const inWin = s === e ? true : s < e ? now >= s && now < e : now >= s || now < e;
+  const forced = c.force_until && new Date(c.force_until) > new Date();
+  if (c.paused && !forced) return { label: "หยุดชั่วคราว", kind: "bad", text: "agent ตื่นมาแล้วจะหยุดทันที จนกว่าจะเปิดใหม่ในหน้าตั้งค่า" };
+  if (forced) return { label: "รันพิเศษ", kind: "ok", text: `อนุญาตให้รันนอกเวลาได้ถึง ${new Date(c.force_until).toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })} น.` };
+  if (inWin) return { label: "อยู่ในช่วงทำงาน", kind: "ok", text: `agent ค้นคว้าทุกชั่วโมงถึง ${c.window.end} น. จนกว่างบคืนนี้จะหมด` };
+  return { label: "รอเวลา", kind: "", text: `รอบถัดไปเริ่ม ${c.window.start} น. (ทำงานถึง ${c.window.end} น.)` };
+}
+
+function renderOverview() {
+  const c = state.config;
+  const model = curModel();
+  const st = windowStatus();
+  const tracks = Object.keys(state.backlogs);
+  let done = 0, total = 0;
+  tracks.forEach((t) => { total += state.backlogs[t].topics.length; done += state.backlogs[t].topics.filter((x) => x.status === "done").length; });
+  const refs = Object.values(state.skills).reduce((a, k) => a + k.refs, 0);
+  const rules = Object.values(state.skills).reduce((a, k) => a + k.rules, 0);
+  const { ppu, n } = percentPerUnit(model);
+  const enabled = Object.entries(c.tracks).filter(([, v]) => v.enabled).map(([t]) => TRACK_NAMES[t] || t);
+
+  $("#o-status").className = `notice ${st.kind}`;
+  $("#o-status").innerHTML = `<strong>${esc(st.label)}</strong> · ${esc(st.text)}`;
+  const stat = (label, value, sub) => `<div class="stat"><div class="stat-label">${esc(label)}</div><div class="stat-value">${value}</div><div class="stat-sub">${sub}</div></div>`;
+  $("#o-stats").innerHTML = [
+    stat("โมเดลที่ใช้ค้นคว้า", esc(model[0].toUpperCase() + model.slice(1)), esc(MODEL_NAMES[model].replace(/^\S+ /, ""))),
+    stat("งบต่อคืน", `${c.budget_percent}%`, `≈ ${unitsFor(c.budget_percent, model)} หัวข้อ · หัวข้อละ ${ppu}% ${n ? "(วัดจริง)" : "(ค่าเดา)"}`),
+    stat("ช่วงเวลาทำงาน", `${esc(c.window.start)}–${esc(c.window.end)}`, `ไม่เกิน ${c.max_units_per_run} หัวข้อต่อชั่วโมง`),
+    stat("เรียนแล้ว", `${done}<span class="of"> / ${total}</span>`, `หัวข้อ จาก ${esc(enabled.join(", ") || "ไม่มีสาขาที่เปิด")}`),
+    stat("บทเรียน HTML", String(state.lessons.length), `<a href="#lessons">อ่านบทเรียน</a>`),
+    stat("ความรู้ใน skill", String(refs), `โน้ตอ้างอิง · ${rules} กฎใน SKILL.md`),
+  ].join("");
+
+  $("#o-tracks").innerHTML = tracks.map((t) => {
+    const bl = state.backlogs[t];
+    const d = bl.topics.filter((x) => x.status === "done").length;
+    const deep = bl.topics.filter((x) => x.status === "needs-depth").length;
+    const pct = bl.topics.length ? Math.round((d / bl.topics.length) * 100) : 0;
+    const sk = state.skills[t] || { refs: 0, lines: 0 };
+    return `<div class="track-row">
+      <div class="row" style="justify-content:space-between"><strong>${esc(TRACK_NAMES[t] || t)}</strong>
+        <span class="small muted">${d}/${bl.topics.length} หัวข้อ${deep ? ` · ${deep} ต้องเจาะเพิ่ม` : ""} · SKILL.md ${sk.lines} บรรทัด</span></div>
+      <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="ความคืบหน้า ${esc(TRACK_NAMES[t] || t)}"><span style="width:${pct}%"></span></div>
+    </div>`;
+  }).join("");
+
+  const recent = [...state.log].filter((r) => r.status !== "skipped").slice(-8).reverse();
+  $("#o-recent").innerHTML = recent.length ? recent.map((r) => {
+    const title = state.backlogs[r.track]?.topics.find((x) => x.slug === r.slug)?.title || r.slug;
+    return `<tr><td style="font-family:var(--mono)">${esc(r.night)}</td>
+      <td>${r.lesson ? `<a href="${esc(r.lesson)}">${esc(title)}</a>` : esc(title)}</td>
+      <td><span class="chip">${esc(r.model || "sonnet")}</span></td>
+      <td class="num">${r.sources || "–"}</td>
+      <td><span class="chip ${esc(r.status)}">${esc(STATUS_TH[r.status] || r.status)}</span></td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="muted">ยังไม่มีการรัน คืนแรกจะเริ่ม ${esc(c.window.start)} น.</td></tr>`;
+}
+
 function renderLessons() {
   const trackSel = $("#f-track"), catSel = $("#f-cat");
   const tracks = [...new Set(state.lessons.map((l) => l.track))];
@@ -229,10 +299,10 @@ function updateBudgetText() {
 }
 
 // ---------- routing ----------
-const VIEWS = { lessons: renderLessons, backlog: renderBacklog, usage: renderUsage, settings: renderSettings };
+const VIEWS = { overview: renderOverview, lessons: renderLessons, backlog: renderBacklog, usage: renderUsage, settings: renderSettings };
 function route() {
-  const v = (location.hash || "#lessons").slice(1);
-  const view = VIEWS[v] ? v : "lessons";
+  const v = (location.hash || "#overview").slice(1);
+  const view = VIEWS[v] ? v : "overview";
   $$("[data-view]").forEach((s) => (s.hidden = s.dataset.view !== view));
   $$("[data-tab]").forEach((a) => (a.dataset.tab === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   if (state.config) VIEWS[view]();

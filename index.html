@@ -9,8 +9,9 @@
 <body>
 <header class="top">
   <div class="top-inner">
-    <a class="brand" href="#lessons">Skill<span>Lab</span></a>
+    <a class="brand" href="#overview">Skill<span>Lab</span></a>
     <nav class="tabs" aria-label="เมนูหลัก">
+      <a href="#overview" data-tab="overview">ภาพรวม</a>
       <a href="#lessons" data-tab="lessons">บทเรียน</a>
       <a href="#backlog" data-tab="backlog">หลักสูตร</a>
       <a href="#usage" data-tab="usage">การใช้โทเคน</a>
@@ -21,6 +22,21 @@
 
 <main class="wrap">
   <div id="flash" class="notice" role="status" aria-live="polite" hidden></div>
+
+  <!-- ===== Overview ===== -->
+  <section id="view-overview" data-view="overview" hidden>
+    <h1>ภาพรวม</h1>
+    <div id="o-status" class="notice" style="margin:16px 0 32px"></div>
+    <div id="o-stats" class="stats"></div>
+    <h2>ความคืบหน้าแต่ละสาขา</h2>
+    <div id="o-tracks"></div>
+    <h2>งานล่าสุด</h2>
+    <table class="data">
+      <thead><tr><th>คืน</th><th>หัวข้อ</th><th>โมเดล</th><th class="num">แหล่งอ้างอิง</th><th>สถานะ</th></tr></thead>
+      <tbody id="o-recent"></tbody>
+    </table>
+    <p class="small muted" style="margin-top:24px">อยากเปลี่ยนโมเดล งบ หรือเวลา ไปที่ <a href="#settings">ตั้งค่า</a> · ตัวเลข % เป็นค่าประมาณ ดูค่าจริงที่ <a href="#usage">การใช้โทเคน</a></p>
+  </section>
 
   <!-- ===== Lessons ===== -->
   <section id="view-lessons" data-view="lessons" hidden>

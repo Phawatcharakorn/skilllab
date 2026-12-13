@@ -115,27 +115,17 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ข้อความ error = เกิดอะไร + แก้อย่างไร (3.3.3) ใช้คำเดียวกับ label ไม่ใช้ "invalid/ไม่ถูกต้อง" ไม่โทษผู้ใช้ ธุรกรรมเงิน/ลบข้อมูลต้อง undo, ตรวจทาน หรือยืนยันได้ (3.3.4)
 - รับ input แบบยืดหยุ่น (เบอร์มีขีดหรือไม่มีขีดก็ได้) แล้วค่อย normalize เอง (Postel's law)
 
-<<<<<<< HEAD
-## 11. Accessibility: `references/accessibility-foundations.md`
+## 11. Accessibility: `references/accessibility-foundations.md`, `references/screen-readers-aria.md`
 - เป้าหมาย WCAG 2.2 **AA**; POUR เป็นกรอบคิด ตัดสินด้วย success criterion แต่ละข้อ
 - ใช้ semantic HTML ก่อน (`button`, `a href`, `label`, `nav`, `main`, `h1–h6` เรียงลำดับ, `lang="th"`) **ARIA rule 1:** มี native element ที่ทำได้อยู่แล้วให้ใช้ตัวนั้น; ใส่ `role` แล้วต้องเขียน keyboard/focus เอง (ARIA ไม่เพิ่ม behavior) ห้าม `role="presentation"`/`aria-hidden` บนของที่ focus ได้
 - ใช้คีย์บอร์ดได้ทั้งหน้า (2.1.1) ลำดับ tab ตรงกับที่เห็น ไม่ใช้ `tabindex` บวก มี skip link
 - focus เห็นชัด (2.4.7) ใช้ `:focus-visible` ring ≥ 3:1 ห้ามลบ outline โดยไม่มีของใหม่แทน; **2.4.11 Focus Not Obscured (AA):** sticky header/footer/banner ห้ามบัง element ที่ focus จนมองไม่เห็นเลย ใช้ `scroll-padding` (อย่าสับกับ Focus Appearance = 2.4.13 AAA)
 - เป้ากด ≥ **24×24 CSS px** (2.5.8 AA; เล็กกว่าต้องผ่านข้อยกเว้น spacing/inline/equivalent) และตั้ง 44 บนจอสัมผัส
 - alt ตามหน้าที่ของรูป: ตกแต่ง `alt=""`, ให้ข้อมูล = ไม่กี่คำเทียบเท่า, รูปในลิงก์/ปุ่ม = บอกปลายทาง/การกระทำ, กราฟซับซ้อน = alt สั้น + คำอธิบาย/ตารางในหน้า
-- ปุ่ม icon, ลิงก์, ช่องฟอร์มต้องมี accessible name (`aria-label` / `label`) ห้ามว่าง; ทดสอบด้วยคีย์บอร์ดจริง เครื่องมืออัตโนมัติจับได้ไม่ครบ
-=======
-## 11. Accessibility: `references/accessibility-foundations.md`, `references/screen-readers-aria.md`
-- ใช้ semantic HTML ก่อน (`button`, `a`, `label`, `nav`, `main`, `h1–h6` เรียงลำดับ) ใช้ ARIA เฉพาะตอนที่ HTML ทำไม่ได้
-- ใช้คีย์บอร์ดได้ทั้งหน้า ลำดับ tab ต้องตรงกับลำดับที่มองเห็น และห้ามลบ focus ring ถ้าไม่มีแบบใหม่แทน
-- รูปที่มีความหมายต้องมี alt รูปตกแต่งใส่ `alt=""`
-- ปุ่มที่มีแต่ icon ต้องมี accessible name (`aria-label`)
-- ARIA: ห้ามใส่ role บน element ที่ HTML ทำได้อยู่แล้ว, role ที่ใส่ต้องเขียน keyboard เอง, ห้าม `aria-hidden`/`role=presentation` บน element ที่ focus ได้
+- ปุ่ม icon, ลิงก์, ช่องฟอร์มต้องมี accessible name (`aria-label` / `label`) ห้ามว่าง; ชื่อต้องมีคำเดียวกับป้ายที่เห็น (2.5.3) ไม่ใส่ role ในชื่อ
 - landmark: `main` 1 ตัว/หน้า, `nav`/`section`/`form` ที่ซ้ำหรือเป็น region ต้องมี `aria-label` ไม่ซ้ำกันและไม่ใส่คำว่า "navigation" ในชื่อ
-- ข้อความสถานะ/ผลลัพธ์ที่ไม่ย้าย focus ใช้ `role="status"` (error ด่วนเท่านั้นที่ใช้ `role="alert"`) และ region ต้องอยู่ใน DOM ก่อนเติมข้อความ
-- ชื่อของ control ต้องมีคำเดียวกับป้ายที่เห็น (WCAG 2.5.3) ไม่ใส่ role ในชื่อ และ widget ซับซ้อน (dialog, tabs, menu) ทำตาม ARIA APG
-- ทดสอบ flow หลักด้วย NVDA+Chrome/Firefox (ปุ่ม D/H/F) และ TalkBack/VoiceOver อย่างน้อยหนึ่งรอบ เครื่องมืออัตโนมัติไม่พอ
->>>>>>> eb1e13e (learn(uxui): screen-readers-aria [2026-12-13])
+- ข้อความสถานะ/ผลลัพธ์ที่ไม่ย้าย focus ใช้ `role="status"` (error ด่วนเท่านั้นที่ใช้ `role="alert"`) และ region ต้องอยู่ใน DOM ก่อนเติมข้อความ; widget ซับซ้อน (dialog, tabs, menu) ทำตาม ARIA APG
+- ทดสอบด้วยคีย์บอร์ดจริงและ screen reader (NVDA+Chrome/Firefox ปุ่ม D/H/F และ TalkBack/VoiceOver) อย่างน้อยหนึ่งรอบ เครื่องมืออัตโนมัติจับได้ไม่ครบ
 
 ## 12. UX writing: `references/ux-writing.md`
 - ข้อความบนปุ่มให้บอกผลลัพธ์เป็นคำกริยา เช่น "บันทึกการเปลี่ยนแปลง" หรือ "ส่งคำขอ" ไม่ใช้ "ตกลง" หรือ "Submit"
@@ -181,12 +171,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
 - [ ] ครบทุก state: empty, loading, error, focus-visible
 - [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
-<<<<<<< HEAD
 - [ ] ใช้คีย์บอร์ดได้ทั้งหน้า เห็น focus ไม่ถูกบัง เป้ากด ≥ 24px, alt/ชื่อ control ครบ และ `prefers-reduced-motion` ใช้งานได้
-=======
-- [ ] ใช้คีย์บอร์ดได้ทั้งหน้า และ `prefers-reduced-motion` ใช้งานได้
 - [ ] ไล่ด้วย screen reader แล้ว: landmark ครบ, ทุก control มีชื่อ+role+state, status ถูกประกาศ
->>>>>>> eb1e13e (learn(uxui): screen-readers-aria [2026-12-13])
 - [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท
 - [ ] ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก
 - [ ] navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่

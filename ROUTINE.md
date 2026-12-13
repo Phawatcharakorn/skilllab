@@ -97,6 +97,7 @@ git push origin HEAD:main
 
 - ถ้า rebase ชนกันที่ `config.json` ให้ใช้เวอร์ชันของ remote (เจ้าของตั้งค่าจากเว็บ) ถ้าชนที่ `backlog.json` หรือ `lessons/index.json` ให้ใช้เวอร์ชัน remote แล้วรัน `finish_topic.py` ใหม่
 - อาจมีรอบอื่นรันขนานกัน ถ้า rebase ชนที่ `SKILL.md`, `references/INDEX.md` หรือ `runs/log.jsonl` ให้**เก็บเนื้อหาของทั้งสองฝั่ง** (ลบ conflict marker และตัดบรรทัดที่ซ้ำ) จากนั้นตรวจว่า SKILL.md ยังไม่เกิน 300 บรรทัด แล้วรัน `git add` และ `git rebase --continue` ห้ามทิ้งงานของอีกรอบ
+- **ก่อน push ทุกครั้ง** รัน `grep -rln '^<<<<<<<\|^>>>>>>>' tracks lessons runs` ต้องไม่เจออะไร ถ้าเจอแปลว่ายังแก้ conflict ไม่เสร็จ ห้าม push จนกว่าจะแก้
 - ถ้า push เข้า `main` ไม่ได้เพราะไม่มีสิทธิ์ ให้ push ไป branch `claude/learn-<night>` แทน GitHub Action `merge-claude.yml` จะ merge ให้เอง
 - ทำหัวข้อละ 1 commit แล้วค่อยเริ่มหัวข้อถัดไป ถ้าระหว่างทางโควตาหมด งานที่ commit ไปแล้วจะไม่หาย
 

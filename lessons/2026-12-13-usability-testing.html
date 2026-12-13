@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usability testing ฉบับลงมือทำ · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .sus { display: grid; gap: var(--s2); margin: 0 0 var(--s4); padding: 0; list-style: none; }
+  .sus li { display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: center; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .sus select { min-height: 44px; width: 92px; }
+  .out { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; }
+  table.ref { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.ref th, table.ref td { text-align: left; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--card); font-size: .9375rem; }
+  @media (max-width: 560px) { .sus li { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · UX research และกระบวนการ · คืนวันที่ 2026-12-13</p>
+  <h1>Usability testing ฉบับลงมือทำ</h1>
+  <p class="lede">บทนี้เป็นภาคปฏิบัติของ usability test: เขียน task ให้ไม่บอกใบ้ ให้ผู้ใช้ think-aloud โดยเราเงียบ วัดความรู้สึกด้วย SUS และสรุปปัญหาเป็น severity เพื่อรู้ว่าต้องแก้อะไรก่อน ส่วน "เลือกวิธีอะไรและทดสอบกี่คน" อยู่ในโน้ต <code>user-research-methods</code> แล้ว ที่นี่ไม่พูดซ้ำ</p>
+
+  <h2>หลักการ</h2>
+  <p>NN/g บอกว่า test หนึ่งครั้งมี 4 อย่าง: ผู้ดำเนินการ (facilitator), task, สิ่งที่ทดสอบ และผู้ทดสอบ ตัวอย่างแผนแบบเล็กคือ 3 วัน วันแรกวางแผนและเขียน task วันที่สองทดสอบ 5 คน วันที่สามวิเคราะห์ (เป็นตัวอย่าง ไม่ใช่กฎ) ลำดับที่ใช้ได้จริง:</p>
+  <ol>
+    <li>ตั้งคำถามที่อยากรู้ 3–5 ข้อ</li>
+    <li>เขียน task และเกณฑ์ว่าอะไรคือ "สำเร็จ"</li>
+    <li>Pilot 1–2 รอบ</li>
+    <li>รัน session แบบ think-aloud</li>
+    <li>ให้ทำ SUS ตอนจบ</li>
+    <li>สรุปปัญหาพร้อม severity แล้วแก้และทดสอบซ้ำ</li>
+  </ol>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>คนเล่าไม่ตรงกับที่ทำ (ดูโน้ตเดิม) เราจึงให้เขา<strong>ลงมือทำ</strong>แล้วสังเกต NN/g ย้ำว่า task ที่ให้ "อธิบายว่าจะกดตรงไหน" ได้ข้อมูล self-report ที่เชื่อถือน้อยกว่า และถ้า task ใส่ชื่อเมนูหรือปุ่มลงไป เราจะไม่รู้เลยว่าคำบนหน้าจอเข้าใจได้จริงไหม Think-aloud ให้เห็นความคิดเบื้องหลังการกระทำ NN/g อ้าง Nielsen ว่าเป็นวิธีที่มีค่าที่สุดวิธีหนึ่ง แต่มีข้อจำกัด: ไม่เป็นธรรมชาติ ผู้ใช้อาจกรองคำพูด และผู้ดำเนินการที่ไม่ได้ฝึกทำให้ผลเอนเอียงได้</p>
+
+  <h2>เขียน task ให้ดี</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">"คืนวันศุกร์คุณว่าง อยากดูหนังกับเพื่อน 2 คน จองตั๋วให้เรียบร้อย" <br><span class="muted small">สมจริง ต้องลงมือทำ ไม่มีชื่อเมนู มีข้อมูลครบ</span></div></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">"กดเมนู 'จองตั๋ว' แล้วเลือกรอบ 19:00 คุณคิดว่าปุ่มชัดไหม" <br><span class="muted small">บอกคำใบ้ บอกขั้นตอน และถามนำ</span></div></div>
+  </div>
+  <p>กฎของ NN/g: สมจริง, ให้ลงมือทำ, ไม่มีคำใบ้แต่ให้ข้อมูลที่จำเป็นครบ (วันที่ ชื่อ) ให้ผู้ทดสอบอ่านออกเสียงเพื่อยืนยันว่าอ่านครบ และจะได้รู้ว่าอยู่ task ไหน</p>
+
+  <h2>Think-aloud และ pilot</h2>
+  <ul>
+    <li>บอกว่าเราทดสอบ<strong>ระบบ ไม่ใช่ตัวผู้ใช้</strong> ไม่มีคำตอบผิด ขออนุญาตบันทึก (WA Gov CX)</li>
+    <li>เราเงียบ ถ้าเขาเงียบให้ถามกลางๆ เช่น "ตอนนี้คิดอะไรอยู่" ไม่อธิบายหน้าจอ ไม่ช่วย</li>
+    <li>ถ้าเผลอชี้นำ ให้จดไว้และตัดช่วงนั้นออกจากข้อมูล (NN/g)</li>
+    <li>Pilot (NN/g): ซ้อมก่อนรอบจริงอย่างน้อย 1 วัน เพื่อจับ task ที่กำกวมหรือบอกใบ้ ประมาณเวลา และเช็กของที่ต้องใช้</li>
+  </ul>
+
+  <h2>ลองเอง: เครื่องคิดเลข SUS</h2>
+  <div class="demo">
+    <p>SUS มี 10 ข้อ ตอบ 1 (ไม่เห็นด้วยอย่างยิ่ง) ถึง 5 (เห็นด้วยอย่างยิ่ง) ลองตอบในฐานะคนที่เพิ่งทดสอบระบบหนึ่ง (ถ้อยคำจาก Brooke 1996 ตามที่ Wikipedia รวบรวม)</p>
+    <ul class="sus" id="sus"></ul>
+    <p class="row"><span>คะแนน SUS:</span> <output class="out" id="score" aria-live="polite">50</output> <span class="muted" id="read"></span></p>
+    <p class="small muted">ข้อคี่ใช้ (ตอบ − 1) ข้อคู่ใช้ (5 − ตอบ) รวมแล้ว × 2.5 นี่คือคะแนนของ <em>คนเดียว</em> ต้องเฉลี่ยหลายคนจึงมีความหมาย</p>
+  </div>
+
+  <h2>ตีความ SUS อย่างถูก</h2>
+  <ul>
+    <li>ค่าเฉลี่ยจาก Sauro (500 studies) คือ <strong>68</strong> ไม่ใช่เกณฑ์ผ่าน และ 73 ไม่ได้แปลว่า "ใช้งานง่าย 73%" (NN/g)</li>
+    <li>NN/g: ≥80 อยู่ราว top 10%, ~73 ราว top 30% / Bentley: ~80 ถือว่า excellent</li>
+    <li>จำนวนคน: NN/g บอก 20–30 คนจึงจะ generalize ได้ Bentley บอก 8–20 คน (แหล่งสองที่ขัดกัน) ถ้ามี 5 คน อย่าชูตัวเลข ให้ใช้คำถามปลายเปิดแทน</li>
+    <li>SUS ไม่บอกว่าต้องแก้อะไร จึงต้องคู่กับ task success และ quote จาก think-aloud</li>
+  </ul>
+
+  <h2>สรุปผลเป็น severity</h2>
+  <p>เขียนปัญหาเป็นข้อเท็จจริง ("4 จาก 5 คนไม่เจอปุ่มชำระเงินใน task 2") แล้วให้คะแนนตามสเกลของ NN/g ทั้งนี้ความถี่ ผลกระทบ และความถาวรเป็นปัจจัยหลัก คนเดียวให้คะแนนไม่น่าเชื่อถือ ใช้ค่าเฉลี่ยประมาณ 3 คน</p>
+  <table class="ref">
+    <thead><tr><th>คะแนน</th><th>ความหมาย</th><th>ทำอะไร</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>ไม่ใช่ปัญหา</td><td>ไม่ต้องทำ</td></tr>
+      <tr><td>1</td><td>Cosmetic</td><td>แก้ถ้ามีเวลาเหลือ</td></tr>
+      <tr><td>2</td><td>Minor</td><td>ลำดับความสำคัญต่ำ</td></tr>
+      <tr><td>3</td><td>Major</td><td>ลำดับความสำคัญสูง</td></tr>
+      <tr><td>4</td><td>Catastrophe</td><td>ต้องแก้ก่อนปล่อย</td></tr>
+    </tbody>
+  </table>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>อย่าเปลี่ยนถ้อยคำหรือลำดับ SUS ถ้าจะเทียบกับค่ากลาง (NN/g)</li>
+    <li>SUS จาก 5 คนเป็นแค่ทิศทาง ไม่ใช่ตัวเลขที่แม่น</li>
+    <li>เราไม่ได้ตรวจเรื่องความยินยอมของผู้เข้าร่วมตาม PDPA และไม่พบแหล่งไทยที่เจาะเรื่องนี้ ควรตรวจเอง</li>
+    <li>ตารางเกรด A–F ของ Sauro & Lewis ดึงต้นฉบับไม่ได้จึงไม่ใส่ตัวเลข</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>task เป็นสถานการณ์จริง ให้ลงมือทำ ไม่มีชื่อเมนูหรือปุ่ม</li>
+    <li>กำหนดเกณฑ์สำเร็จของทุก task ก่อนทดสอบ</li>
+    <li>pilot อย่างน้อย 1 รอบก่อนรอบจริง</li>
+    <li>ผู้ดำเนินการเงียบ ไม่ถามนำ และจดช่วงที่เผลอชี้นำ</li>
+    <li>SUS ใช้ถ้อยคำเดิม ทำหลังจบ task ทั้งหมด ไม่ชูตัวเลขถ้าน้อยกว่า ~20 คน</li>
+    <li>ปัญหาแต่ละข้อเขียนเป็นข้อเท็จจริง มี n/N และ severity จาก ≥2–3 คน</li>
+    <li>แก้ข้อ severity 3–4 ก่อน แล้วทดสอบซ้ำ</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/usability-testing-101/">Usability Testing 101</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/task-scenarios-usability-testing/">Writing Tasks for Usability Studies</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/">Thinking Aloud: The #1 Usability Tool</a> — Jakob Nielsen, NN/g, 2012</li>
+    <li><a href="https://www.nngroup.com/articles/pilot-testing/">Pilot Testing</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/">Severity Ratings for Usability Problems</a> — Jakob Nielsen, NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/measuring-perceived-usability/">Measuring Perceived Usability</a> — NN/g</li>
+    <li><a href="https://www.bentley.edu/centers/user-experience-center/what-every-client-should-know-about-sus-scores">What Every Client Should Know About SUS Scores</a> — Bentley University UX Center</li>
+    <li><a href="https://en.wikipedia.org/wiki/System_usability_scale">System usability scale</a> — Wikipedia (ถ้อยคำ 10 ข้อและสูตร)</li>
+    <li><a href="https://your.wa.gov/cx-resources/think-aloud-testing/">Think-aloud testing</a> — WA Government CX</li>
+    <li>John Brooke, "SUS: a quick and dirty usability scale", 1996 (ต้นฉบับ อ้างผ่านแหล่ง 7–8)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var items = [
+    "I think that I would like to use this system frequently.",
+    "I found the system unnecessarily complex.",
+    "I thought the system was easy to use.",
+    "I think that I would need the support of a technical person to be able to use this system.",
+    "I found the various functions in this system were well integrated.",
+    "I thought there was too much inconsistency in this system.",
+    "I would imagine that most people would learn to use this system very quickly.",
+    "I found the system very cumbersome to use.",
+    "I felt very confident using the system.",
+    "I needed to learn a lot of things before I could get going with this system."
+  ];
+  var ul = document.getElementById("sus"), out = document.getElementById("score"), read = document.getElementById("read");
+  var sels = items.map(function (t, i) {
+    var li = document.createElement("li"), id = "q" + i;
+    var lab = document.createElement("label"); lab.htmlFor = id; lab.textContent = (i + 1) + ". " + t;
+    var s = document.createElement("select"); s.id = id;
+    for (var v = 1; v <= 5; v++) { var o = document.createElement("option"); o.value = v; o.textContent = v; if (v === 3) o.selected = true; s.appendChild(o); }
+    s.addEventListener("change", calc);
+    li.appendChild(lab); li.appendChild(s); ul.appendChild(li);
+    return s;
+  });
+  function calc() {
+    var sum = 0;
+    sels.forEach(function (s, i) { var v = +s.value; sum += (i % 2 === 0) ? v - 1 : 5 - v; });
+    var sc = sum * 2.5;
+    out.textContent = sc;
+    read.textContent = sc >= 68 ? "เท่ากับหรือสูงกว่าค่าเฉลี่ย 68" : "ต่ำกว่าค่าเฉลี่ย 68";
+  }
+  calc();
+})();
+</script>
+</body>
+</html>

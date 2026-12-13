@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-usability-testing.html",
+    "track": "uxui",
+    "slug": "usability-testing",
+    "title": "Usability testing ฉบับลงมือทำ",
+    "category": "research",
+    "night": "2026-12-13",
+    "summary": "ลงมือทำ usability test: เขียน task ไม่มีคำใบ้, pilot, think-aloud, SUS (68 เป็นค่าเฉลี่ย ไม่ใช่ %) และสรุปปัญหาเป็น severity 0-4"
+  },
+  {
     "file": "lessons/2026-12-13-user-research-methods.html",
     "track": "uxui",
     "slug": "user-research-methods",

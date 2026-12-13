@@ -398,10 +398,12 @@
       "title": "Usability testing ฉบับลงมือทำ",
       "category": "research",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "เขียน task, think-aloud, SUS score, สรุปผลเป็น severity",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:13Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-usability-testing.html"
+      ]
     },
     {
       "slug": "design-tokens-systems",

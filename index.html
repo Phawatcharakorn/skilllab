@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillLab</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#lessons">Skill<span>Lab</span></a>
+    <nav class="tabs" aria-label="เมนูหลัก">
+      <a href="#lessons" data-tab="lessons">บทเรียน</a>
+      <a href="#backlog" data-tab="backlog">หลักสูตร</a>
+      <a href="#usage" data-tab="usage">การใช้โทเคน</a>
+      <a href="#settings" data-tab="settings">ตั้งค่า</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="flash" class="notice" role="status" aria-live="polite" hidden></div>
+
+  <!-- ===== Lessons ===== -->
+  <section id="view-lessons" data-view="lessons" hidden>
+    <h1>บทเรียน</h1>
+    <p class="muted">agent ค้นคว้าตอนกลางคืน แล้วสรุปเป็นบทเรียนวันละ 1–2 เรื่อง</p>
+    <div class="row" style="margin:24px 0 16px">
+      <label class="small" for="f-track">สาขา</label>
+      <select id="f-track" style="max-width:180px"></select>
+      <label class="small" for="f-cat">หมวด</label>
+      <select id="f-cat" style="max-width:240px"></select>
+    </div>
+    <ul id="lesson-list" class="lesson-list"></ul>
+    <div id="lesson-empty" class="card" hidden>
+      <h3 style="margin-top:0">ยังไม่มีบทเรียน</h3>
+      <p>agent จะเริ่มเรียนในช่วงเวลาที่ตั้งไว้ <span id="lesson-empty-window"></span> พรุ่งนี้เช้าบทเรียนแรกจะขึ้นที่หน้านี้</p>
+      <a class="btn ghost" href="#settings">ดูการตั้งค่า</a>
+    </div>
+  </section>
+
+  <!-- ===== Backlog ===== -->
+  <section id="view-backlog" data-view="backlog" hidden>
+    <h1>หลักสูตร</h1>
+    <p class="muted">agent หยิบหัวข้อจากรายการนี้ โดยเรียงตามความสำคัญ (1 มาก่อน) และหัวข้อใหม่มาก่อนหัวข้อที่ต้องเจาะเพิ่ม</p>
+    <div class="row" style="margin:24px 0 16px">
+      <label class="small" for="b-track">สาขา</label>
+      <select id="b-track" style="max-width:180px"></select>
+      <span id="b-progress" class="muted small"></span>
+    </div>
+    <div id="backlog-body"></div>
+
+    <h2>เพิ่มหัวข้อที่อยากเรียน</h2>
+    <form id="add-topic" class="card" style="max-width:560px">
+      <div class="field">
+        <label for="t-title">ชื่อหัวข้อ</label>
+        <input id="t-title" type="text" required placeholder="กรอกชื่อหัวข้อ เป็นภาษาไทยหรืออังกฤษก็ได้">
+      </div>
+      <div class="field">
+        <label for="t-cat">หมวด</label>
+        <select id="t-cat"></select>
+      </div>
+      <div class="field">
+        <label for="t-prio">ความสำคัญ</label>
+        <select id="t-prio">
+          <option value="1">1 · เรียนก่อน</option>
+          <option value="2" selected>2 · ปกติ</option>
+          <option value="3">3 · ไว้ทีหลัง</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="t-hint">อยากให้เน้นอะไร <span class="muted small">(ไม่บังคับ)</span></label>
+        <textarea id="t-hint" placeholder="พิมพ์ประเด็นที่อยากให้ agent เจาะ หรือแหล่งที่อยากให้อ่าน"></textarea>
+      </div>
+      <button class="btn primary" type="submit">เพิ่มเข้าหลักสูตร</button>
+    </form>
+  </section>
+
+  <!-- ===== Usage ===== -->
+  <section id="view-usage" data-view="usage" hidden>
+    <h1>การใช้โทเคน</h1>
+    <div class="notice" style="margin:16px 0 24px">
+      ระบบอ่าน % โควตาจริงจาก cloud ไม่ได้ จึงนับงานเป็น "หน่วย" (1 หน่วย = ค้นคว้า 1 หัวข้อ)
+      ตอนเช้าให้เปิด <a href="https://claude.ai/settings/usage" target="_blank" rel="noopener">claude.ai/settings/usage</a>
+      แล้วกรอก % ที่เห็นลงในตาราง ระบบจะใช้ค่านี้ปรับให้แม่นขึ้น
+    </div>
+    <div class="row" style="gap:32px;margin-bottom:24px">
+      <div><div class="muted small">ประมาณการ % ต่อ 1 หัวข้อ</div><div id="u-ppu" style="font-size:1.75rem;font-weight:600"></div></div>
+      <div><div class="muted small">จำนวนคืนที่ใช้ปรับเทียบ</div><div id="u-samples" style="font-size:1.75rem;font-weight:600"></div></div>
+      <div><div class="muted small">งบคืนนี้</div><div id="u-tonight" style="font-size:1.75rem;font-weight:600"></div></div>
+    </div>
+    <table class="data" id="usage-table">
+      <thead><tr><th>คืน</th><th>หัวข้อ</th><th class="num">หน่วย</th><th style="width:30%"></th><th>% จริงที่ใช้ (5 ชม.)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="usage-empty" class="muted" hidden>ยังไม่มีประวัติการรัน</p>
+  </section>
+
+  <!-- ===== Settings ===== -->
+  <section id="view-settings" data-view="settings" hidden>
+    <h1>ตั้งค่า</h1>
+    <div id="need-token" class="notice" style="margin:16px 0 24px" hidden>
+      ต้องใส่ GitHub token ก่อน (อยู่ล่างสุดของหน้านี้) ถึงจะบันทึกการตั้งค่าได้ ตอนนี้ดูได้อย่างเดียว
+    </div>
+
+    <form id="settings-form" class="card" style="max-width:640px">
+      <h2 style="margin-top:0">งบต่อคืน</h2>
+      <div class="field">
+        <label for="s-budget">ใช้โควตาประมาณ <strong id="s-budget-out"></strong> ของรอบ 5 ชั่วโมง</label>
+        <input id="s-budget" type="range" min="5" max="100" step="5">
+        <span class="help" id="s-budget-help"></span>
+      </div>
+      <div class="field">
+        <label for="s-maxper">ทำไม่เกินกี่หัวข้อต่อชั่วโมง</label>
+        <input id="s-maxper" type="number" min="1" max="6" style="max-width:120px">
+        <span class="help">agent ถูกปลุกทุกชั่วโมง ค่านี้ช่วยกระจายงานให้ทั่วช่วงเวลา</span>
+      </div>
+
+      <h2>ช่วงเวลาทำงาน</h2>
+      <div class="row">
+        <div class="field" style="margin-bottom:0"><label for="s-start">เริ่ม</label><input id="s-start" type="time" style="max-width:160px"></div>
+        <div class="field" style="margin-bottom:0"><label for="s-end">หยุด</label><input id="s-end" type="time" style="max-width:160px"></div>
+      </div>
+      <p class="help muted small" style="margin-top:8px">เวลาไทย ถ้าเวลาหยุดน้อยกว่าเวลาเริ่ม จะนับข้ามเที่ยงคืน (เช่น 23:00–05:00)</p>
+
+      <h2>สาขาที่เปิดเรียน</h2>
+      <div id="s-tracks"></div>
+
+      <h2>สถานะ</h2>
+      <label class="check"><input id="s-paused" type="checkbox"> หยุดชั่วคราว (agent ตื่นมาแล้วจะหยุดทันที)</label>
+
+      <div class="row" style="margin-top:24px">
+        <button class="btn primary" type="submit">บันทึกการตั้งค่า</button>
+        <span id="s-saved" class="muted small"></span>
+      </div>
+    </form>
+
+    <div class="card" style="max-width:640px;margin-top:24px">
+      <h2 style="margin-top:0">รันเลยตอนนี้</h2>
+      <p>ให้ agent ทำงาน 1 รอบทันที ไม่สนช่วงเวลาและงบ (ใช้โควตาจริง) เหมาะกับการทดสอบ</p>
+      <button id="run-now" class="btn" type="button">รันเลยตอนนี้</button>
+      <p id="run-now-status" class="small muted" style="margin-top:12px"></p>
+    </div>
+
+    <details class="card" style="max-width:640px;margin-top:24px" id="token-box">
+      <summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">การเชื่อมต่อ GitHub</summary>
+      <p class="small" style="margin-top:12px">สร้าง fine-grained token ที่ GitHub → Settings → Developer settings → Fine-grained tokens
+        เลือกเฉพาะ repo <code>skilllab</code> แล้วให้สิทธิ์ <strong>Contents: Read and write</strong> และ <strong>Actions: Read and write</strong>
+        token เก็บไว้ใน browser เครื่องนี้เท่านั้น</p>
+      <div class="field">
+        <label for="tok">GitHub token</label>
+        <input id="tok" type="password" autocomplete="off" placeholder="วาง token ที่ขึ้นต้นด้วย github_pat_">
+      </div>
+      <div class="row">
+        <button id="tok-save" class="btn" type="button">บันทึกและทดสอบ</button>
+        <button id="tok-clear" class="btn ghost" type="button">ลบ token</button>
+        <span id="tok-status" class="small muted"></span>
+      </div>
+    </details>
+  </section>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

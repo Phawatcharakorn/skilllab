@@ -1,0 +1,106 @@
+---
+name: uxui
+description: UX/UI rules to apply on every UI task. Use whenever designing, building, reviewing, restyling or fixing any screen, page, component, form, dashboard, landing page, poster-like web page or app layout, in any framework (HTML/CSS, React, Tailwind, Flutter, etc.), even when the request only says "make a page" or "fix the layout". Covers targets and motor effort (Fitts), choices (Hick), familiarity (Jakob), Gestalt grouping, hierarchy, color and contrast (WCAG), typography including Thai text, spacing, states and feedback, forms, accessibility and UX writing. Works together with the unslop skill for visual character.
+---
+
+# UX/UI skill
+
+กฎในไฟล์นี้เป็น **checklist ที่ใช้งานได้ทันที** รายละเอียด ที่มา และแหล่งอ้างอิงของแต่ละหัวข้ออยู่ใน `references/<slug>.md`
+ให้เปิดอ่านเฉพาะไฟล์ที่เกี่ยวกับงานตรงหน้า ไม่ต้องโหลดทั้งหมด
+
+## วิธีใช้
+
+1. **ก่อนออกแบบ:** ระบุว่าใครใช้ ทำงานอะไรบนหน้านี้ และ action หลักคืออะไร (ควรมีแค่ 1 อย่างต่อหน้า)
+2. **ระหว่างทำ:** ไล่ตามหมวดด้านล่าง หมวดที่ไม่เกี่ยวข้องข้ามได้
+3. **ก่อนส่งงาน:** ตรวจตาม "Final pass" ท้ายไฟล์ แล้วแก้ตามลำดับ spacing → color → type → อื่นๆ (ลำดับเดียวกับ unslop)
+4. ถ้ากฎในนี้ขัดกับ design system หรือ style guide ของโปรเจกต์ ให้ทำตามของโปรเจกต์ และบอกเจ้าของว่าขัดกันตรงไหน
+
+## 1. เป้ากดและแรงที่ใช้ (Fitts's Law): `references/fitts-law.md`
+- เป้ากดบนจอสัมผัสต้องมีขนาด **อย่างน้อย 44×44 px** (Apple) หรือ 48×48 dp (Material) ขั้นต่ำของ WCAG 2.5.8 คือ 24×24 px ให้ขยายพื้นที่กดด้วย padding แทนการขยาย icon
+- action หลักต้อง**ใหญ่และอยู่ใกล้**จุดที่สายตาหรือนิ้วอยู่ บนมือถือให้วางในโซนที่นิ้วโป้งเอื้อมถึง (ครึ่งล่างของจอ)
+- ปุ่มอันตราย (ลบ, ยกเลิกคำสั่งซื้อ) ต้อง**ไม่อยู่ติด**ปุ่มที่กดบ่อย ให้เว้นระยะหรือแยกกลุ่ม
+- ขอบจอและมุมจอบน desktop เป็นเป้าที่ "กว้างไม่จำกัด" เหมาะกับเมนูที่ใช้บ่อย
+- ทั้งแถวของ list หรือ card ที่คลิกได้ ต้องกดได้ทั้งแถว ไม่ใช่แค่ตัวหนังสือ
+
+## 2. จำนวนตัวเลือก (Hick's Law): `references/hicks-law.md`
+- ยิ่งมีตัวเลือกให้ตัดสินใจมาก ยิ่งใช้เวลานาน ให้ลดตัวเลือกที่เห็นพร้อมกัน ด้วย **progressive disclosure**, ค่า default ที่ดี และการจัดกลุ่ม
+- ไม่ต้องลดสิ่งที่ผู้ใช้ "ค้นหา" แบบรู้อยู่แล้วว่าจะหาอะไร (เช่น รายชื่อประเทศเรียง A–Z) เพราะกฎนี้ใช้กับการ "ตัดสินใจ"
+- 1 หน้าควรมี primary action 1 อย่าง ที่เหลือเป็น secondary หรือ tertiary
+
+## 3. ความคุ้นเคย (Jakob's Law): `references/jakobs-law.md`
+- ผู้ใช้คาดหวังให้หน้าเว็บทำงานเหมือนเว็บอื่นที่เคยใช้ อย่าแหก convention ของ logo (กลับหน้าแรก), ตะกร้า, ช่องค้นหา, การ login หรือลิงก์ขีดเส้นใต้ เพียงเพื่อให้ดู "แปลกใหม่"
+- ถ้าจะ innovate ให้ทำที่คุณค่าหลักของ product ไม่ใช่ที่ navigation
+
+## 4. ภาระทางความคิดและการจัดกลุ่ม: `references/millers-law-cognitive-load.md`, `references/gestalt-principles.md`
+- ข้อมูลยาวให้แบ่งเป็น chunk (เบอร์โทร 08x-xxx-xxxx, ฟอร์มยาวแบ่งเป็นขั้น)
+- **Proximity:** ของที่เกี่ยวข้องกันต้องอยู่ใกล้กันมากกว่าของที่ไม่เกี่ยวข้อง (ระยะห่างภายในกลุ่ม < ระยะห่างระหว่างกลุ่ม)
+- **Similarity:** ของที่ทำหน้าที่เหมือนกันต้องหน้าตาเหมือนกัน ถ้าทำหน้าที่ต่างกันต้องหน้าตาต่างกัน
+- **Common region:** ใช้กรอบหรือพื้นหลังเพื่อจัดกลุ่ม เมื่อระยะห่างอย่างเดียวไม่พอ
+- อย่าให้ผู้ใช้ต้องจำข้อมูลข้ามหน้า (recognition rather than recall)
+
+## 5. ลำดับความสำคัญทางสายตา: `references/visual-hierarchy.md`
+- 1 หน้ามีจุดเด่นหลัก 1 จุด สร้างด้วยขนาด, น้ำหนักตัวอักษร, contrast และตำแหน่ง ไม่ใช่ใส่สีทุกอย่าง
+- ทำ **squint test:** หรี่ตามองแล้วต้องเห็นลำดับ หัวข้อ → action หลัก → เนื้อหา
+- ลดความเด่นของข้อความรองด้วยสีที่จางลง (แต่ยังผ่าน contrast) ไม่ใช่ลดขนาดจนอ่านไม่ออก
+
+## 6. สีและ contrast: `references/color-theory-ui.md`, `references/contrast-wcag.md`
+- ข้อความปกติต้องมี contrast **≥ 4.5:1** ข้อความใหญ่ (≥ 24px หรือ ≥ 18.66px ตัวหนา) ต้อง **≥ 3:1** ขอบ input, icon และ focus ring ต้อง **≥ 3:1** กับพื้นหลัง
+- **ห้ามสื่อความหมายด้วยสีอย่างเดียว** (error ต้องมีข้อความหรือ icon ด้วย กราฟต้องมี label หรือ pattern)
+- ใช้สี accent **สีเดียว**กับ action หลัก, neutral ควรมี tint อ่อนๆ ของสีหลัก และสัดส่วนประมาณ 60-30-10
+- semantic colors (success/warning/error/info) ต้องสม่ำเสมอทั้งระบบ และไม่ใช้สีเหล่านี้ตกแต่ง
+- dark mode ไม่ใช้ดำสนิท #000 กับขาวสนิท ให้ใช้พื้นเทาเข้ม และแสดงระดับความลึก (elevation) ด้วยความสว่าง ไม่ใช้เงา
+- ลักษณะที่ทำให้ดูเป็นงาน AI template ห้ามใช้: gradient ม่วง-น้ำเงิน, ข้อความ gradient, glow, glassmorphism ทุกจุด (ดู unslop)
+
+## 7. Typography: `references/typography-basics.md`, `references/thai-typography.md`
+- body text บนจอขนาด **16px ขึ้นไป** ความยาวบรรทัด (measure) ประมาณ **45–75 ตัวอักษร**
+- type scale ใช้อัตราส่วนคงที่ (1.2–1.333) และใช้ไม่เกิน 5–6 ขนาดต่อหน้า
+- line-height: ภาษาอังกฤษประมาณ 1.5 ส่วน**ภาษาไทยใช้ 1.6–1.8** เพราะสระบน สระล่าง และวรรณยุกต์ซ้อนกันได้ หัวข้อใช้ค่าต่ำกว่า body ได้ แต่ต้องไม่ทำให้วรรณยุกต์ชนกัน
+- **ห้ามใส่ letter-spacing กับข้อความไทย** และห้ามใช้ uppercase หรือ tracked label กับข้อความไทย
+- ฟอนต์ไทยที่ใช้ได้ดี: IBM Plex Sans Thai, Noto Sans Thai, Anuphan, LINE Seed Sans TH, Sarabun ถ้าต้องอ่านยาวหรือผู้ใช้สูงอายุ ให้ใช้แบบมีหัว (looped)
+- ตัวเลขในตารางใช้ `font-variant-numeric: tabular-nums` และชิดขวา
+
+## 8. Spacing และ layout: `references/spacing-grid.md`, `references/responsive-layout.md`
+- ใช้ spacing scale ฐาน 4 หรือ 8 (4, 8, 12, 16, 24, 32, 48, 64) ห้ามใช้ค่าสุ่ม
+- กฎ internal ≤ external: padding ภายในกล่องต้องไม่มากกว่าระยะห่างระหว่างกล่อง
+- ออกแบบ mobile-first ตั้ง breakpoint ตามจุดที่เนื้อหาเริ่มพัง ไม่ใช่ตามรุ่นมือถือ
+- จัด alignment ให้ตรงกันทั้งหน้า ใช้แนวซ้ายร่วมกันน้อยเส้นที่สุด
+
+## 9. States และ feedback: `references/states-feedback.md`, `references/doherty-threshold-feedback.md`
+- component ต้องครบทุก state: default, hover, **focus-visible**, active, disabled, loading
+- ทุกหน้ามี **empty state** (บอกว่าทำไมว่าง และปุ่มทำต่อ), **error state** (บอกว่าผิดอะไรและแก้อย่างไร) และ **loading state**
+- ระบบตอบสนองภายใน ~100ms ให้ผู้ใช้รู้สึกว่าทันที ถ้าเกิน ~400ms ควรแสดงสิ่งที่กำลังเกิดขึ้น (skeleton หรือ progress) และถ้าเกิน ~10 วินาที ต้องบอกความคืบหน้าและให้ยกเลิกได้
+- action ที่ย้อนกลับไม่ได้ต้องให้ยืนยัน หรือดีกว่านั้นคือให้ **undo** ได้
+- motion ใช้ 150–300ms, ease-out สำหรับสิ่งที่เข้ามา และต้องรองรับ `prefers-reduced-motion`
+
+## 10. ฟอร์ม: `references/form-design.md`, `references/validation-errors.md`
+- **label อยู่เหนือช่อง**เสมอ ห้ามใช้ placeholder แทน label
+- **placeholder ต้องเป็นคำสั่งหรือคำแนะนำ** เช่น "กรอกชื่อจริง" ห้ามใส่ข้อมูลตัวอย่าง เช่น "สมชาย" (กฎของเจ้าของ)
+- ฟอร์มใช้คอลัมน์เดียว จัดกลุ่มช่องที่เกี่ยวข้อง และทำเครื่องหมายช่องที่ **ไม่บังคับ** (ถ้าช่องส่วนใหญ่บังคับ)
+- ใช้ `type`, `inputmode` และ `autocomplete` ให้ถูก (email, tel, one-time-code, postal-code)
+- validate ตอน blur หรือตอน submit ไม่ใช่ทุกครั้งที่พิมพ์ ข้อความ error อยู่ใต้ช่องนั้น บอกวิธีแก้ และไม่โทษผู้ใช้
+- รับ input แบบยืดหยุ่น (เบอร์มีขีดหรือไม่มีขีดก็ได้) แล้วค่อย normalize เอง (Postel's law)
+
+## 11. Accessibility: `references/accessibility-foundations.md`
+- ใช้ semantic HTML ก่อน (`button`, `a`, `label`, `nav`, `main`, `h1–h6` เรียงลำดับ) ใช้ ARIA เฉพาะตอนที่ HTML ทำไม่ได้
+- ใช้คีย์บอร์ดได้ทั้งหน้า ลำดับ tab ต้องตรงกับลำดับที่มองเห็น และห้ามลบ focus ring ถ้าไม่มีแบบใหม่แทน
+- รูปที่มีความหมายต้องมี alt รูปตกแต่งใส่ `alt=""`
+- ปุ่มที่มีแต่ icon ต้องมี accessible name (`aria-label`)
+
+## 12. UX writing: `references/ux-writing.md`
+- ข้อความบนปุ่มให้บอกผลลัพธ์เป็นคำกริยา เช่น "บันทึกการเปลี่ยนแปลง" หรือ "ส่งคำขอ" ไม่ใช้ "ตกลง" หรือ "Submit"
+- ใช้ภาษาไทยที่เป็นธรรมชาติ ไม่แปลตรงตัวจากอังกฤษ สั้น ชัด และใช้ศัพท์เดียวกันทั้งระบบ
+- ไม่ใช้ emoji เป็นป้ายหรือ icon
+
+## Final pass (ตรวจก่อนส่งงาน)
+- [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
+- [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
+- [ ] contrast ผ่าน (ข้อความ 4.5:1, UI 3:1) และไม่มีจุดไหนสื่อด้วยสีอย่างเดียว
+- [ ] spacing มาจาก scale เดียวกัน และระยะในกลุ่ม < ระยะระหว่างกลุ่ม
+- [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
+- [ ] ครบทุก state: empty, loading, error, focus-visible
+- [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
+- [ ] ใช้คีย์บอร์ดได้ทั้งหน้า และ `prefers-reduced-motion` ใช้งานได้
+- [ ] ไม่มีลักษณะของ AI template (ดู unslop)
+
+## References
+ดัชนีโน้ตทั้งหมดอยู่ที่ `references/INDEX.md` (agent กลางคืนอัปเดตไฟล์นี้)

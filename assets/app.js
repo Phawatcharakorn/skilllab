@@ -1,0 +1,355 @@
+"use strict";
+// SkillLab dashboard. Reads repo files (via GitHub API when a token is set, else the static copy)
+// and writes config/backlog/calibration back through the GitHub contents API.
+
+const OWNER = "Phawatcharakorn";
+const REPO = "skilllab";
+const BRANCH = "main";
+const TRACK_NAMES = { uxui: "UX/UI", backend: "Backend" };
+const STATUS_TH = { todo: "ยังไม่เรียน", done: "เรียนแล้ว", "needs-depth": "ต้องเจาะเพิ่ม" };
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const state = { config: null, configSha: null, log: [], calib: [], calibSha: null, backlogs: {}, backlogShas: {}, lessons: [] };
+
+// ---------- GitHub I/O ----------
+const token = () => localStorage.getItem("skilllab_token") || "";
+
+function b64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\n/g, ""));
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+function utf8ToB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return btoa(bin);
+}
+async function gh(path, opts = {}) {
+  const res = await fetch(`https://api.github.com${path}`, {
+    ...opts,
+    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token()}`, "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) },
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`GitHub ${res.status}: ${body.slice(0, 200)}`);
+  }
+  return res.status === 204 ? null : res.json();
+}
+// Returns { text, sha } ; sha only when read through the API.
+async function readFile(path) {
+  if (token()) {
+    try {
+      const j = await gh(`/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`);
+      return { text: b64ToUtf8(j.content), sha: j.sha };
+    } catch (e) {
+      if (String(e.message).includes("404")) return { text: null, sha: null };
+      console.warn("API read failed, falling back to static", path, e);
+    }
+  }
+  const res = await fetch(`${path}?t=${Date.now()}`);
+  return { text: res.ok ? await res.text() : null, sha: null };
+}
+async function writeFile(path, text, sha, message) {
+  const body = { message, content: utf8ToB64(text), branch: BRANCH };
+  if (sha) body.sha = sha;
+  const j = await gh(`/repos/${OWNER}/${REPO}/contents/${path}`, { method: "PUT", body: JSON.stringify(body) });
+  return j.content.sha;
+}
+const parseJsonl = (t) => (t || "").split("\n").filter((l) => l.trim()).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+
+// ---------- load ----------
+async function loadAll() {
+  const [cfg, log, calib, lessons] = await Promise.all([
+    readFile("config.json"), readFile("runs/log.jsonl"), readFile("runs/calibration.jsonl"), readFile("lessons/index.json"),
+  ]);
+  state.config = JSON.parse(cfg.text || "{}");
+  state.configSha = cfg.sha;
+  state.log = parseJsonl(log.text);
+  state.calib = parseJsonl(calib.text);
+  state.calibSha = calib.sha;
+  state.lessons = lessons.text ? JSON.parse(lessons.text) : [];
+  const tracks = Object.keys(state.config.tracks || {});
+  await Promise.all(tracks.map(async (t) => {
+    const f = await readFile(`tracks/${t}/backlog.json`);
+    if (f.text) { state.backlogs[t] = JSON.parse(f.text); state.backlogShas[t] = f.sha; }
+  }));
+}
+
+// ---------- shared calc (mirrors scripts/plan_run.py) ----------
+function unitsByNight() {
+  const m = {};
+  for (const r of state.log) {
+    if (r.status === "skipped") continue;
+    (m[r.night] ||= { units: 0, items: [] });
+    m[r.night].units += r.units || 1;
+    m[r.night].items.push(r);
+  }
+  return m;
+}
+function percentPerUnit() {
+  const ubn = unitsByNight();
+  const samples = state.calib
+    .filter((c) => ubn[c.night] && c.actual_percent != null)
+    .map((c) => Number(c.actual_percent) / ubn[c.night].units)
+    .slice(-7);
+  if (samples.length) return { ppu: Math.round((samples.reduce((a, b) => a + b, 0) / samples.length) * 100) / 100, n: samples.length };
+  return { ppu: Number(state.config.default_percent_per_unit || 5), n: 0 };
+}
+function unitsFor(budget) {
+  const { ppu } = percentPerUnit();
+  return budget > 0 ? Math.max(1, Math.floor(budget / ppu)) : 0;
+}
+
+// ---------- flash ----------
+let flashTimer;
+function flash(msg, kind = "") {
+  const el = $("#flash");
+  el.className = `notice ${kind}`;
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => (el.hidden = true), 6000);
+}
+
+// ---------- views ----------
+function renderLessons() {
+  const trackSel = $("#f-track"), catSel = $("#f-cat");
+  const tracks = [...new Set(state.lessons.map((l) => l.track))];
+  if (!trackSel.options.length) {
+    trackSel.innerHTML = `<option value="">ทั้งหมด</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(TRACK_NAMES[t] || t)}</option>`).join("");
+  }
+  const tSel = trackSel.value;
+  const cats = new Map();
+  for (const l of state.lessons) if (!tSel || l.track === tSel) cats.set(l.category, state.backlogs[l.track]?.categories?.[l.category] || l.category);
+  const prevCat = catSel.value;
+  catSel.innerHTML = `<option value="">ทั้งหมด</option>` + [...cats].map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+  if (cats.has(prevCat)) catSel.value = prevCat;
+  const list = state.lessons.filter((l) => (!tSel || l.track === tSel) && (!catSel.value || l.category === catSel.value));
+  $("#lesson-list").innerHTML = list.map((l) => `
+    <li><a href="${esc(l.file)}">
+      <span class="date">${esc(l.night)}</span>
+      <span><span class="t">${esc(l.title)}</span> <span class="chip">${esc(state.backlogs[l.track]?.categories?.[l.category] || l.category || "")}</span>
+      <p class="s">${esc(l.summary)}</p></span>
+    </a></li>`).join("");
+  $("#lesson-empty").hidden = state.lessons.length > 0;
+  const w = state.config.window || {};
+  $("#lesson-empty-window").textContent = `(${w.start}–${w.end} น.)`;
+}
+
+function renderBacklog() {
+  const sel = $("#b-track");
+  const tracks = Object.keys(state.backlogs);
+  if (!sel.options.length) sel.innerHTML = tracks.map((t) => `<option value="${esc(t)}">${esc(TRACK_NAMES[t] || t)}</option>`).join("");
+  const bl = state.backlogs[sel.value];
+  if (!bl) { $("#backlog-body").innerHTML = `<p class="muted">ยังไม่มีหลักสูตรของสาขานี้</p>`; return; }
+  const done = bl.topics.filter((t) => t.status === "done").length;
+  $("#b-progress").textContent = `เรียนแล้ว ${done} / ${bl.topics.length} หัวข้อ`;
+  const byCat = {};
+  bl.topics.forEach((t, i) => (byCat[t.category] ||= []).push({ ...t, i }));
+  const canEdit = !!token();
+  $("#backlog-body").innerHTML = Object.entries(byCat).map(([cat, topics]) => `
+    <h3>${esc(bl.categories[cat] || cat)}</h3>
+    <table class="data"><tbody>
+    ${topics.map((t) => `
+      <tr>
+        <td>${t.lessons?.length ? `<a href="${esc(t.lessons[t.lessons.length - 1])}">${esc(t.title)}</a>` : esc(t.title)}
+          ${t.hint ? `<div class="small muted">${esc(t.hint)}</div>` : ""}</td>
+        <td style="width:130px"><span class="chip ${esc(t.status)}">${esc(STATUS_TH[t.status] || t.status)}</span></td>
+        <td style="width:120px">
+          <select id="p-${t.i}" data-prio="${t.i}" aria-label="ความสำคัญของ ${esc(t.title)}" ${canEdit ? "" : "disabled"} style="min-width:96px">
+            ${[1, 2, 3].map((p) => `<option value="${p}" ${t.priority == p ? "selected" : ""}>ลำดับ ${p}</option>`).join("")}
+          </select>
+        </td>
+      </tr>`).join("")}
+    </tbody></table>`).join("");
+  $("#t-cat").innerHTML = Object.entries(bl.categories).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+}
+
+function renderUsage() {
+  const { ppu, n } = percentPerUnit();
+  $("#u-ppu").textContent = `${ppu}%`;
+  $("#u-samples").textContent = n ? `${n} คืน` : "ยังไม่มี";
+  $("#u-tonight").textContent = `${unitsFor(Number(state.config.budget_percent))} หัวข้อ`;
+  const ubn = unitsByNight();
+  const nights = Object.keys(ubn).sort().reverse();
+  const max = Math.max(1, ...nights.map((k) => ubn[k].units));
+  const calibMap = Object.fromEntries(state.calib.map((c) => [c.night, c.actual_percent]));
+  const canEdit = !!token();
+  $("#usage-table tbody").innerHTML = nights.map((k) => `
+    <tr>
+      <td style="font-family:var(--mono)">${esc(k)}</td>
+      <td>${ubn[k].items.map((r) => esc(r.slug)).join(", ")}</td>
+      <td class="num">${ubn[k].units}</td>
+      <td><div class="bar" style="width:${(ubn[k].units / max) * 100}%"></div></td>
+      <td><div class="row" style="gap:8px;flex-wrap:nowrap">
+        <input type="number" min="0" max="100" step="1" data-calib="${esc(k)}" value="${calibMap[k] ?? ""}" aria-label="% จริงของคืน ${esc(k)}" placeholder="กรอก %" style="max-width:110px" ${canEdit ? "" : "disabled"}>
+        <button class="btn ghost" type="button" data-calib-save="${esc(k)}" ${canEdit ? "" : "disabled"}>บันทึก</button>
+      </div></td>
+    </tr>`).join("");
+  $("#usage-empty").hidden = nights.length > 0;
+}
+
+function renderSettings() {
+  const c = state.config;
+  $("#need-token").hidden = !!token();
+  $("#s-budget").value = c.budget_percent;
+  $("#s-maxper").value = c.max_units_per_run;
+  $("#s-start").value = c.window.start;
+  $("#s-end").value = c.window.end;
+  $("#s-paused").checked = !!c.paused;
+  $("#s-tracks").innerHTML = Object.entries(c.tracks).map(([t, v]) => {
+    const has = !!state.backlogs[t];
+    return `<label class="check"><input type="checkbox" data-track="${esc(t)}" ${v.enabled ? "checked" : ""} ${has ? "" : "disabled"}>
+      ${esc(TRACK_NAMES[t] || t)} ${has ? "" : `<span class="muted small">(ยังไม่มีหลักสูตร)</span>`}</label>`;
+  }).join("");
+  updateBudgetText();
+  $$("#settings-form input, #settings-form button, #run-now").forEach((el) => {
+    if (!el.matches("[data-track]") || state.backlogs[el.dataset.track]) el.disabled = !token();
+  });
+  $("#tok").value = token() ? "••••••••" : "";
+  if (c.force_until && new Date(c.force_until) > new Date()) {
+    $("#run-now-status").textContent = `มีคำสั่งรันพิเศษค้างอยู่ถึง ${new Date(c.force_until).toLocaleTimeString("th-TH")}`;
+  }
+}
+function updateBudgetText() {
+  const b = Number($("#s-budget").value);
+  const { ppu } = percentPerUnit();
+  $("#s-budget-out").textContent = `${b}%`;
+  $("#s-budget-help").textContent = `≈ ${unitsFor(b)} หัวข้อต่อคืน (ประมาณหัวข้อละ ${ppu}%) ใช้แค่ช่วงเวลาที่ตั้งไว้ ยังเหลือโควตาสำหรับตอนกลางวัน`;
+}
+
+// ---------- routing ----------
+const VIEWS = { lessons: renderLessons, backlog: renderBacklog, usage: renderUsage, settings: renderSettings };
+function route() {
+  const v = (location.hash || "#lessons").slice(1);
+  const view = VIEWS[v] ? v : "lessons";
+  $$("[data-view]").forEach((s) => (s.hidden = s.dataset.view !== view));
+  $$("[data-tab]").forEach((a) => (a.dataset.tab === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  if (state.config) VIEWS[view]();
+}
+
+// ---------- actions ----------
+async function saveConfig(mutator, message) {
+  // re-read to get fresh sha (owner may have edited elsewhere / agent may have pushed)
+  const fresh = await readFile("config.json");
+  const cfg = JSON.parse(fresh.text);
+  mutator(cfg);
+  state.configSha = await writeFile("config.json", JSON.stringify(cfg, null, 2) + "\n", fresh.sha, message);
+  state.config = cfg;
+}
+
+$("#settings-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const start = $("#s-start").value, end = $("#s-end").value;
+  if (!start || !end) return flash("กรุณาเลือกเวลาเริ่มและเวลาหยุด", "bad");
+  try {
+    await saveConfig((c) => {
+      c.budget_percent = Number($("#s-budget").value);
+      c.max_units_per_run = Math.min(6, Math.max(1, Number($("#s-maxper").value) || 1));
+      c.window = { start, end };
+      c.paused = $("#s-paused").checked;
+      $$("[data-track]").forEach((cb) => (c.tracks[cb.dataset.track].enabled = cb.checked));
+    }, "settings: update from dashboard");
+    $("#s-saved").textContent = `บันทึกแล้ว ${new Date().toLocaleTimeString("th-TH")}`;
+    flash("บันทึกการตั้งค่าแล้ว agent จะใช้ค่าใหม่ตั้งแต่รอบถัดไป", "ok");
+  } catch (err) { flash(`บันทึกไม่สำเร็จ: ${err.message}`, "bad"); }
+});
+$("#s-budget").addEventListener("input", updateBudgetText);
+
+$("#run-now").addEventListener("click", async () => {
+  const btn = $("#run-now");
+  btn.disabled = true;
+  $("#run-now-status").textContent = "กำลังสั่งรัน…";
+  try {
+    const until = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+    await saveConfig((c) => (c.force_until = until), "run-now: allow one forced run");
+    await gh(`/repos/${OWNER}/${REPO}/actions/workflows/run-now.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: BRANCH }) });
+    $("#run-now-status").textContent = "สั่งรันแล้ว agent จะเริ่มภายในไม่กี่นาที ผลจะขึ้นในหน้าบทเรียนเมื่อเสร็จ (ประมาณ 10–30 นาที)";
+  } catch (err) {
+    $("#run-now-status").textContent = `สั่งรันไม่สำเร็จ: ${err.message}`;
+  } finally { btn.disabled = false; }
+});
+
+$("#tok-save").addEventListener("click", async () => {
+  const v = $("#tok").value.trim();
+  if (!v || v.startsWith("•")) return ($("#tok-status").textContent = "กรุณาวาง token ก่อน");
+  localStorage.setItem("skilllab_token", v);
+  $("#tok-status").textContent = "กำลังทดสอบ…";
+  try {
+    const r = await gh(`/repos/${OWNER}/${REPO}`);
+    if (!r.permissions?.push) throw new Error("token นี้ไม่มีสิทธิ์เขียน repo");
+    $("#tok-status").textContent = "เชื่อมต่อได้ สิทธิ์ครบ";
+    await loadAll(); route();
+  } catch (err) {
+    localStorage.removeItem("skilllab_token");
+    $("#tok-status").textContent = `ใช้ไม่ได้: ${err.message}`;
+  }
+});
+$("#tok-clear").addEventListener("click", () => { localStorage.removeItem("skilllab_token"); $("#tok-status").textContent = "ลบแล้ว"; route(); });
+
+document.addEventListener("click", async (e) => {
+  const night = e.target.dataset?.calibSave;
+  if (!night) return;
+  const input = $(`[data-calib="${CSS.escape(night)}"]`);
+  const val = input.value === "" ? null : Number(input.value);
+  if (val != null && (val < 0 || val > 100)) return flash("กรอกตัวเลข 0–100", "bad");
+  try {
+    const fresh = await readFile("runs/calibration.jsonl");
+    const rows = parseJsonl(fresh.text).filter((r) => r.night !== night);
+    if (val != null) rows.push({ night, actual_percent: val, ts: new Date().toISOString() });
+    rows.sort((a, b) => a.night.localeCompare(b.night));
+    state.calibSha = await writeFile("runs/calibration.jsonl", rows.map((r) => JSON.stringify(r)).join("\n") + "\n", fresh.sha, `calibration: ${night} = ${val}%`);
+    state.calib = rows;
+    renderUsage();
+    flash(`บันทึก % ของคืน ${night} แล้ว`, "ok");
+  } catch (err) { flash(`บันทึกไม่สำเร็จ: ${err.message}`, "bad"); }
+});
+
+async function saveBacklog(track, mutator, message) {
+  const path = `tracks/${track}/backlog.json`;
+  const fresh = await readFile(path);
+  const bl = JSON.parse(fresh.text);
+  mutator(bl);
+  state.backlogShas[track] = await writeFile(path, JSON.stringify(bl, null, 2) + "\n", fresh.sha, message);
+  state.backlogs[track] = bl;
+}
+document.addEventListener("change", async (e) => {
+  if (e.target.id === "f-track" || e.target.id === "f-cat") return renderLessons();
+  if (e.target.id === "b-track") return renderBacklog();
+  const idx = e.target.dataset?.prio;
+  if (idx == null) return;
+  const track = $("#b-track").value;
+  const slug = state.backlogs[track].topics[idx].slug;
+  try {
+    await saveBacklog(track, (bl) => { const t = bl.topics.find((x) => x.slug === slug); if (t) t.priority = Number(e.target.value); }, `backlog: ${slug} priority ${e.target.value}`);
+    flash("เปลี่ยนลำดับความสำคัญแล้ว", "ok");
+  } catch (err) { flash(`บันทึกไม่สำเร็จ: ${err.message}`, "bad"); }
+});
+
+function slugify(title) {
+  const ascii = title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return ascii.length >= 3 ? ascii.slice(0, 60) : `topic-${Date.now().toString(36)}`;
+}
+$("#add-topic").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!token()) return flash("ต้องใส่ GitHub token ในหน้าตั้งค่าก่อน", "bad");
+  const title = $("#t-title").value.trim();
+  if (!title) return;
+  const track = $("#b-track").value;
+  let slug = slugify(title);
+  if (state.backlogs[track].topics.some((t) => t.slug === slug)) slug += "-" + Date.now().toString(36);
+  try {
+    await saveBacklog(track, (bl) => bl.topics.push({
+      slug, title, category: $("#t-cat").value, priority: Number($("#t-prio").value), status: "todo", hint: $("#t-hint").value.trim(), added_by: "owner",
+    }), `backlog: add ${slug}`);
+    e.target.reset();
+    renderBacklog();
+    flash(`เพิ่ม "${title}" เข้าหลักสูตรแล้ว`, "ok");
+  } catch (err) { flash(`เพิ่มไม่สำเร็จ: ${err.message}`, "bad"); }
+});
+
+window.addEventListener("hashchange", route);
+loadAll().then(route).catch((err) => flash(`โหลดข้อมูลไม่สำเร็จ: ${err.message}`, "bad"));

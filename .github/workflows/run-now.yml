@@ -1,0 +1,28 @@
+name: run-now
+# Started from the dashboard's "รันเลย" button. Fires the cloud routine once.
+# Secrets (repo Settings → Secrets → Actions): ROUTINE_FIRE_URL, ROUTINE_FIRE_TOKEN
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fire routine
+        env:
+          URL: ${{ secrets.ROUTINE_FIRE_URL }}
+          TOKEN: ${{ secrets.ROUTINE_FIRE_TOKEN }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$TOKEN" ]; then
+            echo "::error::Set ROUTINE_FIRE_URL and ROUTINE_FIRE_TOKEN in repo secrets first"; exit 1
+          fi
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST "$URL" \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "anthropic-beta: experimental-cc-routine-2026-04-01" \
+            -H "content-type: application/json" \
+            -d '{"text":"run-now from dashboard"}')
+          echo "HTTP $code"; head -c 500 resp.txt; echo
+          [ "$code" -ge 200 ] && [ "$code" -lt 300 ]

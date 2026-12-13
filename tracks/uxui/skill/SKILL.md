@@ -217,6 +217,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ปุ่ม icon อย่างเดียวมี accessible name บอกหน้าที่ (`aria-label`); icon ตกแต่งคู่ label ใส่ `aria-hidden="true"` (ห้ามใส่กับ element ที่ focus ได้); accessible name ต้องมีข้อความที่เห็น (2.5.3)
 - ห้ามใช้ emoji แทน icon (ขนาด/สไตล์/contrast คุมไม่ได้ ต้องมี text alternative) ใช้ SVG ชุดเดียว
 
+## 26. Onboarding และ First-run: `references/onboarding-empty-first-run.md` (states `states-feedback.md`, ปุ่ม `buttons-ctas.md`, dark pattern `dark-patterns-ethics.md`)
+- ค่าเริ่มต้นคือ**ไม่มี onboarding**: ให้ทำ action แรกได้ทันที ไม่บังคับสมัคร/ตั้งค่าก่อนเห็นคุณค่า ใส่ default ที่สมเหตุสมผล เลื่อน setup ที่ไม่จำเป็น (NN/g, Apple); ใช้ onboarding เฉพาะเมื่อต้องมีข้อมูลก่อนเริ่ม, ขึ้นกับบริบทผู้ใช้ หรือฟีเจอร์แปลกใหม่
+- ถ้ามี flow นำ: สั้น ข้ามได้ (Skip เห็นชัด ไม่แสดงซ้ำ หาดูทีหลังได้), ให้ลงมือทำ, 1 แนวคิดต่อขั้น; สอนด้วย tip ตามบริบทตอนฟีเจอร์ใช้ได้จริง แทน tutorial ยาวตอนเปิดครั้งแรก
+- empty state ต้องมี 3 อย่าง: บอกสถานะ (ว่าง ≠ กำลังโหลด ≠ error), สอนว่าข้อมูลจะมาจากไหน/หน้าตาแบบไหน, และปุ่มหลัก 1 อันที่พาไปทำ; ห้ามเป็นหน้าว่างหรือเป็นทางตัน และอย่าโชว์ "ไม่มีรายการ" ระหว่างโหลด
+- ขอ permission ตอนผู้ใช้เรียกฟังก์ชันที่ต้องใช้ พร้อมอธิบายประโยชน์ (pre-prompt ก่อน prompt ระบบ) และมีทางเลือกที่ไม่ต้องให้สิทธิ์; ขอ rating/ซื้อหลังได้ใช้จริง
+- ตัวเลขตายตัว (กี่ขั้น/กี่วินาที) ไม่มีแหล่งยืนยัน อย่าอ้าง; ตรวจด้วยการทดสอบกับคนใหม่ว่าทำงานแรกได้โดยไม่ใช้ tutorial
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -238,6 +245,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] การตัดสินใจจาก research: ตรงกับคำถาม (say vs do), test ทำซ้ำหลังแก้, ไม่อ้าง "5 คน = 85%" เป็นการรับประกัน
 - [ ] ค่าสี/spacing/radius มาจาก token ตามบทบาท ไม่ hard-code และคู่ token ผ่าน contrast ทุกธีม
 - [ ] icon: ชุดเดียว ขนาด/stroke สม่ำเสมอ, มี label เห็นตลอด (หรือเป็น icon สากลที่มีชื่อ), contrast 3:1, ปุ่ม icon มี aria-label, ไม่ใช้ emoji แทน icon
+- [ ] first-run: ทำ action แรกได้โดยไม่ต้องสมัคร/tutorial, flow นำ (ถ้ามี) ข้ามได้, empty state มีสถานะ + คำสอน + ปุ่มหลัก 1 อัน, permission ขอตามบริบท
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

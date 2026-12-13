@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding และ First-run · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--card); }
+  .ctl { display: flex; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
+  .btn { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .link { font: inherit; background: none; border: 0; color: var(--accent); text-decoration: underline; min-height: 44px; padding: 0 var(--s2); cursor: pointer; }
+  .empty { max-width: 40ch; }
+  .empty h4 { margin: 0 0 var(--s2); }
+  .empty p { margin: 0 0 var(--s3); }
+  .status { font-size: .9375rem; color: var(--ink-2); min-height: 1.7em; margin: var(--s3) 0 0; }
+  .list { margin: 0; padding: 0; list-style: none; }
+  .list li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .skel { height: 14px; margin: var(--s3) 0; background: var(--paper-2); border-radius: 3px; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Patterns · คืนวันที่ 2026-12-13</p>
+  <h1>Onboarding และ First-run</h1>
+  <p class="lede">ผู้ใช้ใหม่อยากเริ่มทำงานเลย ไม่ได้อยากเรียนวิธีใช้ก่อน บทนี้ว่าด้วยการให้เขาเห็นคุณค่าให้เร็วที่สุด: ข้าม onboarding ถ้าข้ามได้ ถ้าต้องมีก็ให้สั้นและข้ามได้ และใช้ empty state เป็นหน้าสอนตอนที่ยังไม่มีข้อมูล</p>
+
+  <h2>หลักการ</h2>
+  <p><b>1. เริ่มจากไม่มี onboarding.</b> NN/g บอกว่า onboarding มีต้นทุน (ต้องกดผ่าน, ต้องจำ, และอาจไม่ช่วยงานเลย) งานของ NN/g เรื่อง tutorial แบบการ์ดปัดไปมาพบว่า tutorial ไม่ได้ทำให้ทำงานได้ดีขึ้น ให้ลองแอปแบบไม่มี onboarding ก่อน ถ้าคนติดจริงค่อยเพิ่ม</p>
+  <p><b>2. มันจำเป็นเมื่อไหร่.</b> เมื่อต้องใช้ข้อมูลก่อนเริ่ม (เปิดบัญชีธนาคาร), ฟังก์ชันขึ้นกับบริบทผู้ใช้ (แอปลดน้ำหนักต้องรู้น้ำหนักปัจจุบัน) หรือฟีเจอร์แปลกใหม่จนคนไม่คุ้น</p>
+  <p><b>3. ถ้ามี ต้องเร็ว ข้ามได้ และลงมือทำ.</b> Apple HIG: "fast, fun, and optional" และสอนด้วยการให้ลองทำ ไม่ใช่ให้ดู ถ้าผู้ใช้ข้ามแล้วอย่าโผล่มาอีก แต่ให้หาดูได้ในหน้า help หรือ settings</p>
+  <p><b>4. สอนตอนที่เกี่ยวข้อง.</b> tip ตามบริบทในจุดที่ผู้ใช้กำลังทำอยู่ ดีกว่า flow ยาวตอนเปิดครั้งแรก เพราะผู้ใช้โฟกัสทีละ action</p>
+  <p><b>5. empty state คือหน้าสอน.</b> Kate Kaplan (NN/g, 2021) ให้ 3 ข้อ: บอกสถานะระบบ, ให้ learning cue ตรงจุด, และมีทางไปทำงานหลัก</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Carroll และ Rosson (1987, IBM) เรียกว่า Paradox of the Active User: ผู้ใช้ไม่ยอมอ่านคู่มือและไม่อยากตั้งค่า ทั้งที่การเรียนก่อนจะคุ้มในระยะยาว พวกเขาอยากทำงานตรงหน้าให้เสร็จ (เราอ่านจากบทสรุปของ NN/g ตัวงานต้นฉบับเปิดไม่ได้) ข้อสรุปเชิงออกแบบคือ อย่าหวังให้คนเรียนก่อนใช้ ให้ทำงานได้ทันทีและสอนระหว่างทาง</p>
+  <p>ข้อควรรู้: หลักฐานส่วนใหญ่เป็นแนวทางจาก NN/g และ design system ไม่ใช่การทดลองควบคุม และ NN/g ไม่ได้ให้ขนาดตัวอย่างหรือตัวเลขผลลัพธ์ในบทความนี้ ตัวเลข "กี่ขั้นถึงพอดี" จึงไม่มีแหล่งยืนยัน</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">1. หน้าจอแรกของผู้ใช้ใหม่ (ไม่มีโปรเจกต์ใดๆ)</h3>
+    <p>เลือกแบบของหน้าว่าง แล้วลองถามตัวเองว่า ถ้าเพิ่งเปิดมาครั้งแรก รู้ไหมว่าต้องทำอะไรต่อ</p>
+    <div class="ctl" role="radiogroup" aria-label="แบบ empty state">
+      <label><input type="radio" name="e" value="blank" checked> ว่างเปล่า</label>
+      <label><input type="radio" name="e" value="dead"> บอกแต่ไม่บอกวิธี</label>
+      <label><input type="radio" name="e" value="good"> สถานะ + คำสอน + ปุ่ม</label>
+    </div>
+    <div class="mock" id="m1"></div>
+    <p class="status" id="st1" role="status"></p>
+
+    <h3>2. "ไม่มีรายการ" ตอนยังโหลดอยู่</h3>
+    <p>กดโหลดแล้วดูว่าแต่ละแบบบอกผู้ใช้อะไรในช่วงรอ</p>
+    <div class="ctl" role="radiogroup" aria-label="แบบการแสดงตอนโหลด">
+      <label><input type="radio" name="l" value="bad" checked> โชว์ "ไม่มีรายการ" ก่อน</label>
+      <label><input type="radio" name="l" value="ok"> โชว์ skeleton ก่อน</label>
+    </div>
+    <button type="button" class="btn" id="load">โหลดรายการ (2 วินาที)</button>
+    <div class="mock" id="m2" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock empty">
+        <h4>ยังไม่มีโปรเจกต์</h4>
+        <p>สร้างโปรเจกต์แรกเพื่อเก็บงานไว้ที่เดียว หรือเปิดโปรเจกต์ตัวอย่างเพื่อดูว่าหน้านี้ทำอะไรได้</p>
+        <button type="button" class="btn primary">สร้างโปรเจกต์แรก</button>
+        <button type="button" class="link">เปิดโปรเจกต์ตัวอย่าง</button>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock empty">
+        <h4>ยินดีต้อนรับ! (1 จาก 5)</h4>
+        <p>ฟีเจอร์ของเรามีมากมาย ปัดไปเพื่อดูทั้งหมด</p>
+        <button type="button" class="btn">ถัดไป</button>
+        <span style="font-size:.75rem;color:var(--ink-3)">ข้าม</span>
+      </div>
+      <p class="small">การ์ดเปิดครั้งแรกที่ขายฟีเจอร์ ปุ่มข้ามเล็กและจาง และไม่ให้ลงมือทำสิ่งใด</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>ไม่ใช่ว่าห้ามมี onboarding.</b> งานที่ต้องการข้อมูลก่อนเริ่ม หรือฟีเจอร์ที่คนไม่คุ้น ก็ควรมี แค่ให้ทดสอบก่อนว่ามันช่วยจริง</li>
+    <li><b>การขอ permission.</b> web.dev อ้าง Chrome telemetry บน desktop ว่า prompt ที่ขอโดยไม่มีสัญญาณความตั้งใจของผู้ใช้ (77% ของทั้งหมด) ถูกอนุญาตแค่ 12% ขณะที่หลัง interaction อยู่ที่ 30% ใช้ pre-prompt อธิบายก่อน และมีทางเลือกที่ไม่ต้องให้สิทธิ์ (ตัวเลขนี้เป็นของ Chrome desktop ไม่ใช่ทุกแพลตฟอร์ม)</li>
+    <li><b>ปุ่ม Skip ที่ซ่อน</b> เป็น dark pattern ได้ ทำให้เห็นและกดง่ายพอๆ กับปุ่มถัดไป</li>
+    <li><b>ภาพ empty state</b> อย่าสว่างจนดูเหมือนปุ่ม (Material) และอย่าใช้มุกกับสถานการณ์ error (Carbon)</li>
+    <li><b>แหล่งไทย:</b> ค้นแล้วไม่พบแหล่งภาษาไทยที่เจาะเรื่องนี้ จึงอ้างแต่แหล่งต่างประเทศ</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ผู้ใช้ใหม่ทำ action แรกได้โดยไม่ต้องสมัครหรือผ่าน tutorial (ยกเว้นกรณีที่ต้องใช้ข้อมูลจริงๆ)</li>
+    <li>ถ้ามี flow นำ: ปุ่ม Skip เห็นชัดและเป้ากด ≥ 44 px, ไม่แสดงซ้ำหลังข้าม, หาดูได้ใน help/settings</li>
+    <li>ค่า setup ที่ไม่จำเป็นมี default และเลื่อนไปทีหลัง</li>
+    <li>empty state ทุกจุดมี หัวข้อ + เนื้อความบอกวิธี + ปุ่มหลัก 1 อัน</li>
+    <li>ไม่โชว์ "ไม่มีรายการ" ระหว่างโหลด</li>
+    <li>ถ้ามี starter content ลบได้ และมี empty state สำรองเมื่อผู้ใช้ลบหมด</li>
+    <li>permission ขอเมื่อผู้ใช้เรียกฟังก์ชัน พร้อมอธิบายประโยชน์</li>
+    <li>ทดสอบกับคนที่ไม่เคยใช้ ว่าทำงานแรกได้เองหรือไม่</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/mobile-app-onboarding/">Mobile-App Onboarding: An Analysis of Components and Techniques</a> — Nielsen Norman Group</li>
+    <li><a href="https://nngroup.com/articles/empty-state-interface-design">Designing Empty States in Complex Applications: 3 Guidelines</a> — Kate Kaplan, NN/g, 2021</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/onboarding">Onboarding</a> — Apple Human Interface Guidelines</li>
+    <li><a href="https://www.nngroup.com/articles/paradox-of-the-active-user/">The Paradox of the Active User</a> — NN/g (สรุป Carroll &amp; Rosson, 1987)</li>
+    <li><a href="https://carbondesignsystem.com/patterns/empty-states-pattern/">Empty states pattern</a> — IBM Carbon Design System</li>
+    <li><a href="https://m1.material.io/patterns/empty-states.html">Empty states</a> — Material Design (เวอร์ชัน 1)</li>
+    <li><a href="https://web.dev/articles/permissions-best-practices">Web permissions best practices</a> — Marian Harbach และ Thomas Steiner, web.dev</li>
+    <li><a href="https://smashingmagazine.com/2017/02/user-onboarding-empty-states-mobile-apps">The Role Of Empty States In User Onboarding</a> — Nick Babich, Smashing Magazine, 2017 (สนับสนุนโดย Adobe)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var m1 = document.getElementById('m1'), st1 = document.getElementById('st1');
+  var views = {
+    blank: { html: '<p style="color:var(--ink-3)">&nbsp;</p>', msg: 'หน้าว่างเปล่า: ผู้ใช้ไม่รู้ว่าระบบพังหรือยังโหลดอยู่ และไม่รู้จะทำอะไรต่อ' },
+    dead: { html: '<div class="empty"><h4>ไม่มีโปรเจกต์</h4><p>สร้างโปรเจกต์เพื่อเริ่มใช้งาน</p></div>', msg: 'บอกสถานะแล้ว แต่ยังเป็นทางตัน: บอกว่าต้องทำอะไร ไม่บอกว่าทำที่ไหน (NN/g เรียกว่าบอกแต่ไม่บอกวิธี)' },
+    good: { html: '<div class="empty"><h4>ยังไม่มีโปรเจกต์</h4><p>สร้างโปรเจกต์แรกเพื่อเก็บงานไว้ที่เดียว หรือเปิดโปรเจกต์ตัวอย่างเพื่อดูว่าหน้านี้ทำอะไรได้</p><button type="button" class="btn primary" data-a="new">สร้างโปรเจกต์แรก</button><button type="button" class="link" data-a="sample">เปิดโปรเจกต์ตัวอย่าง</button></div>', msg: 'ครบสามอย่าง: สถานะ, คำสอนว่าจะได้อะไร, และปุ่มหลัก 1 อันพร้อมทางเลือกข้อมูลตัวอย่าง' }
+  };
+  function show(k) { m1.innerHTML = views[k].html; st1.textContent = views[k].msg; }
+  document.querySelectorAll('input[name=e]').forEach(function (r) {
+    r.addEventListener('change', function () { show(r.value); });
+  });
+  m1.addEventListener('click', function (e) {
+    var a = e.target.getAttribute && e.target.getAttribute('data-a');
+    if (a) st1.textContent = a === 'new' ? 'ผู้ใช้กดแล้วไปต่อได้ทันที (จำลอง)' : 'เปิดข้อมูลตัวอย่างให้ลองก่อน (จำลอง)';
+  });
+  show('blank');
+
+  var m2 = document.getElementById('m2'), btn = document.getElementById('load'), t;
+  function mode() { return document.querySelector('input[name=l]:checked').value; }
+  function reset() { clearTimeout(t); m2.innerHTML = '<p style="color:var(--ink-3);margin:0">กดปุ่มโหลดเพื่อเริ่ม</p>'; }
+  document.querySelectorAll('input[name=l]').forEach(function (r) { r.addEventListener('change', reset); });
+  btn.addEventListener('click', function () {
+    clearTimeout(t);
+    m2.innerHTML = mode() === 'bad'
+      ? '<p style="margin:0">ไม่มีรายการ</p>'
+      : '<div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div><span class="sr-only" style="position:absolute;left:-9999px">กำลังโหลด</span>';
+    t = setTimeout(function () {
+      m2.innerHTML = '<ul class="list"><li>โปรเจกต์ A</li><li>โปรเจกต์ B</li><li>โปรเจกต์ C</li></ul>';
+    }, 2000);
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-onboarding-empty-first-run.html",
+    "track": "uxui",
+    "slug": "onboarding-empty-first-run",
+    "title": "Onboarding และ First-run",
+    "category": "patterns",
+    "night": "2026-12-13",
+    "summary": "ข้าม onboarding ถ้าข้ามได้ ถ้าต้องมีให้สั้น ข้ามได้ ลงมือทำ และใช้ empty state เป็นหน้าสอนที่มีสถานะ คำสอน และปุ่มหลัก"
+  },
+  {
     "file": "lessons/2026-12-13-iconography.html",
     "track": "uxui",
     "slug": "iconography",

@@ -458,10 +458,12 @@
       "title": "Onboarding และ First-run",
       "category": "patterns",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ลดขั้นตอนก่อนเห็นคุณค่า, progressive onboarding, empty state ตอนเริ่มใช้",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:13Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-onboarding-empty-first-run.html"
+      ]
     },
     {
       "slug": "search-filter",

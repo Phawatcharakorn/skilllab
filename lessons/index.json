@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-hicks-law.html",
+    "track": "uxui",
+    "slug": "hicks-law",
+    "title": "Hick's Law",
+    "category": "laws",
+    "night": "2026-12-13",
+    "summary": "เวลาตัดสินใจโตตาม log ของจำนวนตัวเลือก ใช้กับการเลือกที่ไม่คุ้น ไม่ใช่การหาของที่รู้แล้วหรือรายการสุ่ม ใช้ progressive disclosure ไม่เกิน 2 ระดับ ตั้ง default และไม่มีเลขวิเศษ 7"
+  },
+  {
     "file": "lessons/2026-12-13-fitts-law.html",
     "track": "uxui",
     "slug": "fitts-law",

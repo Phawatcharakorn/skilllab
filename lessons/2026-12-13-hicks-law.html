@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hick's Law · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .hk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--s2); margin: var(--s3) 0; }
+  .hk-grid button { font: inherit; min-height: 44px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); cursor: pointer; }
+  .hk-grid button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hk-target { font-size: 1.25rem; font-weight: 600; }
+  .demo input[type=range] { width: 100%; max-width: 360px; }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); }
+  .mock .opt { display: block; width: 100%; text-align: left; min-height: 44px; margin-bottom: var(--s2); font: inherit; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); padding: 0 var(--s3); }
+  .mock .opt.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .mock details summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · จำนวนตัวเลือก · คืนวันที่ 2026-12-13</p>
+  <h1>Hick's Law</h1>
+  <p class="lede">ยิ่งมีตัวเลือกให้ "ตัดสินใจ" มาก คนยิ่งใช้เวลานาน แต่เวลาเพิ่มตาม log ไม่ใช่เท่าตัว และกฎนี้ใช้กับการเลือกที่ผู้ใช้ยังไม่รู้คำตอบเท่านั้น ถ้าเขารู้อยู่แล้วว่าจะหาอะไร หรือรายการเรียงลำดับไว้ดี ผลของมันแทบหายไป การรู้ขอบเขตนี้สำคัญพอๆ กับตัวกฎ</p>
+
+  <h2>หลักการ</h2>
+  <p>William Hick (1952) และ Ray Hyman (1953) ศึกษาเวลาตอบสนองเมื่อสิ่งเร้ามีหลายแบบ ได้รูปสูตรที่ใช้กันคือ:</p>
+  <div class="formula">RT = a + b · log2(n + 1)</div>
+  <ul>
+    <li><strong>RT</strong> เวลาตอบสนอง (รับรู้ + ตัดสินใจ + ตอบ)</li>
+    <li><strong>n</strong> จำนวนตัวเลือกที่เป็นไปได้เท่าๆ กัน</li>
+    <li><strong>a</strong> เวลาพื้นฐานที่ไม่ขึ้นกับจำนวนตัวเลือก (บางแหล่งไม่เขียนตัวนี้)</li>
+    <li><strong>b</strong> ค่าคงที่ที่ต้องวัดเอง ไม่มีค่ากลางสากล</li>
+    <li><strong>+1</strong> แทนความไม่แน่ใจว่า "ต้องตอบหรือเปล่า" นอกจาก "ตอบอะไร"</li>
+  </ul>
+  <p>ลองคิดเลข: n = 1, 3, 7, 15 ได้ log2(n+1) = 1, 2, 3, 4 คือตัวเลือกเพิ่มสองเท่า เวลาเพิ่มแค่ b หนึ่งหน่วย ไม่ใช่สองเท่า</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ในการทดลองของ Hick มีหลอดไฟ 10 ดวงล้อมรอบผู้ทดลอง แต่ละดวงคู่กับคีย์ที่กดด้วยนิ้วคนละนิ้ว ไฟติดแบบสุ่ม ผู้ทดลองต้องกดคีย์ให้ตรงให้เร็วที่สุด Hick พบว่าเวลาเพิ่มตาม log ของจำนวนไฟที่เป็นไปได้ ส่วน Hyman ให้พูดชื่อของไฟแต่ละดวง และแปรความน่าจะเป็นของแต่ละดวง พบว่าเวลาสัมพันธ์เป็นเส้นตรงกับปริมาณ information ที่ต้องแยกแยะ</p>
+  <p>เหตุผลที่เป็น log ตามคำอธิบายทั่วไปคือ คนมักแบ่งตัวเลือกเป็นหมวดและตัดทิ้งราวครึ่งหนึ่งทีละขั้น ไม่ได้ไล่ดูทีละอัน ข้อควรรู้: งานวิจัยแนวนี้เป็นการกดคีย์ตามไฟ ไม่ใช่การเลือกบนเว็บ การนำมาใช้กับ UI จึงเป็นการเทียบเคียง ไม่ใช่ผลทดลองตรง และ Seow (2005) ชี้ว่ากฎนี้ถูกนำไปใช้ใน HCI น้อยกว่า Fitts's Law มาก</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3>1. เส้นโค้ง log เทียบกับเส้นตรง</h3>
+    <p>เลื่อนค่า n ดูว่า log2(n+1) โตช้ากว่าการไล่ดูทีละอันแค่ไหน ค่า a และ b ในที่นี้เป็นตัวเลขสมมติเพื่อให้เห็นรูปร่าง ไม่ใช่ค่าที่วัดมา</p>
+    <div class="row">
+      <label for="n">จำนวนตัวเลือก n: <output id="nOut">8</output></label>
+      <input id="n" type="range" min="1" max="64" value="8">
+    </div>
+    <table class="data">
+      <thead><tr><th>แบบ</th><th class="num">เวลา (วินาที สมมติ)</th></tr></thead>
+      <tbody>
+        <tr><td>ตัดสินใจแบบ Hick: 0.2 + 0.15·log2(n+1)</td><td class="num" id="tHick">-</td></tr>
+        <tr><td>ไล่ดูทีละอันในรายการสุ่ม: 0.2 + 0.15·n</td><td class="num" id="tLin">-</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2. หาเป้าในรายการ: สุ่มกับเรียงลำดับ</h3>
+    <p>จะมีเลขเป้าขึ้นมา ให้กดปุ่มที่ตรงกัน เลือกจำนวนปุ่มและลำดับ แล้วเล่นหลายรอบ ใช้คีย์บอร์ดได้ด้วย Tab แล้ว Enter โดยทั่วไปแบบสุ่มจะช้าขึ้นเมื่อปุ่มเพิ่ม ส่วนแบบเรียงลำดับช้าลงน้อยกว่ามาก เพราะคุณแบ่งครึ่งหาได้ เวลาที่ได้เป็นของเล่นบนเครื่องคุณ ไม่ใช่การทดลองที่เชื่อถือได้</p>
+    <div class="row">
+      <label for="cnt">จำนวนปุ่ม</label>
+      <select id="cnt"><option>4</option><option selected>12</option><option>24</option><option>48</option></select>
+      <label for="ord">ลำดับ</label>
+      <select id="ord"><option value="rand">สุ่ม</option><option value="sorted">เรียง 1 ถึง n</option></select>
+      <button class="btn" id="go" type="button">เริ่มรอบใหม่</button>
+    </div>
+    <p id="prompt" class="hk-target" aria-live="polite">กด "เริ่มรอบใหม่"</p>
+    <div class="hk-grid" id="grid"></div>
+    <table class="data">
+      <thead><tr><th>ชุด</th><th class="num">ครั้ง</th><th class="num">เวลาเฉลี่ย (ms)</th></tr></thead>
+      <tbody id="res"></tbody>
+    </table>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <button class="opt primary" type="button">สร้างบัญชีด้วยอีเมล</button>
+        <button class="opt" type="button">เข้าสู่ระบบ</button>
+        <details>
+          <summary>วิธีอื่นๆ (บัญชีองค์กร, รหัสเชิญ)</summary>
+          <button class="opt" type="button">เข้าด้วยบัญชีองค์กร</button>
+          <button class="opt" type="button">ใช้รหัสเชิญ</button>
+        </details>
+      </div>
+      <p class="small">action หลักเด่นเพียงอย่างเดียว ตัวเลือกรองซ่อนไว้ใต้ปุ่มที่บอกว่ามีอะไรข้างใน และกดได้ด้วยคีย์บอร์ด</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <button class="opt" type="button">สร้างบัญชีด้วยอีเมล</button>
+        <button class="opt" type="button">สร้างบัญชีด้วยเบอร์โทร</button>
+        <button class="opt" type="button">เข้าสู่ระบบ</button>
+        <button class="opt" type="button">เข้าด้วยบัญชีองค์กร</button>
+        <button class="opt" type="button">ใช้รหัสเชิญ</button>
+        <button class="opt" type="button">เข้าแบบแขก</button>
+      </div>
+      <p class="small">หกปุ่มหน้าตาเหมือนกัน ไม่มีตัวไหนเด่น ผู้ใช้ต้องอ่านทุกอันก่อนเลือก</p>
+    </div>
+  </div>
+
+  <h3>ตัวอย่างโค้ด: ซ่อนตัวเลือกรองแบบเข้าถึงได้</h3>
+  <pre><code>&lt;details class="more"&gt;
+  &lt;summary&gt;ตั้งค่าขั้นสูง (ภาษา, เขตเวลา, การแจ้งเตือน)&lt;/summary&gt;
+  &lt;!-- ฟิลด์ที่ใช้น้อย --&gt;
+&lt;/details&gt;
+
+.more &gt; summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.more &gt; summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }</code></pre>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>ใช้ไม่ได้กับสิ่งที่ผู้ใช้รู้อยู่แล้วว่าจะหา</strong> เมนูที่คุ้นเคยและช่องค้นหาคือการ "หา" ไม่ใช่การ "ตัดสินใจ" มีงานที่พบว่าเมื่อคำตอบเป็นคำพูดที่คุ้นเคย เวลาแทบไม่เพิ่มตามจำนวนรายการ (Longstreth และคณะ 1985 อ้างใน Wikipedia)</li>
+    <li><strong>รายการสุ่มโตเป็นเส้นตรง ไม่ใช่ log</strong> ถ้าต้องไล่สแกนทีละอัน กฎ Hick อธิบายไม่ได้ ให้เรียงลำดับ จัดกลุ่ม หรือใส่ช่องค้นหา ส่วนรายการเรียงตามตัวอักษรให้คุณแบ่งครึ่งหาได้ จึงใกล้ log</li>
+    <li><strong>myth "ไม่เกิน 7 ตัวเลือก"</strong> สูตรของ Hick ไม่มีเลข 7 เลขนั้นมาจากเรื่องความจำระยะสั้นของ Miller ซึ่งเป็นคนละเรื่อง</li>
+    <li><strong>myth "ตัวเลือกน้อยดีเสมอ"</strong> meta-analysis ของ choice overload (Scheibehenne และคณะ 2010: 63 เงื่อนไข, N = 5,036) ได้ผลเฉลี่ยใกล้ศูนย์ และต่างกันมากตามงาน เว็บใหญ่ที่ตัดฟีเจอร์ทิ้งอาจแย่กว่า mega menu ที่จัดกลุ่มดีและเห็นทั้งหมดในครั้งเดียว (NN/g)</li>
+    <li><strong>progressive disclosure ใช้ไม่เกิน 2 ระดับ</strong> ระดับที่ 3 ขึ้นไปทำให้ผู้ใช้หลง (Nielsen 2006) และการแตกงานเป็นขั้นจะไม่เวิร์กถ้าขั้นต่างๆ ต้องย้อนไปมา</li>
+    <li><strong>ซ่อนไม่ใช่ทำให้หาย</strong> ตัวเลือกรองต้องมีทางไปที่เห็นชัดและ label บอกว่าข้างในมีอะไร</li>
+    <li><strong>ตัวเลือกซับซ้อนหนักกว่าตัวเลือกเยอะ</strong> และอย่าลดจนอินเทอร์เฟซกลายเป็นนามธรรมจนไม่รู้ว่ากดแล้วเกิดอะไร (Laws of UX)</li>
+    <li>ค้นแล้วไม่พบแหล่งภาษาไทยที่น่าเชื่อถือสำหรับหัวข้อนี้ในรอบนี้ หลักการเรียงลำดับใช้กับรายการภาษาไทย (เช่น ก–ฮ) ได้เหมือนกัน แต่ยังไม่มีงานวิจัยไทยยืนยัน</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>หน้ามี primary action เดียวที่เด่นที่สุด</li>
+    <li>ตัวเลือกที่ใช้น้อยอยู่หลังปุ่มที่บอกว่าข้างในมีอะไร ไม่เกิน 2 ระดับ</li>
+    <li>มี default ที่ดีและไฮไลต์ตัวเลือกที่แนะนำ</li>
+    <li>รายการยาวที่ต้องสแกนเรียงลำดับหรือจัดกลุ่ม และมีช่องค้นหาเมื่อจำเป็น</li>
+    <li>ไม่ลดตัวเลือกด้วยการตัดฟีเจอร์ที่ผู้ใช้ต้องใช้จริง</li>
+    <li>ไม่ใช้เลข 7 เป็นกฎตายตัว ตรวจด้วย usability test แทน</li>
+    <li>ตัวควบคุมที่ซ่อนอยู่ใช้คีย์บอร์ดได้ และเป้ากด ≥ 44 px</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://doi.org/10.1080/17470215208416600">On the rate of gain of information</a> — W. E. Hick, 1952 (ต้นฉบับ)</li>
+    <li><a href="https://doi.org/10.1037/h0056940">Stimulus information as a determinant of reaction time</a> — Ray Hyman, 1953 (ต้นฉบับ)</li>
+    <li><a href="https://doi.org/10.1080/17470218.2017.1322622">Hick's law for choice reaction time: A review</a> — Proctor &amp; Schneider, 2018</li>
+    <li><a href="https://en.wikipedia.org/wiki/Hick%27s_law">Hick's law</a> — Wikipedia</li>
+    <li><a href="https://lawsofux.com/hicks-law/">Hick's Law</a> — Laws of UX</li>
+    <li><a href="https://www.nngroup.com/articles/progressive-disclosure/">Progressive Disclosure</a> — Jakob Nielsen, Nielsen Norman Group, 2006</li>
+    <li><a href="https://www.nngroup.com/articles/mega-menus-work-well/">Mega Menus Work Well for Site Navigation</a> — Nielsen &amp; Li, Nielsen Norman Group, 2017</li>
+    <li><a href="https://doi.org/10.1086/651235">Can there ever be too many options?</a> — Scheibehenne, Greifeneder &amp; Todd, 2010</li>
+    <li>Information theoretic models of HCI: a comparison of the Hick-Hyman law and Fitts' law — Steven C. Seow, Human-Computer Interaction, 2005</li>
+    <li><a href="https://ixdf.org/literature/article/the-hick-hyman-law-an-argument-against-complexity-in-user-interface-design">The Hick-Hyman Law: An Argument Against Complexity in User Interface Design</a> — Interaction Design Foundation</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var n = document.getElementById('n');
+  function upd() {
+    var v = +n.value;
+    document.getElementById('nOut').textContent = v;
+    document.getElementById('tHick').textContent = (0.2 + 0.15 * Math.log2(v + 1)).toFixed(2);
+    document.getElementById('tLin').textContent = (0.2 + 0.15 * v).toFixed(2);
+  }
+  n.addEventListener('input', upd); upd();
+
+  var grid = document.getElementById('grid'), prompt = document.getElementById('prompt');
+  var stats = {}, target = 0, t0 = 0, active = false;
+  function render() {
+    var cnt = +document.getElementById('cnt').value, ord = document.getElementById('ord').value;
+    var arr = [], i;
+    for (i = 1; i <= cnt; i++) arr.push(i);
+    if (ord === 'rand') for (i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+    grid.innerHTML = '';
+    arr.forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = v;
+      b.addEventListener('click', function () { pick(v); }); grid.appendChild(b);
+    });
+    target = 1 + Math.floor(Math.random() * cnt);
+    prompt.textContent = 'หาเลข ' + target;
+    t0 = performance.now(); active = true;
+  }
+  function pick(v) {
+    if (!active) return;
+    if (v !== target) { prompt.textContent = 'ไม่ใช่ หาเลข ' + target + ' ต่อ'; return; }
+    var dt = performance.now() - t0;
+    var key = document.getElementById('cnt').value + ' ปุ่ม, ' + (document.getElementById('ord').value === 'rand' ? 'สุ่ม' : 'เรียง');
+    var s = stats[key] || (stats[key] = { c: 0, t: 0 }); s.c++; s.t += dt;
+    var tb = document.getElementById('res'); tb.innerHTML = '';
+    Object.keys(stats).forEach(function (k) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td></td><td class="num"></td><td class="num"></td>';
+      tr.children[0].textContent = k; tr.children[1].textContent = stats[k].c; tr.children[2].textContent = Math.round(stats[k].t / stats[k].c);
+      tb.appendChild(tr);
+    });
+    active = false; prompt.textContent = 'ถูก ใช้ ' + Math.round(dt) + ' ms กด "เริ่มรอบใหม่" เพื่อเล่นต่อ';
+  }
+  document.getElementById('go').addEventListener('click', render);
+})();
+</script>
+</body>
+</html>

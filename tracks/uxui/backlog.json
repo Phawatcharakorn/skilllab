@@ -32,8 +32,12 @@
       "title": "Hick's Law",
       "category": "laws",
       "priority": 1,
-      "status": "todo",
-      "hint": "Hick 1952 / Hyman 1953, RT = a + b·log2(n+1), ใช้ได้เมื่อไหร่ ใช้ไม่ได้เมื่อไหร่ (เมนูที่คุ้นเคย, การค้นหา), progressive disclosure"
+      "status": "done",
+      "hint": "Hick 1952 / Hyman 1953, RT = a + b·log2(n+1), ใช้ได้เมื่อไหร่ ใช้ไม่ได้เมื่อไหร่ (เมนูที่คุ้นเคย, การค้นหา), progressive disclosure",
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-hicks-law.html"
+      ]
     },
     {
       "slug": "jakobs-law",

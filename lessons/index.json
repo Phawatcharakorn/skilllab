@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-user-research-methods.html",
+    "track": "uxui",
+    "slug": "user-research-methods",
+    "title": "วิธีทำ UX research",
+    "category": "research",
+    "night": "2026-12-13",
+    "summary": "เลือกวิธี UX research ตามคำถาม (say vs do, qual/quant) และเข้าใจข้อจำกัดของกฎทดสอบ 5 คน"
+  },
+  {
     "file": "lessons/2026-12-13-dark-patterns-ethics.html",
     "track": "uxui",
     "slug": "dark-patterns-ethics",

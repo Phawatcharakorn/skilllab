@@ -374,10 +374,12 @@
       "title": "วิธีทำ UX research",
       "category": "research",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "interview, usability test 5 คน (และข้อจำกัด), survey, analytics, เลือกวิธีตามคำถาม",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:13Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-user-research-methods.html"
+      ]
     },
     {
       "slug": "personas-journey-maps",

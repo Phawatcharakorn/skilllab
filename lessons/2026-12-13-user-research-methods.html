@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิธีทำ UX research · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .lesson table { border-collapse: collapse; width: 100%; font-size: .9375rem; margin: var(--s3) 0 var(--s5); }
+  .lesson th, .lesson td { border: 1px solid var(--line); padding: var(--s2) var(--s3); text-align: left; vertical-align: top; }
+  .lesson th { background: var(--paper-2); }
+  .tbl-wrap { overflow-x: auto; }
+  .sim label { display: block; font-weight: 600; margin-bottom: var(--s1); }
+  .sim input[type=range] { width: 100%; min-height: 44px; }
+  .sim .out { font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 600; margin: var(--s2) 0; }
+  .sim .bars { display: grid; gap: var(--s1); margin: var(--s3) 0; }
+  .sim .brow { display: grid; grid-template-columns: 5.5em 1fr 3.5em; gap: var(--s2); align-items: center; font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .sim .track { height: 14px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 2px; }
+  .sim .fill { height: 100%; background: var(--accent); }
+  .sim .fill.low { background: var(--bad); }
+  .sim button { font: inherit; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--accent); color: #fff; cursor: pointer; }
+  .sim button:focus-visible, .sim input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .mini { font-size: .9375rem; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · UX research และกระบวนการ · คืนวันที่ 2026-12-13</p>
+  <h1>วิธีทำ UX research</h1>
+  <p class="lede">UX research ไม่ใช่การถามผู้ใช้ว่า "ชอบไหม" แต่คือการเลือกวิธีให้ตรงกับคำถามที่ต้องตอบ บางวิธีบอกว่าคนพูดอะไร บางวิธีบอกว่าคนทำอะไร และ "ทดสอบแค่ 5 คน" ก็ไม่ใช่เวทมนตร์ ถ้าไม่เข้าใจข้อจำกัด</p>
+
+  <h2>หลักการ</h2>
+  <p>NN/g แบ่งวิธีวิจัยด้วย 3 แกน เลือกวิธีโดยถามตัวเองก่อนว่าคำถามอยู่ตรงไหน</p>
+  <ul>
+    <li><b>Attitudinal vs behavioral:</b> "คนพูดอะไร" (survey, interview, card sort) เทียบกับ "คนทำอะไร" (A/B test, analytics) ส่วน usability test อยู่กลางๆ ค่อนไปทางพฤติกรรม</li>
+    <li><b>Qualitative vs quantitative:</b> qualitative ตอบ "ทำไม / แก้อย่างไร" เพราะเราถามต่อได้ ส่วน quantitative ตอบ "กี่คน / เท่าไร"</li>
+    <li><b>บริบทการใช้งาน:</b> ใช้จริง (analytics), มีสคริปต์ (benchmark), ใช้บางส่วน (card sort, tree test) หรือไม่ใช้ผลิตภัณฑ์เลย (brand perception)</li>
+  </ul>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>วิธี</th><th>ตอบอะไรได้ดี</th><th>จุดอ่อน</th></tr></thead>
+    <tbody>
+      <tr><td>Interview</td><td>บริบท แรงจูงใจ ศัพท์ที่ผู้ใช้ใช้</td><td>คนจำไม่แม่น ทำนายอนาคตไม่ได้</td></tr>
+      <tr><td>Usability test (think-aloud)</td><td>ติดขัดตรงไหน เพราะอะไร</td><td>ทำสถิติเชิงลึกไม่ได้ งานไม่ธรรมชาติ 100%</td></tr>
+      <tr><td>Survey</td><td>ทัศนคติเชิงปริมาณ แรงจูงใจ</td><td>ใช้ตอบเรื่องพฤติกรรมไม่ได้ ถามชี้นำง่าย</td></tr>
+      <tr><td>Analytics</td><td>จุดที่คนหลุด แนวโน้ม</td><td>บอก "อะไร" ไม่บอก "ทำไม"</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>ทำไมถึงต้องแยก "พูด" กับ "ทำ"</h2>
+  <p>Nielsen วัดความสัมพันธ์ระหว่างความชอบที่ผู้ใช้บอกกับผลงานจริง ได้ 0.44 (แอปบนพีซี) และ 0.53 (เว็บ) หมายความว่าความชอบอธิบายผลได้แค่ราว 1 ใน 4 เหตุผลที่คำพูดไม่ตรงกับการกระทำ NN/g สรุปไว้ 3 ข้อ: คนอยากตอบให้ผู้วิจัยพอใจ, จำรายละเอียดหน้าจอไม่ได้, และมักหาเหตุผลให้สิ่งที่ทำไปแล้ว ดังนั้น "สังเกตสิ่งที่ผู้ใช้ทำ" มาก่อน แล้วค่อยถามความชอบหลังเขาใช้เสร็จ</p>
+
+  <h3>ทดสอบ 5 คนมาจากไหน</h3>
+  <p>Nielsen และ Landauer (1993) เสนอแบบจำลองว่าถ้าผู้ใช้ 1 คนเจอปัญหาเฉลี่ย L ของปัญหาทั้งหมด การทดสอบ n คนจะเจอสัดส่วนนี้:</p>
+  <div class="formula">found(n) = 1 − (1 − L)ⁿ     L เฉลี่ย ≈ 0.31 → n=5 ได้ ≈ 85%</div>
+  <p>NN/g ไม่ได้บอกให้ทดสอบ 5 คนแล้วจบ แต่แนะนำ 3 รอบ รอบละ 5 คน แก้ระหว่างรอบ เพราะรอบหลังจะเจอปัญหาลึก (IA, task flow) ที่ปัญหาผิวบังอยู่ ถ้ามีหลายกลุ่มผู้ใช้ให้ทดสอบแยกกลุ่ม (3–4 คนต่อกลุ่มเมื่อมี 2 กลุ่ม)</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo sim">
+    <p class="mini">ปรับจำนวนผู้ใช้และค่า L แล้วดูสัดส่วนปัญหาที่เจอตามสูตร จากนั้นกดสุ่มเพื่อดูว่าชุด 5 คนจริงๆ แกว่งแค่ไหน (จำลองง่ายๆ: ปัญหา 30 ข้อ แต่ละข้อมีโอกาสต่างกัน ค่าเฉลี่ยเท่ากับ L ที่เลือก)</p>
+    <label for="n">จำนวนผู้ใช้ n: <span id="nv">5</span></label>
+    <input id="n" type="range" min="1" max="20" value="5">
+    <label for="l">L (สัดส่วนปัญหาที่ผู้ใช้ 1 คนเจอ): <span id="lv">31</span>%</label>
+    <input id="l" type="range" min="5" max="60" value="31">
+    <p class="out" id="out" aria-live="polite"></p>
+    <button type="button" id="go">สุ่มชุดผู้ใช้ 10 ชุด</button>
+    <div class="bars" id="bars" aria-live="polite"></div>
+    <p class="mini muted" id="note"></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <p class="mini">"ครั้งล่าสุดที่คุณสั่งอาหารผ่านแอปเป็นยังไง ช่วยเล่าให้ฟังหน่อย" แล้วให้ผู้ใช้ลองสั่งจริงพร้อมพูดความคิดออกเสียง ผู้ดำเนินการเงียบและจดว่าติดตรงไหน</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <p class="mini">"คุณจะใช้ฟีเจอร์นัดรับของไหม" "สีปุ่มสีส้มสวยใช่ไหม" ถามถึงอนาคตและถามชี้นำ แล้วเอาคำตอบไปตัดสินดีไซน์</p></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>"5 คนเจอ 85% ของปัญหาทั้งหมด":</b> 85% เป็นค่าเฉลี่ยเมื่อ L=0.31 Faulkner (2003) สุ่มชุดจากผู้ทดสอบ 60 คน พบว่าชุด 5 คนบางชุดเจอแค่ ~55% ส่วน 10 คนต่ำสุดราว 80–82% และ 20 คนราว 95% (อ่านจากแหล่งรอง ตัวเลขต่ำสุดของ 10 คนต่างกันเล็กน้อยระหว่างแหล่ง) นักวิจารณ์ชี้ว่า L เปลี่ยนไปตามงานและระบบ</li>
+    <li><b>5 คนใช้กับการวัดตัวเลข:</b> ไม่ได้ เวลา/completion rate ต้องการ ≥20 คน ส่วน card sort ≥15 คนต่อกลุ่ม และ eye tracking heatmap ~39 คน (NN/g)</li>
+    <li><b>Interview ไม่มีเลขตายตัว:</b> NN/g ไม่ให้จำนวน ใช้ "ข้อมูลใหม่หยุดโผล่" เป็นเกณฑ์ ส่วนเลข 15–23 คนที่เห็นในบล็อกรอง ยังไม่ได้ตรวจต้นฉบับ</li>
+    <li><b>Analytics ไม่ใช่คำตอบ:</b> ในผลสำรวจของ NN/g มีเพียง 24% ที่ตรวจความสำเร็จด้วยทั้ง quant และ qual และ 18% ไม่รู้ว่าการแก้ดีขึ้นหรือไม่ จึงต้องนิยามความสำเร็จก่อนแก้</li>
+    <li>ไม่พบแหล่งภาษาไทยที่เชื่อถือได้เฉพาะเรื่องนี้ และบทเรียนนี้ยังไม่ครอบคลุมเรื่องความยินยอมของผู้ร่วมทดสอบตาม PDPA</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>เขียนคำถามวิจัยก่อนเลือกวิธี และระบุว่าเป็น "ทำไม" หรือ "เท่าไร"</li>
+    <li>ถ้าทำได้วิธีเดียวกับระบบที่มีอยู่ ให้ทำ usability test แบบ think-aloud</li>
+    <li>ทดสอบ ~5 คนต่อกลุ่มต่อรอบ แล้วแก้และทดสอบซ้ำ ไม่ใช่รอบเดียวจบ</li>
+    <li>ใช้ ≥20 คนเมื่อต้องรายงานตัวเลข และ ≥15 คนต่อกลุ่มสำหรับ card sort</li>
+    <li>ถามเรื่องเหตุการณ์จริงที่เพิ่งผ่านมา ไม่ถามอนาคต ไม่ถามนำ</li>
+    <li>survey: สั้น 1 ความคิดต่อข้อ สเกลสมดุล ทดลองก่อนส่ง</li>
+    <li>ใช้ analytics หาจุดที่คนหลุด แล้วใช้ qualitative หาสาเหตุ</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/">Why You Only Need to Test with 5 Users</a> — Jakob Nielsen, NN/g, 2000</li>
+    <li><a href="https://www.nngroup.com/articles/how-many-test-users/">How Many Test Users in a Usability Study?</a> — Jakob Nielsen, NN/g, 2012</li>
+    <li><a href="https://www.nngroup.com/articles/which-ux-research-methods/">When to Use Which User-Experience Research Methods</a> — Christian Rohrer, NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/interviewing-users/">Interviewing Users</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/survey-best-practices/">Survey Design Best Practices</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/first-rule-of-usability-dont-listen-to-users/">First Rule of Usability? Don't Listen to Users</a> — Jakob Nielsen, NN/g, 2001</li>
+    <li><a href="https://www.nngroup.com/articles/ux-research-cheat-sheet/">UX Research Cheat Sheet</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/quant-research-practice/">Quant Research in Practice</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/">Thinking Aloud: The #1 Usability Tool</a> — Jakob Nielsen, NN/g, 2012</li>
+    <li><a href="https://dl.acm.org/doi/10.1145/169059.169166">A Mathematical Model of the Finding of Usability Problems</a> — Nielsen &amp; Landauer, INTERCHI '93, ACM, 1993</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/14587545/">Beyond the five-user assumption</a> — Laura Faulkner, Behavior Research Methods, Instruments, &amp; Computers, 2003 (อ่านผ่านสรุปของ <a href="https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Macefield_Nov2009.pdf">Macefield, 2009</a>)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var n = document.getElementById('n'), l = document.getElementById('l');
+  var out = document.getElementById('out'), bars = document.getElementById('bars');
+  var note = document.getElementById('note');
+  function pct(x) { return Math.round(x * 100); }
+  function update() {
+    var nn = +n.value, L = +l.value / 100;
+    document.getElementById('nv').textContent = nn;
+    document.getElementById('lv').textContent = l.value;
+    out.textContent = 'เจอปัญหา ≈ ' + pct(1 - Math.pow(1 - L, nn)) + '% (ตามสูตร ค่าเฉลี่ย)';
+  }
+  // 30 problems with varying probability; mean probability ≈ L
+  function probs(L) {
+    var p = [];
+    for (var i = 0; i < 30; i++) {
+      var f = 0.2 + 1.6 * (i / 29); // 0.2x..1.8x of L, mean 1x
+      p.push(Math.min(0.95, L * f));
+    }
+    return p;
+  }
+  function run() {
+    var nn = +n.value, L = +l.value / 100, p = probs(L), res = [];
+    for (var s = 0; s < 10; s++) {
+      var seen = {};
+      for (var u = 0; u < nn; u++) for (var i = 0; i < 30; i++) if (Math.random() < p[i]) seen[i] = 1;
+      res.push(Object.keys(seen).length / 30);
+    }
+    res.sort(function (a, b) { return a - b; });
+    bars.innerHTML = '';
+    res.forEach(function (r, i) {
+      var row = document.createElement('div'); row.className = 'brow';
+      var lab = document.createElement('span'); lab.textContent = 'ชุดที่ ' + (i + 1);
+      var tr = document.createElement('span'); tr.className = 'track';
+      var f = document.createElement('span'); f.className = 'fill' + (r < 0.6 ? ' low' : '');
+      f.style.display = 'block'; f.style.width = pct(r) + '%';
+      tr.appendChild(f);
+      var v = document.createElement('span'); v.textContent = pct(r) + '%';
+      row.appendChild(lab); row.appendChild(tr); row.appendChild(v); bars.appendChild(row);
+    });
+    note.textContent = 'ต่ำสุด ' + pct(res[0]) + '% สูงสุด ' + pct(res[9]) + '% (แถบแดง = ต่ำกว่า 60%) เป็นการจำลองเพื่อเห็นความแกว่ง ไม่ใช่ข้อมูลจริง';
+  }
+  n.addEventListener('input', update); l.addEventListener('input', update);
+  document.getElementById('go').addEventListener('click', run);
+  update();
+})();
+</script>
+</body>
+</html>

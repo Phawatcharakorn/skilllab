@@ -3,8 +3,8 @@
   "timezone": "Asia/Bangkok",
   "paused": false,
   "window": {
-    "start": "01:00",
-    "end": "05:00"
+    "start": "22:00",
+    "end": "02:00"
   },
   "budget_percent": 25,
   "model": "sonnet",

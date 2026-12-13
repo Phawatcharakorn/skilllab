@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-nielsen-10-heuristics.html",
+    "track": "uxui",
+    "slug": "nielsen-10-heuristics",
+    "title": "Nielsen's 10 Usability Heuristics",
+    "category": "research",
+    "night": "2026-12-13",
+    "summary": "Nielsen's 10 heuristics เป็น rules of thumb สำหรับ heuristic evaluation: ผู้ตรวจ 3–5 คนตรวจแยกกัน ให้ severity 0–4 เฉลี่ย 3 คน และไม่แทน user research"
+  },
+  {
     "file": "lessons/2026-12-13-doherty-threshold-feedback.html",
     "track": "uxui",
     "slug": "doherty-threshold-feedback",

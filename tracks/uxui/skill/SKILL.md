@@ -102,6 +102,12 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ใช้ภาษาไทยที่เป็นธรรมชาติ ไม่แปลตรงตัวจากอังกฤษ สั้น ชัด และใช้ศัพท์เดียวกันทั้งระบบ
 - ไม่ใช้ emoji เป็นป้ายหรือ icon
 
+## 13. ตรวจงานด้วย Nielsen's 10 heuristics: `references/nielsen-10-heuristics.md`
+- ก่อนส่งงานหรือรีวิวหน้าเดิม ไล่ 10 ข้อกับ flow หลัก: status, ภาษาผู้ใช้, undo/ทางออก, consistency, ป้องกัน error, recognition, shortcut, minimalism, error ที่บอกวิธีแก้, help
+- จดผลเป็น `ข้อที่ฝ่าฝืน / ที่ไหน / severity 0–4 / ข้อเสนอแก้` เรียงงานแก้ตาม severity (4 ต้องแก้ก่อนปล่อย)
+- เป็น rules of thumb ไม่ใช่ pass/fail: ฝ่าฝืนโดยมีเหตุผลได้ (เช่น hamburger บนมือถือ) แต่ต้องบอกเหตุผล และไม่แทน usability test
+- ถ้ารีวิวจริงให้ใช้ผู้ตรวจ 3–5 คนแยกกัน อย่าอ้างว่า "5 คนหาได้ 85%" กับ HE (ตัวเลขนั้นเป็นของ test user)
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -111,6 +117,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ครบทุก state: empty, loading, error, focus-visible
 - [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
 - [ ] ใช้คีย์บอร์ดได้ทั้งหน้า และ `prefers-reduced-motion` ใช้งานได้
+- [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

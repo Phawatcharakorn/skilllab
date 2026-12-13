@@ -92,8 +92,12 @@
       "title": "Nielsen's 10 Usability Heuristics",
       "category": "research",
       "priority": 1,
-      "status": "todo",
-      "hint": "ครบ 10 ข้อ พร้อมตัวอย่างดี/แย่ และวิธีใช้ทำ heuristic evaluation"
+      "status": "done",
+      "hint": "ครบ 10 ข้อ พร้อมตัวอย่างดี/แย่ และวิธีใช้ทำ heuristic evaluation",
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-nielsen-10-heuristics.html"
+      ]
     },
     {
       "slug": "visual-hierarchy",

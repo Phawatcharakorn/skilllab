@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nielsen's 10 Usability Heuristics · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .hx-table td, .hx-table th { vertical-align: top; }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); }
+  .mock .err { margin: var(--s1) 0 0; font-size: .9rem; }
+  .mock input { width: 100%; max-width: 280px; }
+  .mock .btnrow { display: flex; gap: var(--s2); margin-top: var(--s2); flex-wrap: wrap; }
+  .hx-log label { display: block; margin-bottom: var(--s1); }
+  .hx-log .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s2); margin-bottom: var(--s2); }
+  .hx-log select, .hx-log input[type=text] { width: 100%; min-height: 44px; }
+  .hx-sum { margin-top: var(--s3); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · UX research และกระบวนการ · คืนวันที่ 2026-12-13</p>
+  <h1>Nielsen's 10 Usability Heuristics</h1>
+  <p class="lede">10 ข้อนี้คือ "กฎหัวแม่มือ" สำหรับตรวจว่า UI ใช้ง่ายไหม Jakob Nielsen ปรับจากการวิเคราะห์ปัญหาจริง 249 รายการเมื่อปี 1994 และ NN/g ยืนยันว่ายังใช้ได้อยู่ ข้อสำคัญคือมันไม่ใช่ checklist ผ่าน/ตก แต่เป็นเลนส์ให้ผู้ตรวจหลายคนมองหาปัญหา แล้วเอามารวมกัน</p>
+
+  <h2>หลักการ</h2>
+  <p>Nielsen กับ Rolf Molich เริ่มพัฒนาวิธี heuristic evaluation ราวปี 1989–1990 จากนั้น Nielsen ปรับชุดใหม่ในปี 1994 เรียกว่า "heuristic" เพราะเป็นกฎกว้างๆ ไม่ใช่ guideline เฉพาะอย่าง "ปุ่มต้อง 44px" ต่อไปนี้คือ 10 ข้อ พร้อมจุดที่ใช้ตรวจ</p>
+  <table class="data hx-table">
+    <thead><tr><th>#</th><th>ข้อ</th><th>ถามตัวเองว่า</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Visibility of system status</strong><br><span class="small">บอกสถานะให้ทันเวลา</span></td><td>กดแล้วมี feedback ไหม โหลดนานมี progress ไหม</td></tr>
+      <tr><td>2</td><td><strong>Match between system and the real world</strong><br><span class="small">ใช้ภาษาผู้ใช้</span></td><td>มีศัพท์ภายในหรือรหัสหลุดมาไหม ลำดับเป็นธรรมชาติไหม</td></tr>
+      <tr><td>3</td><td><strong>User control and freedom</strong><br><span class="small">ทางออกฉุกเฉิน, undo/redo</span></td><td>ยกเลิกหรือย้อนได้ทุกขั้นไหม</td></tr>
+      <tr><td>4</td><td><strong>Consistency and standards</strong></td><td>สิ่งเดียวกันเรียกคำเดียวกันไหม ตาม convention ของแพลตฟอร์มไหม</td></tr>
+      <tr><td>5</td><td><strong>Error prevention</strong></td><td>ออกแบบให้พลาดยากไหม หรือมีขอให้ยืนยันก่อนการกระทำหนักๆ</td></tr>
+      <tr><td>6</td><td><strong>Recognition rather than recall</strong></td><td>ผู้ใช้ต้องจำอะไรข้ามหน้าไหม</td></tr>
+      <tr><td>7</td><td><strong>Flexibility and efficiency of use</strong></td><td>มีทางลัดสำหรับคนเก๋าที่ไม่รบกวนมือใหม่ไหม</td></tr>
+      <tr><td>8</td><td><strong>Aesthetic and minimalist design</strong></td><td>ลบอะไรออกได้บ้างโดยงานไม่เสีย</td></tr>
+      <tr><td>9</td><td><strong>Help users recognize, diagnose, and recover from errors</strong></td><td>error บอกว่าผิดอะไร และแก้อย่างไรไหม ไม่มีรหัสลอยๆ</td></tr>
+      <tr><td>10</td><td><strong>Help and documentation</strong></td><td>ถ้าต้องมี help หาเจอไหม เน้นงานและสั้นไหม</td></tr>
+    </tbody>
+  </table>
+  <p class="small">คำอธิบายภาษาไทยข้างบนเป็นการสรุปเอง ไม่ใช่คำแปลทางการ ค้นแล้วไม่พบแหล่งภาษาไทยที่น่าเชื่อถือพอจะอ้าง</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>งานของ Nielsen และ Molich (1990) ทดลองให้ผู้ตรวจเดี่ยวๆ ตรวจ interface พบว่าแต่ละคนหาปัญหาได้ไม่ครบ (สรุปทุติยภูมิที่อ่านมาให้ช่วง 20–51% ต่อคนต่อชุดทดลอง ผมยังเปิดอ่านต้นฉบับไม่ได้ ถือเป็นค่าประมาณ) NN/g รายงานจากงานปี 1992 ว่าผู้ตรวจ 1 คนหาปัญหาใหญ่ได้เฉลี่ย ~42% และปัญหาเล็ก ~32% เหตุผลคือแต่ละคนมีมุมมองและประสบการณ์ต่างกัน ปัญหาที่คนหนึ่งมองข้ามอีกคนมักเห็น จึงต้องใช้ผู้ตรวจหลายคนที่ตรวจแยกกัน แล้วค่อยรวมผล</p>
+  <p>ทำไม 10 ข้อนี้ถึงใช้ได้กว้าง: Nielsen ได้มาจาก factor analysis ปัญหา 249 รายการ จึงเป็นรูปแบบปัญหาที่เจอซ้ำๆ NN/g ยังใช้ชุดเดียวกันอธิบายแอปซับซ้อนเฉพาะทางและเกมวิดีโอ แต่ก็มีแหล่งขัดกันเรื่องปี: Wikipedia บอกชุดสุดท้ายออกปี 2005 ขณะที่ NN/g บอกว่าไม่เปลี่ยนตั้งแต่ 1994 (ปรับถ้อยคำ 2020) ในที่นี้ถือตาม NN/g</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3>1. ทำ heuristic evaluation ย่อ</h3>
+    <p>ดูฟอร์มจำลองด้านล่าง (มีปัญหาจงใจซ่อนอยู่) แล้วบันทึกปัญหาที่คุณเห็น เลือกว่าฝ่าฝืนข้อไหน และให้ severity ตามสเกล NN/g (0 ไม่ใช่ปัญหา, 1 cosmetic, 2 minor, 3 major, 4 catastrophe) ตัวเลขเฉลี่ยท้ายตารางเป็นแค่ของคุณคนเดียว ในงานจริงต้องใช้ค่าเฉลี่ยจาก 3 คน</p>
+    <div class="mock" aria-label="ฟอร์มจำลองที่มีปัญหา">
+      <p><strong>สมัครรับข่าว</strong></p>
+      <label for="m-mail">อีเมล</label><br>
+      <input id="m-mail" type="text" value="somchai@">
+      <p class="err" style="color:#b00020">Error 0x80041: INVALID_FMT</p>
+      <div class="btnrow">
+        <button class="btn" type="button">ตกลง</button>
+        <button class="btn" type="button">ลบบัญชีทั้งหมด</button>
+      </div>
+    </div>
+    <form class="hx-log" id="hxForm" style="margin-top:16px">
+      <div class="grid">
+        <div><label for="hxNote">ปัญหาที่เห็น</label><input id="hxNote" type="text" placeholder="พิมพ์สั้นๆ ว่าเจออะไร"></div>
+        <div><label for="hxH">ฝ่าฝืนข้อ</label>
+          <select id="hxH">
+            <option value="1">1 Visibility of system status</option>
+            <option value="2">2 Match with the real world</option>
+            <option value="3">3 User control and freedom</option>
+            <option value="4">4 Consistency and standards</option>
+            <option value="5">5 Error prevention</option>
+            <option value="6">6 Recognition rather than recall</option>
+            <option value="7">7 Flexibility and efficiency</option>
+            <option value="8">8 Aesthetic and minimalist</option>
+            <option value="9">9 Error recognize/recover</option>
+            <option value="10">10 Help and documentation</option>
+          </select></div>
+        <div><label for="hxS">Severity (0–4)</label>
+          <select id="hxS"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <button class="btn primary" type="submit">เพิ่มลงรายการ</button>
+      <button class="btn ghost" type="button" id="hxClear">ล้างรายการ</button>
+    </form>
+    <div class="hx-sum" aria-live="polite">
+      <table class="data">
+        <thead><tr><th>ปัญหา</th><th>ข้อ</th><th class="num">Severity</th></tr></thead>
+        <tbody id="hxRows"><tr><td colspan="3" class="muted">ยังไม่มีรายการ</td></tr></tbody>
+      </table>
+      <p id="hxAvg" class="small">เฉลี่ย severity: -</p>
+    </div>
+    <p class="small">เฉลย (ดูหลังลองเสร็จ): ไม่บอกสถานะว่ารับสมัครแล้วหรือยัง ข้อ 1 · error เป็นรหัส ไม่บอกวิธีแก้ ข้อ 9 · "ตกลง" ไม่บอกผลลัพธ์ ข้อ 2 · ปุ่มลบบัญชีอยู่ติดปุ่มหลักและไม่มีขั้นยืนยัน/undo ข้อ 5 และ 3</p>
+
+    <h3>2. ผู้ตรวจ 1 คนหาได้เท่าไร เมื่อเพิ่มคน</h3>
+    <p>โมเดลของ Nielsen &amp; Landauer: D = 1 − (1 − L)<sup>n</sup> ค่า L = 31% ที่ NN/g ใช้เป็นค่าเฉลี่ยของ <strong>test user</strong> ในการทดสอบ ไม่ใช่ evaluator ที่ตรวจ heuristic ด้านล่างเป็นแค่เส้นโค้งของโมเดล ไม่ใช่ผลของ HE โดยตรง ลองเลื่อนดู</p>
+    <div class="row">
+      <label for="hxL">L (ส่วนที่คนหนึ่งคนหาเจอ): <output id="hxLo">31</output>%</label>
+      <input id="hxL" type="range" min="10" max="60" value="31">
+    </div>
+    <table class="data">
+      <thead><tr><th class="num">จำนวนคน n</th><th class="num">หาได้ประมาณ</th></tr></thead>
+      <tbody id="hxCurve"></tbody>
+    </table>
+  </div>
+
+  <h2>วิธีทำ heuristic evaluation จริง</h2>
+  <ol>
+    <li><strong>เตรียม:</strong> ให้ผู้ตรวจอ่าน 10 ข้อ ซ้อมกับดีไซน์ง่ายๆ 1 รอบ เลือกที่เก็บผล (สเปรดชีตหรือ whiteboard) จำกัดขอบเขตด้วย task, ส่วนของแอป, กลุ่มผู้ใช้ หรืออุปกรณ์ และซ่อนผลของแต่ละคนจากกัน</li>
+    <li><strong>ตรวจแยกกัน:</strong> คนละราว 1–2 ชั่วโมง รอบแรกเดิน flow เพื่อทำความรู้จัก รอบสองจดจุดที่ฝ่าฝืนพร้อมข้อเสนอแก้ NN/g แนะนำ 3–5 คน</li>
+    <li><strong>รวมผล:</strong> จัดกลุ่มปัญหาซ้ำด้วย affinity diagram คุยว่าตรงหรือต่างกันตรงไหน ปัญหาไหนต้องมีข้อมูลเพิ่ม</li>
+    <li><strong>ให้ severity:</strong> พิจารณา frequency, impact, persistence (บวกผลต่อตลาด) ให้คะแนน 0–4 แยกกัน แล้วเฉลี่ย 3 คน เพราะคะแนนคนเดียวไม่น่าเชื่อถือพอ</li>
+    <li><strong>จัดลำดับแก้:</strong> 4 ต้องแก้ก่อนปล่อย 3 ลำดับสูง 2 ลำดับต่ำ 1 ทำถ้ามีเวลา</li>
+  </ol>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <label for="g-mail">อีเมล</label><br>
+        <input id="g-mail" type="text" value="somchai@">
+        <p class="err" style="color:#b00020">อีเมลไม่ครบ ต้องมีชื่อโดเมนหลัง @ เช่น ลงท้ายด้วย .com</p>
+        <div class="btnrow">
+          <button class="btn primary" type="button">สมัครรับข่าว</button>
+        </div>
+        <p class="small">ลบบัญชีอยู่ในหน้าตั้งค่า แยกจากปุ่มหลัก</p>
+      </div>
+      <p class="small">ข้อ 9: บอกปัญหาและวิธีแก้ · ข้อ 2: ปุ่มบอกผลลัพธ์ · ข้อ 5: ปุ่มอันตรายแยกออกไป</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <label for="b-mail">อีเมล</label><br>
+        <input id="b-mail" type="text" value="somchai@">
+        <p class="err" style="color:#b00020">Error 0x80041: INVALID_FMT</p>
+        <div class="btnrow">
+          <button class="btn" type="button">ตกลง</button>
+          <button class="btn" type="button">ลบบัญชีทั้งหมด</button>
+        </div>
+      </div>
+      <p class="small">รหัส error ไม่บอกอะไร, "ตกลง" ไม่บอกผล, ปุ่มลบอยู่ติดปุ่มหลักและไม่มีทางย้อน</p>
+    </div>
+  </div>
+  <h3>ตัวอย่างโค้ด: ข้อ 9 และ ข้อ 3</h3>
+  <pre><code>&lt;input id="tel" type="tel" inputmode="tel" autocomplete="tel"
+       aria-invalid="true" aria-describedby="tel-err"&gt;
+&lt;p id="tel-err" role="alert"&gt;เบอร์ต้องมี 10 หลัก ลองตรวจตัวเลขอีกครั้ง&lt;/p&gt;
+
+&lt;div role="status"&gt;ลบโน้ตแล้ว &lt;button type="button"&gt;เลิกทำ&lt;/button&gt;&lt;/div&gt;</code></pre>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>ไม่ใช่ checklist ผ่าน/ตก</strong> เป็นกฎกว้างๆ ที่ต้องตีความ ฝ่าฝืนโดยมีเหตุผลได้ เช่น hamburger menu ฝ่าฝืนข้อ 6 แต่อาจจำเป็นบนมือถือ (NN/g) และถ้าจะฝ่าฝืนโดยตั้งใจ ควรมีข้อมูลผู้ใช้หนุน</li>
+    <li><strong>ไม่แทน user research</strong> NN/g ย้ำว่า HE แทนการวิจัยผู้ใช้ไม่ได้ และ HE กับ usability test มักพบปัญหาคนละชุด</li>
+    <li><strong>myth "5 คนหาได้ 85% ใน HE"</strong> ตัวเลข 85% และ L = 31% เป็นของ test user ในการทดสอบ ส่วน HE แนะนำ 3–5 ผู้ตรวจ ซึ่งต่างเรื่องกัน</li>
+    <li><strong>ผลขึ้นกับความรู้ของผู้ตรวจ</strong> และเป็นการสังเกตส่วนบุคคลมากกว่าข้อมูลแข็ง (Wikipedia)</li>
+    <li><strong>มีชุดอื่นด้วย</strong> เช่น Shneiderman's Eight Golden Rules (1986) และ Gerhardt-Powals (1996) และแอปเฉพาะทางอาจต้องเสริมเกณฑ์ของโดเมน</li>
+    <li>ต้นฉบับ paper ปี 1990 และ 1993 ผมเปิดอ่านตรงๆ ไม่ได้ในรอบนี้ ตัวเลขจากสองฉบับนี้มาจากสรุปทุติยภูมิ</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ไล่ 10 ข้อกับ flow หลักก่อนส่งงานหรือรีวิวหน้าเดิม</li>
+    <li>จดผลเป็น: ข้อที่ฝ่าฝืน / ที่ไหน / severity 0–4 / ข้อเสนอแก้</li>
+    <li>ผู้ตรวจ 3–5 คนตรวจแยกกันก่อนคุยรวม</li>
+    <li>severity เฉลี่ยจาก 3 คน และแก้ severity 4 ก่อนปล่อย</li>
+    <li>error ทุกอันบอกปัญหาและวิธีแก้ ไม่มีรหัสลอยๆ</li>
+    <li>ปุ่มอันตรายแยกจากปุ่มหลัก และมี undo หรือขอยืนยัน</li>
+    <li>ถ้าฝ่าฝืนข้อไหนโดยตั้งใจ ให้เขียนเหตุผลและหลักฐานจากผู้ใช้</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">10 Usability Heuristics for User Interface Design</a> — Jakob Nielsen, Nielsen Norman Group, 1994 (ปรับปรุง 2020)</li>
+    <li><a href="https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/">How to Conduct a Heuristic Evaluation</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/">Severity Ratings for Usability Problems</a> — Jakob Nielsen, Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/usability-problems-found-by-heuristic-evaluation/">Usability Problems Found by Heuristic Evaluation</a> — Nielsen Norman Group (อ้าง Nielsen 1992)</li>
+    <li><a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/">Why You Only Need to Test with 5 Users</a> — Jakob Nielsen, Nielsen Norman Group, 2000</li>
+    <li><a href="https://www.nngroup.com/articles/usability-heuristics-complex-applications/">Heuristics for Complex Applications</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/usability-heuristics-applied-video-games/">Usability Heuristics Applied to Video Games</a> — Nielsen Norman Group</li>
+    <li><a href="https://en.wikipedia.org/wiki/Heuristic_evaluation">Heuristic evaluation</a> — Wikipedia</li>
+    <li><a href="https://dx.doi.org/10.1145/97243.97281">Heuristic evaluation of user interfaces</a> — Nielsen &amp; Molich, CHI '90, 1990 (ต้นฉบับ อ่านผ่านสรุปทุติยภูมิ)</li>
+    <li>A Mathematical Model of the Finding of Usability Problems — Nielsen &amp; Landauer, CHI '93, 1993 (ต้นฉบับ อ่านผ่านสรุปทุติยภูมิ)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var rows = [];
+  var tb = document.getElementById('hxRows');
+  var avg = document.getElementById('hxAvg');
+  function render() {
+    tb.textContent = '';
+    if (!rows.length) {
+      var tr0 = document.createElement('tr'), td0 = document.createElement('td');
+      td0.colSpan = 3; td0.className = 'muted'; td0.textContent = 'ยังไม่มีรายการ';
+      tr0.appendChild(td0); tb.appendChild(tr0); avg.textContent = 'เฉลี่ย severity: -'; return;
+    }
+    var sum = 0;
+    rows.forEach(function (r) {
+      sum += r.s;
+      var tr = document.createElement('tr');
+      [r.n, 'ข้อ ' + r.h, String(r.s)].forEach(function (t, i) {
+        var td = document.createElement('td'); td.textContent = t;
+        if (i === 2) td.className = 'num'; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    avg.textContent = 'เฉลี่ย severity: ' + (sum / rows.length).toFixed(2) + ' จาก ' + rows.length + ' รายการ (ของคุณคนเดียว)';
+  }
+  document.getElementById('hxForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var note = document.getElementById('hxNote');
+    var n = note.value.trim() || '(ไม่ได้ระบุ)';
+    rows.push({ n: n, h: document.getElementById('hxH').value, s: +document.getElementById('hxS').value });
+    note.value = ''; note.focus(); render();
+  });
+  document.getElementById('hxClear').addEventListener('click', function () { rows = []; render(); });
+
+  var L = document.getElementById('hxL'), Lo = document.getElementById('hxLo'), cv = document.getElementById('hxCurve');
+  function curve() {
+    var l = +L.value / 100; Lo.textContent = L.value; cv.textContent = '';
+    [1, 2, 3, 4, 5, 10, 15].forEach(function (n) {
+      var tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
+      a.className = 'num'; b.className = 'num';
+      a.textContent = n; b.textContent = ((1 - Math.pow(1 - l, n)) * 100).toFixed(0) + '%';
+      tr.appendChild(a); tr.appendChild(b); cv.appendChild(tr);
+    });
+  }
+  L.addEventListener('input', curve); curve(); render();
+})();
+</script>
+</body>
+</html>

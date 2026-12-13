@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility พื้นฐาน (WCAG 2.2) · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .sz-stage { display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap; margin: var(--s4) 0; }
+  .sz-box { background: var(--accent); border: 0; border-radius: 4px; padding: 0; flex: none; }
+  .sz-box.ring { outline: 1px dashed var(--ink-2); }
+  .sz-res { list-style: none; margin: 0; padding: 0; }
+  .sz-res li { padding: var(--s1) 0; border-bottom: 1px solid var(--line); }
+  .ok-t { color: var(--ok); font-weight: 600; }
+  .no-t { color: var(--bad); font-weight: 600; }
+  .fo-list { display: flex; gap: var(--s3); flex-wrap: wrap; margin: var(--s3) 0; }
+  .fo-list.off a, .fo-list.off button { outline: none; }
+  .fo-list a, .fo-list button { min-height: 44px; display: inline-flex; align-items: center; padding: 0 var(--s4); }
+  .fo-list a { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); }
+  .mk { font-size: .9375rem; }
+  .mk .fake { display: inline-block; padding: 8px 14px; background: #1d1b16; color: #f6f3ec; border-radius: 4px; }
+  .mk .real { display: inline-block; padding: 8px 14px; background: #1d1b16; color: #f6f3ec; border: 0; border-radius: 4px; font: inherit; }
+  .mk .ic { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border: 1px solid #8f8676; border-radius: 4px; background: #fff; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Accessibility · คืนวันที่ 2026-12-13</p>
+  <h1>Accessibility พื้นฐาน (WCAG 2.2)</h1>
+  <p class="lede">Accessibility คือการทำให้คนใช้งานได้ ไม่ว่าจะใช้ตา หู มือ หรือแค่คีย์บอร์ด จุดเริ่มที่ได้ผลที่สุดไม่ใช่ใส่ ARIA เยอะๆ แต่คือใช้ HTML ให้ถูกชนิด ให้คีย์บอร์ดใช้ได้ เห็นว่า focus อยู่ตรงไหน เป้ากดไม่เล็กเกินไป และรูปมีชื่อให้ screen reader อ่าน</p>
+
+  <h2>หลักการ</h2>
+  <h3>POUR: 4 ด้านที่ WCAG ใช้จัดหมวด</h3>
+  <ul>
+    <li><strong>Perceivable (รับรู้ได้):</strong> มี text alternative, contrast พอ, ไม่พึ่งสีอย่างเดียว</li>
+    <li><strong>Operable (ใช้งานได้):</strong> ใช้คีย์บอร์ดได้ เห็น focus เป้ากดไม่เล็ก</li>
+    <li><strong>Understandable (เข้าใจได้):</strong> ภาษาถูกระบุ, พฤติกรรมคาดเดาได้, error บอกวิธีแก้</li>
+    <li><strong>Robust (รองรับ):</strong> element มีชื่อ/role/state ที่ assistive technology อ่านได้</li>
+  </ul>
+  <p>POUR เป็นกรอบคิดเท่านั้น ตัวตัดสินผ่าน/ไม่ผ่านคือ success criterion แต่ละข้อ (เช่น 2.5.8) แต่ละข้อมีระดับ A, AA, AAA โปรเจกต์ทั่วไปตั้งเป้า <strong>AA</strong></p>
+
+  <h3>WCAG 2.2 ต่างจาก 2.1 อย่างไร</h3>
+  <p>WCAG 2.2 เป็น W3C Recommendation เมื่อ 5 ตุลาคม 2023 เพิ่ม 9 ข้อ ลบ 4.1.1 Parsing ข้อที่เกี่ยวกับบทนี้: <strong>2.4.11 Focus Not Obscured (AA)</strong> และ <strong>2.5.8 Target Size (Minimum) (AA)</strong> ข้อ 2.4.7 Focus Visible (AA) มีมาตั้งแต่ 2.0</p>
+  <div class="notice"><strong>ระวังเลขสลับ:</strong> ใน 2.2 ฉบับสุดท้าย 2.4.11 คือ "Focus Not Obscured" (focus ไม่ถูกบังหมด) ส่วน "Focus Appearance" ที่ใครๆ นึกถึงว่าเป็น 2.4.11 ตามร่างเก่า กลายเป็น 2.4.13 ระดับ AAA บทความเก่าจึงอาจเขียนสับสน</div>
+
+  <h3>กฎ ARIA ข้อ 1</h3>
+  <p>ถ้ามี HTML element หรือ attribute ที่มี semantics และ behavior ที่ต้องการอยู่แล้ว <strong>ให้ใช้ตัวนั้น</strong> อย่าเอา <code>&lt;div&gt;</code> มาใส่ <code>role</code> เพราะ ARIA ไม่ได้เพิ่ม behavior ให้ มันแค่บอก assistive technology ว่า "นี่คือปุ่ม" แล้วคุณต้องเขียน Enter/Space, focus, state เองทั้งหมด ARIA APG เรียกว่า "A role is a promise" และสรุปว่า No ARIA is better than bad ARIA</p>
+
+  <h2>ทำไมถึงสำคัญ</h2>
+  <p>WebAIM วิเคราะห์หน้าแรก 1,000,000 เว็บทุกปี ผลล่าสุด (2026): ข้อความ contrast ต่ำ 83.9%, รูปไม่มี alt 53.1%, ช่องฟอร์มไม่มี label 51.0%, ลิงก์ว่าง 46.3%, ปุ่มว่าง 30.6% ปัญหาส่วนใหญ่แก้ได้ด้วย HTML พื้นฐาน ไม่ต้องใช้ ARIA</p>
+  <p>อีกตัวเลขที่น่าคิด: เพจที่ใช้ ARIA มี error เฉลี่ย 59.1 ต่อหน้า เทียบกับ 42 ในเพจที่ไม่ใช้ (2026) WebAIM เตือนว่าไม่ได้แปลว่า ARIA ทำให้เกิด error แต่เป็นรูปแบบที่เห็นซ้ำ: คนที่เขียน custom control มักพลาดหลายจุดพร้อมกัน ในไทย สดช. จัดประกวดเว็บไซต์ภาครัฐที่เข้าถึงได้ตามมาตรฐาน WCAG ให้หน่วยงาน 121 แห่ง (Thai PBS) บทความไม่ได้ระบุเวอร์ชันหรือระดับ ส่วนมาตรฐานเว็บไซต์ภาครัฐของ DGA ที่ค้นเจอสรุปว่าอิง WCAG 2.1 ซึ่งผมยืนยันจากฉบับเต็มไม่ได้ ให้ตรวจประกาศล่าสุดก่อนอ้าง</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">1) เป้ากดขนาดเท่าไหร่ผ่าน</h3>
+    <p>เลื่อนขนาดปุ่ม (ปรับด้วยลูกศรซ้ายขวาได้) ดูผลตาม 2.5.8 ที่ 24 CSS px และคำแนะนำ 44 px สำหรับจอสัมผัส เส้นประคือวงกลม 24 px ตามเกณฑ์ spacing (เป้าที่เล็กกว่า 24 ผ่านได้ถ้าวงนี้ไม่ทับเป้าอื่น)</p>
+    <div class="field">
+      <label for="sz">ขนาด (px)</label>
+      <input type="range" id="sz" min="12" max="56" value="20" style="max-width:420px">
+    </div>
+    <div class="sz-stage">
+      <div style="width:56px;height:56px;display:flex;align-items:center;justify-content:center">
+        <button type="button" class="sz-box ring" id="szBox" aria-label="ปุ่มตัวอย่าง" style="width:20px;height:20px"></button>
+      </div>
+      <ul class="sz-res" aria-live="polite">
+        <li id="szVal">ขนาด 20 × 20 px</li>
+        <li>2.5.8 ขั้นต่ำ (24 px): <span id="szAA"></span></li>
+        <li>แนะนำจอสัมผัส (44 px): <span id="szRec"></span></li>
+      </ul>
+    </div>
+
+    <h3>2) ถ้าลบ focus ring จะเกิดอะไร</h3>
+    <p>กด Tab ผ่านลิงก์ 3 ตัวด้านล่าง แล้วสลับปุ่ม "ลบ outline" ดูว่าคุณยังรู้ไหมว่าอยู่ตรงไหน</p>
+    <div class="fo-list" id="foList">
+      <a href="#demo-a" onclick="return false">ลิงก์หนึ่ง</a>
+      <a href="#demo-b" onclick="return false">ลิงก์สอง</a>
+      <a href="#demo-c" onclick="return false">ลิงก์สาม</a>
+    </div>
+    <button type="button" class="btn ghost" id="foToggle" aria-pressed="false">ลบ outline (outline: none)</button>
+    <p class="small muted" id="foNote" role="status" style="margin-top:var(--s3)">ตอนนี้ใช้ :focus-visible ของ site.css: วงหนา 3px สี accent</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good mk"><p class="lab">ทำแบบนี้</p>
+      <p><button type="button" class="real">บันทึกการเปลี่ยนแปลง</button></p>
+      <p><span class="ic" role="img" aria-label="ปิดหน้าต่าง (ตัวอย่าง: มี aria-label)">&times;</span> ปุ่ม icon 28 px มีชื่อ</p>
+      <pre><code>&lt;button type="button"&gt;บันทึกการเปลี่ยนแปลง&lt;/button&gt;
+&lt;button aria-label="ปิดหน้าต่าง"&gt;
+  &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;
+&lt;/button&gt;
+&lt;img src="chart.png" alt="ยอดขายเพิ่มขึ้นทุกไตรมาส"&gt;
+&lt;img src="line.svg" alt=""&gt;</code></pre>
+    </div>
+    <div class="bad mk"><p class="lab">อย่าทำแบบนี้</p>
+      <p><span class="fake">บันทึก</span></p>
+      <p class="small muted">div + onclick: Tab ไม่เข้า กด Enter ไม่ได้ screen reader อ่านเป็นข้อความธรรมดา</p>
+      <pre><code>&lt;div class="btn" onclick="save()"&gt;บันทึก&lt;/div&gt;
+&lt;div role="button" aria-label="บันทึก"&gt;…&lt;/div&gt;
+&lt;!-- มี role แต่ไม่มี tabindex/keydown --&gt;
+&lt;img src="chart.png"&gt;
+&lt;img src="line.svg" alt="เส้นสีเทา"&gt;
+button:focus { outline: none }</code></pre>
+    </div>
+  </div>
+
+  <h3>Alt text: ตัดสินจากหน้าที่ของรูป ไม่ใช่หน้าตา</h3>
+  <ul>
+    <li><strong>ตกแต่ง:</strong> <code>alt=""</code> (ต้องมี attribute แต่เว้นว่าง ไม่ใส่เลย screen reader อาจอ่านชื่อไฟล์)</li>
+    <li><strong>ให้ข้อมูล:</strong> ไม่กี่คำที่ให้ความหมายเทียบเท่าในบริบท ไม่ขึ้นต้น "รูปของ…" (WebAIM ไม่ได้กำหนดจำนวนตัวอักษรสูงสุด เลข 125 ที่ได้ยินกันไม่ใช่กฎของ WebAIM)</li>
+    <li><strong>ฟังก์ชัน (รูปในลิงก์/ปุ่ม):</strong> บอกปลายทางหรือการกระทำ เช่น "ค้นหา" ไม่ใช่ "แว่นขยาย"</li>
+    <li><strong>รูปที่เป็นข้อความ:</strong> ใส่ข้อความนั้น ถ้าไม่มีอยู่ที่อื่น</li>
+    <li><strong>กราฟ/แผนภาพ:</strong> alt สั้นบอกภาพรวม แล้วมีตารางหรือคำอธิบายเต็มในหน้า</li>
+  </ul>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"ใส่ ARIA เยอะ = เข้าถึงง่าย"</strong> ไม่ใช่ ARIA ผิดทำให้แย่กว่าไม่ใส่ ตัวอย่างจาก WebAIM 2026: role="menu" พบใน 5.7% ของเพจ และ 22% ของกลุ่มนั้นสร้างอุปสรรค</li>
+    <li><strong>"aria-label ทำให้ div กดได้"</strong> ไม่ ARIA ไม่ให้ keyboard behavior</li>
+    <li><strong>"outline: none ได้ ถ้ารำคาญ ring ตอนคลิก"</strong> ใช้ <code>:focus-visible</code> แทน browser จะโชว์ ring เมื่อใช้คีย์บอร์ด และมักซ่อนตอนคลิกเมาส์บนปุ่ม ถ้าจะแทนที่ ring ต้องเห็นชัด ≥ 3:1 (1.4.11)</li>
+    <li><strong>"sticky header ไม่เกี่ยวกับ accessibility"</strong> เกี่ยว: 2.4.11 ห้ามให้ element ที่ focus อยู่ถูกบังหมด ใส่ <code>scroll-padding-top</code> เท่าความสูง header</li>
+    <li><strong>"24 px ผ่านแล้วพอ"</strong> เป็นขั้นต่ำของมาตรฐาน ไม่ใช่เป้าที่ใช้ง่าย บนจอสัมผัสตั้ง 44 (Apple 44 pt, Material 48 dp) zoom ใช้ช่วยให้ผ่านข้อนี้ไม่ได้เพราะวัดเป็น CSS px</li>
+    <li><strong>"ผ่านเครื่องมืออัตโนมัติ = เข้าถึงได้"</strong> ไม่ ต้องลองใช้คีย์บอร์ดทั้งหน้าและ screen reader เอง</li>
+    <li><strong>ข้อจำกัดของบทนี้:</strong> ยังไม่ครอบคลุม screen reader testing, live region และ focus management ของ modal</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ใช้ <code>button</code>, <code>a href</code>, <code>label</code>, <code>nav</code>, <code>main</code>, heading เรียงระดับ ก่อนคิดถึง ARIA (ถ้าใส่ role ต้องเขียน keyboard ครบ)</li>
+    <li>Tab/Shift+Tab/Enter/Space/Esc ใช้ได้ทั้งหน้าโดยไม่ใช้เมาส์ และลำดับ focus ตรงกับลำดับที่เห็น ไม่ใช้ <code>tabindex</code> ค่าบวก</li>
+    <li>มี skip link และตั้ง <code>lang="th"</code></li>
+    <li>focus เห็นทุก control (2.4.7) ring ≥ 3:1 ใช้ <code>:focus-visible</code> ไม่มี <code>outline:none</code> ลอยๆ</li>
+    <li>sticky header/footer ไม่บัง element ที่ focus จนมองไม่เห็นเลย (2.4.11) ตั้ง <code>scroll-padding</code></li>
+    <li>เป้ากด ≥ 24×24 CSS px (2.5.8) ยกเป็น 44 บนจอสัมผัส ถ้าเล็กกว่า 24 ต้องผ่านข้อยกเว้น spacing/inline/equivalent</li>
+    <li>รูปมีความหมายมี alt สั้นตามหน้าที่ รูปตกแต่ง <code>alt=""</code> ปุ่ม icon และลิงก์ทุกตัวมีชื่อ ช่องฟอร์มมี <code>label</code></li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Understanding SC 2.5.8 Target Size (Minimum)</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html">Understanding SC 2.4.11 Focus Not Obscured (Minimum)</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html">Understanding SC 2.4.12 Focus Not Obscured (Enhanced)</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">Understanding SC 2.4.7 Focus Visible</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html">Understanding SC 2.4.13 Focus Appearance</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/">What's New in WCAG 2.2</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a> — W3C, 2023</li>
+    <li><a href="https://www.w3.org/TR/using-aria/">Using ARIA</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/">ARIA Authoring Practices Guide: Read Me First</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/tutorials/images/decision-tree/">Images Tutorial: Decision Tree</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">Understanding SC 2.1.1 Keyboard</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">Accessibility Principles</a> — W3C WAI</li>
+    <li><a href="https://webaim.org/techniques/alttext/">Alternative Text</a> — WebAIM</li>
+    <li><a href="https://webaim.org/projects/million/">The WebAIM Million</a> — WebAIM, 2025–2026</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable">Understanding WCAG: Perceivable</a> — MDN</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible">:focus-visible</a> — MDN</li>
+    <li><a href="https://web.dev/learn/accessibility/focus">Learn Accessibility: Focus</a> — web.dev</li>
+    <li><a href="https://www.thaipbs.or.th/now/content/563212">เบื้องหลังงานประกาศรางวัล "เว็บไซต์ที่ทุกคนเข้าถึงได้ตามมาตรฐาน WCAG"</a> — Thai PBS (สดช.)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var sz = document.getElementById('sz'), box = document.getElementById('szBox');
+  function badge(ok, yes, no) { return '<span class="' + (ok ? 'ok-t' : 'no-t') + '">' + (ok ? yes : no) + '</span>'; }
+  function upd() {
+    var n = +sz.value;
+    box.style.width = n + 'px'; box.style.height = n + 'px';
+    document.getElementById('szVal').textContent = 'ขนาด ' + n + ' × ' + n + ' px';
+    document.getElementById('szAA').innerHTML = n >= 24
+      ? badge(true, 'ผ่าน (ใหญ่พอ)', '')
+      : badge(false, '', 'ไม่ผ่านด้วยขนาด ต้องมีระยะ: วง 24 px รอบเป้าต้องไม่ทับเป้าอื่น');
+    document.getElementById('szRec').innerHTML = badge(n >= 44, 'ถึงแนะนำ', 'ยังเล็กกว่าที่แนะนำ');
+  }
+  sz.addEventListener('input', upd); upd();
+
+  var list = document.getElementById('foList'), t = document.getElementById('foToggle'), note = document.getElementById('foNote');
+  t.addEventListener('click', function () {
+    var off = t.getAttribute('aria-pressed') !== 'true';
+    t.setAttribute('aria-pressed', off ? 'true' : 'false');
+    list.classList.toggle('off', off);
+    t.textContent = off ? 'คืน focus ring' : 'ลบ outline (outline: none)';
+    note.textContent = off
+      ? 'ตอนนี้ outline: none: กด Tab แล้วดูว่ารู้ไหมว่าอยู่ลิงก์ไหน นี่คือสิ่งที่คนใช้คีย์บอร์ดเจอ'
+      : 'ตอนนี้ใช้ :focus-visible ของ site.css: วงหนา 3px สี accent';
+  });
+})();
+</script>
+</body>
+</html>

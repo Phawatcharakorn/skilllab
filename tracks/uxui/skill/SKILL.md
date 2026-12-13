@@ -116,10 +116,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - รับ input แบบยืดหยุ่น (เบอร์มีขีดหรือไม่มีขีดก็ได้) แล้วค่อย normalize เอง (Postel's law)
 
 ## 11. Accessibility: `references/accessibility-foundations.md`
-- ใช้ semantic HTML ก่อน (`button`, `a`, `label`, `nav`, `main`, `h1–h6` เรียงลำดับ) ใช้ ARIA เฉพาะตอนที่ HTML ทำไม่ได้
-- ใช้คีย์บอร์ดได้ทั้งหน้า ลำดับ tab ต้องตรงกับลำดับที่มองเห็น และห้ามลบ focus ring ถ้าไม่มีแบบใหม่แทน
-- รูปที่มีความหมายต้องมี alt รูปตกแต่งใส่ `alt=""`
-- ปุ่มที่มีแต่ icon ต้องมี accessible name (`aria-label`)
+- เป้าหมาย WCAG 2.2 **AA**; POUR เป็นกรอบคิด ตัดสินด้วย success criterion แต่ละข้อ
+- ใช้ semantic HTML ก่อน (`button`, `a href`, `label`, `nav`, `main`, `h1–h6` เรียงลำดับ, `lang="th"`) **ARIA rule 1:** มี native element ที่ทำได้อยู่แล้วให้ใช้ตัวนั้น; ใส่ `role` แล้วต้องเขียน keyboard/focus เอง (ARIA ไม่เพิ่ม behavior) ห้าม `role="presentation"`/`aria-hidden` บนของที่ focus ได้
+- ใช้คีย์บอร์ดได้ทั้งหน้า (2.1.1) ลำดับ tab ตรงกับที่เห็น ไม่ใช้ `tabindex` บวก มี skip link
+- focus เห็นชัด (2.4.7) ใช้ `:focus-visible` ring ≥ 3:1 ห้ามลบ outline โดยไม่มีของใหม่แทน; **2.4.11 Focus Not Obscured (AA):** sticky header/footer/banner ห้ามบัง element ที่ focus จนมองไม่เห็นเลย ใช้ `scroll-padding` (อย่าสับกับ Focus Appearance = 2.4.13 AAA)
+- เป้ากด ≥ **24×24 CSS px** (2.5.8 AA; เล็กกว่าต้องผ่านข้อยกเว้น spacing/inline/equivalent) และตั้ง 44 บนจอสัมผัส
+- alt ตามหน้าที่ของรูป: ตกแต่ง `alt=""`, ให้ข้อมูล = ไม่กี่คำเทียบเท่า, รูปในลิงก์/ปุ่ม = บอกปลายทาง/การกระทำ, กราฟซับซ้อน = alt สั้น + คำอธิบาย/ตารางในหน้า
+- ปุ่ม icon, ลิงก์, ช่องฟอร์มต้องมี accessible name (`aria-label` / `label`) ห้ามว่าง; ทดสอบด้วยคีย์บอร์ดจริง เครื่องมืออัตโนมัติจับได้ไม่ครบ
 
 ## 12. UX writing: `references/ux-writing.md`
 - ข้อความบนปุ่มให้บอกผลลัพธ์เป็นคำกริยา เช่น "บันทึกการเปลี่ยนแปลง" หรือ "ส่งคำขอ" ไม่ใช้ "ตกลง" หรือ "Submit"
@@ -165,7 +168,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
 - [ ] ครบทุก state: empty, loading, error, focus-visible
 - [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
-- [ ] ใช้คีย์บอร์ดได้ทั้งหน้า และ `prefers-reduced-motion` ใช้งานได้
+- [ ] ใช้คีย์บอร์ดได้ทั้งหน้า เห็น focus ไม่ถูกบัง เป้ากด ≥ 24px, alt/ชื่อ control ครบ และ `prefers-reduced-motion` ใช้งานได้
 - [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท
 - [ ] ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก
 - [ ] navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่

@@ -292,10 +292,12 @@
       "title": "Accessibility พื้นฐาน (WCAG 2.2)",
       "category": "a11y",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "POUR, semantic HTML, keyboard, focus visible (2.4.7/2.4.11), target size 2.5.8, alt text, ARIA rule ข้อ 1",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:04:11Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-accessibility-foundations.html"
+      ]
     },
     {
       "slug": "screen-readers-aria",

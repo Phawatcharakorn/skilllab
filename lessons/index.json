@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-accessibility-foundations.html",
+    "track": "uxui",
+    "slug": "accessibility-foundations",
+    "title": "Accessibility พื้นฐาน (WCAG 2.2)",
+    "category": "a11y",
+    "night": "2026-12-13",
+    "summary": "Accessibility พื้นฐาน WCAG 2.2: semantic HTML ก่อน ARIA, คีย์บอร์ด, focus visible/not obscured, target size 24px, alt ตามหน้าที่ของรูป"
+  },
+  {
     "file": "lessons/2026-12-13-validation-errors.html",
     "track": "uxui",
     "slug": "validation-errors",

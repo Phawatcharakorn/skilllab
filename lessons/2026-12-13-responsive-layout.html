@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive และ Mobile-first · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .controls { display: grid; gap: var(--s2); margin-bottom: var(--s4); }
+  .controls label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); min-height: 44px; }
+  .controls input[type=range] { flex: 1 1 160px; min-width: 120px; }
+  .val { font-family: var(--mono); font-size: .875rem; min-width: 6em; }
+  .frame { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); overflow: hidden; }
+  .slot { container: card / inline-size; background: #fff; border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: var(--s3); max-width: 100%; }
+  .pcard { display: grid; gap: var(--s3); }
+  .pcard .pic { background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; min-height: 72px; }
+  @container card (width >= 28rem) { .pcard { grid-template-columns: 8rem 1fr; } }
+  .fl { margin: 0; font-weight: 700; line-height: 1.2; font-size: clamp(1.25rem, .9rem + 2vw, 2.5rem); }
+  .mock { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); }
+  .mock .pg { display: grid; gap: var(--s2); }
+  .mock .a { background: var(--paper-2); padding: 8px; border-radius: 4px; font-size: .875rem; }
+  .mock .fix { margin-top: var(--s3); background: var(--accent); color: #fff; text-align: center; padding: 12px; border-radius: 4px; font-weight: 600; }
+  .mock .fix.min { padding: 6px; font-size: .75rem; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Layout และ spacing · คืนวันที่ 2026-12-13</p>
+  <h1>Responsive และ Mobile-first</h1>
+  <p class="lede">เว็บเดียวต้องใช้ได้ตั้งแต่จอ 320px ถึงจอกว้างมาก คำตอบไม่ใช่ทำหลายเวอร์ชัน แต่คือเขียนสไตล์ฐานสำหรับจอเล็กก่อน แล้วเพิ่มทีละชั้นตรงจุดที่เนื้อหาเริ่มพัง บทนี้ครอบคลุม breakpoint, container queries, fluid type ด้วย <code>clamp()</code> และเรื่อง thumb zone ที่คนอ้างกันผิดบ่อย</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. สามส่วนประกอบ.</strong> Ethan Marcotte (A List Apart, 2010) ตั้งชื่อ responsive design จาก fluid grid, flexible images และ media queries ใช้ HTML ชุดเดียวกับทุกอุปกรณ์</p>
+  <p><strong>2. Mobile-first.</strong> Luke Wroblewski (2009) ให้เหตุผลว่าจอเล็กบังคับให้ตัดสินใจว่าอะไรสำคัญจริง ในโค้ดคือเขียน CSS ฐานให้จอเล็ก แล้วใช้ <code>min-width</code> เพิ่ม layout ของจอใหญ่ ข้อดีหลักคือ cascade เรียบง่าย ไม่ใช่ว่าประหยัดข้อมูลอัตโนมัติ</p>
+  <p><strong>3. Breakpoint ตามเนื้อหา.</strong> web.dev บอกชัดว่าอย่าผูก breakpoint กับรุ่นหรือยี่ห้อเครื่อง ให้ลากหน้าต่างจากแคบไปกว้าง แล้วเพิ่ม breakpoint ตรงที่ layout เริ่มพัง เช่น บรรทัดยาวเกิน หรือช่องว่างโล่งเกิน</p>
+  <p><strong>4. Container queries.</strong> component ปรับตามความกว้างของกล่องที่ครอบมัน ไม่ใช่ตาม viewport จึงย้าย card จาก main ไป sidebar ได้โดยไม่ต้องเขียนกฎใหม่ ตาม MDN ต้องประกาศ <code>container-type</code> ที่ ancestor และ element ไม่ query ตัวเอง</p>
+
+  <h2>ทำไมถึงเป็นแบบนี้</h2>
+  <ul>
+    <li><strong>หน้าจอหลากหลายเกินจะเดารุ่น:</strong> ถ้าไม่ใส่ viewport meta มือถือจะ render ที่ราว 980px แล้วย่อ (web.dev) ส่วนรุ่นเครื่องที่ใช้ตั้ง breakpoint ก็เปลี่ยนทุกปี</li>
+    <li><strong>เป็นข้อกำหนดการเข้าถึง:</strong> WCAG 1.4.10 Reflow ให้เนื้อหาไม่ต้องเลื่อนสองมิติที่กว้าง 320 CSS px (เท่ากับซูม 400% บนจอ 1280) และ 1.4.4 ให้ขยายข้อความถึง 200% ได้โดยไม่เสียเนื้อหา</li>
+    <li><strong>Responsive ไม่เท่ากับ UX ดี:</strong> NN/g เตือนว่าแค่พอดีจอไม่พอ ต้องทดสอบกับอุปกรณ์และเครือข่ายจริง</li>
+  </ul>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ลากแถบเพื่อเปลี่ยนความกว้างของกล่องที่ครอบ card (ไม่ได้เปลี่ยนความกว้างหน้าจอ) card จะสลับเป็นแนวนอนเมื่อกล่องกว้างตั้งแต่ 28rem (448px) และหัวข้อด้านล่างเป็น <code>clamp(1.25rem, .9rem + 2vw, 2.5rem)</code> ที่ขยายตาม viewport ของคุณ</p>
+    <div class="controls">
+      <label for="w">ความกว้างกล่อง <input id="w" type="range" min="200" max="720" step="4" value="320"><span class="val" id="wv">320px</span></label>
+    </div>
+    <div class="frame">
+      <div class="slot" id="slot" style="width:320px">
+        <div class="pcard">
+          <div class="pic" role="img" aria-label="พื้นที่รูปสินค้า"></div>
+          <div><b>กาแฟดริปเมล็ดคั่วกลาง</b><br><span class="small muted">ถุง 250 กรัม · ฿390</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="small" id="mode" role="status" aria-live="polite"></p>
+    <p class="fl" id="fl">หัวข้อ fluid ขนาดตาม viewport</p>
+    <p class="small muted" id="flv"></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock"><div class="pg"><div class="a">เนื้อหาหลักมาก่อนใน DOM</div><div class="a">ปุ่มเป็นเป้า 44 px</div></div>
+      <div class="fix">สั่งซื้อ</div></div>
+      <p class="small">ฐานเป็นคอลัมน์เดียว ปุ่มหลักใหญ่ ซูมได้ ไม่ซ่อนข้อมูล</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock"><div class="pg"><div class="a">ซ่อนข้อมูลสำคัญด้วย display: none บนมือถือ</div><div class="a">ล็อกซูมด้วย user-scalable=no</div></div>
+      <div class="fix min">สั่งซื้อ</div></div>
+      <p class="small">ปุ่มเล็กเกินนิ้วโป้ง ล็อกการซูม และตัดเนื้อหาเพราะที่ไม่พอ</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>Thumb zone เป็น myth ที่ครึ่งจริง.</strong> Steven Hoober (UXmatters, 2013) สังเกตคน 1,333 คนในที่สาธารณะ มี 780 คนแตะจอ ถือมือเดียว 49%, ประคองมือเดียวแตะอีกมือ 36%, สองมือ 15% แต่การจับเปลี่ยนบ่อย บางครั้งทุกไม่กี่วินาที ข้อมูลไม่ได้บันทึกงานที่ทำ และเป็นแค่ช่วงต้นของการใช้งาน แผนภาพโซนเขียว/เหลือง/แดงในบทความวาดจากเพื่อนร่วมงานกลุ่มเล็ก และในคอมเมนต์ปี 2017 Hoober เองขอให้ "เพิกเฉยแผนภาพเหล่านั้น" โดยบอกว่างานหลังพบว่าคนแตะกลางจอเร็วและแม่นกว่าขอบ (ข้อนี้มาจากคอมเมนต์ของเขา ไม่ได้ตรวจกับงานต้นทาง) ใช้เป็นแนวคิดแค่ว่าเป้าต้องใหญ่ และอย่าวางทุกอย่างไว้มุมบนมุมเดียว</li>
+    <li><strong>ไม่มี breakpoint มาตรฐาน.</strong> Bootstrap ใช้ 576/768/992/1200/1400 ส่วน Tailwind ใช้ 640/768/1024/1280/1536 เป็นค่าเริ่มต้นของ framework ไม่ใช่กฎ</li>
+    <li><strong>vw ล้วนกับข้อความ:</strong> ซูมแล้วขนาดไม่โต เสี่ยงตก 1.4.4 (WCAG F94) Smashing Magazine แนะนำใช้ fluid type กับหัวข้อใหญ่เท่านั้น ใช้ rem ที่ขอบและในพจน์ และทดสอบซูม 200% ส่วน body ใช้ขนาดคงที่</li>
+    <li><strong>Container query ไม่แทน media query:</strong> layout ระดับหน้ายังใช้ media query ส่วนการรองรับ web.dev ระบุว่า Baseline newly available ก.พ. 2023 และ widely available ส.ค. 2025 (แหล่งอื่นให้วันที่ต่างกัน)</li>
+    <li><strong>ความยาวบรรทัดแหล่งขัดกัน:</strong> web.dev แนะนำราว 70–80 ตัวอักษร ส่วน Baymard 50–75 และภาษาไทยไม่มีช่องว่างคั่นคำ จึงไม่มีค่าอ้างอิงตรงๆ ให้ทดสอบอ่านจริง</li>
+    <li>ค้นแล้วไม่พบแหล่งภาษาไทยที่เป็นทางการของหัวข้อนี้ในรอบนี้</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>มี <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> และไม่มี <code>user-scalable=no</code>/<code>maximum-scale</code></li>
+    <li>CSS ฐานเป็นจอเล็ก เพิ่มด้วย <code>min-width</code> ตรงจุดที่เนื้อหาพัง ไม่ใช่ตามรุ่นเครื่อง</li>
+    <li>ที่กว้าง 320 CSS px และซูม 400% ไม่มี horizontal scroll (ยกเว้นตาราง/แผนที่)</li>
+    <li>ข้อความขยายถึง 200% ได้ ไม่เสียเนื้อหา</li>
+    <li>component ที่ย้ายที่ได้ใช้ <code>container-type: inline-size</code> + <code>@container</code></li>
+    <li><code>clamp()</code> ใช้กับหัวข้อใหญ่ ขอบเป็น rem ทดสอบซูมแล้ว body ไม่ fluid</li>
+    <li>เป้าสัมผัส ≥ 44×44 px (NN/g แนะนำ ≥ 1 cm) และเว้นระยะระหว่างเป้า</li>
+    <li>ไม่ซ่อนเนื้อหาสำคัญบนจอเล็ก ถ้าต้องย่อให้มีทางไปถึงอยู่</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://alistapart.com/article/responsive-web-design/">Responsive Web Design</a> — Ethan Marcotte, A List Apart, 2010</li>
+    <li><a href="https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php">How Do Users Really Hold Mobile Devices?</a> — Steven Hoober, UXmatters, 2013</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries">Container size queries</a> — MDN</li>
+    <li><a href="https://web.dev/articles/responsive-web-design-basics">Responsive web design basics</a> — web.dev</li>
+    <li><a href="https://web.dev/baseline">Baseline</a> และ <a href="https://web.dev/blog/baseline-digest-aug-2025">Baseline digest ส.ค. 2025</a> — web.dev</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Understanding SC 1.4.10 Reflow</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html">Understanding SC 1.4.4 Resize Text</a> — W3C</li>
+    <li><a href="https://www.smashingmagazine.com/2022/01/modern-fluid-typography-css-clamp/">Modern Fluid Typography Using CSS Clamp</a> — Smashing Magazine, 2022 (แหล่งรอง)</li>
+    <li><a href="https://www.nngroup.com/articles/responsive-web-design-definition/">Responsive Web Design</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/touch-target-size/">Touch Target Size</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.lukew.com/ff/entry.asp?933">Mobile First</a> — Luke Wroblewski, 2009 (สถิติล้าสมัย ใช้เฉพาะแนวคิด)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var w = document.getElementById('w'), slot = document.getElementById('slot');
+  function update() {
+    var v = +w.value;
+    slot.style.width = v + 'px';
+    document.getElementById('wv').textContent = v + 'px';
+    document.getElementById('mode').textContent = v >= 448
+      ? 'กล่องกว้าง ≥ 28rem: card เรียงแนวนอน (รูปซ้าย ข้อความขวา)'
+      : 'กล่องแคบ < 28rem: card เรียงแนวตั้ง';
+    var fs = parseFloat(getComputedStyle(document.getElementById('fl')).fontSize);
+    document.getElementById('flv').textContent = 'viewport ' + window.innerWidth + 'px → ขนาดหัวข้อ ' + fs.toFixed(1) + 'px (ขอบ 20–40px)';
+  }
+  w.addEventListener('input', update);
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>

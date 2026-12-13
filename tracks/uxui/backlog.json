@@ -208,10 +208,12 @@
       "title": "Responsive และ Mobile-first",
       "category": "layout",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "breakpoints ตามเนื้อหา, container queries, thumb zone (Hoober), fluid type (clamp)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:05:47Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-responsive-layout.html"
+      ]
     },
     {
       "slug": "buttons-ctas",

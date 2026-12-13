@@ -82,7 +82,11 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - กฎ internal ≤ external: padding ภายในกล่องต้องไม่มากกว่าระยะห่างระหว่างกล่อง (ระยะในกลุ่ม < ในกลุ่มย่อย < ระหว่าง section ให้เห็นชั้นชัด) เป็น convention จาก proximity ไม่ใช่ spec
 - ประกาศ spacing เป็น token (`--s1..--s8`) ใช้ครึ่งขั้น 4 เฉพาะของเล็ก (chip, icon gap); ปุ่ม/input padding อยู่บน scale (เช่น 8×16 ไม่ใช่ 6×10); ไม่ต้องบังคับให้ทุกขนาดหาร 8 ลงตัว
 - คอลัมน์ใช้ CSS Grid + `gap` (ไม่ใช้ margin ซ้อน): `repeat(auto-fit, minmax(min(100%, 240px), 1fr))`; 12 คอลัมน์/gutter 24px เป็นค่าตั้งต้นของ Bootstrap ไม่ใช่กฎ; กล่องข้อความใช้ `min-height` ไม่ล็อก `height` (WCAG 1.4.12)
-- ออกแบบ mobile-first ตั้ง breakpoint ตามจุดที่เนื้อหาเริ่มพัง ไม่ใช่ตามรุ่นมือถือ
+- ออกแบบ mobile-first: base CSS = จอเล็ก แล้วเพิ่ม `min-width` ตั้ง breakpoint ตามจุดที่เนื้อหาเริ่มพัง (ลากหน้าต่างดู) ไม่ใช่ตามรุ่นมือถือ; ใส่ `<meta name="viewport" content="width=device-width, initial-scale=1">` และห้าม `user-scalable=no`/`maximum-scale`
+- ต้องไม่เลื่อนสองมิติที่ 320 CSS px / zoom 400% (WCAG 1.4.10) และข้อความขยายถึง 200% (1.4.4); ห้ามซ่อนเนื้อหาสำคัญบนจอเล็ก
+- component ที่ย้ายที่วางได้ (card, widget) ใช้ container query (`container-type: inline-size` + `@container`) ส่วน layout ระดับหน้าใช้ media query
+- fluid type `clamp()` ใช้กับหัวข้อใหญ่เท่านั้น ขอบและพจน์ในเป็น rem (ห้าม `vw` ล้วน) body ไม่ fluid และต้องทดสอบ zoom 200%
+- thumb zone: ห้ามอ้างแผนภาพโซนเป็นข้อเท็จจริง (Hoober เองขอให้เพิกเฉย) คนจับเครื่องเปลี่ยนบ่อย ให้เป้าใหญ่พอและไม่พึ่งมุมบนเพียงจุดเดียว
 - จัด alignment ให้ตรงกันทั้งหน้า ใช้แนวซ้ายร่วมกันน้อยเส้นที่สุด
 
 ## 9. States และ feedback: `references/states-feedback.md`, `references/doherty-threshold-feedback.md`

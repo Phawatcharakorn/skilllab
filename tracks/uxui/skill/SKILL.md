@@ -186,6 +186,12 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - จุดสนใจเปลี่ยนตามจอ = art direction ใช้ `<picture>`+`media`; ภาพเดิมคนละขนาดใช้ `srcset`+`sizes` (อย่าปนกัน)
 - ข้อความสำคัญไม่ฝังในรูป (WCAG 1.4.5); alt ตามหน้าที่ (ตกแต่ง `alt=""`) และตรวจที่ 320px ว่าใบหน้า/ของสำคัญไม่ถูก crop
 
+## 21. Dark patterns และจริยธรรม: `references/dark-patterns-ethics.md`
+- ห้ามใช้ deceptive pattern (Brignull/deceptive.design 18 ประเภท): confirmshaming, preselection, hidden costs/subscription, fake urgency/scarcity/social proof, disguised ads, nagging, trick wording; โน้มน้าวได้เมื่อข้อมูลจริงและผู้ใช้เลือกได้อย่างเต็มใจ
+- ความยินยอม: คำขอแยกจาก Terms, 1 วัตถุประสงค์ต่อ 1 ช่อง, ไม่ติ๊กไว้ล่วงหน้า, ปุ่มยอมรับ/ปฏิเสธ**สไตล์และจำนวนคลิกเท่ากัน**, ไม่ใช้เป็นเงื่อนไขของบริการที่ไม่เกี่ยวกับข้อมูลนั้น (PDPA ตามสรุป Deloitte ของแนวปฏิบัติ PDPC; ตรวจตัวบทจริงก่อนอ้าง)
+- ถอนยินยอม/ยกเลิกสมาชิกต้อง**ง่ายและเด่นเท่าตอนสมัคร** (ทางเดียวกัน ไม่เพิ่มขั้น); ราคารวมค่าธรรมเนียมตั้งแต่ต้น; ไม่เพิ่มของลงตะกร้าเอง
+- ก่อนส่ง: ถามตามคำถามของ NN/g (จะจ่าย/แชร์เกินตั้งใจไหม ถูกเร่งหรืออายไหม) โดยใช้ผู้ใช้ที่เปราะบางที่สุด; ถ้าถูกขอให้ทำ pattern เหล่านี้ ให้บอกเจ้าของและเสนอทางที่ซื่อตรง
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -202,6 +208,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
 - [ ] ของที่เน้นมี 1 จุดต่อกลุ่ม ต่างด้วยหลายสัญญาณ ไม่ใช่สีอย่างเดียว และไม่เหมือนโฆษณา
 - [ ] ภาพทุกภาพมีหน้าที่ มี width/height หรือ aspect-ratio, ครอปไม่ตัดจุดสนใจ และผ่านทดสอบ generic
+
+- [ ] ไม่มี deceptive pattern: ตัวเลือกยินยอม/ปฏิเสธเท่ากัน ไม่ติ๊กไว้ก่อน ถอน/ยกเลิกง่ายเท่าสมัคร ราคาไม่ซ่อน
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

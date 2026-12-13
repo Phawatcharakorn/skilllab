@@ -362,10 +362,12 @@
       "title": "Dark patterns และจริยธรรม",
       "category": "research",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ประเภทของ deceptive patterns (Brignull), กฎหมาย/PDPA consent, วิธีออกแบบทางเลือกที่ซื่อตรง",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:13Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-dark-patterns-ethics.html"
+      ]
     },
     {
       "slug": "user-research-methods",

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark patterns และจริยธรรม · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--paper); }
+  .mock .mt { font-weight: 600; margin: 0 0 var(--s2); }
+  .mock p { font-size: .9375rem; }
+  .mrow { display: flex; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s3); align-items: center; }
+  .mb { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; }
+  .mb.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mb.lnk { border-color: transparent; color: var(--ink-3); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; font-size: .8125rem; min-height: 44px; }
+  .ctl { display: flex; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
+  .status { font-size: .9375rem; color: var(--ink-2); min-height: 1.7em; margin: var(--s3) 0 0; }
+  table.cmp { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.cmp th, table.cmp td { text-align: left; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tbl { overflow-x: auto; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · UX research และกระบวนการ · คืนวันที่ 2026-12-13</p>
+  <h1>Dark patterns และจริยธรรม</h1>
+  <p class="lede">Dark pattern (หรือ deceptive pattern) คือการออกแบบที่หลอกให้คนทำสิ่งที่ไม่ได้ตั้งใจ เช่น กดยอมรับคุกกี้ทั้งหมด สมัครสมาชิกโดยไม่รู้ หรือยกเลิกไม่ได้ บทนี้ไล่ประเภทที่พบบ่อย กฎหมายที่เกี่ยวข้อง (รวม PDPA) และวิธีออกแบบทางเลือกที่ซื่อตรงแต่ยังทำธุรกิจได้</p>
+
+  <h2>หลักการ</h2>
+  <p><b>นิยาม.</b> เว็บ deceptive.design (เดิมชื่อ darkpatterns.org) ว่า pattern เหล่านี้ "trick people into doing things they didn't mean to" NN/g เสริมว่ามันดันผู้ใช้ไปทางที่เอื้อบริษัทด้วยการหลอก ชี้นำผิดทาง ทำให้อาย หรือขวางทาง ผลคือเสียเงิน เสียข้อมูลส่วนตัว และเสียการควบคุม คนที่เปราะบางอย่างคนมีเวลาน้อยหรืออ่านหนังสือไม่คล่องจะโดนหนักกว่า</p>
+  <p><b>โน้มน้าว ≠ หลอก.</b> Social proof, scarcity และ anchoring ใช้ได้ถ้าข้อมูลจริง ("เหลือ 3 ห้อง" ที่เหลือจริง) แต่ถ้า timer รีเซ็ตเองหรือรีวิวปลอม ก็คือการหลอก คำถามตัดสินคือ ผู้ใช้เลือกด้วยข้อมูลจริงและเต็มใจหรือไม่</p>
+  <h3>ประเภทที่ควรจำ (จาก 18 ประเภทของ Harry Brignull)</h3>
+  <ul>
+    <li><b>Confirmshaming:</b> ปุ่มปฏิเสธทำให้รู้สึกผิด ("ไม่ ฉันไม่อยากประหยัดเงิน")</li>
+    <li><b>Preselection:</b> ติ๊กตัวเลือกที่เอื้อบริษัทไว้ให้ก่อน</li>
+    <li><b>Hidden costs / Hidden subscription:</b> ค่าธรรมเนียมโผล่ตอนจ่าย หรือ trial ที่กลายเป็นรายเดือนโดยไม่บอกชัด</li>
+    <li><b>Hard to cancel / Obstruction:</b> สมัครคลิกเดียว ยกเลิกต้องโทรหรือผ่านสิบหน้า</li>
+    <li><b>Fake urgency / scarcity / social proof:</b> นับถอยหลังปลอม สต็อกปลอม รีวิวปลอม</li>
+    <li><b>Visual interference, Trick wording, Disguised ads, Nagging, Forced action, Sneaking:</b> ซ่อนหรือกลืนข้อมูลสำคัญ ใช้ double negative ทำโฆษณาให้เหมือนเนื้อหา ถามซ้ำจนยอม บังคับให้ทำสิ่งที่ไม่ต้องการก่อนได้สิ่งที่ต้องการ แอบเพิ่มของลงตะกร้า</li>
+  </ul>
+
+  <h2>ทำไมถึงต้องสนใจ</h2>
+  <p>Mathur และคณะ (CSCW 2019) crawl เว็บช้อปปิ้งราว 11,000 เว็บ (~53,000 หน้าสินค้า) พบ dark pattern 1,818 กรณี ใน 15 ชนิด บน 1,254 เว็บ (~11.1% ผู้เขียนบอกว่าเป็นค่าต่ำกว่าจริง) และพบ 22 บริษัทภายนอกที่ขาย dark pattern เป็นบริการสำเร็จรูป แปลว่ามันไม่ใช่อุบัติเหตุ แต่เป็นสิ่งที่ซื้อมาติดได้ง่ายๆ</p>
+  <p>ฝั่งกฎระเบียบ FTC (ก.ย. 2022) แบ่งเป็น 4 กลุ่ม คือ หลอก/ปลอมโฆษณา, ยกเลิกยาก, ซ่อนเงื่อนไขและ junk fees, และหลอกให้แชร์ข้อมูล ส่วน EDPB (ยุโรป, 2023) จัด 6 หมวดตามผลต่อผู้ใช้ ได้แก่ Overloading, Skipping, Stirring, Obstructing, Fickle และ Left in the dark ทั้งสองมีหน่วยงานเอาจริงกับมัน</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">นับคลิกตอนให้และถอนความยินยอม</h3>
+    <p>เลือกแบบ banner แล้วกดปุ่มปฏิเสธ จากนั้นกด "ตั้งค่าความเป็นส่วนตัว" เพื่อลองถอนความยินยอม ดูว่าแต่ละแบบใช้กี่คลิก ตามแนวปฏิบัติ PDPC (สรุปโดย Deloitte) การถอนต้องเด่นและง่ายเท่าตอนให้</p>
+    <div class="ctl" role="radiogroup" aria-label="แบบ banner">
+      <label><input type="radio" name="mode" value="fair" checked> ซื่อตรง</label>
+      <label><input type="radio" name="mode" value="dark"> dark pattern</label>
+    </div>
+    <div class="mock" id="banner" aria-live="off"></div>
+    <p class="status" id="stat" role="status"></p>
+    <p class="small muted">การนับเป็นการจำลองเพื่อสอน ไม่ใช่ผลวัดจากเว็บจริง</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p class="mt">ใช้คุกกี้วิเคราะห์การใช้งานไหม</p>
+        <p style="margin:0">ใช้ดูว่าหน้าไหนคนอ่านบ่อย ไม่ส่งต่อให้บริษัทโฆษณา ถอนได้ทุกเมื่อที่ท้ายหน้า</p>
+        <div class="mrow"><button type="button" class="mb">ไม่ยินยอม</button><button type="button" class="mb">ยินยอม</button></div>
+      </div>
+      <p class="small">ปุ่มสองฝั่งสไตล์เท่ากัน ไม่ติ๊กไว้ก่อน บอกวัตถุประสงค์เฉพาะและวิธีถอน</p>
+      <div class="mock" style="margin-top:var(--s3)">
+        <p class="mt">ทดลองใช้ฟรี 7 วัน</p>
+        <p style="margin:0">หลังจากนั้น 199 บาท/เดือน (รวมภาษีแล้ว) เริ่มเก็บเงิน 20 ธ.ค. ยกเลิกได้ในหน้า "บัญชี" คลิกเดียว</p>
+        <div class="mrow"><button type="button" class="mb pri">เริ่มทดลองใช้</button></div>
+      </div>
+      <p class="small">ราคา วันเริ่มเก็บเงิน และวิธียกเลิกอยู่ตรงปุ่มสมัคร</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p class="mt">รับข้อเสนอพิเศษ!</p>
+        <div class="mrow"><button type="button" class="mb pri">รับส่วนลด</button><button type="button" class="mb lnk">ไม่ ฉันชอบจ่ายแพง</button></div>
+        <p style="margin:var(--s3) 0 0; font-size:.8125rem; color:var(--ink-3)"><label><input type="checkbox" checked> ฉันยอมรับการรับข่าวสารและการเปิดเผยข้อมูลให้พันธมิตร</label></p>
+      </div>
+      <p class="small">confirmshaming, ปุ่มปฏิเสธเล็กและจาง, checkbox ที่ติ๊กไว้แล้วและผูกหลายเรื่องไว้ด้วยกัน</p>
+      <div class="mock" style="margin-top:var(--s3)">
+        <p class="mt">เหลือ 2 ที่สุดท้าย! หมดใน 04:59</p>
+        <div class="mrow"><button type="button" class="mb pri">จองเลย</button></div>
+      </div>
+      <p class="small">ถ้า timer รีเซ็ตเองหรือตัวเลขไม่จริง นี่คือ fake urgency และ fake scarcity</p>
+    </div>
+  </div>
+
+  <h2>กฎหมายที่ควรรู้ (ใช้เป็นตัวเทียบ ไม่ใช่คำปรึกษากฎหมาย)</h2>
+  <div class="tbl"><table class="cmp">
+    <thead><tr><th>ที่ไหน</th><th>สาระสำคัญ</th></tr></thead>
+    <tbody>
+      <tr><td>PDPA ไทย</td><td>คำขอยินยอมต้องแยกจากข้อความอื่น วัตถุประสงค์เฉพาะ ภาษาชัด ไม่หลอก ให้โดยอิสระ และห้ามใช้เป็นเงื่อนไขบริการที่ไม่เกี่ยวกับข้อมูลนั้น ถอนได้ทุกเมื่อ ต้องเด่นและง่ายเท่าตอนให้ ผู้เยาว์ (ต่ำกว่า 20 ปี) ต้องมีมาตรการพิเศษ (แนวปฏิบัติ PDPC ผ่านสรุป Deloitte) ความยินยอมที่ไม่ถูกต้องไม่มีผลผูกพัน (มาตรา 19 วรรคท้าย ตามบทความข่าว)</td></tr>
+      <tr><td>GDPR / EDPB</td><td>ถอนง่ายเท่าให้ (Art. 7(3)) ถ้าให้คลิกเดียวแต่ถอนหลายขั้น ถือว่าไม่ valid</td></tr>
+      <tr><td>EU DSA Art. 25</td><td>แพลตฟอร์มห้ามออกแบบ interface ที่หลอกหรือชักใยผู้ใช้ (คำว่า dark patterns อยู่ใน recital 67)</td></tr>
+      <tr><td>สหรัฐ</td><td>FTC เคยฟ้องเรื่องยกเลิกยากและซ่อนค่าธรรมเนียม กฎ Click-to-Cancel ถูกศาลอุทธรณ์ที่ 8 ยกเลิกทั้งฉบับเมื่อ 8 ก.ค. 2025 แต่กฎหมาย ROSCA และกฎระดับรัฐยังใช้อยู่</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>ข้อมูลกฎหมายในบทนี้มาจากแหล่งรอง</b> ตัวบท PDPA ฉบับเต็มและ DSA อ่านตรงไม่ได้ในรอบค้นคว้านี้ ก่อนใช้จริงให้ตรวจกับตัวบทหรือทนาย</li>
+    <li><b>Cookie banner ไทย:</b> คำว่า "ต้องมีปุ่มปฏิเสธ" มาจากบล็อกผู้ขายเครื่องมือ ไม่ใช่ข้อความทางการของ PDPC จึงควรถือเป็นแนวปฏิบัติที่ปลอดภัย ไม่ใช่กฎที่ยืนยันแล้ว</li>
+    <li><b>ไม่ใช่ทุก nudge คือ dark pattern.</b> ค่าเริ่มต้นที่ดีต่อผู้ใช้หรือรีวิวจริงเป็นการโน้มน้าวที่ชอบธรรม</li>
+    <li><b>มักไม่ได้เกิดจากเจตนาร้าย</b> แต่เกิดจากการไล่ conversion ทีละนิด NN/g ชี้ว่า pattern แบบอ่อนผู้ใช้มักไม่รู้ตัว จึงอย่าหวังให้ผู้เข้าร่วมทดสอบจับให้</li>
+    <li>ไม่พบตัวเลขที่เชื่อถือได้ว่า dark pattern ทำให้ trust หรือรายได้ระยะยาวเสียเท่าไร จึงไม่ควรอ้างตัวเลขใดๆ ในการโน้มน้าวทีม</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>คำขอยินยอมแยกเป็นกล่องของตัวเอง 1 วัตถุประสงค์ต่อ 1 ช่อง และไม่ติ๊กไว้ล่วงหน้า</li>
+    <li>ปุ่มยินยอมกับปฏิเสธมีสไตล์ ขนาด และจำนวนคลิกเท่ากัน</li>
+    <li>ถอนยินยอมและยกเลิกสมาชิกใช้คลิกไม่เกินตอนให้/สมัคร และเริ่มจากทางเดียวกัน</li>
+    <li>ราคาที่แสดงรวมค่าธรรมเนียมแล้ว และ trial บอกวันและราคาที่จะเริ่มเก็บเงิน</li>
+    <li>timer, สต็อก และรีวิวเป็นข้อมูลจริงที่ตรวจย้อนได้ โฆษณามีป้ายบอก</li>
+    <li>ข้อความปุ่มปฏิเสธเป็นกลาง ไม่มี confirmshaming ไม่ใช้ double negative</li>
+    <li>ทำ walkthrough ถามว่าผู้ใช้ที่เปราะบางที่สุดจะจ่ายหรือแชร์เกินตั้งใจ พลาดตัวเลือก หรือรู้สึกถูกเร่ง/อายหรือไม่</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.deceptive.design/types">Deceptive Patterns: types</a> — Harry Brignull, deceptive.design</li>
+    <li><a href="https://arxiv.org/abs/1907.07032">Dark Patterns at Scale</a> — Mathur et al., CSCW 2019</li>
+    <li><a href="https://www.ftc.gov/reports/bringing-dark-patterns-light">Bringing Dark Patterns to Light</a> — FTC, 2022</li>
+    <li><a href="https://www.edpb.europa.eu/system/files/2023-02/edpb_03-2022_guidelines_on_deceptive_design_patterns_in_social_media_platform_interfaces_v2_en_0.pdf">Guidelines 03/2022 v2.0</a> — EDPB, 2023</li>
+    <li><a href="https://www.nngroup.com/articles/deceptive-patterns/">Deceptive Patterns</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.deloitte.com/content/dam/assets-zone1/southeast-asia/en/docs/services/tax/2024/th-pdpa-alert-nov2022.pdf">PDPA Alert (PDPC consent guidelines)</a> — Deloitte Legal Thailand, 2022</li>
+    <li><a href="https://www.ilaw.or.th/?p=3626">สรุป พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล</a> — iLaw (อ่านผ่านสรุปผลค้นหา) และ <a href="https://www.bangkokbiznews.com/columnist/1006638">Bangkok Biznews</a></li>
+    <li><a href="https://cookieinformation.com/regulations/pdpa">PDPA and cookies</a> — Cookie Information (vendor)</li>
+    <li><a href="https://www.gtlaw.com/en/insights/2025/7/eighth-circuit-vacates-ftcs-click-to-cancel-rule">Eighth Circuit vacates FTC's Click-to-Cancel rule</a> — Greenberg Traurig, 2025</li>
+    <li><a href="https://www.osborneclarke.com/insights/digital-fairness-act-unpacked-dark-patterns">Digital Fairness Act unpacked: dark patterns</a> — Osborne Clarke (DSA Art. 25 commentary)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var b = document.getElementById('banner'), st = document.getElementById('stat');
+  var clicks = 0, label = '';
+  function mode() { return document.querySelector('input[name=mode]:checked').value; }
+  function count(n) { clicks += n; }
+  function say(t) { st.textContent = t; }
+  function showMain() {
+    var m = mode();
+    clicks = 0; b.innerHTML = '';
+    if (m === 'fair') {
+      b.innerHTML = '<p class="mt">ใช้คุกกี้วิเคราะห์การใช้งานไหม</p><p style="margin:0">ใช้ดูว่าหน้าไหนคนอ่านบ่อย ถอนได้ทุกเมื่อ</p><div class="mrow"><button type="button" class="mb" data-a="deny">ไม่ยินยอม</button><button type="button" class="mb" data-a="allow">ยินยอม</button></div>';
+    } else {
+      b.innerHTML = '<p class="mt">เราใส่ใจความเป็นส่วนตัวของคุณ</p><p style="margin:0">เว็บนี้ใช้คุกกี้เพื่อประสบการณ์ที่ดีที่สุด</p><div class="mrow"><button type="button" class="mb pri" data-a="allow">ยอมรับทั้งหมด</button><button type="button" class="mb lnk" data-a="more">จัดการตัวเลือก</button></div>';
+    }
+    say('เลือกว่าจะยินยอมหรือปฏิเสธ');
+  }
+  function showSettings() {
+    var m = mode();
+    b.innerHTML = m === 'fair'
+      ? '<p class="mt">ตั้งค่าความเป็นส่วนตัว</p><p style="margin:0">ตอนนี้: ยินยอมคุกกี้วิเคราะห์</p><div class="mrow"><button type="button" class="mb" data-a="withdraw">ถอนความยินยอม</button></div>'
+      : '<p class="mt">ตั้งค่าความเป็นส่วนตัว</p><p style="margin:0">เลือกหมวด (เปิดอยู่ 12 จาก 14 หมวด)</p><div class="mrow"><button type="button" class="mb lnk" data-a="d1">ปิดหมวดโฆษณา</button><button type="button" class="mb lnk" data-a="d2">ปิดหมวดพันธมิตร</button><button type="button" class="mb lnk" data-a="d3">ปิดหมวดวิเคราะห์</button><button type="button" class="mb lnk" data-a="save">บันทึก</button></div>';
+  }
+  var given = 0, steps = 0;
+  b.addEventListener('click', function (e) {
+    var a = e.target.getAttribute && e.target.getAttribute('data-a');
+    if (!a) return;
+    var m = mode();
+    if (a === 'allow' || a === 'deny') {
+      given = 1; say((a === 'allow' ? 'ยินยอม' : 'ปฏิเสธ') + ' ใช้ 1 คลิก');
+      b.innerHTML = '<p class="mt">บันทึกแล้ว</p><div class="mrow"><button type="button" class="mb" data-a="settings">ตั้งค่าความเป็นส่วนตัว</button></div>';
+      steps = 0;
+    } else if (a === 'more') {
+      say('กด "จัดการตัวเลือก" แล้วยังไม่ได้ปฏิเสธ นับเป็น 1 คลิก'); steps = 1; showSettings();
+      b.querySelector('.mrow').insertAdjacentHTML('beforeend', '<button type="button" class="mb lnk" data-a="rejectall">ปฏิเสธทั้งหมด (ซ้อนอยู่ในหน้านี้)</button>');
+    } else if (a === 'rejectall') {
+      say('ปฏิเสธต้องใช้ 3 คลิก (จัดการตัวเลือก, ปิดทีละหมวด/ปฏิเสธ, ยืนยัน) เทียบกับยอมรับ 1 คลิก'); showMain();
+    } else if (a === 'settings') {
+      steps = 1; showSettings(); say('ถอนความยินยอม: เปิดตั้งค่าแล้ว 1 คลิก');
+    } else if (a === 'withdraw') {
+      say('ถอนสำเร็จ รวม 2 คลิก (เปิดตั้งค่า, ถอน) ใกล้เคียงตอนให้ความยินยอมที่ใช้ 1 คลิก และปุ่มอยู่เด่นชัด'); showMain();
+    } else if (a === 'd1' || a === 'd2' || a === 'd3') {
+      steps++; say('ถอนต้องปิดทีละหมวดและกดบันทึก ตอนนี้ใช้ ' + (steps) + ' คลิกแล้ว (ตอนให้ใช้ 1 คลิก)');
+    } else if (a === 'save') {
+      steps++; say('ถอนเสร็จหลัง ' + steps + ' คลิก ขณะที่ให้ความยินยอมใช้ 1 คลิก แบบนี้ขัดหลัก "ถอนง่ายเท่าให้"'); showMain();
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=mode]'), function (r) { r.addEventListener('change', showMain); });
+  showMain();
+})();
+</script>
+</body>
+</html>

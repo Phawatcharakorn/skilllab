@@ -15,49 +15,361 @@
     "thai": "ภาษาไทยและบริบทไทย"
   },
   "topics": [
-    { "slug": "fitts-law", "title": "Fitts's Law", "category": "laws", "priority": 1, "status": "todo", "hint": "สูตร MT = a + b·log2(2D/W), งานต้นฉบับ Fitts 1954, ขนาดเป้ากด 44/48px, ขอบจอ/มุมจอ, ระยะห่างปุ่มอันตราย, touch vs mouse" },
-    { "slug": "hicks-law", "title": "Hick's Law", "category": "laws", "priority": 1, "status": "todo", "hint": "Hick 1952 / Hyman 1953, RT = a + b·log2(n+1), ใช้ได้เมื่อไหร่ ใช้ไม่ได้เมื่อไหร่ (เมนูที่คุ้นเคย, การค้นหา), progressive disclosure" },
-    { "slug": "jakobs-law", "title": "Jakob's Law", "category": "laws", "priority": 1, "status": "todo", "hint": "ผู้ใช้คาดหวังให้เว็บทำงานเหมือนเว็บอื่น, convention ที่ไม่ควรแหก, เมื่อไหร่ควร innovate" },
-    { "slug": "millers-law-cognitive-load", "title": "Miller's Law และ Cognitive Load", "category": "laws", "priority": 1, "status": "todo", "hint": "7±2 ที่มักถูกเข้าใจผิด, Cowan 4±1, chunking, intrinsic/extraneous/germane load (Sweller)" },
-    { "slug": "gestalt-principles", "title": "Gestalt Principles", "category": "laws", "priority": 1, "status": "todo", "hint": "proximity, similarity, common region, continuity, closure, figure-ground, uniform connectedness พร้อมตัวอย่าง UI" },
-    { "slug": "doherty-threshold-feedback", "title": "Doherty Threshold และ Response Time", "category": "laws", "priority": 1, "status": "todo", "hint": "400ms, Nielsen 0.1/1/10 วินาที, optimistic UI, skeleton vs spinner, perceived performance" },
-    { "slug": "nielsen-10-heuristics", "title": "Nielsen's 10 Usability Heuristics", "category": "research", "priority": 1, "status": "todo", "hint": "ครบ 10 ข้อ พร้อมตัวอย่างดี/แย่ และวิธีใช้ทำ heuristic evaluation" },
-    { "slug": "visual-hierarchy", "title": "Visual Hierarchy", "category": "visual", "priority": 1, "status": "todo", "hint": "size, weight, color, contrast, position, whitespace; F/Z pattern จาก eye-tracking ของ NN/g; squint test" },
-    { "slug": "color-theory-ui", "title": "ทฤษฎีสีสำหรับ UI", "category": "color", "priority": 1, "status": "todo", "hint": "HSL/OKLCH, 60-30-10, accent สีเดียว, semantic colors, สร้าง palette เป็นสเกล 50–900, การเลือก neutral ที่มี tint" },
-    { "slug": "contrast-wcag", "title": "Contrast และ WCAG", "category": "color", "priority": 1, "status": "todo", "hint": "4.5:1 / 3:1 / non-text 3:1 (1.4.11), APCA ใน WCAG 3, เครื่องมือวัด, ห้ามสื่อด้วยสีอย่างเดียว (1.4.1)" },
-    { "slug": "color-psychology-culture", "title": "จิตวิทยาสีและวัฒนธรรม", "category": "color", "priority": 3, "status": "todo", "hint": "แยกสิ่งที่มีงานวิจัยรองรับออกจากความเชื่อ, ความหมายสีในบริบทไทย (สีประจำวัน, แดง=ราคา/ลด)" },
-    { "slug": "dark-mode", "title": "Dark Mode", "category": "color", "priority": 2, "status": "todo", "hint": "ไม่ใช้ดำสนิท, elevation ด้วยความสว่าง, ลด saturation, การ map token สองโหมด" },
-    { "slug": "color-blindness", "title": "ตาบอดสีและการออกแบบให้ทุกคนเห็น", "category": "a11y", "priority": 2, "status": "todo", "hint": "protan/deutan/tritan, ชุดสีที่ปลอดภัย, ใช้ shape/label ร่วม, เครื่องมือจำลอง" },
-    { "slug": "typography-basics", "title": "Typography พื้นฐานสำหรับจอ", "category": "type", "priority": 1, "status": "todo", "hint": "ขนาด body 16px+, line-height, measure 45–75 ตัวอักษร, type scale (1.2/1.25/1.333), weight, การจับคู่ฟอนต์" },
-    { "slug": "thai-typography", "title": "Typography ภาษาไทย", "category": "thai", "priority": 1, "status": "todo", "hint": "ฟอนต์มีหัว/ไม่มีหัว, line-height สำหรับสระบน-ล่างและวรรณยุกต์, ห้าม letter-spacing, word-break/การตัดคำ, ฟอนต์ไทยฟรีที่ดี (IBM Plex Sans Thai, Noto, Anuphan, Sarabun, LINE Seed)" },
-    { "slug": "spacing-grid", "title": "Spacing system และ Grid", "category": "layout", "priority": 1, "status": "todo", "hint": "4/8pt grid, internal ≤ external rule, 12-column grid, baseline, การใช้ whitespace" },
-    { "slug": "responsive-layout", "title": "Responsive และ Mobile-first", "category": "layout", "priority": 2, "status": "todo", "hint": "breakpoints ตามเนื้อหา, container queries, thumb zone (Hoober), fluid type (clamp)" },
-    { "slug": "buttons-ctas", "title": "ปุ่มและ Call to Action", "category": "interaction", "priority": 1, "status": "todo", "hint": "primary/secondary/tertiary, label เป็นคำกริยา, ตำแหน่งปุ่มยืนยัน/ยกเลิก, disabled vs ไม่แสดง, destructive" },
-    { "slug": "states-feedback", "title": "States: loading, empty, error, success", "category": "interaction", "priority": 1, "status": "todo", "hint": "ครบทุก state ของ component (hover/focus/active/disabled), empty state ที่ชวนทำต่อ, error ที่บอกวิธีแก้" },
-    { "slug": "microinteractions-motion", "title": "Microinteractions และ Motion", "category": "interaction", "priority": 2, "status": "todo", "hint": "Dan Saffer: trigger-rules-feedback-loops, duration 100–300ms, easing, prefers-reduced-motion" },
-    { "slug": "navigation-ia", "title": "Navigation และ Information Architecture", "category": "research", "priority": 2, "status": "todo", "hint": "card sorting, tree testing, breadcrumbs, tab bar vs hamburger, labeling" },
-    { "slug": "form-design", "title": "Form design", "category": "forms", "priority": 1, "status": "todo", "hint": "label อยู่บน, placeholder เป็นคำสั่ง ไม่ใช่ข้อมูลตัวอย่าง, single column, จัดกลุ่ม, mark optional, input type/autocomplete" },
-    { "slug": "validation-errors", "title": "Validation และ Error messages", "category": "forms", "priority": 1, "status": "todo", "hint": "validate on blur, inline vs summary, ภาษาที่ไม่โทษผู้ใช้, aria-describedby, การ focus ไปที่ error แรก" },
-    { "slug": "accessibility-foundations", "title": "Accessibility พื้นฐาน (WCAG 2.2)", "category": "a11y", "priority": 1, "status": "todo", "hint": "POUR, semantic HTML, keyboard, focus visible (2.4.7/2.4.11), target size 2.5.8, alt text, ARIA rule ข้อ 1" },
-    { "slug": "screen-readers-aria", "title": "Screen reader และ ARIA", "category": "a11y", "priority": 2, "status": "todo", "hint": "landmarks, live regions, accessible name, patterns จาก ARIA APG, ทดสอบด้วย NVDA/TalkBack" },
-    { "slug": "peak-end-serial-position", "title": "Peak-End Rule และ Serial Position Effect", "category": "laws", "priority": 2, "status": "todo", "hint": "Kahneman, primacy/recency, ใช้กับ onboarding/checkout/เมนู" },
-    { "slug": "von-restorff-aesthetic-usability", "title": "Von Restorff และ Aesthetic-Usability Effect", "category": "laws", "priority": 2, "status": "todo", "hint": "ทำให้สิ่งสำคัญต่างออกไปแค่จุดเดียว, ความสวยทำให้คนให้อภัยปัญหา (Kurosu & Kashimura 1995)" },
-    { "slug": "teslers-law-postel", "title": "Tesler's Law และ Postel's Law", "category": "laws", "priority": 3, "status": "todo", "hint": "conservation of complexity, รับ input ยืดหยุ่น ส่งออกเข้มงวด (เช่น รับเบอร์โทรหลายรูปแบบ)" },
-    { "slug": "goal-gradient-zeigarnik", "title": "Goal-Gradient และ Zeigarnik Effect", "category": "laws", "priority": 3, "status": "todo", "hint": "progress bar, checklist onboarding, ข้อควรระวังเรื่อง dark pattern" },
-    { "slug": "dark-patterns-ethics", "title": "Dark patterns และจริยธรรม", "category": "research", "priority": 2, "status": "todo", "hint": "ประเภทของ deceptive patterns (Brignull), กฎหมาย/PDPA consent, วิธีออกแบบทางเลือกที่ซื่อตรง" },
-    { "slug": "user-research-methods", "title": "วิธีทำ UX research", "category": "research", "priority": 2, "status": "todo", "hint": "interview, usability test 5 คน (และข้อจำกัด), survey, analytics, เลือกวิธีตามคำถาม" },
-    { "slug": "personas-journey-maps", "title": "Persona, Journey map, Jobs-to-be-done", "category": "research", "priority": 3, "status": "todo", "hint": "ทำแบบอิงข้อมูลจริง ไม่ใช่ persona แต่งขึ้น, JTBD statement" },
-    { "slug": "usability-testing", "title": "Usability testing ฉบับลงมือทำ", "category": "research", "priority": 2, "status": "todo", "hint": "เขียน task, think-aloud, SUS score, สรุปผลเป็น severity" },
-    { "slug": "design-tokens-systems", "title": "Design tokens และ Design system", "category": "systems", "priority": 2, "status": "todo", "hint": "primitive → semantic → component tokens, ตั้งชื่อ, CSS variables, ตัวอย่าง Material 3, Carbon, Polaris" },
-    { "slug": "iconography", "title": "Icon", "category": "visual", "priority": 2, "status": "todo", "hint": "icon + label, ชุด icon ที่สม่ำเสมอ (stroke/size), เมื่อไหร่ไม่ควรใช้ icon, ไม่ใช้ emoji แทน icon" },
-    { "slug": "imagery-illustration", "title": "ภาพและ Illustration", "category": "visual", "priority": 3, "status": "todo", "hint": "ภาพจริงกับภาพ stock, aspect ratio, art direction, ภาพประกอบไม่ให้ดูเหมือน AI template" },
-    { "slug": "data-tables-dashboards", "title": "ตารางข้อมูลและ Dashboard", "category": "patterns", "priority": 1, "status": "todo", "hint": "ตัวเลขชิดขวา + tabular-nums, sort/filter, density, KPI card, เลือกชนิดกราฟ" },
-    { "slug": "onboarding-empty-first-run", "title": "Onboarding และ First-run", "category": "patterns", "priority": 2, "status": "todo", "hint": "ลดขั้นตอนก่อนเห็นคุณค่า, progressive onboarding, empty state ตอนเริ่มใช้" },
-    { "slug": "search-filter", "title": "Search และ Filter", "category": "patterns", "priority": 2, "status": "todo", "hint": "autocomplete, faceted filter, no-results state, ค้นภาษาไทย (ตัดคำ/สะกดผิด)" },
-    { "slug": "landing-pages", "title": "Landing page และ Marketing page", "category": "patterns", "priority": 2, "status": "todo", "hint": "hero ที่บอกคุณค่าใน 5 วินาที, social proof, โครงสร้าง section, สิ่งที่ทำให้ดูเป็น AI template และวิธีหลีกเลี่ยง" },
-    { "slug": "mobile-patterns-gestures", "title": "Mobile patterns และ Gesture", "category": "patterns", "priority": 2, "status": "todo", "hint": "Apple HIG vs Material, bottom sheet, swipe ที่ต้องมีทางเลือก, safe area" },
-    { "slug": "ux-writing", "title": "UX writing และ Microcopy", "category": "interaction", "priority": 1, "status": "todo", "hint": "ชัด สั้น เป็นมิตร, ภาษาไทยที่เป็นธรรมชาติ (ไม่แปลตรงตัว), ปุ่มบอกผลลัพธ์, tone ตามบริบท" },
-    { "slug": "thai-ux-context", "title": "บริบทผู้ใช้ไทย", "category": "thai", "priority": 2, "status": "todo", "hint": "LINE login, PromptPay/QR, วันที่ พ.ศ./ค.ศ., รูปแบบเบอร์โทร/ที่อยู่/เลขบัตร, ความคาดหวังต่อแอปไทย" },
-    { "slug": "design-critique-checklist", "title": "วิธีรีวิวงานดีไซน์ (Design critique)", "category": "research", "priority": 2, "status": "todo", "hint": "รีวิวตามเป้าหมายไม่ใช่รสนิยม, checklist ก่อนส่งงาน, ลำดับการแก้ (spacing → color → type → ...)" }
+    {
+      "slug": "fitts-law",
+      "title": "Fitts's Law",
+      "category": "laws",
+      "priority": 1,
+      "status": "done",
+      "hint": "สูตร MT = a + b·log2(2D/W), งานต้นฉบับ Fitts 1954, ขนาดเป้ากด 44/48px, ขอบจอ/มุมจอ, ระยะห่างปุ่มอันตราย, touch vs mouse",
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-fitts-law.html"
+      ]
+    },
+    {
+      "slug": "hicks-law",
+      "title": "Hick's Law",
+      "category": "laws",
+      "priority": 1,
+      "status": "todo",
+      "hint": "Hick 1952 / Hyman 1953, RT = a + b·log2(n+1), ใช้ได้เมื่อไหร่ ใช้ไม่ได้เมื่อไหร่ (เมนูที่คุ้นเคย, การค้นหา), progressive disclosure"
+    },
+    {
+      "slug": "jakobs-law",
+      "title": "Jakob's Law",
+      "category": "laws",
+      "priority": 1,
+      "status": "todo",
+      "hint": "ผู้ใช้คาดหวังให้เว็บทำงานเหมือนเว็บอื่น, convention ที่ไม่ควรแหก, เมื่อไหร่ควร innovate"
+    },
+    {
+      "slug": "millers-law-cognitive-load",
+      "title": "Miller's Law และ Cognitive Load",
+      "category": "laws",
+      "priority": 1,
+      "status": "todo",
+      "hint": "7±2 ที่มักถูกเข้าใจผิด, Cowan 4±1, chunking, intrinsic/extraneous/germane load (Sweller)"
+    },
+    {
+      "slug": "gestalt-principles",
+      "title": "Gestalt Principles",
+      "category": "laws",
+      "priority": 1,
+      "status": "todo",
+      "hint": "proximity, similarity, common region, continuity, closure, figure-ground, uniform connectedness พร้อมตัวอย่าง UI"
+    },
+    {
+      "slug": "doherty-threshold-feedback",
+      "title": "Doherty Threshold และ Response Time",
+      "category": "laws",
+      "priority": 1,
+      "status": "todo",
+      "hint": "400ms, Nielsen 0.1/1/10 วินาที, optimistic UI, skeleton vs spinner, perceived performance"
+    },
+    {
+      "slug": "nielsen-10-heuristics",
+      "title": "Nielsen's 10 Usability Heuristics",
+      "category": "research",
+      "priority": 1,
+      "status": "todo",
+      "hint": "ครบ 10 ข้อ พร้อมตัวอย่างดี/แย่ และวิธีใช้ทำ heuristic evaluation"
+    },
+    {
+      "slug": "visual-hierarchy",
+      "title": "Visual Hierarchy",
+      "category": "visual",
+      "priority": 1,
+      "status": "todo",
+      "hint": "size, weight, color, contrast, position, whitespace; F/Z pattern จาก eye-tracking ของ NN/g; squint test"
+    },
+    {
+      "slug": "color-theory-ui",
+      "title": "ทฤษฎีสีสำหรับ UI",
+      "category": "color",
+      "priority": 1,
+      "status": "todo",
+      "hint": "HSL/OKLCH, 60-30-10, accent สีเดียว, semantic colors, สร้าง palette เป็นสเกล 50–900, การเลือก neutral ที่มี tint"
+    },
+    {
+      "slug": "contrast-wcag",
+      "title": "Contrast และ WCAG",
+      "category": "color",
+      "priority": 1,
+      "status": "todo",
+      "hint": "4.5:1 / 3:1 / non-text 3:1 (1.4.11), APCA ใน WCAG 3, เครื่องมือวัด, ห้ามสื่อด้วยสีอย่างเดียว (1.4.1)"
+    },
+    {
+      "slug": "color-psychology-culture",
+      "title": "จิตวิทยาสีและวัฒนธรรม",
+      "category": "color",
+      "priority": 3,
+      "status": "todo",
+      "hint": "แยกสิ่งที่มีงานวิจัยรองรับออกจากความเชื่อ, ความหมายสีในบริบทไทย (สีประจำวัน, แดง=ราคา/ลด)"
+    },
+    {
+      "slug": "dark-mode",
+      "title": "Dark Mode",
+      "category": "color",
+      "priority": 2,
+      "status": "todo",
+      "hint": "ไม่ใช้ดำสนิท, elevation ด้วยความสว่าง, ลด saturation, การ map token สองโหมด"
+    },
+    {
+      "slug": "color-blindness",
+      "title": "ตาบอดสีและการออกแบบให้ทุกคนเห็น",
+      "category": "a11y",
+      "priority": 2,
+      "status": "todo",
+      "hint": "protan/deutan/tritan, ชุดสีที่ปลอดภัย, ใช้ shape/label ร่วม, เครื่องมือจำลอง"
+    },
+    {
+      "slug": "typography-basics",
+      "title": "Typography พื้นฐานสำหรับจอ",
+      "category": "type",
+      "priority": 1,
+      "status": "todo",
+      "hint": "ขนาด body 16px+, line-height, measure 45–75 ตัวอักษร, type scale (1.2/1.25/1.333), weight, การจับคู่ฟอนต์"
+    },
+    {
+      "slug": "thai-typography",
+      "title": "Typography ภาษาไทย",
+      "category": "thai",
+      "priority": 1,
+      "status": "todo",
+      "hint": "ฟอนต์มีหัว/ไม่มีหัว, line-height สำหรับสระบน-ล่างและวรรณยุกต์, ห้าม letter-spacing, word-break/การตัดคำ, ฟอนต์ไทยฟรีที่ดี (IBM Plex Sans Thai, Noto, Anuphan, Sarabun, LINE Seed)"
+    },
+    {
+      "slug": "spacing-grid",
+      "title": "Spacing system และ Grid",
+      "category": "layout",
+      "priority": 1,
+      "status": "todo",
+      "hint": "4/8pt grid, internal ≤ external rule, 12-column grid, baseline, การใช้ whitespace"
+    },
+    {
+      "slug": "responsive-layout",
+      "title": "Responsive และ Mobile-first",
+      "category": "layout",
+      "priority": 2,
+      "status": "todo",
+      "hint": "breakpoints ตามเนื้อหา, container queries, thumb zone (Hoober), fluid type (clamp)"
+    },
+    {
+      "slug": "buttons-ctas",
+      "title": "ปุ่มและ Call to Action",
+      "category": "interaction",
+      "priority": 1,
+      "status": "todo",
+      "hint": "primary/secondary/tertiary, label เป็นคำกริยา, ตำแหน่งปุ่มยืนยัน/ยกเลิก, disabled vs ไม่แสดง, destructive"
+    },
+    {
+      "slug": "states-feedback",
+      "title": "States: loading, empty, error, success",
+      "category": "interaction",
+      "priority": 1,
+      "status": "todo",
+      "hint": "ครบทุก state ของ component (hover/focus/active/disabled), empty state ที่ชวนทำต่อ, error ที่บอกวิธีแก้"
+    },
+    {
+      "slug": "microinteractions-motion",
+      "title": "Microinteractions และ Motion",
+      "category": "interaction",
+      "priority": 2,
+      "status": "todo",
+      "hint": "Dan Saffer: trigger-rules-feedback-loops, duration 100–300ms, easing, prefers-reduced-motion"
+    },
+    {
+      "slug": "navigation-ia",
+      "title": "Navigation และ Information Architecture",
+      "category": "research",
+      "priority": 2,
+      "status": "todo",
+      "hint": "card sorting, tree testing, breadcrumbs, tab bar vs hamburger, labeling"
+    },
+    {
+      "slug": "form-design",
+      "title": "Form design",
+      "category": "forms",
+      "priority": 1,
+      "status": "todo",
+      "hint": "label อยู่บน, placeholder เป็นคำสั่ง ไม่ใช่ข้อมูลตัวอย่าง, single column, จัดกลุ่ม, mark optional, input type/autocomplete"
+    },
+    {
+      "slug": "validation-errors",
+      "title": "Validation และ Error messages",
+      "category": "forms",
+      "priority": 1,
+      "status": "todo",
+      "hint": "validate on blur, inline vs summary, ภาษาที่ไม่โทษผู้ใช้, aria-describedby, การ focus ไปที่ error แรก"
+    },
+    {
+      "slug": "accessibility-foundations",
+      "title": "Accessibility พื้นฐาน (WCAG 2.2)",
+      "category": "a11y",
+      "priority": 1,
+      "status": "todo",
+      "hint": "POUR, semantic HTML, keyboard, focus visible (2.4.7/2.4.11), target size 2.5.8, alt text, ARIA rule ข้อ 1"
+    },
+    {
+      "slug": "screen-readers-aria",
+      "title": "Screen reader และ ARIA",
+      "category": "a11y",
+      "priority": 2,
+      "status": "todo",
+      "hint": "landmarks, live regions, accessible name, patterns จาก ARIA APG, ทดสอบด้วย NVDA/TalkBack"
+    },
+    {
+      "slug": "peak-end-serial-position",
+      "title": "Peak-End Rule และ Serial Position Effect",
+      "category": "laws",
+      "priority": 2,
+      "status": "todo",
+      "hint": "Kahneman, primacy/recency, ใช้กับ onboarding/checkout/เมนู"
+    },
+    {
+      "slug": "von-restorff-aesthetic-usability",
+      "title": "Von Restorff และ Aesthetic-Usability Effect",
+      "category": "laws",
+      "priority": 2,
+      "status": "todo",
+      "hint": "ทำให้สิ่งสำคัญต่างออกไปแค่จุดเดียว, ความสวยทำให้คนให้อภัยปัญหา (Kurosu & Kashimura 1995)"
+    },
+    {
+      "slug": "teslers-law-postel",
+      "title": "Tesler's Law และ Postel's Law",
+      "category": "laws",
+      "priority": 3,
+      "status": "todo",
+      "hint": "conservation of complexity, รับ input ยืดหยุ่น ส่งออกเข้มงวด (เช่น รับเบอร์โทรหลายรูปแบบ)"
+    },
+    {
+      "slug": "goal-gradient-zeigarnik",
+      "title": "Goal-Gradient และ Zeigarnik Effect",
+      "category": "laws",
+      "priority": 3,
+      "status": "todo",
+      "hint": "progress bar, checklist onboarding, ข้อควรระวังเรื่อง dark pattern"
+    },
+    {
+      "slug": "dark-patterns-ethics",
+      "title": "Dark patterns และจริยธรรม",
+      "category": "research",
+      "priority": 2,
+      "status": "todo",
+      "hint": "ประเภทของ deceptive patterns (Brignull), กฎหมาย/PDPA consent, วิธีออกแบบทางเลือกที่ซื่อตรง"
+    },
+    {
+      "slug": "user-research-methods",
+      "title": "วิธีทำ UX research",
+      "category": "research",
+      "priority": 2,
+      "status": "todo",
+      "hint": "interview, usability test 5 คน (และข้อจำกัด), survey, analytics, เลือกวิธีตามคำถาม"
+    },
+    {
+      "slug": "personas-journey-maps",
+      "title": "Persona, Journey map, Jobs-to-be-done",
+      "category": "research",
+      "priority": 3,
+      "status": "todo",
+      "hint": "ทำแบบอิงข้อมูลจริง ไม่ใช่ persona แต่งขึ้น, JTBD statement"
+    },
+    {
+      "slug": "usability-testing",
+      "title": "Usability testing ฉบับลงมือทำ",
+      "category": "research",
+      "priority": 2,
+      "status": "todo",
+      "hint": "เขียน task, think-aloud, SUS score, สรุปผลเป็น severity"
+    },
+    {
+      "slug": "design-tokens-systems",
+      "title": "Design tokens และ Design system",
+      "category": "systems",
+      "priority": 2,
+      "status": "todo",
+      "hint": "primitive → semantic → component tokens, ตั้งชื่อ, CSS variables, ตัวอย่าง Material 3, Carbon, Polaris"
+    },
+    {
+      "slug": "iconography",
+      "title": "Icon",
+      "category": "visual",
+      "priority": 2,
+      "status": "todo",
+      "hint": "icon + label, ชุด icon ที่สม่ำเสมอ (stroke/size), เมื่อไหร่ไม่ควรใช้ icon, ไม่ใช้ emoji แทน icon"
+    },
+    {
+      "slug": "imagery-illustration",
+      "title": "ภาพและ Illustration",
+      "category": "visual",
+      "priority": 3,
+      "status": "todo",
+      "hint": "ภาพจริงกับภาพ stock, aspect ratio, art direction, ภาพประกอบไม่ให้ดูเหมือน AI template"
+    },
+    {
+      "slug": "data-tables-dashboards",
+      "title": "ตารางข้อมูลและ Dashboard",
+      "category": "patterns",
+      "priority": 1,
+      "status": "todo",
+      "hint": "ตัวเลขชิดขวา + tabular-nums, sort/filter, density, KPI card, เลือกชนิดกราฟ"
+    },
+    {
+      "slug": "onboarding-empty-first-run",
+      "title": "Onboarding และ First-run",
+      "category": "patterns",
+      "priority": 2,
+      "status": "todo",
+      "hint": "ลดขั้นตอนก่อนเห็นคุณค่า, progressive onboarding, empty state ตอนเริ่มใช้"
+    },
+    {
+      "slug": "search-filter",
+      "title": "Search และ Filter",
+      "category": "patterns",
+      "priority": 2,
+      "status": "todo",
+      "hint": "autocomplete, faceted filter, no-results state, ค้นภาษาไทย (ตัดคำ/สะกดผิด)"
+    },
+    {
+      "slug": "landing-pages",
+      "title": "Landing page และ Marketing page",
+      "category": "patterns",
+      "priority": 2,
+      "status": "todo",
+      "hint": "hero ที่บอกคุณค่าใน 5 วินาที, social proof, โครงสร้าง section, สิ่งที่ทำให้ดูเป็น AI template และวิธีหลีกเลี่ยง"
+    },
+    {
+      "slug": "mobile-patterns-gestures",
+      "title": "Mobile patterns และ Gesture",
+      "category": "patterns",
+      "priority": 2,
+      "status": "todo",
+      "hint": "Apple HIG vs Material, bottom sheet, swipe ที่ต้องมีทางเลือก, safe area"
+    },
+    {
+      "slug": "ux-writing",
+      "title": "UX writing และ Microcopy",
+      "category": "interaction",
+      "priority": 1,
+      "status": "todo",
+      "hint": "ชัด สั้น เป็นมิตร, ภาษาไทยที่เป็นธรรมชาติ (ไม่แปลตรงตัว), ปุ่มบอกผลลัพธ์, tone ตามบริบท"
+    },
+    {
+      "slug": "thai-ux-context",
+      "title": "บริบทผู้ใช้ไทย",
+      "category": "thai",
+      "priority": 2,
+      "status": "todo",
+      "hint": "LINE login, PromptPay/QR, วันที่ พ.ศ./ค.ศ., รูปแบบเบอร์โทร/ที่อยู่/เลขบัตร, ความคาดหวังต่อแอปไทย"
+    },
+    {
+      "slug": "design-critique-checklist",
+      "title": "วิธีรีวิวงานดีไซน์ (Design critique)",
+      "category": "research",
+      "priority": 2,
+      "status": "todo",
+      "hint": "รีวิวตามเป้าหมายไม่ใช่รสนิยม, checklist ก่อนส่งงาน, ลำดับการแก้ (spacing → color → type → ...)"
+    }
   ]
 }

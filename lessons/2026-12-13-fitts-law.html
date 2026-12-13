@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitts's Law · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .arena { position: relative; height: 240px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: var(--s4) 0; }
+  .arena .target { position: absolute; top: 50%; border-radius: 50%; border: 0; background: var(--accent); color: #fff; cursor: pointer; padding: 0; transform: translate(-50%, -50%); }
+  .arena .start { position: absolute; top: 50%; left: 40px; width: 48px; height: 48px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--ink); background: var(--card); font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+  .arena .target.hidden { display: none; }
+  .demo table.data td, .demo table.data th { font-size: .9375rem; }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); }
+  .mock .mrow { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+  .mock .mb { font: inherit; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); }
+  .mock .mb.big { min-height: 44px; padding: 0 var(--s4); }
+  .mock .mb.tiny { min-height: 20px; padding: 0 6px; font-size: .75rem; }
+  .mock .mb.danger { border-color: var(--bad); color: var(--bad); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · เป้ากดและแรงที่ใช้ · คืนวันที่ 2026-12-13</p>
+  <h1>Fitts's Law</h1>
+  <p class="lede">เวลาที่คุณใช้เอื้อมไปกดอะไรสักอย่าง ขึ้นกับสองอย่างเท่านั้น คือมันไกลแค่ไหน และมันใหญ่แค่ไหน ยิ่งไกลและเล็กยิ่งช้าและพลาดง่าย ฟังดูธรรมดา แต่ตัวเลขขนาดปุ่ม 24, 44, 48 px ที่เราเห็นในทุก guideline ล้วนมาจากตรงนี้</p>
+
+  <h2>หลักการ</h2>
+  <p>Paul Fitts (นักจิตวิทยา) เสนอไว้ในปี 1954 รูปที่ใช้กันใน UX คือ:</p>
+  <div class="formula">MT = a + b · log2(2D / W)</div>
+  <ul>
+    <li><strong>MT</strong> เวลาที่ใช้เคลื่อนไปถึงเป้า</li>
+    <li><strong>D</strong> ระยะจากจุดเริ่มถึงกลางเป้า</li>
+    <li><strong>W</strong> ความกว้างของเป้า (ตามแนวที่เคลื่อนที่ ในปุ่มสี่เหลี่ยมมักใช้ด้านที่สั้นกว่า)</li>
+    <li><strong>a, b</strong> ค่าคงที่ที่ต้องวัดเอง ต่างกันตามอุปกรณ์ (เมาส์ นิ้ว trackpad)</li>
+    <li><strong>log2(2D/W)</strong> เรียกว่า index of difficulty วัดเป็น bit</li>
+  </ul>
+  <p>จุดที่ควรจำคือ ตัวกำหนดคืออัตราส่วน D/W และมันเป็น log ดังนั้นระยะเพิ่มเป็นสองเท่าไม่ได้ทำให้ช้าลงสองเท่า แต่การทำเป้าให้ใหญ่ขึ้นยังได้ผลเสมอ ถ้าอยากให้ใครกดอะไรง่าย ให้ทำให้มันใหญ่ขึ้น หรือขยับให้ใกล้ขึ้น</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Fitts (1954, <em>Journal of Experimental Psychology</em>) ให้คนแตะแท่งโลหะสองแท่งสลับไปมาให้เร็วที่สุด โดยเปลี่ยนระยะห่างและความกว้างของแท่ง แล้วเทียบกับทฤษฎีสารสนเทศ: เขามองระยะทางเป็น "สัญญาณ" และความกว้างเป้าเป็น "สัญญาณรบกวน" ผลคือ เป้าแคบหรือไกลต้องใช้ "ข้อมูล" ในการควบคุมการเคลื่อนไหวมากขึ้น จึงช้าลง</p>
+  <p>ภายหลัง Scott MacKenzie เสนอรูป log2(D/W + 1) (Shannon formulation) ซึ่งงาน HCI และมาตรฐาน ISO 9241 ใช้มากกว่า เพราะค่าไม่ติดลบ เมื่อเข้าใจแล้วว่าทั้งสองรูปบอกเรื่องเดียวกัน ไม่ต้องจำให้ครบ จำแค่ "ไกลและเล็ก = ช้าและพลาด"</p>
+  <p>อีกเรื่องคือ speed-accuracy trade-off: ถ้าเร่งไปหาเป้าเล็ก คนจะพลาดมากขึ้น นี่คือเหตุที่ปุ่มจิ๋วบนมือถือน่าหงุดหงิด</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>กดปุ่ม "เริ่ม" ทางซ้ายก่อน แล้วรีบกดวงกลมสีส้มที่โผล่ขึ้นมา เล่นทุกชุดสัก 2–3 รอบ ใช้คีย์บอร์ดได้: กด Tab ไปที่ปุ่ม แล้ว Enter (เวลาคีย์บอร์ดไม่สะท้อน Fitts's Law จึงใช้เพื่อลองใช้งานเท่านั้น)</p>
+    <div class="row" role="group" aria-label="เลือกชุดทดลอง">
+      <label for="cfg">ชุดทดลอง</label>
+      <select id="cfg">
+        <option value="0">ใกล้ + ใหญ่ (D 100, W 64)</option>
+        <option value="1">ใกล้ + เล็ก (D 100, W 12)</option>
+        <option value="2">ไกล + ใหญ่ (D 400, W 64)</option>
+        <option value="3">ไกล + เล็ก (D 400, W 12)</option>
+      </select>
+    </div>
+    <div class="arena" id="arena">
+      <button class="start" id="start" type="button">เริ่ม</button>
+      <button class="target hidden" id="target" type="button" aria-label="เป้า"></button>
+    </div>
+    <p id="status" role="status" class="muted small">เลือกชุดแล้วกด "เริ่ม" (ถ้าจอแคบ ระยะไกลจะถูกย่อให้พอดีกรอบ)</p>
+    <table class="data">
+      <thead><tr><th>ชุด</th><th class="num">ID (bit)</th><th class="num">ครั้ง</th><th class="num">เวลาเฉลี่ย (ms)</th><th class="num">พลาด</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p class="small muted">ID คำนวณจาก log2(2D/W) ตัวเลขเวลาเป็นแค่ของเล่นบนอุปกรณ์ของคุณ ไม่ใช่การทดลองที่เชื่อถือได้ แต่แนวโน้มมักเห็นชัด: ID สูง เวลาเพิ่ม</p>
+  </div>
+
+  <h2>ตัวเลขที่ใช้ได้จริง</h2>
+  <table class="data">
+    <thead><tr><th>ค่า</th><th>มาจาก</th></tr></thead>
+    <tbody>
+      <tr><td>24×24 CSS px ขั้นต่ำ</td><td>WCAG 2.2 SC 2.5.8 (ระดับ AA)</td></tr>
+      <tr><td>44×44 px</td><td>WCAG 2.5.5 (AAA) และ Apple HIG (44 pt)</td></tr>
+      <tr><td>48×48 dp/px และเว้น 8</td><td>Material Design, web.dev</td></tr>
+      <tr><td>≥ 1 cm × 1 cm</td><td>NN/g อ้าง Parhi และคณะ (2006)</td></tr>
+    </tbody>
+  </table>
+  <p>ตัวเลขดูขัดกันแต่จริงๆ เป็นคนละระดับ: 24 คือเส้นที่ต้องผ่านเพื่อไม่ผิดมาตรฐาน ส่วน 44–48 คือขนาดที่คนใช้สบายจริง ปลายนิ้วชี้ผู้ใหญ่กว้างประมาณ 16–20 mm (MIT Touch Lab ผ่าน Smashing Magazine) ปุ่ม 24 px จึงเล็กกว่านิ้ว</p>
+  <p>WCAG 2.5.8 ยังมีทางออก: เป้าที่เล็กกว่า 24 px ผ่านได้ถ้าวงกลม 24 px ที่ตั้งตรงกลางเป้าไม่ชนเป้าอื่น เช่น 20×20 px เว้น 4 px ผ่าน แต่ถ้าชิดกันไม่ผ่าน และมีข้อยกเว้นเพิ่ม เช่น ลิงก์ในประโยค</p>
+
+  <h3>ขอบจอและมุมจอ: เมาส์ได้เปรียบ นิ้วไม่ได้</h3>
+  <p>เมาส์ชนขอบจอแล้วเคอร์เซอร์หยุด ผู้ใช้เลยไม่ต้องเบรกให้พอดี ขอบจึงเหมือนเป้าที่ลึกไม่จำกัด และมุมจอยิ่งดี (macOS menu bar, Windows taskbar) แต่บนจอสัมผัสผลนี้ไม่เกิด Avrahami (อ้างโดย NN/g) พบว่าเป้าติดขอบใช้เวลานานกว่า อาจเพราะนิ้วเลยขอบได้</p>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <div class="mrow">
+          <button class="mb big" type="button">บันทึก</button>
+          <button class="mb big" type="button">ยกเลิก</button>
+        </div>
+        <div class="mrow" style="margin-top:24px">
+          <button class="mb big danger" type="button">ลบโปรเจกต์</button>
+        </div>
+      </div>
+      <p class="small">ปุ่มสูง 44 px ปุ่มลบแยกออกมาและมีระยะห่าง</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <div class="mrow" style="gap:2px">
+          <button class="mb tiny" type="button">บันทึก</button>
+          <button class="mb tiny danger" type="button">ลบ</button>
+          <button class="mb tiny" type="button">ยกเลิก</button>
+        </div>
+      </div>
+      <p class="small">ปุ่มสูง 20 px และห่างกัน 2 px ปุ่มลบขนาบด้วยปุ่มที่กดบ่อย</p>
+    </div>
+  </div>
+
+  <h3>ตัวอย่างโค้ด: icon เล็กแต่พื้นที่กดใหญ่</h3>
+  <pre><code>.icon-btn { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; }
+.icon-btn svg { width: 24px; height: 24px; }
+
+@media (any-pointer: coarse) {
+  .btn { min-height: 48px; }
+  .btn + .btn { margin-inline-start: 8px; }
+}</code></pre>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>ใหญ่ที่สุดไม่ได้ดีที่สุด</strong> ขนาดแนะนำอยู่ที่จุดที่อัตราผิดพลาดเริ่มราบลง (NN/g) ถ้าทุกปุ่มใหญ่เท่ากัน ลำดับความสำคัญก็หาย ใช้ร่วมกับ visual-hierarchy</li>
+    <li><strong>44 px ไม่ใช่กฎธรรมชาติ</strong> เป็นแนวปฏิบัติของแพลตฟอร์ม งานวิจัยคิดเป็นมิลลิเมตรตามนิ้วจริง เพราะ px เปลี่ยนตามความหนาแน่นจอ</li>
+    <li><strong>padding ล่องหนช่วยได้ไม่เต็มที่</strong> ถ้าผู้ใช้ไม่รู้ว่าพื้นที่กดใหญ่ขึ้น เขายังเล็งที่ตัวเป้าที่เห็น ให้ทำ hover/active state ครอบพื้นที่กดทั้งหมด</li>
+    <li><strong>ระยะห่างอย่างเดียวไม่พอ</strong> ถ้าเป้าเล็กเกิน</li>
+    <li><strong>สูตรมีขอบเขต</strong> ใช้กับการเคลื่อนไปชี้เป้า ไม่ได้อธิบายการตัดสินใจ (นั่นคือ Hick's Law) และทำนายได้แย่ลงถ้า D กับ W ต่างกันมาก ค่า a, b ต้องวัดเอง ไม่มีค่ากลางสากล</li>
+    <li>หน้าเว็บที่ห่างขอบ browser นิดเดียวไม่ได้สิทธิ์ "ขอบจอไม่จำกัด" ต้องชิดขอบ viewport จริง</li>
+    <li>ผู้สูงอายุ เด็ก หรือผู้ใช้ที่กำลังเดินควรได้เป้าใหญ่กว่าปกติ</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>เป้ากดทุกจุด ≥ 24×24 px (หรือผ่านข้อยกเว้นระยะห่าง) และบนมือถือเป้าหลัก ≥ 44–48 px</li>
+    <li>ระยะห่างระหว่างเป้า ≥ 8 px</li>
+    <li>icon เล็กขยายพื้นที่กดด้วย padding และกดได้ทั้ง label + icon</li>
+    <li>ทั้งแถวของ list/card ที่คลิกได้ กดได้ทั้งแถว</li>
+    <li>ปุ่มอันตรายไม่ติดปุ่มที่กดบ่อย และมี undo หรือการยืนยัน</li>
+    <li>action หลักอยู่ใกล้จุดที่ผู้ใช้อยู่ (Submit ใกล้ช่องสุดท้าย; มือถืออยู่โซนนิ้วโป้ง)</li>
+    <li>ไม่พึ่งขอบจอบนจอสัมผัส ใช้ <code>any-pointer: coarse</code> ขยายเป้าให้อุปกรณ์สัมผัส</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://doi.org/10.1037/h0055392">The information capacity of the human motor system in controlling the amplitude of movement</a> — Paul M. Fitts, 1954 (ต้นฉบับ)</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Understanding SC 2.5.8 Target Size (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.nngroup.com/articles/fitts-law/">Fitts's Law and Its Applications in UX</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/touch-target-size/">Touch Target Size</a> — Nielsen Norman Group</li>
+    <li><a href="https://lawsofux.com/fittss-law/">Fitts's Law</a> — Laws of UX</li>
+    <li><a href="https://en.wikipedia.org/wiki/Fitts%27s_law">Fitts's law</a> — Wikipedia</li>
+    <li><a href="https://web.dev/articles/accessible-tap-targets">Accessible tap targets</a> — web.dev, Google</li>
+    <li><a href="https://m3.material.io/foundations/designing/structure">Material Design 3</a> — Google</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">Human Interface Guidelines: Accessibility</a> — Apple</li>
+    <li><a href="https://www.smashingmagazine.com/2012/02/finger-friendly-design-ideal-mobile-touchscreen-target-sizes/">Finger-Friendly Design: Ideal Mobile Touchscreen Target Sizes</a> — Smashing Magazine, 2012</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var cfgs = [
+    { d: 100, w: 64 }, { d: 100, w: 12 }, { d: 400, w: 64 }, { d: 400, w: 12 }
+  ];
+  var arena = document.getElementById('arena'), start = document.getElementById('start'),
+      target = document.getElementById('target'), sel = document.getElementById('cfg'),
+      status = document.getElementById('status'), tbody = document.getElementById('results');
+  var stats = cfgs.map(function () { return { n: 0, total: 0, miss: 0 }; });
+  var t0 = 0, active = false;
+  var names = ['ใกล้+ใหญ่', 'ใกล้+เล็ก', 'ไกล+ใหญ่', 'ไกล+เล็ก'];
+
+  function render() {
+    tbody.innerHTML = '';
+    cfgs.forEach(function (c, i) {
+      var s = stats[i], tr = document.createElement('tr');
+      var id = Math.log(2 * c.d / c.w) / Math.LN2;
+      var cells = [names[i], id.toFixed(2), s.n, s.n ? Math.round(s.total / s.n) : '-', s.miss];
+      cells.forEach(function (v, k) {
+        var td = document.createElement('td'); td.textContent = v;
+        if (k > 0) td.className = 'num'; tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function place() {
+    var c = cfgs[+sel.value];
+    var maxD = arena.clientWidth - 40 - c.w / 2 - 8;
+    var d = Math.min(c.d, maxD);
+    target.style.width = c.w + 'px'; target.style.height = c.w + 'px';
+    target.style.left = (40 + d) + 'px';
+    target.classList.remove('hidden');
+  }
+
+  start.addEventListener('click', function () {
+    if (active) return;
+    status.textContent = 'รอสักครู่...';
+    var delay = 400 + Math.random() * 700;
+    active = true;
+    setTimeout(function () { place(); t0 = performance.now(); status.textContent = 'กดวงกลมเลย'; }, delay);
+  });
+
+  target.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!active) return;
+    var s = stats[+sel.value];
+    s.n++; s.total += performance.now() - t0;
+    target.classList.add('hidden'); active = false;
+    status.textContent = 'ได้ ' + Math.round(performance.now() - t0) + ' ms กด "เริ่ม" เพื่อเล่นอีกครั้ง';
+    render();
+  });
+
+  arena.addEventListener('click', function (e) {
+    if (active && !target.classList.contains('hidden') && e.target === arena) {
+      stats[+sel.value].miss++; render();
+    }
+  });
+  sel.addEventListener('change', function () { target.classList.add('hidden'); active = false; status.textContent = 'เปลี่ยนชุดแล้ว กด "เริ่ม"'; });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "file": "lessons/2026-12-13-fitts-law.html",
+    "track": "uxui",
+    "slug": "fitts-law",
+    "title": "Fitts's Law",
+    "category": "laws",
+    "night": "2026-12-13",
+    "summary": "เวลาไปถึงเป้าขึ้นกับ D/W: ใช้เป้า 44–48 px (ขั้นต่ำ WCAG 24 px) เว้น 8 px แยกปุ่มอันตราย และอย่าพึ่งขอบจอบนจอสัมผัส"
+  }
+]

@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-millers-law-cognitive-load.html",
+    "track": "uxui",
+    "slug": "millers-law-cognitive-load",
+    "title": "Miller's Law และ Cognitive Load",
+    "category": "laws",
+    "night": "2026-12-13",
+    "summary": "Miller 7±2 คือ span ของรายการที่ต้องจำ ไม่ใช่กฎจำกัดเมนู; Cowan ~4 chunk; ลด extraneous load ไม่ตัด intrinsic"
+  },
+  {
     "file": "lessons/2026-12-13-jakobs-law.html",
     "track": "uxui",
     "slug": "jakobs-law",

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miller's Law และ Cognitive Load · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .ml-show { font-family: var(--mono); font-size: 1.75rem; letter-spacing: 0; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); min-height: 4.5rem; display: flex; align-items: center; }
+  .demo input[type=text] { font: inherit; font-family: var(--mono); min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); width: 100%; max-width: 360px; }
+  .demo select { font: inherit; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); }
+  .mock .opt { display: block; width: 100%; text-align: left; min-height: 44px; margin-bottom: var(--s2); font: inherit; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); padding: 0 var(--s3); }
+  .mock .field { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 1.125rem; margin: var(--s2) 0 var(--s3); }
+  .mock .ghost { display: inline-block; width: 100%; padding: var(--s2) var(--s3); border: 1px dashed var(--line-strong); border-radius: var(--radius); margin-bottom: var(--s2); color: var(--ink-3); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ภาระทางความคิดและการจัดกลุ่ม · คืนวันที่ 2026-12-13</p>
+  <h1>Miller's Law และ Cognitive Load</h1>
+  <p class="lede">ความจำขณะทำงาน (working memory) ของคนจุได้จำกัด และที่จำกัดคือจำนวน "chunk" ที่มีความหมาย ไม่ใช่จำนวนรายการ เลข "7±2" ที่คุณเคยได้ยินใช้ไม่ได้กับเมนูที่มองเห็นอยู่แล้ว แต่ใช้ได้กับสิ่งที่ผู้ใช้ต้องจำหรือพิมพ์ตาม บทนี้แยกให้เห็นว่าอะไรมีงานวิจัยรองรับ และอะไรคือ myth</p>
+
+  <h2>หลักการ</h2>
+  <p>George Miller (1956) รวมผลทดลองสองแบบ แบบแรกคือ absolute judgment เช่น แยกระดับเสียงที่ต่างกันแค่ความสูง ซึ่งคนทำได้ราว 2–3 bits (ประมาณ 4–8 ตัวเลือก) แบบที่สองคือ memory span คือฟังรายการแล้วทวนตามลำดับ ซึ่งผู้ใหญ่ทำได้ราว 7 รายการ</p>
+  <p>จุดที่คนมักพลาดคือ span คงที่ราว 7 แม้แต่ละรายการจะมีข้อมูลต่างกันมาก (เลขฐานสอง 1 bit, เลขฐานสิบ 3.32 bits, คำ ราว 10 bits) Miller จึงสรุปว่าขีดจำกัดอยู่ที่ <strong>chunk</strong> คือหน่วยที่มีความหมายสำหรับคนคนนั้น ซึ่งขึ้นกับความรู้เดิม และเขาเองมองว่าการที่เลข 7 ไปโผล่ในสองเรื่องเป็นความบังเอิญ</p>
+
+  <h3>งานวิจัยรุ่นหลัง: ราว 4 chunk</h3>
+  <p>Nelson Cowan (2001) ทบทวนงานวิจัย และเสนอว่าเมื่อกันไม่ให้คนท่องซ้ำหรือรวมของเป็นก้อนใหญ่ ความจุจริงอยู่ที่ราว <strong>4 chunk</strong> (Cowan 2010 ให้ช่วง 3–5) เรื่องนี้ยังมีผู้โต้แย้ง จึงอย่าอ้างเป็นเลขเดียวตายตัว</p>
+
+  <h3>Cognitive load สามแบบ (Sweller)</h3>
+  <p>John Sweller (1988) พบว่าการแก้โจทย์แบบ means-ends กิน working memory จนเรียนรู้ไม่ได้ ต่อมามีการแบ่งภาระเป็นสามประเภท (Sweller, van Merriënboer &amp; Paas 1998):</p>
+  <table class="data">
+    <thead><tr><th>ประเภท</th><th>คืออะไร</th><th>ในงาน UI</th></tr></thead>
+    <tbody>
+      <tr><td>Intrinsic</td><td>ความยากโดยธรรมชาติของงานหรือเนื้อหา</td><td>ตัดไม่ได้ แต่แบ่งเป็นขั้นย่อยได้</td></tr>
+      <tr><td>Extraneous</td><td>ภาระที่มาจากวิธีนำเสนอ</td><td>นี่คือส่วนที่เราควบคุม ลดให้มากที่สุด</td></tr>
+      <tr><td>Germane</td><td>แรงที่ใช้สร้างความเข้าใจ (schema)</td><td>ปล่อยให้พื้นที่ว่างจากการลด extraneous ไปทำตรงนี้</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">หมายเหตุ: Sweller (2010) ปรับกรอบใหม่ให้ภาระรวมมาจาก intrinsic + extraneous และมอง germane เป็นการจัดสรร working memory ไม่ใช่ภาระชนิดที่สามที่บวกแยก ยังมีการถกเถียงเรื่องนี้ ส่วน NN/g พูดถึงแค่ intrinsic กับ extraneous</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ลองนึกว่า working memory เป็นโต๊ะทำงานเล็กๆ ที่วางของได้ไม่กี่ชิ้น เมื่อผู้ใช้ต้องจำเงื่อนไขของงาน (ราคา วันที่ ขั้นตอนที่ทำไปแล้ว) และต้องเรียนรู้หน้าจอไปด้วย ของพวกนี้แย่งที่กันบนโต๊ะ ถ้าหน้าจอเพิ่มภาระที่ไม่จำเป็น เช่น ตกแต่งที่ไม่สื่อความหมาย หรือให้มองสลับไปมาระหว่างป้ายกับสิ่งที่ป้ายอธิบาย ที่บนโต๊ะก็เหลือน้อยลง ผู้ใช้จะช้าลง พลาดรายละเอียด หรือเลิกทำ (NN/g)</p>
+  <p>Chunking ได้ผลเพราะโต๊ะนับเป็น "ก้อน" ไม่ใช่นับตัวอักษร เบอร์ 0812345678 คือ 10 ก้อนถ้าอ่านทีละหลัก แต่ 081-234-5678 คือ 3 ก้อน ข้อควรรู้: ขนาดของก้อนขึ้นกับความรู้ของแต่ละคน คนที่คุ้นกับรูปแบบเบอร์โทรจะรวมก้อนได้เร็วกว่า</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3>จำตัวเลข 5 วินาทีแล้วพิมพ์ตาม</h3>
+    <p>เลือกรูปแบบการแสดง กด "แสดงตัวเลข" ตัวเลขจะหายไปหลัง 5 วินาที แล้วพิมพ์ตามที่จำได้ ช่องว่างและขีดไม่ต้องพิมพ์ ผลที่ได้เป็นแค่ของเล่นบนเครื่องคุณ ไม่ใช่การทดลองที่เชื่อถือได้ แต่ลองสลับรูปแบบหลายรอบแล้วเทียบกัน</p>
+    <div class="row">
+      <label for="fmt">รูปแบบ</label>
+      <select id="fmt">
+        <option value="raw">ติดกัน 12 หลัก</option>
+        <option value="chunk">แบ่งกลุ่ม 3-3-3-3</option>
+      </select>
+      <button class="btn" id="show" type="button">แสดงตัวเลข</button>
+    </div>
+    <p></p>
+    <div class="ml-show" id="shown" aria-live="polite">กด "แสดงตัวเลข" เพื่อเริ่ม</div>
+    <p></p>
+    <label for="ans">พิมพ์ตัวเลขที่จำได้</label><br>
+    <input id="ans" type="text" inputmode="numeric" autocomplete="off" disabled>
+    <div class="row" style="margin-top: var(--s3)">
+      <button class="btn" id="chk" type="button" disabled>ตรวจคำตอบ</button>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+    <table class="data">
+      <thead><tr><th>รูปแบบ</th><th class="num">รอบ</th><th class="num">ถูกทั้งหมด</th></tr></thead>
+      <tbody id="res"></tbody>
+    </table>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p class="small muted" style="margin:0">ขั้นที่ 2 จาก 3: ที่อยู่จัดส่ง</p>
+        <div class="ghost">สรุปจากขั้นก่อน: ผ้าเช็ดหน้า 2 ชิ้น · 380 บาท</div>
+        <p style="margin:0">เบอร์ผู้รับ (แสดงผลแบบแบ่งกลุ่ม)</p>
+        <p class="field">081-234-5678</p>
+        <button class="opt" type="button">ไปขั้นชำระเงิน</button>
+      </div>
+      <p class="small">แสดงสิ่งที่เลือกไว้ซ้ำ ผู้ใช้ไม่ต้องจำข้ามหน้า ตัวเลขแบ่งเป็นก้อน และมีบอกว่าอยู่ขั้นไหน</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p style="margin:0">ขั้นที่ 2</p>
+        <p style="margin:0">ใส่รหัสยืนยันที่ส่งไปทางหน้าอีเมลก่อนหน้า และรหัสโปรโมชันจากหน้าแรก</p>
+        <p class="field">0812345678</p>
+        <button class="opt" type="button">ตกลง</button>
+      </div>
+      <p class="small">ผู้ใช้ต้องจำรหัสจากหน้าอื่น ตัวเลขติดกันเป็นพืด ปุ่มไม่บอกผลลัพธ์ และไม่รู้ว่ามีกี่ขั้น</p>
+    </div>
+  </div>
+
+  <h3>ตัวอย่างโค้ด: แสดงผลแบบแบ่งกลุ่ม แต่รับ input ยืดหยุ่น</h3>
+  <pre><code>&lt;label for="tel"&gt;เบอร์โทรศัพท์&lt;/label&gt;
+&lt;input id="tel" type="tel" inputmode="tel" autocomplete="tel"
+       placeholder="กรอกเบอร์ 10 หลัก"&gt;
+
+.chunked { font-variant-numeric: tabular-nums; } /* ใช้ขีดหรือช่องว่างจริงแบ่งกลุ่ม ไม่ใช้ letter-spacing */</code></pre>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>myth: เมนูต้องมีไม่เกิน 7±2 ข้อ</strong> Miller วัดความจำชั่วคราวของรายการที่ต้องทวนจำ เมนูที่มองเห็นอยู่คือ recognition ผู้ใช้ไม่ต้องจำ (Walter 2026) ข้อโต้แย้งนี้ส่วนใหญ่มาจากการวิเคราะห์ ผมไม่พบงานทดลองขนาดเมนูโดยตรง ให้ตัดสินจาก usability test ของงานคุณ</li>
+    <li><strong>myth: ความจุคือ 7 เสมอ</strong> Laws of UX เองบอกว่าเป็นค่าเฉลี่ยที่ขึ้นกับความรู้เดิมและบริบท งานรุ่นหลังให้ราว 4 chunk</li>
+    <li><strong>myth: Miller's Law คือ Hick's Law</strong> Hick คือเวลาตัดสินใจ Miller คือที่เก็บชั่วคราว คนละเรื่อง</li>
+    <li><strong>myth: ลดภาระต้องตัดให้เหลือน้อยที่สุด</strong> intrinsic load ตัดไม่ได้และไม่ควรตัด ตัดเฉพาะ extraneous และถ้าตัดจนผู้ใช้ไม่รู้ว่ากดแล้วเกิดอะไร ก็เพิ่มภาระเอง</li>
+    <li>Cognitive Load Theory มาจากงานด้านการเรียนรู้ นำมาใช้กับ UI เป็นการเทียบเคียง ไม่ใช่ผลทดลองบน UI ทั้งหมด</li>
+    <li>ค้นแล้วไม่พบแหล่งภาษาไทยที่น่าเชื่อถือในรอบนี้ การแบ่งเลขโทรศัพท์หรือเลขบัตรประชาชนไทยในตัวอย่างเป็นรูปแบบที่ใช้กันทั่วไป ไม่ได้อ้างงานวิจัย</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ข้อมูลที่ผู้ใช้ต้องอ่านแล้วพิมพ์ตามถูกแบ่งเป็นกลุ่มสั้นๆ ด้วยขีดหรือช่องว่าง</li>
+    <li>ไม่ต้องให้ผู้ใช้จำข้อมูลจากหน้าก่อนหน้า (แสดงซ้ำ สรุป หรือ auto-fill)</li>
+    <li>ฟอร์มยาวแบ่งเป็นขั้นที่มีหัวข้อ และบอกว่าอยู่ขั้นไหน</li>
+    <li>ไม่มีการตกแต่งที่ไม่สื่อความหมาย และ label อยู่ติดสิ่งที่อธิบาย</li>
+    <li>ไม่อ้าง 7±2 เป็นเหตุผลจำกัดเมนู ตัดสินด้วยการจัดกลุ่มและ usability test</li>
+    <li>ไม่ตัดข้อมูลที่งานต้องใช้จริง (intrinsic load)</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://doi.org/10.1037/h0043158">The Magical Number Seven, Plus or Minus Two</a> — George A. Miller, Psychological Review, 1956 (ต้นฉบับ)</li>
+    <li><a href="https://doi.org/10.1017/S0140525X01003922">The magical number 4 in short-term memory</a> — Nelson Cowan, Behavioral and Brain Sciences, 2001 (ต้นฉบับ)</li>
+    <li><a href="https://doi.org/10.1177/0963721409359277">The Magical Mystery Four</a> — Nelson Cowan, Current Directions in Psychological Science, 2010</li>
+    <li><a href="https://doi.org/10.1207/s15516709cog1202_4">Cognitive Load During Problem Solving: Effects on Learning</a> — John Sweller, Cognitive Science, 1988 (ต้นฉบับ)</li>
+    <li><a href="https://doi.org/10.1023/A:1022193728205">Cognitive Architecture and Instructional Design</a> — Sweller, van Merriënboer &amp; Paas, 1998</li>
+    <li><a href="https://doi.org/10.1007/s10648-010-9128-5">Element Interactivity and Intrinsic, Extraneous, and Germane Cognitive Load</a> — John Sweller, 2010</li>
+    <li><a href="https://doi.org/10.1007/s10648-019-09465-5">Cognitive Architecture and Instructional Design: 20 Years Later</a> — Sweller, van Merriënboer &amp; Paas, 2019</li>
+    <li><a href="https://lawsofux.com/millers-law/">Miller's Law</a> — Laws of UX</li>
+    <li><a href="https://www.nngroup.com/articles/minimize-cognitive-load/">Minimize Cognitive Load to Maximize Usability</a> — Nielsen Norman Group</li>
+    <li><a href="https://stephaniewalter.design/blog/your-menu-doesnt-need-millers-7%C2%B12-rule/">Your navigation menu doesn't need Miller's 7±2 rule</a> — Stéphanie Walter, 2026</li>
+    <li><a href="https://en.wikipedia.org/wiki/Cognitive_load">Cognitive load</a> — Wikipedia</li>
+    <li><a href="https://www.smashingmagazine.com/2016/09/reducing-cognitive-overload-for-a-better-user-experience/">Reducing Cognitive Overload For A Better User Experience</a> — Smashing Magazine, 2016</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var fmt = document.getElementById('fmt'), shown = document.getElementById('shown');
+  var ans = document.getElementById('ans'), chk = document.getElementById('chk'), msg = document.getElementById('msg');
+  var showBtn = document.getElementById('show'), res = document.getElementById('res');
+  var current = '', stats = { raw: [0, 0], chunk: [0, 0] }, timer = null, mode = 'raw';
+  function gen() { var s = ''; for (var i = 0; i < 12; i++) s += Math.floor(Math.random() * 10); return s; }
+  function fmtStr(s, m) { return m === 'chunk' ? s.replace(/(\d{3})(?=\d)/g, '$1-') : s; }
+  function table() {
+    var names = { raw: 'ติดกัน 12 หลัก', chunk: 'แบ่งกลุ่ม 3-3-3-3' };
+    res.innerHTML = '';
+    ['raw', 'chunk'].forEach(function (k) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + names[k] + '</td><td class="num">' + stats[k][1] + '</td><td class="num">' + stats[k][0] + '</td>';
+      res.appendChild(tr);
+    });
+  }
+  showBtn.addEventListener('click', function () {
+    clearTimeout(timer);
+    mode = fmt.value; current = gen();
+    shown.textContent = fmtStr(current, mode);
+    ans.value = ''; ans.disabled = true; chk.disabled = true; msg.textContent = 'จำให้ได้ เหลือเวลา 5 วินาที';
+    timer = setTimeout(function () {
+      shown.textContent = 'ตัวเลขหายไปแล้ว';
+      ans.disabled = false; chk.disabled = false; msg.textContent = ''; ans.focus();
+    }, 5000);
+  });
+  function check() {
+    if (!current) return;
+    var got = ans.value.replace(/\D/g, '');
+    stats[mode][1]++;
+    if (got === current) { stats[mode][0]++; msg.textContent = 'ถูกทั้งหมด'; }
+    else msg.textContent = 'ไม่ตรง ตัวเลขจริงคือ ' + fmtStr(current, mode);
+    current = ''; chk.disabled = true; ans.disabled = true; table();
+  }
+  chk.addEventListener('click', check);
+  ans.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+  table();
+})();
+</script>
+</body>
+</html>

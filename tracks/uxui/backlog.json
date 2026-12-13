@@ -56,8 +56,12 @@
       "title": "Miller's Law และ Cognitive Load",
       "category": "laws",
       "priority": 1,
-      "status": "todo",
-      "hint": "7±2 ที่มักถูกเข้าใจผิด, Cowan 4±1, chunking, intrinsic/extraneous/germane load (Sweller)"
+      "status": "done",
+      "hint": "7±2 ที่มักถูกเข้าใจผิด, Cowan 4±1, chunking, intrinsic/extraneous/germane load (Sweller)",
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-millers-law-cognitive-load.html"
+      ]
     },
     {
       "slug": "gestalt-principles",

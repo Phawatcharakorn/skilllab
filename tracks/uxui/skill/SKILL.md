@@ -32,7 +32,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 
 ## 3. ความคุ้นเคย (Jakob's Law): `references/jakobs-law.md`
 - ผู้ใช้คาดหวังให้หน้าเว็บทำงานเหมือนเว็บอื่นที่เคยใช้ อย่าแหก convention ของ logo (กลับหน้าแรก), ตะกร้า, ช่องค้นหา, การ login หรือลิงก์ขีดเส้นใต้ เพียงเพื่อให้ดู "แปลกใหม่"
-- ถ้าจะ innovate ให้ทำที่คุณค่าหลักของ product ไม่ใช่ที่ navigation
+- logo ชิดซ้ายบนและกดกลับหน้าแรกได้ (logo กลางทำให้กลับหน้าแรกใน 1 คลิกล้มเหลวมากกว่าราว 6 เท่า, NN/g) ควรมีลิงก์ "Home" ด้วย ลำดับเมนูซ้ำต้องคงเดิมทุกหน้า (WCAG 3.2.3) ใช้ control native และห้ามทำ scrolljacking
+- ถ้าจะ innovate ให้ทำที่คุณค่าหลักของ product ไม่ใช่ที่ navigation และต้องดีกว่าชัดเจน ทดสอบกับผู้ใช้ และเปลี่ยนทีละน้อย (ให้ย้อนกลับได้ชั่วคราว) ดูเงื่อนไขใน reference
 
 ## 4. ภาระทางความคิดและการจัดกลุ่ม: `references/millers-law-cognitive-load.md`, `references/gestalt-principles.md`
 - ข้อมูลยาวให้แบ่งเป็น chunk (เบอร์โทร 08x-xxx-xxxx, ฟอร์มยาวแบ่งเป็นขั้น)

@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-jakobs-law.html",
+    "track": "uxui",
+    "slug": "jakobs-law",
+    "title": "Jakob's Law",
+    "category": "laws",
+    "night": "2026-12-13",
+    "summary": "ผู้ใช้คาดหวังให้เว็บทำงานเหมือนที่เคยใช้: logo ซ้ายบน (กลางล้มเหลวมากกว่า ~6 เท่า), search/cart/scroll ตามมาตรฐาน, innovate ที่คุณค่าหลักเมื่อดีกว่าชัดเจนและเปลี่ยนทีละน้อย"
+  },
+  {
     "file": "lessons/2026-12-13-hicks-law.html",
     "track": "uxui",
     "slug": "hicks-law",

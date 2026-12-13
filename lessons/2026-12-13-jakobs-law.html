@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakob's Law · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .hdr { display: flex; align-items: center; gap: var(--s3); border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: 0 var(--s3); min-height: 56px; }
+  .hdr.center { justify-content: center; }
+  .hdr button, .hdr a { font: inherit; color: var(--ink); background: none; border: 0; min-height: 44px; padding: 0 var(--s2); cursor: pointer; }
+  .hdr .logo { font-weight: 700; }
+  .hdr button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hdr.center .nav { display: contents; }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); }
+  .mock .row2 { display: flex; gap: var(--s2); align-items: center; min-height: 44px; }
+  .mock input { font: inherit; min-height: 44px; padding: 0 var(--s2); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); flex: 1; min-width: 0; }
+  .mock .ibtn { min-width: 44px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); font: inherit; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ความคุ้นเคย · คืนวันที่ 2026-12-13</p>
+  <h1>Jakob's Law</h1>
+  <p class="lede">คนใช้เวลาส่วนใหญ่บนเว็บและแอปของคนอื่น จึงเอาความเคยชินจากที่นั่นมาคาดหวังกับของเรา ถ้า logo, ช่องค้นหา, ตะกร้า หรือการ scroll ทำงานต่างจากที่เคย เขาจะสะดุดโดยที่ไม่รู้ตัวว่าเพราะอะไร กฎนี้ไม่ได้ห้ามคิดใหม่ แต่บอกว่าควรเอาความใหม่ไปลงตรงไหน</p>
+
+  <h2>หลักการ</h2>
+  <p>Jakob Nielsen ตั้งกฎนี้ในปี 2000 ใจความคือ "Users spend most of their time on other sites" ดังนั้นพวกเขา "expect your site to work like all the other sites they already know"</p>
+  <p>กลไกเบื้องหลังคือ <strong>mental model</strong> สิ่งที่ผู้ใช้เชื่อว่าระบบจะทำ ใช้เดาล่วงหน้าว่ากดอะไรแล้วเกิดอะไร NN/g ระบุว่ามันเป็นความเชื่อ ไม่ใช่ข้อเท็จจริง ต่างกันตามคน เปลี่ยนตามประสบการณ์ และฝังแน่นพอที่จะแนะนำให้ระวังกับ interaction แบบใหม่ กฎนี้ยังอยู่ใน usability heuristic ข้อ 4 "Consistency and Standards" ที่บอกให้ตาม platform และ industry convention</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>เมื่อ design ตรงกับสิ่งที่ผู้ใช้รู้อยู่แล้ว เขาเอาแรงสมองไปใช้กับงานของตัวเอง ไม่ต้องเรียนวิธีใช้เว็บเรา (Laws of UX) ตอนปี 2000 Nielsen มองว่าผู้เข้าชมครั้งแรกต้องเข้าใจแทบทันที ("zero learning time or die") เว็บที่ออกแบบเป็นมาตรฐานจึงทำธุรกิจได้มากกว่า</p>
+  <p>หลักฐานทดลองที่ตรวจได้ชัดที่สุดคือเรื่อง logo NN/g ให้ผู้ใช้ 50 คนบนเว็บแฟชั่น 14 เว็บ (8 เว็บ logo กลาง, 6 เว็บ logo ซ้าย) กลับหน้าแรกให้ได้ใน 1 คลิก พบว่าเว็บ logo กลางล้มเหลวมากกว่าราว 6 เท่า (Nielsen รายงานเป็น 24% เทียบกับ 4%) ข้อควรจำ: นี่คือการทดลองเดียวบนเว็บประเภทเดียว</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>เลือกตำแหน่ง logo แล้วทำภารกิจ "กลับหน้าแรก" ลองสลับสองแบบ ใช้ Tab และ Enter ได้ นี่เป็นของเล่นให้รู้สึกถึงเรื่องความคาดหวัง ไม่ใช่การทดลองที่เชื่อถือได้ และคุณรู้อยู่แล้วว่า logo กดได้ ผลจึงต่างจากผู้ใช้จริงที่ไม่รู้</p>
+    <div class="row">
+      <label for="pos">ตำแหน่ง logo</label>
+      <select id="pos"><option value="left">ชิดซ้าย</option><option value="center">กึ่งกลาง</option></select>
+      <button class="btn" id="task" type="button">เริ่มภารกิจ</button>
+    </div>
+    <p id="msg" aria-live="polite">กด "เริ่มภารกิจ"</p>
+    <div class="hdr" id="hdr" role="group" aria-label="header จำลอง">
+      <button class="logo" type="button" data-t="logo">ร้านตัวอย่าง</button>
+      <span class="nav">
+        <button type="button" data-t="other">สินค้าใหม่</button>
+        <button type="button" data-t="other">โปรโมชัน</button>
+        <button type="button" data-t="other">ติดต่อ</button>
+      </span>
+    </div>
+    <table class="data">
+      <thead><tr><th>ตำแหน่ง</th><th class="num">ครั้ง</th><th class="num">คลิกผิดก่อนถูก (เฉลี่ย)</th></tr></thead>
+      <tbody id="res"></tbody>
+    </table>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <div class="row2"><strong>ร้านตัวอย่าง</strong><input type="search" aria-label="ค้นหาสินค้า" placeholder="พิมพ์ชื่อสินค้าที่ต้องการ"><button class="ibtn" type="button" aria-label="ค้นหา">Q</button><button class="ibtn" type="button" aria-label="ตะกร้า">ตะกร้า</button></div>
+      </div>
+      <p class="small">logo ซ้าย ช่องค้นหาเปิดอยู่ ปุ่มมี accessible name ตะกร้าอยู่ขวาบนตามที่คนคุ้น</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <div class="row2"><button class="ibtn" type="button" aria-label="เมนูพิเศษ">~</button><span style="flex:1;text-align:center"><strong>ร้านตัวอย่าง</strong></span><button class="ibtn" type="button" aria-label="เปิด">?</button></div>
+      </div>
+      <p class="small">logo ลอยกลาง ช่องค้นหาซ่อนหลังสัญลักษณ์ที่ไม่มีใครรู้จัก ผู้ใช้ต้องเดาว่าอะไรอยู่ตรงไหน</p>
+    </div>
+  </div>
+
+  <h3>ตัวอย่างโค้ด</h3>
+  <pre><code>&lt;header&gt;
+  &lt;a class="logo" href="/" aria-label="ชื่อร้าน หน้าแรก"&gt;...&lt;/a&gt;
+  &lt;nav aria-label="เมนูหลัก"&gt;&lt;a href="/"&gt;หน้าแรก&lt;/a&gt; ...&lt;/nav&gt;
+  &lt;form role="search" action="/search"&gt;
+    &lt;label for="q" class="visually-hidden"&gt;ค้นหา&lt;/label&gt;
+    &lt;input id="q" type="search" name="q"&gt;
+    &lt;button type="submit" aria-label="ค้นหา"&gt;...&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/header&gt;</code></pre>
+
+  <h2>เมื่อไหร่ควร innovate</h2>
+  <ul>
+    <li><strong>ที่คุณค่าหลักของ product</strong> ไม่ใช่ที่ navigation หรือ control พื้นฐาน</li>
+    <li><strong>ต้องดีกว่าอย่างชัดเจน</strong> Nielsen เตือนเรื่องความมั่นใจเกินตัว และยกตัวอย่างว่าดีไซน์ที่ดีกว่ามาตรฐาน 10% แต่สร้างความรำคาญและภาระเรียนรู้ 20% มักล้ม (เป็นข้อโต้แย้งเชิงเหตุผล ไม่ใช่ผลทดลอง)</li>
+    <li><strong>ทดสอบกับผู้ใช้จริง</strong> และอธิบาย pattern ใหม่ตรงจุดใช้ เพราะผู้ใช้มักไม่อ่านคำอธิบาย</li>
+    <li><strong>เปลี่ยนทีละน้อย</strong> ให้ย้อนกลับเวอร์ชันเดิมได้ชั่วคราว เช่น YouTube ปี 2017 ที่ให้ลอง Material Design แล้วสลับกลับได้ (Laws of UX)</li>
+    <li><strong>convention ที่ผูกกับเทคโนโลยีเก่า</strong> เลิกได้เมื่อได้ประโยชน์มาก ส่วน interface ใหม่อย่าง voice หรือ AI ให้ดูว่าอะไรเริ่มเป็นมาตรฐานแล้วตามไป</li>
+  </ul>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>myth: ทุกเว็บต้องเหมือนกัน</strong> กฎพูดถึงพฤติกรรมและตำแหน่งของ pattern พื้นฐาน สี ฟอนต์ น้ำเสียง และเนื้อหายังเป็นของคุณ ตราบที่องค์ประกอบยังจำได้</li>
+    <li><strong>myth: ห้าม innovate</strong> ทำได้ แต่ต้องคุ้มกับภาระการเรียนรู้</li>
+    <li><strong>convention เปลี่ยนได้</strong> skeuomorphism เคยเป็นกระแสแล้วถูกแทนที่ด้วย flat design ต้องตรวจกับผู้ใช้กลุ่มจริง</li>
+    <li><strong>ตัวเลข "เสียลูกค้า 80%"</strong> ที่ Nielsen เขียนไว้เป็นตัวเลขจากแหล่งเดียวและไม่พบข้อมูลรองรับ อย่าอ้างเป็นข้อเท็จจริง</li>
+    <li><strong>ผลเรื่อง logo</strong> มาจากเว็บแฟชั่น ผู้ใช้ 50 คน และยังมีผู้ใช้บางส่วนไม่รู้ว่า logo กดได้ จึงควรมีลิงก์ "Home" เพิ่ม</li>
+    <li><strong>ตำแหน่งซ้ายบน</strong> ใช้กับภาษาที่อ่านซ้ายไปขวา ภาษาไทยเข้าข่ายนี้ แต่ยังไม่มีงานวิจัยไทยยืนยัน (ค้นแล้วไม่พบแหล่งภาษาไทยที่น่าเชื่อถือในรอบนี้)</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>logo ชิดซ้ายบน กดกลับหน้าแรกได้ และมีลิงก์ "Home" ในกรณีที่ผู้ใช้อาจไม่รู้</li>
+    <li>ช่องค้นหาเป็น text box ที่เห็นอยู่ ไอคอนแว่นขยาย = ค้นหา รถเข็น = ตะกร้า</li>
+    <li>ลำดับเมนูซ้ำเหมือนเดิมทุกหน้า (WCAG 3.2.3 Level AA)</li>
+    <li>ใช้ element native (a, button, input) และไม่ทำ scrolljacking</li>
+    <li>บนมือถือตาม pattern ของแพลตฟอร์มนั้น</li>
+    <li>ถ้าจะแหก convention ต้องตอบได้ว่าดีกว่าตรงไหน ทดสอบกับผู้ใช้ และเปลี่ยนทีละน้อย</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/videos/jakobs-law-internet-ux/">Jakob's Law of Internet User Experience</a> — Nielsen Norman Group</li>
+    <li><a href="https://jakobnielsenphd.substack.com/p/jakobs-law">Jakob's Law of the Internet User Experience</a> — Jakob Nielsen (Substack)</li>
+    <li><a href="https://www.nngroup.com/articles/end-of-web-design/">The End of Web Design</a> — Jakob Nielsen, NN/g, 2000</li>
+    <li><a href="https://www.nngroup.com/articles/centered-logos/">Centered Logos Hurt Website Navigation</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/homepage-links/">Homepage links</a> — NN/g, 2017</li>
+    <li><a href="https://www.nngroup.com/articles/mental-models/">Mental Models</a> — Jakob Nielsen, NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">10 Usability Heuristics for User Interface Design</a> — NN/g</li>
+    <li><a href="https://lawsofux.com/jakobs-law/">Jakob's Law</a> — Laws of UX</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html">Understanding SC 3.2.3 Consistent Navigation</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://blog.logrocket.com/ux-design/jakobs-law-creating-user-centric-interfaces">Jakob's Law: creating user-centric interfaces</a> — LogRocket Blog</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var hdr = document.getElementById('hdr'), pos = document.getElementById('pos');
+  var msg = document.getElementById('msg'), res = document.getElementById('res');
+  var active = false, wrong = 0, stats = { left: { n: 0, w: 0 }, center: { n: 0, w: 0 } };
+  var names = { left: 'ชิดซ้าย', center: 'กึ่งกลาง' };
+  function layout() {
+    var c = pos.value === 'center';
+    hdr.classList.toggle('center', c);
+    var logo = hdr.querySelector('.logo'), nav = hdr.querySelector('.nav');
+    if (c) { hdr.insertBefore(nav, logo); nav.style.order = 0; } else { hdr.insertBefore(logo, nav); }
+  }
+  function render() {
+    res.innerHTML = '';
+    ['left', 'center'].forEach(function (k) {
+      var s = stats[k]; if (!s.n) return;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + names[k] + '</td><td class="num">' + s.n + '</td><td class="num">' + (s.w / s.n).toFixed(1) + '</td>';
+      res.appendChild(tr);
+    });
+  }
+  pos.addEventListener('change', function () { layout(); active = false; msg.textContent = 'เปลี่ยนตำแหน่งแล้ว กด "เริ่มภารกิจ"'; });
+  document.getElementById('task').addEventListener('click', function () {
+    active = true; wrong = 0; msg.textContent = 'ภารกิจ: กลับหน้าแรก (มี 1 ปุ่มที่ถูก)';
+  });
+  hdr.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !active) return;
+    if (b.dataset.t === 'logo') {
+      var s = stats[pos.value]; s.n++; s.w += wrong; active = false;
+      msg.textContent = 'ถึงหน้าแรก คลิกผิดก่อนถูก ' + wrong + ' ครั้ง'; render();
+    } else { wrong++; msg.textContent = 'นั่นไม่ใช่หน้าแรก ลองใหม่ (ผิดแล้ว ' + wrong + ' ครั้ง)'; }
+  });
+  layout();
+})();
+</script>
+</body>
+</html>

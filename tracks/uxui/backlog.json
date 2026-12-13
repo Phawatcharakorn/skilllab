@@ -44,8 +44,12 @@
       "title": "Jakob's Law",
       "category": "laws",
       "priority": 1,
-      "status": "todo",
-      "hint": "ผู้ใช้คาดหวังให้เว็บทำงานเหมือนเว็บอื่น, convention ที่ไม่ควรแหก, เมื่อไหร่ควร innovate"
+      "status": "done",
+      "hint": "ผู้ใช้คาดหวังให้เว็บทำงานเหมือนเว็บอื่น, convention ที่ไม่ควรแหก, เมื่อไหร่ควร innovate",
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-jakobs-law.html"
+      ]
     },
     {
       "slug": "millers-law-cognitive-load",

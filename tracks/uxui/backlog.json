@@ -68,8 +68,12 @@
       "title": "Gestalt Principles",
       "category": "laws",
       "priority": 1,
-      "status": "todo",
-      "hint": "proximity, similarity, common region, continuity, closure, figure-ground, uniform connectedness พร้อมตัวอย่าง UI"
+      "status": "done",
+      "hint": "proximity, similarity, common region, continuity, closure, figure-ground, uniform connectedness พร้อมตัวอย่าง UI",
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-gestalt-principles.html"
+      ]
     },
     {
       "slug": "doherty-threshold-feedback",

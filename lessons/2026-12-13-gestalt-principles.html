@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestalt Principles · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .dots { display: grid; grid-template-columns: repeat(6, 24px); justify-content: start; margin: var(--s4) 0; }
+  .dots i { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); display: block; }
+  .ctl { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; margin-bottom: var(--s3); }
+  .ctl label { min-width: 180px; font-weight: 600; }
+  .ctl input[type=range] { flex: 1; min-width: 160px; accent-color: var(--accent); min-height: 44px; }
+  .ctl output { font-family: var(--mono); min-width: 56px; }
+  .fm { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+  .fm .fld { display: flex; flex-direction: column; }
+  .fm .fld label { font-weight: 600; font-size: .9375rem; }
+  .fm .fld input { font: inherit; min-height: 40px; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0 var(--s3); background: var(--card); }
+  .fm .grp { display: flex; flex-direction: column; }
+  .mini .fld { display: flex; flex-direction: column; margin-bottom: 4px; }
+  .mini label { font-size: .875rem; font-weight: 600; }
+  .mini input { font: inherit; height: 32px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--card); padding: 0 8px; }
+  .bx { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s3); background: var(--card); }
+  .row3 { display: flex; gap: var(--s3); align-items: stretch; flex-wrap: wrap; }
+  .steps { display: flex; align-items: center; margin: var(--s3) 0; flex-wrap: wrap; }
+  .steps .n { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 600; font-size: .875rem; background: var(--card); }
+  .steps .n.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .steps .ln { width: 32px; height: 2px; background: var(--ink); }
+  .steps.gap { gap: 16px; }
+  .btn-a { background: var(--accent); color: #fff; border: 0; border-radius: var(--radius); min-height: 44px; padding: 0 var(--s4); font: inherit; font-weight: 600; }
+  .btn-b { background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius); min-height: 44px; padding: 0 var(--s4); font: inherit; }
+  .btn-same { background: #2f6b3a; color: #fff; border: 0; border-radius: var(--radius); min-height: 44px; padding: 0 var(--s4); font: inherit; }
+  .scrim { background: rgba(29,27,22,.55); padding: var(--s4); border-radius: var(--radius); }
+  .scrim .dlg { background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s3); }
+  .flat { background: var(--card); border: 1px solid var(--line); padding: var(--s3); border-radius: var(--radius); }
+  .flat .dlg2 { background: var(--card); padding: var(--s3); }
+  .rail { display: flex; gap: 8px; overflow: hidden; }
+  .rail div { flex: 0 0 120px; height: 56px; background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: var(--radius); display: grid; place-items: center; font-size: .875rem; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ภาระทางความคิดและการจัดกลุ่ม · คืนวันที่ 2026-12-13</p>
+  <h1>Gestalt Principles</h1>
+  <p class="lede">ก่อนที่ผู้ใช้จะอ่านตัวหนังสือสักคำ สายตาของเขาได้ตัดสินไปแล้วว่าอะไรอยู่กลุ่มเดียวกัน อะไรกดได้ อะไรเป็นพื้นหลัง Gestalt คือชุดข้อสังเกตว่าสมองทำแบบนั้นอย่างไร และเราใช้มันบอกความสัมพันธ์ใน UI ด้วยระยะ หน้าตา กรอบ และเส้น แทนที่จะต้องอธิบายด้วยคำ</p>
+
+  <h2>หลักการ</h2>
+  <p>Gestalt psychology มาจากนักจิตวิทยาชาวเยอรมันรุ่น Wertheimer, Koffka และ Köhler ในต้นศตวรรษที่ 20 แนวคิดแกนกลางคือ <strong>Prägnanz</strong> สมองมักรับรู้สิ่งต่างๆ ให้เป็นระเบียบ เรียบง่าย และสมมาตรที่สุดเท่าที่ทำได้ เจ็ดหลักที่ใช้บ่อยใน UI:</p>
+  <ul>
+    <li><strong>Proximity:</strong> อยู่ใกล้กัน = กลุ่มเดียวกัน (label ชิด input ของตัวเอง)</li>
+    <li><strong>Similarity:</strong> หน้าตาเหมือนกัน (สี รูปร่าง ขนาด) = ทำงานเหมือนกัน (ลิงก์สีเดียวกัน)</li>
+    <li><strong>Common region:</strong> อยู่ในกรอบหรือพื้นเดียวกัน = กลุ่มเดียวกัน (card)</li>
+    <li><strong>Continuity:</strong> สายตาตามเส้นหรือแนวต่อเนื่องไปได้ (card ที่โผล่ครึ่งใบตรงขอบ)</li>
+    <li><strong>Closure:</strong> สมองเติมส่วนที่ขาดให้เป็นรูปครบ (logo IBM, skeleton)</li>
+    <li><strong>Figure-ground:</strong> แยกวัตถุออกจากพื้นหลัง (modal กับ scrim)</li>
+    <li><strong>Uniform connectedness:</strong> สิ่งที่เชื่อมกันด้วยเส้นหรือพื้นเดียวกันเป็นหน่วยเดียว (เส้นระหว่าง step)</li>
+  </ul>
+  <p>ข้อสังเกตแรกที่ควรรู้: ตัวเลขตายตัวไม่มี ไม่มีงานวิจัยที่บอกว่าต้องห่างกี่ px สิ่งที่มีคือ "ลำดับความแรง" และตัวเลขจาก WCAG ที่เกี่ยวข้อง ซึ่งเราจะใช้ในบทนี้</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Gestalt เป็นชุดข้อสังเกตเชิงพรรณนา (descriptive) ไม่ใช่แบบจำลองกลไกของสมอง นักวิจารณ์ชี้ว่าคำอย่าง Prägnanz ค่อนข้างคลุมเครือและขาดการวัดเชิงปริมาณ ดังนั้นให้ใช้เป็น heuristic ในการจัดหน้า แล้วทดสอบกับผู้ใช้จริง</p>
+  <p>Palmer (1992) เพิ่ม <strong>common region</strong> และ Palmer &amp; Rock (1994) เสนอ <strong>uniform connectedness</strong> ว่าเป็นหลักที่เกิดก่อน แต่งานตามมาหลายชิ้นโต้แย้งว่าอาจไม่แรงเท่าที่เสนอ จึงไม่ควรอ้างว่า "เส้นเชื่อมชนะทุกอย่างเสมอ" ที่ใช้ได้จริงจาก NN/g คือ:</p>
+  <ul>
+    <li>proximity "can overpower" สัญญาณอย่างสีหรือรูปร่างที่คล้ายกัน</li>
+    <li>common region (กรอบ) แรงพอจะ override ทั้ง proximity และ similarity</li>
+    <li>similarity ไม่แรงที่สุด แต่ทนที่สุด เพราะเชื่อม element ที่อยู่ไกลกันได้</li>
+  </ul>
+
+  <h2>ลองเอง</h2>
+  <p>ลากแถบเพื่อเปลี่ยนระยะ แล้วดูว่าจุด 6 × 3 นี้ถูกมองเป็นกี่กลุ่ม และฟอร์มข้างล่างเปลี่ยนความหมายอย่างไร</p>
+  <div class="demo">
+    <div class="ctl">
+      <label for="gx">ระยะระหว่างคอลัมน์</label>
+      <input id="gx" type="range" min="0" max="48" value="0" step="4">
+      <output id="gxo" for="gx">0 px</output>
+    </div>
+    <div class="ctl">
+      <label for="gy">ระยะระหว่างแถว</label>
+      <input id="gy" type="range" min="0" max="48" value="0" step="4">
+      <output id="gyo" for="gy">0 px</output>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <p id="dsay" class="muted" aria-live="polite"></p>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:var(--s5) 0">
+    <div class="ctl">
+      <label for="fi">ระยะ label → input</label>
+      <input id="fi" type="range" min="0" max="40" value="4" step="4">
+      <output id="fio" for="fi">4 px</output>
+    </div>
+    <div class="ctl">
+      <label for="ff">ระยะ field → field</label>
+      <input id="ff" type="range" min="0" max="48" value="16" step="4">
+      <output id="ffo" for="ff">16 px</output>
+    </div>
+    <div class="fm" id="fm">
+      <div class="fld" data-f><label for="d1">ชื่อ</label><input id="d1" type="text" autocomplete="off"></div>
+      <div class="fld" data-f><label for="d2">นามสกุล</label><input id="d2" type="text" autocomplete="off"></div>
+      <div class="fld" data-f><label for="d3">อีเมล</label><input id="d3" type="text" autocomplete="off"></div>
+    </div>
+    <p id="fsay" class="muted" aria-live="polite"></p>
+  </div>
+  <p>ของที่ควรสังเกต: เมื่อ label ห่างจาก input ของตัวเองเท่าๆ กับ input ก่อนหน้า คุณแยกไม่ออกว่า label อยู่กับช่องบนหรือล่าง นี่คือกรณีเดียวกับฟอร์มภาษีสหรัฐปี 2017 ที่ NN/g ยกเป็นตัวอย่างฟอร์มที่ช่องและ label แน่นจนอ่านความสัมพันธ์ยาก</p>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <h3>Proximity และ common region</h3>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้: ระยะในกลุ่ม &lt; ระยะระหว่างกลุ่ม</p>
+      <div class="mini">
+        <div style="margin-bottom:24px">
+          <div class="fld"><label for="g1">ชื่อ</label><input id="g1" type="text"></div>
+          <div class="fld"><label for="g2">นามสกุล</label><input id="g2" type="text"></div>
+        </div>
+        <div>
+          <div class="fld"><label for="g3">ที่อยู่จัดส่ง</label><input id="g3" type="text"></div>
+        </div>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้: ระยะเท่ากันหมด</p>
+      <div class="mini">
+        <div class="fld" style="margin-bottom:20px"><label for="b1">ชื่อ</label><input id="b1" type="text"></div>
+        <div class="fld" style="margin-bottom:20px"><label for="b2">นามสกุล</label><input id="b2" type="text"></div>
+        <div class="fld" style="margin-bottom:0"><label for="b3">ที่อยู่จัดส่ง</label><input id="b3" type="text"></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Similarity</h3>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้: ปุ่ม primary ต่างจากปุ่มรอง</p>
+      <div class="row3"><button class="btn-b" type="button">ยกเลิก</button><button class="btn-a" type="button">ส่งคำขอ</button></div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้: ทุกปุ่มสีเดียวกัน</p>
+      <div class="row3"><button class="btn-same" type="button">ยกเลิก</button><button class="btn-same" type="button">เพิ่มไฟล์แนบ</button><button class="btn-same" type="button">ส่งคำขอ</button></div>
+      <p class="small muted">เหมือนกรณี Synchrony Bank ที่ NN/g รายงานว่า Submit จมไปกับปุ่มอื่น</p>
+    </div>
+  </div>
+
+  <h3>Figure-ground</h3>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้: scrim ทำให้ dialog เป็น figure</p>
+      <div class="scrim"><div class="dlg"><strong>ลบโปรเจกต์นี้?</strong><p class="small" style="margin:4px 0 8px">ย้อนกลับไม่ได้</p><button class="btn-b" type="button">ยกเลิก</button></div></div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้: dialog กลืนไปกับพื้น</p>
+      <div class="flat"><div class="dlg2"><strong>ลบโปรเจกต์นี้?</strong><p class="small" style="margin:4px 0 8px">ย้อนกลับไม่ได้</p><button class="btn-b" type="button">ยกเลิก</button></div></div>
+    </div>
+  </div>
+
+  <h3>Uniform connectedness, continuity</h3>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้: เส้นเชื่อมทำให้เป็นลำดับเดียว</p>
+      <div class="steps" role="img" aria-label="ขั้นตอนที่ 1 ถึง 3 เชื่อมกันด้วยเส้น ขั้นที่ 1 ปัจจุบัน"><span class="n on">1</span><span class="ln"></span><span class="n">2</span><span class="ln"></span><span class="n">3</span></div>
+      <p class="small muted" style="margin-top:var(--s3)">แถวที่ card สุดท้ายโผล่ครึ่งใบ บอกว่าเลื่อนต่อได้ (continuity + closure)</p>
+      <div class="rail" aria-hidden="true"><div>การ์ด 1</div><div>การ์ด 2</div><div>การ์ด 3</div></div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้: ระยะห่างทำให้ดูเป็นของแยก</p>
+      <div class="steps gap" role="img" aria-label="ขั้นตอนที่ 1 ถึง 3 ไม่มีเส้นเชื่อม"><span class="n on">1</span><span class="n">2</span><span class="n">3</span></div>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>ไม่ใช่กฎตายตัว:</strong> รายการกฎต่างกันตามแหล่ง Laws of UX แบ่งเป็น 5 หมวด NN/g แยก common region ออกมา และ NN/g เรียก "continuation" ส่วน IxDF เรียก "continuity" เวลาอ้างอิงให้ระบุแหล่ง</li>
+    <li><strong>ไม่ต้องใส่กรอบทุกอย่าง:</strong> NN/g เตือนว่ากรอบและบล็อกสีมากเกินไปทำให้รก และบล็อกสีเต็มความกว้างสร้าง "false floor" ที่ทำให้ผู้ใช้หยุดเลื่อน ให้ใช้ระยะก่อน แล้วค่อยใช้กรอบเมื่อระยะไม่พอ</li>
+    <li><strong>Similarity ใช้ผิดทำให้เข้าใจผิด:</strong> icon ตกแต่งสีเดียวกับปุ่มโดนคิดว่ากดได้ (Tribute.co) วิดีโอที่ขนาดและหน้าตาเหมือนโฆษณาโดนมองข้าม (Martha Stewart) ตัวอย่างทั้งหมดอยู่ใน NN/g</li>
+    <li><strong>ห้ามสื่อด้วยสีอย่างเดียว:</strong> WCAG 1.4.1 ถ้าลิงก์ในเนื้อความต่างจากข้อความรอบๆ ด้วยสี ต้องมี contrast ≥ 3:1 ระหว่างสองสี (technique G183) หรือใส่ขีดเส้นใต้ ลิงก์ที่ไม่ต่างเลยไม่ fail ข้อนี้ แต่ใช้งานแย่</li>
+    <li><strong>กลุ่มพังได้เมื่อ layout เปลี่ยน:</strong> NN/g ยกตัวอย่าง Transport for London ที่ลิงก์สองอันซึ่งวางเทียบกันบน desktop ถูก stack จนห่างกันบนมือถือ ตรวจที่ 320 CSS px ตาม WCAG 1.4.10 Reflow</li>
+    <li><strong>Uniform connectedness อย่าอ้างเกินจริง:</strong> งานของ Palmer &amp; Rock (1994) ถูกโต้แย้งเรื่องความแรง ใช้เป็นหลักปฏิบัติว่าเส้นเชื่อมแข็งแรงกว่าระยะอย่างเดียว ไม่ใช่ข้อเท็จจริงสากล</li>
+    <li><strong>Closure ไม่ใช่ข้ออ้างให้ icon อ่านไม่ออก:</strong> ทดสอบที่ขนาดเล็กสุดที่ใช้จริง</li>
+    <li><strong>หมายเหตุ:</strong> รอบนี้ยังไม่พบแหล่งภาษาไทยที่น่าเชื่อถือสำหรับหัวข้อนี้ หลักการไม่ขึ้นกับภาษา แต่ข้อความไทยที่มี line-height 1.6–1.8 ทำให้ระยะแนวตั้งในกลุ่มมากกว่าภาษาอังกฤษ ต้องเพิ่มระยะระหว่างกลุ่มตามให้ต่างชัด</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ระยะภายในกลุ่ม &lt; ระยะระหว่างกลุ่ม (label ชิด input ของตัวเองมากกว่าช่องก่อนหน้า)</li>
+    <li>ลองใช้ระยะก่อนกรอบ ใช้ common region เมื่อระยะไม่พอ และไม่ซ้อนกรอบเกินจำเป็น</li>
+    <li>ของที่ทำงานเหมือนกันหน้าตาเหมือนกัน ของที่ต่างกันต้องต่างกัน และสีลิงก์ใช้กับของที่กดได้เท่านั้น</li>
+    <li>ปุ่ม primary มีหน้าตาเฉพาะ ไม่ใช่สีเดียวกับปุ่มอื่น</li>
+    <li>ลิงก์ในเนื้อความต่างด้วยสี ต้อง ≥ 3:1 กับข้อความรอบๆ หรือขีดเส้นใต้</li>
+    <li>modal, popover, toast แยกจากพื้นหลังด้วย scrim หรือขอบ ≥ 3:1</li>
+    <li>step หรือ timeline เชื่อมด้วยเส้น และ carousel ให้ card โผล่ครึ่งใบตรงขอบ</li>
+    <li>ตรวจการจัดกลุ่มที่ 320px และทุก breakpoint ว่ายังเป็นกลุ่มเดิม</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/gestalt-proximity/">Proximity Principle in Visual Design</a> — Aurora Harley, Nielsen Norman Group, 2020</li>
+    <li><a href="https://www.nngroup.com/articles/common-region/">The Principle of Common Region</a> — Aurora Harley, Nielsen Norman Group, 2020</li>
+    <li><a href="https://www.nngroup.com/articles/gestalt-similarity/">Similarity Principle in Visual Design</a> — Aurora Harley, Nielsen Norman Group, 2020</li>
+    <li><a href="https://www.nngroup.com/articles/principles-visual-design/">5 Principles of Visual Design in UX</a> — Kelley Gordon, Nielsen Norman Group, 2020</li>
+    <li><a href="https://link.springer.com/content/pdf/10.3758/BF03200760.pdf">Rethinking perceptual organization: The role of uniform connectedness</a> — Palmer &amp; Rock, Psychonomic Bulletin &amp; Review 1(1), 1994 (แหล่งปฐมภูมิ)</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">Understanding SC 1.4.1 Use of Color</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Understanding SC 1.4.10 Reflow</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://lawsofux.com/law-of-proximity/">Law of Proximity</a> — Laws of UX</li>
+    <li><a href="https://ixdf.org/literature/topics/gestalt-principles">Gestalt Principles</a> — Interaction Design Foundation, 2016</li>
+    <li><a href="https://en.wikipedia.org/wiki/Gestalt_psychology">Gestalt psychology</a> — Wikipedia (แหล่งรอง)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var dots = document.getElementById('dots');
+  for (var i = 0; i < 18; i++) dots.appendChild(document.createElement('i'));
+  var gx = document.getElementById('gx'), gy = document.getElementById('gy');
+  function d() {
+    var x = +gx.value, y = +gy.value;
+    document.getElementById('gxo').textContent = x + ' px';
+    document.getElementById('gyo').textContent = y + ' px';
+    dots.style.columnGap = x + 'px';
+    dots.style.rowGap = y + 'px';
+    var t;
+    if (x === y) t = 'ระยะเท่ากันทั้งสองทิศ: เห็นเป็นตารางเดียว';
+    else if (x > y) t = 'เห็นเป็น 6 คอลัมน์ (แนวตั้ง)';
+    else t = 'เห็นเป็น 3 แถว (แนวนอน)';
+    document.getElementById('dsay').textContent = t;
+  }
+  gx.addEventListener('input', d); gy.addEventListener('input', d); d();
+
+  var fi = document.getElementById('fi'), ff = document.getElementById('ff'), fm = document.getElementById('fm');
+  var fs = fm.querySelectorAll('[data-f]');
+  function f() {
+    var a = +fi.value, b = +ff.value;
+    document.getElementById('fio').textContent = a + ' px';
+    document.getElementById('ffo').textContent = b + ' px';
+    for (var i = 0; i < fs.length; i++) {
+      fs[i].style.gap = a + 'px';
+      fs[i].style.marginBottom = (i < fs.length - 1 ? b : 0) + 'px';
+    }
+    document.getElementById('fsay').textContent = a >= b
+      ? 'label ห่างจากช่องของตัวเองเท่ากับหรือมากกว่าช่องก่อนหน้า: แยกไม่ออกว่า label อยู่กับช่องไหน'
+      : 'label ชิดช่องของตัวเองมากกว่าช่องอื่น: อ่านความสัมพันธ์ได้ทันที';
+  }
+  fi.addEventListener('input', f); ff.addEventListener('input', f); f();
+})();
+</script>
+</body>
+</html>

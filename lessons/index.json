@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-gestalt-principles.html",
+    "track": "uxui",
+    "slug": "gestalt-principles",
+    "title": "Gestalt Principles",
+    "category": "laws",
+    "night": "2026-12-13",
+    "summary": "Gestalt: proximity, similarity, common region, continuity, closure, figure-ground, uniform connectedness ใช้บอกกลุ่มและหน้าที่ใน UI; กรอบและระยะ override similarity และทุกสัญญาณต้องชี้ทางเดียวกัน"
+  },
+  {
     "file": "lessons/2026-12-13-millers-law-cognitive-load.html",
     "track": "uxui",
     "slug": "millers-law-cognitive-load",

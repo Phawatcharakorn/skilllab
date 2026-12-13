@@ -4,7 +4,7 @@
 Usage:
   python3 scripts/finish_topic.py --night 2026-12-14 --track uxui --slug fitts-law \
       --lesson lessons/2026-12-14-fitts-law.html --summary "สรุปหนึ่งประโยค" \
-      [--status done|needs-depth] [--units 1] [--sources 7]
+      [--status done|needs-depth] [--units 1] [--sources 7] [--model sonnet]
 """
 import argparse
 import json
@@ -33,6 +33,7 @@ def main():
     p.add_argument("--status", default="done", choices=["done", "needs-depth"])
     p.add_argument("--units", type=int, default=1)
     p.add_argument("--sources", type=int, default=0)
+    p.add_argument("--model", default="sonnet", choices=["haiku", "sonnet", "opus"])
     a = p.parse_args()
 
     lesson_path = ROOT / a.lesson
@@ -57,7 +58,7 @@ def main():
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     entry = {
         "ts": now, "night": a.night, "track": a.track, "slug": a.slug,
-        "units": a.units, "status": a.status, "lesson": a.lesson, "sources": a.sources,
+        "units": a.units, "status": a.status, "lesson": a.lesson, "sources": a.sources, "model": a.model,
     }
     log_path = ROOT / "runs" / "log.jsonl"
     with log_path.open("a", encoding="utf-8") as f:

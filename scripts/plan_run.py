@@ -70,20 +70,33 @@ def window_state(now_local, start, end):
     return False, today.isoformat()
 
 
+MODEL_COST = {"haiku": 0.4, "sonnet": 1.0, "opus": 2.5}  # rough relative quota cost, used until calibrated
+
+
+def current_model(config):
+    m = config.get("model", "sonnet")
+    return m if m in MODEL_COST else "sonnet"
+
+
 def percent_per_unit(config, log, calib):
-    units_by_night = {}
+    """% of the 5-hour window one topic costs, for the configured model.
+    Calibrated from nights the owner entered real usage for (same model only)."""
+    model = current_model(config)
+    units_by_night, model_by_night = {}, {}
     for r in log:
         if r.get("status") in ("done", "needs-depth"):
             units_by_night[r["night"]] = units_by_night.get(r["night"], 0) + r.get("units", 1)
+            model_by_night.setdefault(r["night"], set()).add(r.get("model", "sonnet"))
     samples = []
     for c in calib:
-        u = units_by_night.get(c.get("night"))
-        if u and c.get("actual_percent") is not None:
+        n = c.get("night")
+        u = units_by_night.get(n)
+        if u and c.get("actual_percent") is not None and model_by_night.get(n) == {model}:
             samples.append(float(c["actual_percent"]) / u)
     samples = samples[-7:]  # latest week matters most
     if samples:
         return round(sum(samples) / len(samples), 2), len(samples)
-    return float(config.get("default_percent_per_unit", 5)), 0
+    return round(float(config.get("default_percent_per_unit", 5)) * MODEL_COST[model], 2), 0
 
 
 def pick_topics(config, n):
@@ -145,6 +158,7 @@ def main():
 
     out = {
         "now_local": now_local.isoformat(timespec="minutes"),
+        "model": current_model(config),
         "night": night,
         "in_window": in_window,
         "forced": forced,

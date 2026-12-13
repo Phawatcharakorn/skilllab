@@ -79,27 +79,32 @@ async function loadAll() {
 }
 
 // ---------- shared calc (mirrors scripts/plan_run.py) ----------
+const MODEL_COST = { haiku: 0.4, sonnet: 1.0, opus: 2.5 };
+const MODEL_NAMES = { haiku: "Haiku (ประหยัดสุด)", sonnet: "Sonnet (สมดุล)", opus: "Opus (ลึกสุด กินโควตามาก)" };
+const curModel = (m = state.config.model) => (MODEL_COST[m] ? m : "sonnet");
 function unitsByNight() {
   const m = {};
   for (const r of state.log) {
     if (r.status === "skipped") continue;
-    (m[r.night] ||= { units: 0, items: [] });
+    (m[r.night] ||= { units: 0, items: [], models: new Set() });
     m[r.night].units += r.units || 1;
     m[r.night].items.push(r);
+    m[r.night].models.add(r.model || "sonnet");
   }
   return m;
 }
-function percentPerUnit() {
+// mirrors scripts/plan_run.py percent_per_unit
+function percentPerUnit(model = curModel()) {
   const ubn = unitsByNight();
   const samples = state.calib
-    .filter((c) => ubn[c.night] && c.actual_percent != null)
+    .filter((c) => ubn[c.night] && c.actual_percent != null && ubn[c.night].models.size === 1 && ubn[c.night].models.has(model))
     .map((c) => Number(c.actual_percent) / ubn[c.night].units)
     .slice(-7);
   if (samples.length) return { ppu: Math.round((samples.reduce((a, b) => a + b, 0) / samples.length) * 100) / 100, n: samples.length };
-  return { ppu: Number(state.config.default_percent_per_unit || 5), n: 0 };
+  return { ppu: Math.round(Number(state.config.default_percent_per_unit || 5) * MODEL_COST[model] * 100) / 100, n: 0 };
 }
-function unitsFor(budget) {
-  const { ppu } = percentPerUnit();
+function unitsFor(budget, model) {
+  const { ppu } = percentPerUnit(model);
   return budget > 0 ? Math.max(1, Math.floor(budget / ppu)) : 0;
 }
 
@@ -170,7 +175,7 @@ function renderBacklog() {
 
 function renderUsage() {
   const { ppu, n } = percentPerUnit();
-  $("#u-ppu").textContent = `${ppu}%`;
+  $("#u-ppu").textContent = `${ppu}% (${curModel()})`;
   $("#u-samples").textContent = n ? `${n} คืน` : "ยังไม่มี";
   $("#u-tonight").textContent = `${unitsFor(Number(state.config.budget_percent))} หัวข้อ`;
   const ubn = unitsByNight();
@@ -181,7 +186,7 @@ function renderUsage() {
   $("#usage-table tbody").innerHTML = nights.map((k) => `
     <tr>
       <td style="font-family:var(--mono)">${esc(k)}</td>
-      <td>${ubn[k].items.map((r) => esc(r.slug)).join(", ")}</td>
+      <td>${ubn[k].items.map((r) => esc(r.slug)).join(", ")} <span class="chip">${esc([...ubn[k].models].join("+"))}</span></td>
       <td class="num">${ubn[k].units}</td>
       <td><div class="bar" style="width:${(ubn[k].units / max) * 100}%"></div></td>
       <td><div class="row" style="gap:8px;flex-wrap:nowrap">
@@ -200,6 +205,7 @@ function renderSettings() {
   $("#s-start").value = c.window.start;
   $("#s-end").value = c.window.end;
   $("#s-paused").checked = !!c.paused;
+  $("#s-model").value = curModel();
   $("#s-tracks").innerHTML = Object.entries(c.tracks).map(([t, v]) => {
     const has = !!state.backlogs[t];
     return `<label class="check"><input type="checkbox" data-track="${esc(t)}" ${v.enabled ? "checked" : ""} ${has ? "" : "disabled"}>
@@ -216,9 +222,10 @@ function renderSettings() {
 }
 function updateBudgetText() {
   const b = Number($("#s-budget").value);
-  const { ppu } = percentPerUnit();
+  const model = $("#s-model").value || curModel();
+  const { ppu, n } = percentPerUnit(model);
   $("#s-budget-out").textContent = `${b}%`;
-  $("#s-budget-help").textContent = `≈ ${unitsFor(b)} หัวข้อต่อคืน (ประมาณหัวข้อละ ${ppu}%) ใช้แค่ช่วงเวลาที่ตั้งไว้ ยังเหลือโควตาสำหรับตอนกลางวัน`;
+  $("#s-budget-help").textContent = `≈ ${unitsFor(b, model)} หัวข้อต่อคืนด้วย ${model} (${n ? "จากข้อมูลจริง" : "ค่าเดา"} หัวข้อละ ${ppu}%)`;
 }
 
 // ---------- routing ----------
@@ -251,6 +258,7 @@ $("#settings-form").addEventListener("submit", async (e) => {
       c.max_units_per_run = Math.min(6, Math.max(1, Number($("#s-maxper").value) || 1));
       c.window = { start, end };
       c.paused = $("#s-paused").checked;
+      c.model = $("#s-model").value;
       $$("[data-track]").forEach((cb) => (c.tracks[cb.dataset.track].enabled = cb.checked));
     }, "settings: update from dashboard");
     $("#s-saved").textContent = `บันทึกแล้ว ${new Date().toLocaleTimeString("th-TH")}`;
@@ -258,6 +266,7 @@ $("#settings-form").addEventListener("submit", async (e) => {
   } catch (err) { flash(`บันทึกไม่สำเร็จ: ${err.message}`, "bad"); }
 });
 $("#s-budget").addEventListener("input", updateBudgetText);
+$("#s-model").addEventListener("change", updateBudgetText);
 
 $("#run-now").addEventListener("click", async () => {
   const btn = $("#run-now");

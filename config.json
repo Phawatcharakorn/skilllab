@@ -2,13 +2,23 @@
   "version": 1,
   "timezone": "Asia/Bangkok",
   "paused": false,
-  "window": { "start": "01:00", "end": "05:00" },
+  "window": {
+    "start": "01:00",
+    "end": "05:00"
+  },
   "budget_percent": 25,
+  "model": "sonnet",
   "max_units_per_run": 2,
   "default_percent_per_unit": 5,
   "force_until": null,
   "tracks": {
-    "uxui": { "enabled": true, "weight": 1 },
-    "backend": { "enabled": false, "weight": 1 }
+    "uxui": {
+      "enabled": true,
+      "weight": 1
+    },
+    "backend": {
+      "enabled": false,
+      "weight": 1
+    }
   }
 }

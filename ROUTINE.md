@@ -13,6 +13,13 @@ python3 scripts/plan_run.py
 - ถ้า `"go": false` → **จบทันที** ไม่ค้นเว็บ ไม่แก้ไฟล์ ไม่ commit ตอบสั้นๆ ว่า `skip: <reason>` เพราะรอบที่ไม่มีงานควรใช้โทเคนให้น้อยที่สุด
 - ถ้า `"go": true` → ทำทุกหัวข้อใน `topics` ทีละหัวข้อตามลำดับ (`night` ใช้ตามที่ planner ให้มา)
 
+### ใครเป็นคนค้นคว้า (ดูจาก `model` ใน output ของ planner)
+- คุณ (session นี้) เป็น**ตัวควบคุม** หน้าที่: รัน planner, แบ่งงาน, ตรวจผล, commit และ push
+- ต่อหัวข้อ ให้เรียก **Agent tool ทีละตัว** (ไม่รันขนานกัน เพราะทุกตัวจะแก้ `SKILL.md` ไฟล์เดียวกัน) โดยตั้ง `model` เป็นค่า `model` จาก planner (`haiku` / `sonnet` / `opus`)
+  แล้วส่ง prompt ไปว่า: "อ่าน ROUTINE.md ใน repo นี้ แล้วทำขั้นที่ 1–5 สำหรับหัวข้อนี้เท่านั้น: track=<track>, slug=<slug>, title=<title>, status=<status>, hint=<hint>, night=<night>, model=<model> ห้าม commit ห้าม push ตอบกลับเป็นรายชื่อไฟล์ที่สร้างหรือแก้ และจำนวนแหล่งอ้างอิง"
+- ถ้าเรียก Agent tool ไม่ได้ ให้ทำขั้นที่ 1–5 เองด้วย session นี้
+- เมื่อ subagent ทำเสร็จ ให้ตรวจว่าไฟล์ครบ (`references/<slug>.md`, `lessons/<night>-<slug>.html`) และ `runs/log.jsonl` มีบรรทัดใหม่ของหัวข้อนั้น จากนั้นไปทำขั้นที่ 6
+
 ## ขั้นที่ 1: ค้นคว้า (ต่อหัวข้อ)
 
 1. อ่าน `tracks/<track>/skill/SKILL.md`, `tracks/<track>/skill/references/INDEX.md` และโน้ตเดิมของหัวข้อนี้ถ้ามี (status `needs-depth` แปลว่ามีโน้ตอยู่แล้ว ให้เจาะส่วนที่ยังขาด ห้ามเขียนซ้ำของเดิม)
@@ -65,7 +72,7 @@ python3 scripts/plan_run.py
 ```
 python3 scripts/finish_topic.py --night <night> --track <track> --slug <slug> \
   --lesson lessons/<night>-<slug>.html --summary "<สรุปหนึ่งประโยค>" \
-  --status done --units 1 --sources <จำนวนแหล่ง>
+  --status done --units 1 --sources <จำนวนแหล่ง> --model <model>
 ```
 
 ใช้ `--status needs-depth` ถ้าหัวข้อใหญ่เกินกว่าจะครอบคลุมในรอบเดียว (รอบหน้าจะกลับมาเจาะต่อ)

@@ -112,6 +112,15 @@
         <span class="help" id="s-budget-help"></span>
       </div>
       <div class="field">
+        <label for="s-model">โมเดลที่ใช้ค้นคว้า</label>
+        <select id="s-model" style="max-width:320px">
+          <option value="haiku">Haiku · ประหยัดสุด ได้หลายหัวข้อ</option>
+          <option value="sonnet">Sonnet · สมดุล (แนะนำ)</option>
+          <option value="opus">Opus · ลึกสุด แต่กินโควตามาก</option>
+        </select>
+        <span class="help">ตัวควบคุมรันบน Sonnet เสมอ ส่วนงานค้นคว้าจะส่งให้โมเดลที่เลือก</span>
+      </div>
+      <div class="field">
         <label for="s-maxper">ทำไม่เกินกี่หัวข้อต่อชั่วโมง</label>
         <input id="s-maxper" type="number" min="1" max="6" style="max-width:120px">
         <span class="help">agent ถูกปลุกทุกชั่วโมง ค่านี้ช่วยกระจายงานให้ทั่วช่วงเวลา</span>

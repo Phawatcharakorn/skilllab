@@ -304,10 +304,12 @@
       "title": "Screen reader และ ARIA",
       "category": "a11y",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "landmarks, live regions, accessible name, patterns จาก ARIA APG, ทดสอบด้วย NVDA/TalkBack",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:05:47Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-screen-readers-aria.html"
+      ]
     },
     {
       "slug": "peak-end-serial-position",

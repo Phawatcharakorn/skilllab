@@ -9,6 +9,15 @@
     "summary": "Accessibility พื้นฐาน WCAG 2.2: semantic HTML ก่อน ARIA, คีย์บอร์ด, focus visible/not obscured, target size 24px, alt ตามหน้าที่ของรูป"
   },
   {
+    "file": "lessons/2026-12-13-screen-readers-aria.html",
+    "track": "uxui",
+    "slug": "screen-readers-aria",
+    "title": "Screen reader และ ARIA",
+    "category": "a11y",
+    "night": "2026-12-13",
+    "summary": "ARIA ใช้เมื่อ HTML ไม่พอ: กฎ 4 ข้อ, landmark, accessible name, live region, pattern APG และวิธีทดสอบด้วย NVDA/TalkBack"
+  },
+  {
     "file": "lessons/2026-12-13-validation-errors.html",
     "track": "uxui",
     "slug": "validation-errors",

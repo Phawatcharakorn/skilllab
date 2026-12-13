@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen reader และ ARIA · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--paper); }
+  .mb { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; }
+  .mb.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mb:focus-visible, .chk input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .ctl { display: flex; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s3); }
+  .chk { display: flex; align-items: center; gap: var(--s3); min-height: 44px; }
+  .chk input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .out { font-family: var(--mono); font-size: .9375rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); margin: var(--s2) 0; min-height: 3em; overflow-wrap: anywhere; }
+  .note { font-size: .9375rem; color: var(--ink-2); margin: var(--s3) 0 0; }
+  .log { list-style: none; padding: 0; margin: var(--s3) 0 0; }
+  .log li { font-family: var(--mono); font-size: .9375rem; padding: var(--s1) 0; border-bottom: 1px solid var(--line); }
+  pre { overflow-x: auto; }
+  table.t { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: var(--s2) var(--s3); text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Accessibility · คืนวันที่ 2026-12-13</p>
+  <h1>Screen reader และ ARIA</h1>
+  <p class="lede">Screen reader ไม่ได้อ่านหน้าจอ มันอ่าน "accessibility tree" ที่ browser สร้างจาก HTML ARIA คือชุด attribute ที่แก้สิ่งที่อยู่ในต้นไม้นั้น ไม่ได้เพิ่มพฤติกรรมให้ element ดังนั้นกฎข้อแรกคือใช้ HTML ที่มีความหมายก่อน แล้วใช้ ARIA เมื่อ HTML ไม่พอ</p>
+
+  <h2>หลักการ</h2>
+  <p><b>กฎของ ARIA 4 ข้อ</b> (W3C, Using ARIA): (1) ถ้า HTML มีตัวที่ทำได้อยู่แล้วให้ใช้ตัวนั้น (2) อย่าเปลี่ยน native semantics เว้นแต่จำเป็น (3) control แบบ ARIA ต้องใช้คีย์บอร์ดได้ (4) ห้ามใส่ <code>aria-hidden="true"</code> หรือ <code>role="presentation"</code> บน element ที่ focus ได้</p>
+  <p><b>Role คือคำสัญญา.</b> ARIA APG บอกว่า ARIA role ไม่ทำให้ browser ใส่พฤติกรรมคีย์บอร์ดหรือสไตล์ให้ ถ้าคุณใส่ <code>role="button"</code> บน <code>&lt;div&gt;</code> คุณต้องเขียน Tab, Enter, Space เอง ใช้ <code>&lt;button&gt;</code> ง่ายกว่ามาก</p>
+  <p><b>สิ่งที่ screen reader ต้องรู้ 3 อย่างต่อ control:</b> ชื่อ (name), ประเภท (role), สถานะ (state) เช่น "บันทึก, ปุ่ม" หรือ "รายการโปรด, ปุ่มสลับ, กดอยู่"</p>
+
+  <h3>Landmarks</h3>
+  <p>Landmark คือทางลัดให้ผู้ใช้กระโดดข้ามส่วนต่างๆ ของหน้า APG แนะนำให้เนื้อหาที่มองเห็นทั้งหมดอยู่ใน landmark</p>
+  <table class="t">
+    <thead><tr><th>HTML</th><th>Landmark</th><th>หมายเหตุ</th></tr></thead>
+    <tbody>
+      <tr><td><code>header</code></td><td>banner</td><td>เฉพาะที่อยู่ใน <code>body</code> โดยตรง ได้ 1 ต่อหน้า</td></tr>
+      <tr><td><code>nav</code></td><td>navigation</td><td>หลายอันได้ แต่ label ต้องไม่ซ้ำ</td></tr>
+      <tr><td><code>main</code></td><td>main</td><td>1 ต่อหน้า</td></tr>
+      <tr><td><code>aside</code></td><td>complementary</td><td></td></tr>
+      <tr><td><code>footer</code></td><td>contentinfo</td><td>เฉพาะใน <code>body</code> ได้ 1 ต่อหน้า</td></tr>
+      <tr><td><code>section</code></td><td>region</td><td>เป็น landmark ก็ต่อเมื่อมีชื่อ</td></tr>
+    </tbody>
+  </table>
+  <p class="note">ตั้งชื่อ landmark ด้วย <code>aria-labelledby</code> (ถ้ามี heading) หรือ <code>aria-label</code> และอย่าใส่ชื่อ role ในชื่อ เพราะ "Site Navigation" บน <code>nav</code> จะถูกอ่านว่า "Site Navigation navigation"</p>
+
+  <h3>Accessible name</h3>
+  <p>ลำดับที่ browser เลือกชื่อ (Accname 1.2) แบบย่อ: <code>aria-labelledby</code> → <code>aria-label</code> → label ของ HTML (<code>&lt;label&gt;</code>, <code>alt</code>) → เนื้อหาข้างใน (ถ้า role อนุญาต เช่น button, link) → <code>title</code> เป็นทางเลือกสุดท้าย ผลคือ <code>aria-label</code> บนปุ่มที่มีข้อความข้างใน จะ <b>แทนที่</b> ข้อความนั้นสำหรับ screen reader</p>
+
+  <h3>Live regions</h3>
+  <p>เมื่อหน้าเปลี่ยนโดยไม่ย้าย focus (บันทึกแล้ว, ผลค้นหา 12 รายการ) ผู้ใช้ screen reader จะไม่รู้ ถ้าไม่มี live region ใช้ <code>role="status"</code> เป็นค่าตั้งต้น (สุภาพ รอให้พูดจบก่อน) และ <code>role="alert"</code> เฉพาะเรื่องด่วนที่ขัดจังหวะได้ MDN ย้ำว่า region ต้องอยู่ใน DOM ก่อนแล้วค่อยเปลี่ยนข้อความ ไม่เช่นนั้นอาจไม่ถูกประกาศ</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>WebAIM Screen Reader User Survey #10 (ธ.ค. 2023–ม.ค. 2024, 1,539 คน) ผู้ใช้ desktop หลักคือ JAWS 40.5% และ NVDA 37.7% ส่วนมือถือ VoiceOver 70.6% และ TalkBack 34.7% (ตอบได้หลายข้อ) กลุ่มตัวอย่างมาจากเครือข่ายของ WebAIM จึงไม่ใช่ตัวแทนประชากรทั้งหมด และผมไม่พบข้อมูลของผู้ใช้ในไทย</p>
+  <p>ทำไมต้อง "ทดสอบจริง": ผลของ ARIA ต่างกันตามคู่ screen reader + browser APG เตือนตรงๆ ว่า pattern ของเขาไม่มี workaround สำหรับช่องว่างของ AT และต้องทดสอบก่อนใช้งานจริง</p>
+  <p>ตัวเลขที่ควรรู้: WebAIM Million (ก.พ. 2026) พบว่า 82.7% ของหน้าแรก 1 ล้านหน้าใช้ ARIA และหน้าที่มี ARIA มี error เฉลี่ย 59.1 เทียบกับ 42 ในหน้าที่ไม่มี แต่ WebAIM บอกว่านี่เป็นแค่ความสัมพันธ์ (หน้าที่ซับซ้อนมักใช้ ARIA เยอะ) ไม่ได้พิสูจน์ว่า ARIA ทำให้เกิด error</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">1. ปุ่มนี้ screen reader จะเรียกว่าอะไร</h3>
+    <p>ปุ่มด้านล่างมีข้อความข้างในว่า "ลบ" ลองติ๊ก attribute แล้วดูชื่อที่ได้ตามลำดับของ spec (ตัวจำลองแบบย่อ ใช้คีย์บอร์ดได้ด้วย Tab และ Space)</p>
+    <div class="mock">
+      <button class="mb" type="button" tabindex="-1" aria-hidden="true" id="subject">ลบ</button>
+      <p class="note">เนื้อหาข้างใน: "ลบ" (ปุ่มตัวอย่างนี้ถูกซ่อนจาก AT เพราะเป็นแค่ภาพ)</p>
+    </div>
+    <div role="group" aria-label="เลือก attribute">
+      <label class="chk"><input type="checkbox" id="c-lb"> <span><code>aria-labelledby</code> ชี้ไปที่ข้อความ "ลบรูปโปรไฟล์"</span></label>
+      <label class="chk"><input type="checkbox" id="c-al"> <span><code>aria-label="ลบรูป"</code></span></label>
+      <label class="chk"><input type="checkbox" id="c-ti"> <span><code>title="ลบรูปนี้ถาวร"</code></span></label>
+    </div>
+    <p>ชื่อที่ได้ยิน:</p>
+    <div class="out" id="nameout" role="status">ลบ, ปุ่ม</div>
+    <p class="note" id="namewhy">มาจาก: เนื้อหาข้างใน</p>
+
+    <h3>2. Live region ประกาศอะไรได้บ้าง</h3>
+    <p>กดปุ่มเพื่อเพิ่มของลงตะกร้า ช่อง "ได้ยินว่า" จำลองสิ่งที่ screen reader จะพูด ข้อความ status อยู่ใน DOM ตั้งแต่โหลดหน้า และเราแค่เปลี่ยนข้อความของมัน (ตัวอย่างนี้ประกาศจริงถ้าเปิด screen reader ไว้)</p>
+    <div class="ctl">
+      <button class="mb pri" type="button" id="add">เพิ่มลงตะกร้า</button>
+      <button class="mb" type="button" id="bad">ใส่ error แบบ alert</button>
+    </div>
+    <p id="st" role="status" class="out">&nbsp;</p>
+    <p id="al" role="alert" class="out" style="min-height:1.5em">&nbsp;</p>
+    <p class="note">ได้ยินว่า (บันทึกการประกาศ):</p>
+    <ol class="log" id="log" aria-hidden="true"></ol>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+<pre><code>&lt;nav aria-label="หลัก"&gt;…&lt;/nav&gt;
+&lt;main&gt;…&lt;/main&gt;
+&lt;nav aria-label="หน้าอื่น"&gt;…&lt;/nav&gt;
+
+&lt;button type="button" aria-label="ปิด"&gt;
+  &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;p role="status"&gt;&lt;/p&gt;  &lt;!-- ว่างไว้ก่อน --&gt;</code></pre>
+      <p>ชื่อสั้น ใช้ element จริง ซ่อน icon ตกแต่ง และ live region อยู่ใน DOM ก่อนเติมข้อความ</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+<pre><code>&lt;div role="button"&gt;ส่ง&lt;/div&gt;
+&lt;nav aria-label="navigation"&gt;…&lt;/nav&gt;
+&lt;nav aria-label="navigation"&gt;…&lt;/nav&gt;
+
+&lt;a href="/cart" aria-label="ไป"
+   aria-hidden="true"&gt;ตะกร้า&lt;/a&gt;
+
+&lt;div aria-live="assertive"
+     role="alert"&gt;…&lt;/div&gt;</code></pre>
+      <p>div ที่ไม่มีคีย์บอร์ด, label ซ้ำและมีชื่อ role, ซ่อนลิงก์ที่ focus ได้จาก AT, ใส่ live ซ้อน alert (MDN รายงานว่าพูดซ้ำใน VoiceOver iOS)</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>"ใส่ ARIA เยอะแล้วเข้าถึงได้ดีขึ้น"</b> ไม่จริง ดูตัวเลข WebAIM ด้านบน ARIA ที่ผิดแย่กว่าไม่มี APG เขียนว่า "No ARIA is better than Bad ARIA"</li>
+    <li><b><code>aria-label</code> แก้ได้ทุกอย่าง</b> ไม่จริง มันแทนที่เนื้อหาข้างใน ไม่ถูกแปลให้อัตโนมัติ และ APG ระบุว่า element แบบ generic (เช่น div, span ธรรมดา) ตั้งชื่อด้วย ARIA ไม่ได้</li>
+    <li><b>ชื่อที่ได้ยินต้องตรงกับป้ายที่เห็น</b> ผู้ใช้ voice control จะพูดสิ่งที่เห็น ถ้าปุ่มเขียนว่า "ส่ง" แต่ <code>aria-label="ดำเนินการต่อ"</code> จะสั่งไม่ได้ (WCAG 2.5.3 Label in Name)</li>
+    <li><b><code>aria-live="off"</code></b> ไม่ได้แปลว่าห้ามประกาศเสมอไป (MDN) ถ้า focus อยู่ในนั้นยังประกาศ</li>
+    <li><b>ผลต่างกันตามคู่ AT + browser.</b> PowerMapper รายงานว่าลิงก์ที่ใช้ <code>aria-label</code> แทนข้อความทำงานถูกใน NVDA+Chrome ตั้งแต่ NVDA 2018.4 ถึง 2025.3 แต่ยังแนะนำว่าเปลี่ยนข้อความในลิงก์เองเชื่อถือได้กว่า (ผมเห็นข้อสรุปนี้จากผลค้นหา ไม่ได้เปิดหน้าเต็ม)</li>
+    <li><b>ภาษาไทย:</b> ใส่ <code>lang="th"</code> ที่ <code>&lt;html&gt;</code> เพื่อให้เลือกเสียงถูก ผมไม่พบแหล่งไทยทางการเรื่อง ARIA และไม่ได้ตรวจคุณภาพการอ่านข้อความไทยของแต่ละ screen reader ควรทดสอบเอง</li>
+  </ul>
+
+  <h3>ทดสอบเร็วๆ ด้วย NVDA และ TalkBack</h3>
+  <p><b>NVDA (Windows, ฟรี):</b> ปุ่ม modifier ตั้งต้นคือ Insert ใน browse mode กด <kbd>D</kbd> เพื่อไป landmark ถัดไป, <kbd>H</kbd> ไป heading, <kbd>F</kbd> ไป form field, <kbd>NVDA+F7</kbd> เปิดรายการ links/headings/landmarks ทดสอบทั้ง Firefox และ Chrome (WebAIM: คู่ยอดนิยมคือ JAWS+Chrome 24.7% และ NVDA+Chrome 21.3%)</p>
+  <p><b>TalkBack (Android):</b> Settings → Accessibility → TalkBack ปัดซ้าย/ขวาไล่ทีละ element แตะสองครั้งเพื่อกด สิ่งที่ต้องดู: เข้าถึงทุก element ได้ไหม ข้อความที่อ่านบอกจุดประสงค์ไหมและสั้นไหม ข้อความชั่วคราวถูกอ่านไหม และ flow หลักทำจบได้ไหม (Android Developers)</p>
+  <p><b>อัตโนมัติไม่พอ:</b> เครื่องมืออย่าง axe หรือ Lighthouse จับได้เฉพาะบางประเภท (เช่นไม่มีชื่อ) แต่บอกไม่ได้ว่าฟังแล้วเข้าใจหรือไม่ ผมไม่ได้ตรวจแหล่งที่ระบุสัดส่วนที่จับได้ จึงไม่ใส่ตัวเลข</p>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ใช้ <code>button</code>, <code>a</code>, <code>label</code>, <code>nav</code>, <code>main</code> ก่อน ไม่ใส่ role ซ้ำกับที่ element มีอยู่แล้ว</li>
+    <li>หน้ามี <code>main</code> 1 ตัว และ <code>nav</code>/<code>region</code> ที่ซ้ำกันมี label ไม่ซ้ำและไม่มีคำว่า "navigation" ในชื่อ</li>
+    <li>ทุก control มีชื่อที่ตรงกับป้ายที่เห็น (หรือมีคำเดียวกัน) ปุ่ม icon มี <code>aria-label</code> และ icon เป็น <code>aria-hidden="true"</code></li>
+    <li>ไม่มี <code>aria-hidden</code> หรือ <code>role="presentation"</code> บน element ที่ focus ได้</li>
+    <li>ข้อความสถานะใช้ <code>role="status"</code> ที่อยู่ใน DOM ก่อนเปลี่ยนข้อความ ส่วน <code>role="alert"</code> ใช้เฉพาะเรื่องด่วน และไม่ใส่ <code>aria-live</code> ซ้อน</li>
+    <li>widget ซับซ้อน (dialog, tabs, menu, combobox) ตาม pattern ของ ARIA APG ทั้ง role และคีย์บอร์ด เช่น modal: focus เข้า, Tab วนในนั้น, Esc ปิด, คืน focus</li>
+    <li>ทดสอบ flow หลักด้วย NVDA หนึ่งรอบ และ TalkBack หรือ VoiceOver หนึ่งรอบ</li>
+    <li><code>&lt;html lang="th"&gt;</code></li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/">Read Me First</a> — W3C WAI, ARIA Authoring Practices Guide</li>
+    <li><a href="https://www.w3.org/TR/using-aria/">Using ARIA</a> — W3C Note</li>
+    <li><a href="https://www.w3.org/TR/accname-1.2/">Accessible Name and Description Computation 1.2</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/">Landmark Regions</a> — W3C WAI, APG</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/">Providing Accessible Names and Descriptions</a> — W3C WAI, APG</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">Dialog (Modal) Pattern</a> — W3C WAI, APG</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions">ARIA live regions</a> — MDN Web Docs</li>
+    <li><a href="https://webaim.org/projects/screenreadersurvey10/">Screen Reader User Survey #10 Results</a> — WebAIM, 2024</li>
+    <li><a href="https://webaim.org/projects/million/">The WebAIM Million</a> — WebAIM, 2026</li>
+    <li><a href="https://developer.android.com/guide/topics/ui/accessibility/testing">Test your app's accessibility</a> — Android Developers</li>
+    <li><a href="https://download.nvaccess.org/documentation/userGuide.html">NVDA User Guide</a> — NV Access</li>
+    <li><a href="https://www.powermapper.com/tests/screen-readers/labelling/a-aria-label/">Link text replaced by aria-label attribute</a> — PowerMapper</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var lb = document.getElementById('c-lb'), al = document.getElementById('c-al'), ti = document.getElementById('c-ti');
+  var out = document.getElementById('nameout'), why = document.getElementById('namewhy');
+  function name() {
+    var n, src;
+    if (lb.checked) { n = 'ลบรูปโปรไฟล์'; src = 'aria-labelledby (ชนะทุกอย่าง)'; }
+    else if (al.checked) { n = 'ลบรูป'; src = 'aria-label (แทนที่ข้อความ "ลบ" ข้างใน)'; }
+    else { n = 'ลบ'; src = 'เนื้อหาข้างใน'; }
+    var desc = '';
+    if (ti.checked) {
+      if (n === 'ลบ' && !lb.checked && !al.checked) { desc = ''; }
+      desc = ' (title ไม่ถูกใช้เป็นชื่อเพราะมีชื่อแล้ว อาจถูกอ่านเป็นคำอธิบายหรือไม่อ่านเลย ขึ้นกับ AT)';
+    }
+    out.textContent = n + ', ปุ่ม';
+    why.textContent = 'มาจาก: ' + src + desc;
+  }
+  [lb, al, ti].forEach(function (c) { c.addEventListener('change', name); });
+
+  var st = document.getElementById('st'), alr = document.getElementById('al'), log = document.getElementById('log');
+  var count = 0;
+  function add(kind, text) {
+    var li = document.createElement('li');
+    li.textContent = kind + ': ' + text;
+    log.insertBefore(li, log.firstChild);
+    while (log.children.length > 5) log.removeChild(log.lastChild);
+  }
+  document.getElementById('add').addEventListener('click', function () {
+    count++;
+    var t = 'เพิ่มแล้ว ในตะกร้ามี ' + count + ' ชิ้น';
+    st.textContent = '';
+    setTimeout(function () { st.textContent = t; add('status (polite)', t); }, 50);
+  });
+  document.getElementById('bad').addEventListener('click', function () {
+    var t = 'ชำระเงินไม่สำเร็จ บัตรหมดอายุ';
+    alr.textContent = '';
+    setTimeout(function () { alr.textContent = t; add('alert (ขัดจังหวะ)', t); }, 50);
+  });
+})();
+</script>
+</body>
+</html>

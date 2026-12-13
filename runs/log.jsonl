@@ -23,3 +23,4 @@
 {"ts": "2026-12-13T21:24:28+00:00", "night": "2026-12-13", "track": "uxui", "slug": "validation-errors", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-validation-errors.html", "sources": 12, "model": "sonnet"}
 {"ts": "2026-12-13T21:26:16+00:00", "night": "2026-12-13", "track": "uxui", "slug": "navigation-ia", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-navigation-ia.html", "sources": 10, "model": "sonnet"}
 {"ts": "2026-12-13T21:27:58+00:00", "night": "2026-12-13", "track": "uxui", "slug": "accessibility-foundations", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-accessibility-foundations.html", "sources": 18, "model": "sonnet"}
+{"ts": "2026-12-13T21:29:09+00:00", "night": "2026-12-13", "track": "uxui", "slug": "screen-readers-aria", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-screen-readers-aria.html", "sources": 12, "model": "sonnet"}

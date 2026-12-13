@@ -380,10 +380,12 @@
       "title": "Persona, Journey map, Jobs-to-be-done",
       "category": "research",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ทำแบบอิงข้อมูลจริง ไม่ใช่ persona แต่งขึ้น, JTBD statement",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:36Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-personas-journey-maps.html"
+      ]
     },
     {
       "slug": "usability-testing",

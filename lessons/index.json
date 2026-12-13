@@ -241,5 +241,14 @@
     "category": "laws",
     "night": "2026-12-13",
     "summary": "เวลาไปถึงเป้าขึ้นกับ D/W: ใช้เป้า 44–48 px (ขั้นต่ำ WCAG 24 px) เว้น 8 px แยกปุ่มอันตราย และอย่าพึ่งขอบจอบนจอสัมผัส"
+  },
+  {
+    "file": "lessons/2026-12-13-personas-journey-maps.html",
+    "track": "uxui",
+    "slug": "personas-journey-maps",
+    "title": "Persona, Journey map, Jobs-to-be-done",
+    "category": "research",
+    "night": "2026-12-13",
+    "summary": "Persona ต้องมาจากวิจัยและติดป้าย assumption, journey map 1 actor, JTBD คืองานในสถานการณ์ ไม่ใช่ solution/demographics"
   }
 ]

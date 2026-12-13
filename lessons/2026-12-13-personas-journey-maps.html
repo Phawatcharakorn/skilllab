@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona, Journey map, Jobs-to-be-done · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .jb label { display: block; font-weight: 600; margin: var(--s3) 0 var(--s1); }
+  .jb input { font: inherit; width: 100%; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+  .jb input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .jb .out { margin-top: var(--s4); padding: var(--s3) var(--s4); border-left: 4px solid var(--accent); background: var(--paper-2); }
+  .jb ul { margin: var(--s2) 0 0; padding-left: var(--s5); }
+  .ok-t { color: var(--ok); font-weight: 600; }
+  .no-t { color: var(--bad); font-weight: 600; }
+  .mk { font-size: .9375rem; }
+  .mk dl { margin: 0; }
+  .mk dt { font-weight: 600; margin-top: var(--s2); }
+  .mk dd { margin: 0; }
+  .tag { display: inline-block; font-size: .8125rem; border: 1px solid var(--line-strong); border-radius: 3px; padding: 0 6px; color: var(--ink-2); }
+  table.jm { width: 100%; border-collapse: collapse; font-size: .875rem; }
+  table.jm th, table.jm td { border: 1px solid var(--line); padding: var(--s2); text-align: left; vertical-align: top; }
+  .tw { overflow-x: auto; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · UX research และกระบวนการ · คืนวันที่ 2026-12-13</p>
+  <h1>Persona, Journey map, Jobs-to-be-done</h1>
+  <p class="lede">สามอย่างนี้คือวิธีเอางานวิจัยผู้ใช้มาย่อให้ทีมใช้ต่อได้ Persona บอกว่าใคร Journey map บอกว่าเขาผ่านอะไรบ้าง และ JTBD บอกว่าเขาพยายามทำงานอะไรให้สำเร็จ กฎข้อเดียวที่สำคัญที่สุดคือ ทั้งสามต้องมาจากข้อมูลจริง ถ้าแต่งเอง มันก็เป็นแค่นิยายของทีม</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>Persona</strong> คือคำอธิบายสมมติแต่สมจริงของผู้ใช้ทั่วไปหรือผู้ใช้เป้าหมาย รวมข้อมูลวิจัยไว้เป็นตัวละครเดียวเพื่อให้ทีมจำได้และนึกถึงเขาตอนตัดสินใจ NN/g บอกให้สร้างจากการจัดกลุ่ม attribute ที่สังเกตได้จริง รวมกลุ่มที่คล้ายกัน ตัดกลุ่มที่เกี่ยวน้อย แล้วค่อยเติมชื่อ บริบท เป้าหมาย ข้อกังวล และคำพูดตัวอย่าง</p>
+  <p><strong>Journey map</strong> คือภาพของกระบวนการที่คนคนหนึ่งผ่านเพื่อไปถึงเป้าหมาย เรียงเป็นไทม์ไลน์ของ action แล้วเติม thoughts และ emotions จนกลายเป็นเรื่องเล่า ส่วนประกอบหลัก: actor (หนึ่งคนต่อหนึ่ง map), scenario, phases, actions/mindsets/emotions และ opportunities</p>
+  <p><strong>Jobs-to-be-done (JTBD)</strong> มองว่าคน "จ้าง" ผลิตภัณฑ์มาช่วยให้ก้าวหน้าในสถานการณ์หนึ่ง งานนั้นมีมิติ functional, social และ emotional ตัวที่อธิบายพฤติกรรมคือ circumstance ไม่ใช่อายุหรือเพศ</p>
+
+  <h3>Persona มี 3 แบบ (NN/g)</h3>
+  <div class="tw"><table class="jm">
+    <thead><tr><th>แบบ</th><th>ข้อมูล</th><th>ขนาดตัวอย่าง</th><th>เหมาะกับ</th></tr></thead>
+    <tbody>
+      <tr><td>Proto</td><td>workshop 2–4 ชม. จากความรู้เดิม ไม่มีวิจัยใหม่</td><td>ไม่มี</td><td>จุดประกายสมมติฐาน ทีมที่ยังไม่เคยทำ (เสี่ยง echo chamber)</td></tr>
+      <tr><td>Qualitative</td><td>interview, usability test, field study</td><td>~5–30 คน เพิ่มทีละ ~5</td><td>ทีมส่วนใหญ่ ("sweet spot")</td></tr>
+      <tr><td>Statistical</td><td>survey + clustering</td><td>≥100 ดีที่สุด 500+</td><td>องค์กรที่มีทรัพยากรและนักสถิติ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Persona ทำให้ "ผู้ใช้" ที่เป็นก้อนข้อมูลกลายเป็นคนที่ทีมจำได้ แนวคิดนี้มาจาก Alan Cooper (หนังสือ <em>The Inmates Are Running the Asylum</em>, 1999) ตาม IxDF และ NN/g ชี้ว่าความจำง่ายคือคุณค่าหลัก แต่รายละเอียดที่ไม่กระทบการออกแบบจะกลบรายละเอียดที่สำคัญ IxDF เตือนว่า persona ที่มาจากสมมติฐานของทีมอาจ "ผิดพลาดอย่างหนัก" ใช้ได้แค่ร่างแรก</p>
+  <p>JTBD แก้ปัญหาที่ demographics ตอบไม่ได้ ตัวอย่าง milkshake ของ Christensen: ลูกค้าซื้อเชคตอนเช้าเพื่อให้เพลินระหว่างขับรถและถือง่าย ตอนบ่ายซื้อให้เด็กเป็นของปลอบใจ คู่แข่งจริงเลยเป็นกล้วยหรือเบเกิล ไม่ใช่เชคเจ้าอื่น คนเดียวกันจ้างผลิตภัณฑ์เดียวกันไปทำคนละงานตามสถานการณ์</p>
+  <p>Journey map ได้ผลเพราะบังคับให้ทีมคุยกัน NN/g ระบุว่าคุณค่าส่วนใหญ่มาจากการอภิปรายที่เกิดขึ้นระหว่างทำ ไม่ใช่แค่รูปสุดท้าย</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo jb">
+    <p>เขียน job statement แล้วดูว่าผ่านเกณฑ์หรือไม่ ตัวตรวจนี้เป็นแค่การจับคำง่ายๆ ไม่ใช่การตัดสินแทนคุณ</p>
+    <label for="jbS">When (สถานการณ์)</label>
+    <input id="jbS" type="text" value="ฉันรีบไปทำงานตอนเช้าและต้องขับรถ">
+    <label for="jbM">I want to (แรงจูงใจ)</label>
+    <input id="jbM" type="text" value="มีของกินที่ถือด้วยมือเดียวแล้วอิ่มถึงเที่ยง">
+    <label for="jbO">So I can (ผลลัพธ์)</label>
+    <input id="jbO" type="text" value="ไม่หิวและไม่เสียสมาธิระหว่างทาง">
+    <div class="out" role="status" aria-live="polite">
+      <p id="jbText" style="margin:0;font-weight:600"></p>
+      <ul id="jbChecks"></ul>
+    </div>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good mk"><p class="lab">ทำแบบนี้</p>
+      <dl>
+        <dt>Persona: พี่แพร (ผู้ดูแลร้านค้าออนไลน์)</dt>
+        <dd>เป้าหมาย: ตอบลูกค้าให้ทันก่อนเที่ยง <span class="tag">interview P2, P5, P7</span></dd>
+        <dd>ปัญหา: "ต้องสลับสามแอปเพื่อดูออเดอร์" <span class="tag">คำพูดจริง P5</span></dd>
+        <dd>ใช้มือถือจอเล็กขณะยืนแพ็กของ <span class="tag">field study</span></dd>
+        <dd>กลุ่มเป้าหมายคนอายุ 30–40 <span class="tag">assumption</span></dd>
+      </dl>
+      <p class="small muted">ทุกฟิลด์บอกที่มา ส่วนที่เดาก็ติดป้ายตรงๆ</p>
+    </div>
+    <div class="bad mk"><p class="lab">อย่าทำแบบนี้</p>
+      <dl>
+        <dt>Persona: "นักการตลาดสาวสายคาเฟ่"</dt>
+        <dd>อายุ 28 ชอบกาแฟ เลี้ยงแมว ชอบเที่ยวภูเขา</dd>
+        <dd>"ชีวิตคือการเดินทาง"</dd>
+        <dd>ต้องการ: แอปที่ใช้ง่ายและสวย</dd>
+      </dl>
+      <p class="small muted">ไม่มีที่มา รายละเอียดไม่กระทบการออกแบบ และ "ใช้ง่ายและสวย" ตัดสินใจอะไรไม่ได้</p>
+    </div>
+  </div>
+  <div class="compare">
+    <div class="good mk"><p class="lab">Job statement ที่ดี</p>
+      <p>When ฉันมีออเดอร์ค้างตอนเช้า, I want to เห็นออเดอร์ที่ต้องส่งวันนี้ก่อน, so I can ตอบลูกค้าได้ทันก่อนเที่ยง</p>
+      <p class="small muted">ไม่มีชื่อ feature ไม่มีอายุ/เพศ ระบุสถานการณ์</p></div>
+    <div class="bad mk"><p class="lab">Job statement ที่แย่</p>
+      <p>ผู้หญิงอายุ 25–35 ต้องการแอปที่มีปุ่มกรองออเดอร์และแจ้งเตือน</p>
+      <p class="small muted">เป็น demographics + solution ไม่ใช่งานที่พยายามทำ</p></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>Persona ไม่ใช่ตลาดเป้าหมาย</strong> และไม่ได้แทน user testing (NN/g)</li>
+    <li><strong>ยิ่งละเอียดยิ่งดีเป็นเรื่องเข้าใจผิด</strong> ตัดรายละเอียดที่ไม่เปลี่ยนการตัดสินใจ tagline ที่เล่นคำเกินไปทำให้ดูไม่จริงจัง</li>
+    <li><strong>Journey map ต้องมี actor เดียว</strong> ถ้ารวมหลายกลุ่มเรื่องจะพร่า และอารมณ์ที่ให้ AI เดามาต้องตรวจกับข้อมูลจริง</li>
+    <li><strong>Journey map ไม่ใช่ user flow</strong> flow ดูหน้าจอต่อหน้าจอสำหรับงานเดียว map ดูประสบการณ์ข้ามเวลา</li>
+    <li><strong>รูปแบบ "When… I want to… so I can…" ไม่ได้ยืนยันว่ามาจาก Christensen หรือ Ulwick</strong> Christensen Institute ใช้ "Help me…" ส่วน Ulwick เน้น job และ desired outcomes (ในตลาดหนึ่งอาจมีมากกว่า 100 ข้อ) แหล่งที่อ่านจึงใช้รูปแบบ When/I want/so I can เป็น template ที่ทีมนิยมเท่านั้น</li>
+    <li><strong>จำนวนคน 5–30 ไม่ใช่สูตร</strong> เป็นช่วงของ NN/g เพิ่มทีละ ~5 จนไม่ได้ insight ใหม่</li>
+    <li><strong>แหล่งไทย:</strong> หาได้เพียงบทความ Upskill UX บน Medium ซึ่งเปิดอ่านเต็มไม่ได้ (403) จึงอ้างได้แค่ว่าเริ่มจาก persona แล้วกำหนดสถานการณ์และเป้าหมายก่อนทำ map</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ทุกฟิลด์ใน persona มีที่มา (interview/survey/analytics) ที่เดาติดป้าย assumption</li>
+    <li>ตัดรายละเอียดที่ไม่กระทบการออกแบบออกแล้ว</li>
+    <li>persona มี goals, context, pain points และคำพูดจริงจากผู้ใช้</li>
+    <li>journey map มี actor เดียว มี scenario ที่มีข้อมูลรองรับ</li>
+    <li>แต่ละ phase มี action สำคัญ mindset (คำพูดจริง) และอารมณ์</li>
+    <li>opportunity ทุกข้อมี owner และ metric</li>
+    <li>job statement ไม่มีชื่อ solution/อุปกรณ์ และไม่มี demographics</li>
+    <li>มี user testing แยกต่างหาก ไม่ใช้ persona แทน</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/persona/">Personas Make Users Memorable</a> — Taylor Dykes, NN/g, 2025</li>
+    <li><a href="https://www.nngroup.com/articles/persona-types/">3 Persona Types: Lightweight, Qualitative, and Statistical</a> — Page Laubheimer, NN/g, 2020</li>
+    <li><a href="https://www.nngroup.com/articles/personas-study-guide/">Personas: Study Guide</a> — NN/g (อ่านเฉพาะรายการลิงก์)</li>
+    <li><a href="https://www.nngroup.com/articles/journey-mapping-101/">Journey Mapping 101</a> — Huei-Hsin Wang และ Sarah Gibbons, NN/g (หน้าระบุ 2026)</li>
+    <li><a href="https://ixdf.org/literature/article/personas-why-and-how-you-should-use-them">Personas: why and how you should use them</a> — Rikke Friis Dam และ Yu Siang Teo, IxDF, 2016</li>
+    <li><a href="https://www.christenseninstitute.org/theory/jobs-to-be-done/">Jobs to Be Done theory</a> — Christensen Institute</li>
+    <li><a href="https://hbr.org/2016/09/know-your-customers-jobs-to-be-done">Know Your Customers' "Jobs to Be Done"</a> — Christensen, Hall, Dillon, Duncan, HBR, 2016 (อ่านได้แค่บทนำ)</li>
+    <li><a href="https://strategyn.com/jobs-to-be-done/">Jobs to be Done</a> — Tony Ulwick, Strategyn</li>
+    <li><a href="https://medium.com/upskill-ux/journey-mapping-%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B9%80%E0%B8%AA%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%82%E0%B8%AD-%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3-b85942b59a06">Journey Mapping คืออะไร?</a> — Upskill UX (แหล่งไทย อ่านผ่านผลค้นหาเท่านั้น)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var s = document.getElementById('jbS'), m = document.getElementById('jbM'), o = document.getElementById('jbO');
+  var text = document.getElementById('jbText'), list = document.getElementById('jbChecks');
+  var sol = /แอป|app|ปุ่ม|ฟีเจอร์|feature|เว็บ|ระบบ|dashboard|แจ้งเตือน|notification/i;
+  var demo = /ผู้หญิง|ผู้ชาย|อายุ\s*\d|\d+\s*[-–]\s*\d+\s*ปี|เพศ|วัยรุ่น|นักศึกษา/i;
+  function row(ok, yes, no) { return '<li><span class="' + (ok ? 'ok-t' : 'no-t') + '">' + (ok ? 'ผ่าน' : 'ปรับ') + '</span> ' + (ok ? yes : no) + '</li>'; }
+  function update() {
+    var a = s.value.trim(), b = m.value.trim(), c = o.value.trim(), all = a + ' ' + b + ' ' + c;
+    text.textContent = 'When ' + (a || '…') + ', I want to ' + (b || '…') + ', so I can ' + (c || '…');
+    list.innerHTML =
+      row(a && b && c, 'ครบสามส่วน', 'ยังไม่ครบสามส่วน') +
+      row(!sol.test(all), 'ไม่มีชื่อ solution', 'มีคำที่เป็น solution/feature (แอป ปุ่ม แจ้งเตือน ฯลฯ) ลองเขียนเป็นงานที่อยากทำสำเร็จ') +
+      row(!demo.test(all), 'ไม่มี demographics', 'มี demographics ให้ย้ายไปไว้ใน persona และเก็บเฉพาะสถานการณ์') +
+      row(a.length >= 12, 'สถานการณ์เฉพาะพอ', 'สถานการณ์สั้นเกินไป ใส่เวลา สถานที่ หรืออุปสรรค');
+  }
+  [s, m, o].forEach(function (e) { e.addEventListener('input', update); });
+  update();
+})();
+</script>
+</body>
+</html>

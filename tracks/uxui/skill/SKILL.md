@@ -169,6 +169,11 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ข้อความตอนระบบพัง: บอกว่าเกิดอะไร คาดว่าแก้เมื่อไร ไม่โทษผู้ใช้; ห้ามหน่วงเวลาเทียมเพื่อให้ดูทำงานหนัก
 - เมนู/ลิสต์/tab bar: ของสำคัญสุดไว้ต้นและท้าย ของรองไว้กลาง แต่นี่คือข้อสรุปจากงานจำคำ ไม่ใช่ผลทดสอบเมนู ใช้เป็นแนวทางและทดสอบกับผู้ใช้จริง
 
+## 18. Persona, Journey map, JTBD: `references/personas-journey-maps.md`
+- persona ต้องมาจากวิจัยจริง (interview/survey/field study) ทุกฟิลด์มีที่มา ไม่มีที่มา = ติดป้าย "assumption"; เก็บเฉพาะรายละเอียดที่เปลี่ยนการออกแบบ ไม่แทน user testing
+- journey map: 1 actor ต่อ 1 map + scenario ที่มีข้อมูลรองรับ, phases → action สำคัญ → mindset (คำพูดจริง) → อารมณ์ → opportunity ที่มี owner/metric
+- JTBD statement = งานในสถานการณ์เฉพาะ ไม่มีชื่อ solution/อุปกรณ์/demographics ("Help me…" หรือ "When…, I want to…, so I can…")
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น

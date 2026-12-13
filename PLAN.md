@@ -1,6 +1,6 @@
 # SkillLab: agent เรียนรู้กลางคืน + skill สำหรับ Claude (แผนร่าง รออนุมัติ)
 
-สร้างเมื่อ 2026-12-13 · สถานะ: **รอเจ้าของอนุมัติ ยังไม่เขียนโค้ด**
+สร้างเมื่อ 2026-12-13 · สถานะ: **อนุมัติแล้ว 2026-12-13 สร้างเสร็จ เหลือเชื่อม GitHub กับ claude.ai (ดู HANDOFF.md)**
 
 ## 1. เป้าหมาย
 - ใช้โควตา Claude ที่เหลือตอนกลางคืนให้ agent บน cloud ค้นคว้าความรู้ **UX/UI** (Fitts, Hick, Jakob, Gestalt, สี, contrast/WCAG, typography, spacing, cognitive load, Nielsen heuristics, form design, motion, accessibility ฯลฯ)

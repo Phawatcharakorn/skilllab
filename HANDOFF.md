@@ -1,6 +1,37 @@
 # HANDOFF: SkillLab
 
-- 2026-12-13: เขียน PLAN.md เสร็จ รอเจ้าของอนุมัติ ยังไม่มีโค้ดและยังไม่ได้สร้าง repo
-- สิ่งที่เจ้าของเลือก: รันบน cloud, มีเว็บแผงควบคุม (แถบ % งบ + ช่วงเวลา), บทเรียน HTML ไม่มีควิซ, skill ใช้อัตโนมัติทุกงาน UI, อนาคตเพิ่มสาขา backend
-- ข้อจำกัดที่ตรวจแล้ว: routine ถี่สุดรายชั่วโมง, มี Fire URL, อ่าน % โควตาจาก cloud ไม่ได้ (เลยต้องใช้ค่าประมาณที่ปรับเทียบเอา), push เข้า main ยังไม่ได้ทดสอบ
-- ถัดไป: ถ้าเจ้าของอนุมัติ ให้ทำตามขั้นตอนข้อ 6 ใน PLAN.md
+## สถานะ (2026-12-13)
+- repo public: https://github.com/Phawatcharakorn/skilllab · เว็บ: https://phawatcharakorn.github.io/skilllab/ (เปิดได้ ตรวจหน้าตาแล้ว)
+- เสร็จแล้ว:
+  - planner (`scripts/plan_run.py`) + `finish_topic.py`
+  - ROUTINE.md
+  - backlog UX/UI 44 หัวข้อ
+  - SKILL.md ตั้งต้น
+  - template บทเรียน
+  - เว็บ: บทเรียน, หลักสูตร, การใช้โทเคน, ตั้งค่า (มีตัวเลือกโมเดล haiku/sonnet/opus)
+  - workflows: deploy-pages, merge-claude-branch, run-now
+  - `sync-skill.ps1`
+- **ยังไม่ได้สร้าง cloud scheduled task** เพราะ API ตอบว่า "Connect your GitHub account" (บัญชี claude.ai ยังไม่ได้เชื่อม GitHub)
+
+## เจ้าของต้องทำเอง (ตามลำดับ)
+1. เชื่อม GitHub กับ claude.ai: เปิด https://claude.ai/code แล้วกด connect GitHub / ติดตั้ง Claude GitHub App ให้ repo `skilllab` (แค่ repo นี้ก็พอ)
+2. บอก Claude ว่า "เชื่อม GitHub แล้ว" แล้ว Claude จะสร้าง task ตามค่าข้างล่าง
+3. (สำหรับปุ่ม "รันเลย") ในหน้า task บน claude.ai ให้เพิ่ม **API trigger** แล้วคัดลอก Fire URL กับ token ไปใส่ใน repo → Settings → Secrets and variables → Actions:
+   - `ROUTINE_FIRE_URL`
+   - `ROUTINE_FIRE_TOKEN`
+4. สร้าง fine-grained token ของ GitHub (เฉพาะ repo skilllab, Contents RW + Actions RW) แล้ววางในหน้าตั้งค่าของเว็บ
+5. ติดตั้ง skill ลงเครื่อง: `powershell -ExecutionPolicy Bypass -File E:\Claude\Active\SkillLab\sync-skill.ps1`
+6. ตอนเช้าหลังคืนแรก: เปิด claude.ai/settings/usage แล้วกรอก % ที่ใช้จริงในหน้า "การใช้โทเคน" เพื่อปรับเทียบ
+
+## ค่าของ task ที่จะสร้าง (เจ้าของอนุมัติแล้ว 2026-12-13)
+- ชื่อ: SkillLab night research · environment Default (env_01RmWCDjFPQHULnrTV4SLn2u)
+- cron: `CRON_TZ=Asia/Bangkok 5 0-6,22-23 * * *` (นาทีที่ 5 ของทุกชั่วโมง ช่วง 22:00–06:00; ช่วงจริงตั้งในเว็บ)
+- model: claude-sonnet-5-5 (เป็นตัวควบคุม งานค้นคว้าส่งให้ subagent ตาม `config.model`)
+- ไม่ต่อ connector (`clear_mcp_connections: true`)
+- tools: Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Agent
+- prompt: รัน `python3 scripts/plan_run.py` ก่อน ถ้า go=false ให้ตอบ `skip: <reason>` แล้วหยุด ถ้า go=true ให้อ่าน ROUTINE.md แล้วทำตาม (ดูข้อความเต็มในประวัติแชท วันที่ 2026-12-13)
+
+## ยังไม่ได้ทดสอบ
+- cloud session push เข้า main ได้หรือไม่ (ถ้าไม่ได้จะใช้ branch `claude/*` แล้ว `merge-claude.yml` merge ให้)
+- Agent tool ที่ตั้ง model ใน cloud ใช้ได้จริงไหม (ถ้าไม่ได้ ROUTINE ให้ทำเองด้วย Sonnet)
+- ตัวเลข % ต่อหัวข้อเป็นค่าเดา (sonnet 5%, haiku ×0.4, opus ×2.5) รอข้อมูลจริง

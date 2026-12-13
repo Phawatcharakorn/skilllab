@@ -148,16 +148,20 @@
       "title": "Dark Mode",
       "category": "color",
       "priority": 2,
-      "status": "todo",
-      "hint": "ไม่ใช้ดำสนิท, elevation ด้วยความสว่าง, ลด saturation, การ map token สองโหมด"
+      "status": "in-progress",
+      "hint": "ไม่ใช้ดำสนิท, elevation ด้วยความสว่าง, ลด saturation, การ map token สองโหมด",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:05:47Z"
     },
     {
       "slug": "color-blindness",
       "title": "ตาบอดสีและการออกแบบให้ทุกคนเห็น",
       "category": "a11y",
       "priority": 2,
-      "status": "todo",
-      "hint": "protan/deutan/tritan, ชุดสีที่ปลอดภัย, ใช้ shape/label ร่วม, เครื่องมือจำลอง"
+      "status": "in-progress",
+      "hint": "protan/deutan/tritan, ชุดสีที่ปลอดภัย, ใช้ shape/label ร่วม, เครื่องมือจำลอง",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:05:47Z"
     },
     {
       "slug": "typography-basics",
@@ -194,8 +198,10 @@
       "title": "Responsive และ Mobile-first",
       "category": "layout",
       "priority": 2,
-      "status": "todo",
-      "hint": "breakpoints ตามเนื้อหา, container queries, thumb zone (Hoober), fluid type (clamp)"
+      "status": "in-progress",
+      "hint": "breakpoints ตามเนื้อหา, container queries, thumb zone (Hoober), fluid type (clamp)",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:05:47Z"
     },
     {
       "slug": "buttons-ctas",
@@ -222,16 +228,20 @@
       "title": "Microinteractions และ Motion",
       "category": "interaction",
       "priority": 2,
-      "status": "todo",
-      "hint": "Dan Saffer: trigger-rules-feedback-loops, duration 100–300ms, easing, prefers-reduced-motion"
+      "status": "in-progress",
+      "hint": "Dan Saffer: trigger-rules-feedback-loops, duration 100–300ms, easing, prefers-reduced-motion",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:05:47Z"
     },
     {
       "slug": "navigation-ia",
       "title": "Navigation และ Information Architecture",
       "category": "research",
       "priority": 2,
-      "status": "todo",
-      "hint": "card sorting, tree testing, breadcrumbs, tab bar vs hamburger, labeling"
+      "status": "in-progress",
+      "hint": "card sorting, tree testing, breadcrumbs, tab bar vs hamburger, labeling",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:05:47Z"
     },
     {
       "slug": "form-design",
@@ -268,8 +278,10 @@
       "title": "Screen reader และ ARIA",
       "category": "a11y",
       "priority": 2,
-      "status": "todo",
-      "hint": "landmarks, live regions, accessible name, patterns จาก ARIA APG, ทดสอบด้วย NVDA/TalkBack"
+      "status": "in-progress",
+      "hint": "landmarks, live regions, accessible name, patterns จาก ARIA APG, ทดสอบด้วย NVDA/TalkBack",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:05:47Z"
     },
     {
       "slug": "peak-end-serial-position",
@@ -364,8 +376,10 @@
       "title": "ตารางข้อมูลและ Dashboard",
       "category": "patterns",
       "priority": 1,
-      "status": "todo",
-      "hint": "ตัวเลขชิดขวา + tabular-nums, sort/filter, density, KPI card, เลือกชนิดกราฟ"
+      "status": "in-progress",
+      "hint": "ตัวเลขชิดขวา + tabular-nums, sort/filter, density, KPI card, เลือกชนิดกราฟ",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:05:47Z"
     },
     {
       "slug": "onboarding-empty-first-run",
@@ -404,8 +418,10 @@
       "title": "UX writing และ Microcopy",
       "category": "interaction",
       "priority": 1,
-      "status": "todo",
-      "hint": "ชัด สั้น เป็นมิตร, ภาษาไทยที่เป็นธรรมชาติ (ไม่แปลตรงตัว), ปุ่มบอกผลลัพธ์, tone ตามบริบท"
+      "status": "in-progress",
+      "hint": "ชัด สั้น เป็นมิตร, ภาษาไทยที่เป็นธรรมชาติ (ไม่แปลตรงตัว), ปุ่มบอกผลลัพธ์, tone ตามบริบท",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:05:47Z"
     },
     {
       "slug": "thai-ux-context",

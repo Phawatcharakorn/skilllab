@@ -378,8 +378,10 @@
       "title": "Persona, Journey map, Jobs-to-be-done",
       "category": "research",
       "priority": 3,
-      "status": "todo",
-      "hint": "ทำแบบอิงข้อมูลจริง ไม่ใช่ persona แต่งขึ้น, JTBD statement"
+      "status": "in-progress",
+      "hint": "ทำแบบอิงข้อมูลจริง ไม่ใช่ persona แต่งขึ้น, JTBD statement",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:36Z"
     },
     {
       "slug": "usability-testing",
@@ -416,8 +418,10 @@
       "title": "ภาพและ Illustration",
       "category": "visual",
       "priority": 3,
-      "status": "todo",
-      "hint": "ภาพจริงกับภาพ stock, aspect ratio, art direction, ภาพประกอบไม่ให้ดูเหมือน AI template"
+      "status": "in-progress",
+      "hint": "ภาพจริงกับภาพ stock, aspect ratio, art direction, ภาพประกอบไม่ให้ดูเหมือน AI template",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:36Z"
     },
     {
       "slug": "data-tables-dashboards",

@@ -378,10 +378,12 @@
       "title": "ตารางข้อมูลและ Dashboard",
       "category": "patterns",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ตัวเลขชิดขวา + tabular-nums, sort/filter, density, KPI card, เลือกชนิดกราฟ",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:05:47Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-data-tables-dashboards.html"
+      ]
     },
     {
       "slug": "onboarding-empty-first-run",

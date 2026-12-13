@@ -115,6 +115,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - เป็น rules of thumb ไม่ใช่ pass/fail: ฝ่าฝืนโดยมีเหตุผลได้ (เช่น hamburger บนมือถือ) แต่ต้องบอกเหตุผล และไม่แทน usability test
 - ถ้ารีวิวจริงให้ใช้ผู้ตรวจ 3–5 คนแยกกัน อย่าอ้างว่า "5 คนหาได้ 85%" กับ HE (ตัวเลขนั้นเป็นของ test user)
 
+## 14. ตารางข้อมูลและ Dashboard: `references/data-tables-dashboards.md`
+- ใช้ `<table>` จริง มี `caption` และ `th scope` ตัวเลขเชิงปริมาณชิดขวา (หัวคอลัมน์ด้วย) + `tabular-nums` + ทศนิยมเท่ากัน ส่วน ID/เบอร์โทร/รหัสไปรษณีย์ชิดซ้ายได้
+- sort = `button` ในหัวคอลัมน์ + `aria-sort` เฉพาะคอลัมน์ที่ sort; แยก sort / filter / hide ออกจากกัน filter ต้องเห็นและบอกจำนวนผล + ล้างได้
+- ให้สลับ density (ตัวอย่าง 40/48/56 px ไม่ใช่มาตรฐาน) จำค่าที่เลือก บนจอสัมผัสแถวที่กดได้ ≥ 44 px; ใช้ `role="grid"` เฉพาะตารางที่โต้ตอบระดับเซลล์
+- KPI card = ป้าย → ค่า → บริบท (เทียบช่วงก่อน/เป้า) แนวขึ้น/ลงไม่ใช้สีอย่างเดียว
+- กราฟเริ่มจาก bar/line/scatter (position/length); เลี่ยง pie/donut/gauge/3D ใน dashboard; อย่าใช้สีบอกขนาด
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -124,6 +131,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ครบทุก state: empty, loading, error, focus-visible
 - [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
 - [ ] ใช้คีย์บอร์ดได้ทั้งหน้า และ `prefers-reduced-motion` ใช้งานได้
+- [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท
 - [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 

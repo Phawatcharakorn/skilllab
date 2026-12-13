@@ -9,6 +9,15 @@
     "summary": "ตัวเลขตั้งต้นของ typography บนจอ: body ≥16px, line-height ≥1.5 แบบไม่มีหน่วย, measure 50–75, type scale, weight และการจับคู่ฟอนต์ พร้อมแยกสิ่งที่ WCAG บังคับจริงออกจาก myth"
   },
   {
+    "file": "lessons/2026-12-13-data-tables-dashboards.html",
+    "track": "uxui",
+    "slug": "data-tables-dashboards",
+    "title": "ตารางข้อมูลและ Dashboard",
+    "category": "patterns",
+    "night": "2026-12-13",
+    "summary": "ตารางข้อมูลและ dashboard: ตัวเลขชิดขวา + tabular-nums, sort/filter แยกกัน, density, KPI card มีบริบท, เลือกกราฟตามการรับรู้ (Cleveland & McGill)"
+  },
+  {
     "file": "lessons/2026-12-13-contrast-wcag.html",
     "track": "uxui",
     "slug": "contrast-wcag",

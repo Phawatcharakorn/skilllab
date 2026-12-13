@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตารางข้อมูลและ Dashboard · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tools { display: flex; gap: var(--s4); flex-wrap: wrap; align-items: flex-end; margin-bottom: var(--s3); }
+  .tools .field { margin: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
+  .seg button { font: inherit; min-height: 44px; padding: 0 var(--s3); border: 0; background: var(--card); color: var(--ink); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line-strong); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .scroll { overflow-x: auto; }
+  table.t { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.t caption { text-align: left; font-weight: 600; padding-bottom: var(--s2); }
+  table.t th, table.t td { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); text-align: left; }
+  table.t th { font-weight: 600; color: var(--ink-2); background: var(--paper-2); }
+  table.t th button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; cursor: pointer; width: 100%; min-height: 44px; text-align: inherit; padding: 0; display: flex; gap: var(--s2); align-items: center; justify-content: flex-start; }
+  table.t th.num button { justify-content: flex-end; }
+  table.t .num { text-align: right; }
+  table.t.tab .num, table.t.tab td.num { font-variant-numeric: tabular-nums; }
+  table.t[data-d="compact"] td { padding-block: 4px; }
+  table.t[data-d="relaxed"] td { padding-block: 14px; }
+  table.t.left td.num, table.t.left th.num { text-align: left; }
+  table.t.left th.num button { justify-content: flex-start; }
+  .count { font-size: .875rem; color: var(--ink-3); margin: var(--s2) 0 0; }
+  .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); }
+  .kpi > div { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3) var(--s4); background: var(--paper); }
+  .kpi .l { font-size: .875rem; color: var(--ink-3); }
+  .kpi .v { font-size: 1.75rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .kpi .c { font-size: .875rem; color: var(--ink-2); }
+  table.ref { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.ref th, table.ref td { text-align: left; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+  .nums { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · patterns · คืนวันที่ 2026-12-13</p>
+  <h1>ตารางข้อมูลและ Dashboard</h1>
+  <p class="lede">ตารางมีไว้ให้ค้นหา เทียบ และทำ action กับ record ส่วน dashboard มีไว้ให้เห็นสถานะในแวบเดียว บทนี้ไล่ตั้งแต่ตัวเลขชิดขวา, sort/filter, density, KPI card ไปจนถึงเลือกชนิดกราฟ</p>
+
+  <h2>หลักการ</h2>
+  <p>NN/g บอกว่าตารางต้องรองรับ 4 งาน: <strong>หา record ที่ตรงเงื่อนไข, เทียบข้อมูล, ดู/แก้ record เดียว, ทำ action กับ record</strong> ถ้าออกแบบจากงานเหล่านี้ จะรู้เองว่าต้องมี filter, sort, ปุ่ม bulk action หรือ side panel หรือไม่</p>
+  <ul>
+    <li><strong>ตัวเลขเชิงปริมาณชิดขวา</strong> พร้อมหัวคอลัมน์ชิดขวาตาม และใช้ <code>font-variant-numeric: tabular-nums</code> ให้ตัวเลขทุกหลักกว้างเท่ากัน หลักสิบ หลักร้อยจะตรงกันพอดี</li>
+    <li>ตัวเลขที่เป็น label (ID, เบอร์โทร, รหัสไปรษณีย์) ชิดซ้ายได้ เพราะไม่ได้เอามาเทียบขนาด</li>
+    <li><strong>Sort ไม่ใช่ filter</strong>: sort เปลี่ยนลำดับ, filter เปลี่ยนว่าแถวไหนอยู่ในชุด NN/g แยกสองอย่างนี้ และบอกว่า filter ต้องเห็นง่าย เร็ว และบอกชัดว่ากำลังกรองอยู่</li>
+    <li><strong>คอลัมน์แรกให้เป็นชื่อที่คนอ่านออก</strong> ไม่ใช่ ID ที่ระบบสร้าง และเรียงคอลัมน์ตามความสำคัญ</li>
+    <li><strong>KPI card</strong> ต้องมี ป้าย → ค่า → บริบท (เทียบช่วงก่อนหรือเป้า) ตัวเลขเดี่ยวๆ บอกไม่ได้ว่าดีหรือแย่</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p><strong>ตัวเลขชิดขวา:</strong> เมื่อทุกตัวจบที่เส้นเดียวกัน สายตาเทียบจำนวนหลักได้ทันที ค่าที่ยาวกว่าคือค่าที่มากกว่า (ถ้าทศนิยมเท่ากัน) ถ้าชิดซ้ายจะเทียบไม่ได้ ข้อควรรู้: กฎนี้มาจากแนวปฏิบัติของแหล่งรอง (เช่น Pencil &amp; Paper) ไม่ใช่ผลวิจัย และบทความ data tables ของ NN/g ไม่ได้พูดถึง alignment</p>
+  <p><strong>กราฟ:</strong> Cleveland &amp; McGill (1984, JASA) เสนอลำดับงานรับรู้ที่แม่นที่สุดไปน้อยที่สุด: ตำแหน่งบน scale เดียวกัน → ตำแหน่งคนละ scale → ความยาว/ทิศ/มุม → พื้นที่ → ปริมาตร → เฉดสี/ความอิ่มสี เหตุผลที่ bar กับ line เป็นตัวเลือกตั้งต้น ส่วน pie (มุม/พื้นที่) และ gauge ถูก NN/g บอกให้ "หลีกเลี่ยงเกือบทุกครั้ง" ใน dashboard</p>
+  <p><strong>Dashboard:</strong> Few นิยามว่าเป็นเครื่องมือ monitor ข้อมูลสำคัญบนหน้าจอเดียว NN/g เองก็ว่าเป้าหมายไม่ใช่การสำรวจ ถ้าผู้ใช้ต้อง drill-down เยอะ นั่นคือหน้าวิเคราะห์ ไม่ใช่ dashboard ในความหมายแคบ</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ตารางด้านล่างเรียงได้ (คลิกหัวคอลัมน์หรือกด Tab แล้ว Enter) กรองด้วยช่องค้นหา สลับ density และสลับการชิดขวา/tabular-nums เพื่อดูผลต่างด้วยตัวเอง</p>
+    <div class="tools">
+      <div class="field"><label for="q">กรองตามชื่อสินค้า</label><input type="text" id="q" autocomplete="off"><span class="help">พิมพ์ส่วนหนึ่งของชื่อ</span></div>
+      <div class="field"><span class="label" id="dl">ความหนาแน่น</span>
+        <div class="seg" role="group" aria-labelledby="dl" id="dens">
+          <button type="button" data-d="compact" aria-pressed="false">แน่น</button>
+          <button type="button" data-d="regular" aria-pressed="true">ปกติ</button>
+          <button type="button" data-d="relaxed" aria-pressed="false">โปร่ง</button>
+        </div></div>
+      <div class="field"><span class="label" id="al">ตัวเลข</span>
+        <div class="seg" role="group" aria-labelledby="al" id="alg">
+          <button type="button" data-a="good" aria-pressed="true">ชิดขวา + tabular</button>
+          <button type="button" data-a="bad" aria-pressed="false">ชิดซ้าย</button>
+        </div></div>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="ตารางยอดขาย เลื่อนได้">
+      <table class="t tab" id="tbl" data-d="regular">
+        <caption>ยอดขายสินค้า (บาท) <span class="sr-only">คลิกหัวคอลัมน์เพื่อเรียงลำดับ</span></caption>
+        <thead><tr>
+          <th scope="col" aria-sort="none"><button type="button" data-k="name">สินค้า <span aria-hidden="true" class="ic">↕</span></button></th>
+          <th scope="col" class="num" aria-sort="none"><button type="button" data-k="qty">จำนวน <span aria-hidden="true" class="ic">↕</span></button></th>
+          <th scope="col" class="num" aria-sort="none"><button type="button" data-k="amt">ยอดขาย <span aria-hidden="true" class="ic">↕</span></button></th>
+          <th scope="col" class="num" aria-sort="none"><button type="button" data-k="chg">เทียบเดือนก่อน (%) <span aria-hidden="true" class="ic">↕</span></button></th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <p class="count" id="cnt" role="status"></p>
+    <p><button type="button" class="btn ghost" id="clr">ล้างตัวกรองและการเรียง</button></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้: KPI มีบริบท</p>
+      <div class="kpi">
+        <div><div class="l">ยอดขายเดือนนี้</div><div class="v">128,400</div><div class="c">▲ 8.2% จากเดือนก่อน (เป้า 120,000)</div></div>
+        <div><div class="l">คำสั่งซื้อที่ยกเลิก</div><div class="v">3.1%</div><div class="c">▼ 0.4 จุด จากเดือนก่อน (ดีขึ้น)</div></div>
+      </div>
+      <p class="small muted" style="margin-top:var(--s3)">ใช้ลูกศรและข้อความ ไม่พึ่งสีอย่างเดียว</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้: ตัวเลขลอยๆ</p>
+      <div class="kpi">
+        <div><div class="l">ยอดขาย</div><div class="v" style="color:var(--ok)">128,400</div></div>
+        <div><div class="l">ยกเลิก</div><div class="v" style="color:var(--bad)">3.1%</div></div>
+      </div>
+      <p class="small muted" style="margin-top:var(--s3)">ไม่รู้ว่าดีหรือแย่ เทียบกับอะไร และสีเขียว/แดงบอกไม่ได้ว่าดีหรือแย่จริงไหม</p></div>
+  </div>
+
+  <h3>เลือกชนิดกราฟ</h3>
+  <table class="ref">
+    <thead><tr><th scope="col">ต้องการตอบ</th><th scope="col">ใช้</th><th scope="col">เลี่ยง</th></tr></thead>
+    <tbody>
+      <tr><td>เทียบหมวดหมู่</td><td>bar แนวนอน เรียงตามค่า</td><td>pie, donut</td></tr>
+      <tr><td>แนวโน้มตามเวลา</td><td>line</td><td>area ซ้อนหลายชั้น</td></tr>
+      <tr><td>ความสัมพันธ์ 2 ตัวแปร</td><td>scatter</td><td>3D</td></tr>
+      <tr><td>ค่าเทียบเป้า</td><td>bar + เส้นเป้า, bullet graph</td><td>gauge</td></tr>
+    </tbody>
+  </table>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>ตัวเลข 40/48/56 px</strong> ของ density เป็นตัวอย่างจาก Pencil &amp; Paper ไม่ใช่มาตรฐาน ถ้าโปรเจกต์มี design system ให้ใช้ของเขา บนจอสัมผัสแถวที่กดได้ควร ≥ 44 px (ดูบท Fitts)</li>
+    <li><strong>ใช้ <code>role="grid"</code> เฉพาะตารางที่โต้ตอบระดับเซลล์</strong> ตารางอ่านอย่างเดียวใช้ <code>table</code> ธรรมดา grid ต้องเขียนโค้ดจัดการ focus เอง (ลูกศรเลื่อนเซลล์ ไม่ wrap)</li>
+    <li><strong>ฟอนต์ต้องมี <code>tnum</code></strong> MDN ระบุว่า property นี้ได้ผลเมื่อฟอนต์มี OpenType feature นั้น ผมยังไม่ได้ยืนยันว่า IBM Plex Sans Thai มีครบ ถ้าตัวเลขไม่กว้างเท่ากัน ให้ใช้ฟอนต์ที่มี หรือ mono เฉพาะตัวเลข</li>
+    <li><strong>"pie ห้ามใช้"</strong> เกินจริง NN/g เขียนว่า "most of the time" ส่วนที่ต้องการสื่อแค่ 2–3 ส่วนจากทั้งหมดยังพอได้ แต่ bar อ่านง่ายกว่า</li>
+    <li>หาแหล่งภาษาไทยที่พูดเรื่องนี้โดยตรงไม่พบ จึงไม่ได้อ้างแหล่งไทย</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ใช้ <code>&lt;table&gt;</code> จริง มี <code>caption</code> และ <code>th scope</code></li>
+    <li>คอลัมน์ตัวเลขชิดขวา ทั้ง <code>th</code> และ <code>td</code> + <code>tabular-nums</code> + ทศนิยมเท่ากัน</li>
+    <li>sort ใช้ <code>button</code> ในหัวคอลัมน์ + <code>aria-sort</code> เฉพาะคอลัมน์ที่ sort</li>
+    <li>filter เห็นตลอด บอกจำนวนผล และล้างได้ ผล 0 รายการมี empty state ที่บอกสาเหตุ</li>
+    <li>สลับ density ได้ และจำค่าที่เลือก</li>
+    <li>KPI card มีป้าย ค่า และบริบท แนวขึ้น/ลงไม่ใช้สีอย่างเดียว</li>
+    <li>กราฟเริ่มจาก bar/line/scatter ไม่ใช้สีบอกขนาด และแกน bar เริ่มที่ 0</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/data-tables/">Data Tables: Four Major User Tasks</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/">Sortable Table Example</a> — W3C ARIA Authoring Practices Guide</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/">Grid Pattern</a> — W3C ARIA APG</li>
+    <li><a href="https://www.w3.org/WAI/tutorials/tables/">Tables Tutorial</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html">Understanding SC 1.3.1 Info and Relationships</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric">font-variant-numeric</a> — MDN Web Docs</li>
+    <li><a href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables">UX Pattern Analysis: Enterprise Data Tables</a> — Pencil &amp; Paper (แหล่งรอง)</li>
+    <li><a href="https://www.nngroup.com/articles/dashboards-preattentive/">Dashboards: Making Charts and Graphs Easier to Understand</a> — Nielsen Norman Group</li>
+    <li><a href="https://doi.org/10.1080/01621459.1984.10478080">Graphical Perception</a> — Cleveland &amp; McGill, JASA, 1984</li>
+    <li><a href="https://www.perceptualedge.com/articles/ie/dashboard_confusion.pdf">Dashboard Confusion</a> — Stephen Few, 2004</li>
+    <li><a href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-data-dashboards">Dashboard Design UX Patterns Best Practices</a> — Pencil &amp; Paper (แหล่งรอง)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var rows = [
+    { name: "ชาไทย", qty: 1240, amt: 62000, chg: 8.2 },
+    { name: "กาแฟเย็น", qty: 980, amt: 49000, chg: -3.5 },
+    { name: "โกโก้", qty: 312, amt: 18720, chg: 12.0 },
+    { name: "ชาเขียวนม", qty: 1105, amt: 60775, chg: 0.4 },
+    { name: "น้ำผึ้งมะนาว", qty: 87, amt: 5220, chg: -14.8 },
+    { name: "ชามะลิ", qty: 450, amt: 20250, chg: 2.1 },
+    { name: "ลาเต้ร้อน", qty: 2310, amt: 138600, chg: 5.6 }
+  ];
+  var tb = document.getElementById("tb"), tbl = document.getElementById("tbl");
+  var q = document.getElementById("q"), cnt = document.getElementById("cnt");
+  var sortKey = null, dir = 1;
+  var nf = new Intl.NumberFormat("th-TH");
+  function fmt(r) {
+    var c = (r.chg > 0 ? "+" : r.chg < 0 ? "−" : "") + Math.abs(r.chg).toFixed(1);
+    return [nf.format(r.qty), nf.format(r.amt) + ".00", c];
+  }
+  function render() {
+    var term = q.value.trim().toLowerCase();
+    var list = rows.filter(function (r) { return r.name.toLowerCase().indexOf(term) !== -1; });
+    if (sortKey) list.sort(function (a, b) {
+      var x = a[sortKey], y = b[sortKey];
+      var c = typeof x === "string" ? x.localeCompare(y, "th") : x - y;
+      return c * dir;
+    });
+    tb.innerHTML = "";
+    list.forEach(function (r) {
+      var f = fmt(r), tr = document.createElement("tr");
+      tr.innerHTML = "<th scope='row'></th><td class='num'>" + f[0] + "</td><td class='num'>" + f[1] + "</td><td class='num'>" + f[2] + "</td>";
+      tr.firstChild.textContent = r.name;
+      tb.appendChild(tr);
+    });
+    if (!list.length) {
+      var e = document.createElement("tr");
+      e.innerHTML = "<td colspan='4'>ไม่พบสินค้าที่ชื่อมีคำว่า “” ลองลบบางตัวอักษรหรือล้างตัวกรอง</td>";
+      e.firstChild.textContent = "ไม่พบสินค้าที่ชื่อมีคำว่า “" + q.value + "” ลองลบบางตัวอักษรหรือล้างตัวกรอง";
+      e.firstChild.setAttribute("colspan", "4");
+      tb.appendChild(e);
+    }
+    cnt.textContent = "แสดง " + list.length + " จาก " + rows.length + " รายการ";
+    tbl.querySelectorAll("th[aria-sort]").forEach(function (th) {
+      var b = th.querySelector("button"), on = b.dataset.k === sortKey;
+      th.setAttribute("aria-sort", on ? (dir === 1 ? "ascending" : "descending") : "none");
+      b.querySelector(".ic").textContent = on ? (dir === 1 ? "▲" : "▼") : "↕";
+    });
+  }
+  tbl.querySelectorAll("th button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (sortKey === b.dataset.k) dir = -dir; else { sortKey = b.dataset.k; dir = 1; }
+      render();
+    });
+  });
+  q.addEventListener("input", render);
+  document.getElementById("clr").addEventListener("click", function () { q.value = ""; sortKey = null; dir = 1; render(); });
+  function seg(id, fn) {
+    var g = document.getElementById(id);
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      fn(b);
+    });
+  }
+  seg("dens", function (b) { tbl.setAttribute("data-d", b.dataset.d); });
+  seg("alg", function (b) {
+    var good = b.dataset.a === "good";
+    tbl.classList.toggle("tab", good);
+    tbl.classList.toggle("left", !good);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

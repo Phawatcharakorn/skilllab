@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Mode · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-bottom: var(--s4); }
+  .ctl label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .ctl input[type="range"] { width: 100%; min-height: 44px; }
+  .ctl output { font-family: var(--mono); }
+  .scene { padding: var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); margin-bottom: var(--s4); }
+  .scene .card1 { padding: var(--s3) var(--s4); border-radius: 6px; margin-bottom: var(--s3); }
+  .scene .card2 { padding: var(--s3) var(--s4); border-radius: 6px; margin-top: var(--s3); }
+  .scene h4 { margin: 0 0 4px; font-size: 1rem; }
+  .scene p { margin: 0 0 var(--s2); }
+  .scene .btn-x { display: inline-block; padding: 8px 14px; border-radius: 4px; font-weight: 600; border: 0; font: inherit; font-weight: 600; min-height: 44px; }
+  .res { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s2) var(--s4); margin: 0; padding: 0; list-style: none; }
+  .res li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .res code { font-family: var(--mono); }
+  .ok-t { color: var(--ok); font-weight: 600; }
+  .no-t { color: var(--bad); font-weight: 600; }
+  .mock { padding: var(--s4); border-radius: 6px; background: #121212; color: #e0e0e0; }
+  .mock.black { background: #000; color: #fff; }
+  .mock .a, .mock .b { padding: 10px 12px; border-radius: 6px; margin-top: 8px; }
+  .mock .a { background: #1e1e1e; }
+  .mock .b { background: #2c2c2c; }
+  .mock.black .a, .mock.black .b { background: #000; border: 1px solid #333; box-shadow: 0 2px 6px #000; }
+  .mock .acc { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 4px; font-weight: 600; }
+  .mock .good-acc { background: #e8855f; color: #121212; }
+  .mock .bad-acc { background: #b03f17; color: #fff; }
+  table.tk { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.tk th, table.tk td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.tk td.num, table.tk th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+  @media (max-width: 560px) { .ctl, .res { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · สีและ contrast · คืนวันที่ 2026-12-13</p>
+  <h1>Dark Mode</h1>
+  <p class="lede">Dark mode ไม่ใช่การกลับสีทั้งหน้า แต่เป็นธีมแสงน้อยที่ต้องออกแบบแยก: พื้นเทาเข้ม ความลึกบอกด้วยพื้นที่สว่างขึ้น สี accent อ่อนลงและอิ่มน้อยลง และทุกคู่สีต้องผ่าน contrast ซ้ำอีกรอบ</p>
+
+  <h2>หลักการ</h2>
+  <h3>1. ไม่ใช่ invert</h3>
+  <p>Apple HIG บอกตรงๆ ว่าสีใน Dark Mode "ไม่จำเป็นต้องเป็นการกลับสี" ของโหมดสว่าง บางสีกลับ บางสีไม่กลับ ดังนั้นต้องกำหนดค่าแยกให้แต่ละบทบาท (พื้นหลัง ข้อความ ปุ่ม เส้นขอบ)</p>
+
+  <h3>2. พื้นเทาเข้ม ไม่ใช่ดำสนิท</h3>
+  <p>Material แนะนำพื้นฐาน <code>#121212</code> ส่วน Toptal บอกให้เก็บ #000 ไว้กับชิ้นเล็กๆ เหตุผลหลักคือ เงาดำบนพื้นดำมองไม่เห็น เลยแยกชั้นไม่ได้ และขาวสนิทบนดำสนิทจ้าเกินไป แต่ต้องรู้ว่า <strong>นี่เป็นแนวปฏิบัติ ไม่ใช่กฎตายตัว</strong> Apple เองใช้พื้น base ที่ดำมากบน iOS และบอกว่าแอปดูสื่อจะเลือก dark-only ก็ได้ WCAG ไม่ได้พูดเรื่องดำสนิทเลย</p>
+
+  <h3>3. Elevation ด้วยความสว่าง</h3>
+  <p>ในโหมดสว่าง ชั้นที่ลอยสูงใช้เงาบอก แต่บนพื้นมืดเงามองไม่ออก จึงใช้กฎกลับกัน: <strong>ยิ่งสูงยิ่งสว่าง</strong> Apple มีพื้น base (dimmer) กับ elevated (brighter) สลับให้เองเมื่อมี modal/popover ส่วน Material ผสมขาวโปร่งใสทับพื้น ตั้งแต่ 0% ที่ 0dp, 5% ที่ 1dp จนถึง 16% ที่ 24dp</p>
+  <div class="formula">overlay (Material) : 0dp = 0% · 1dp = 5% · ... · 24dp = 16% ขาวทับ #121212</div>
+
+  <h3>4. ลด saturation ของ accent</h3>
+  <p>สีอิ่มจัดบนพื้นมืดสั่นตาและเด่นเกินเหตุ Material baseline เลยใช้โทน 200 ของสีหลัก (สว่างและอิ่มน้อยกว่าโทน 500 ที่ใช้ในโหมดสว่าง) ผลข้างเคียงที่คนลืมบ่อย: ปุ่มที่เคยใช้ตัวอักษรขาวต้องเปลี่ยนเป็นตัวอักษรเข้ม ไม่งั้น contrast ตก</p>
+
+  <h3>5. ข้อความไม่ใช่ขาวสนิท</h3>
+  <p>Material ใช้ขาวความทึบ 87% สำหรับข้อความหลัก, 60% ข้อความรอง, 38% ข้อความ disabled</p>
+
+  <h2>ตัวเลขที่ควรรู้ (คำนวณด้วยสูตร WCAG)</h2>
+  <table class="tk">
+    <thead><tr><th>คู่สี</th><th class="num">ratio</th><th>ผล</th></tr></thead>
+    <tbody>
+      <tr><td>ขาว #fff บน #121212</td><td class="num">18.73</td><td>ผ่านมาก</td></tr>
+      <tr><td>ข้อความ 87% (#e0e0e0) บน #121212</td><td class="num">14.19</td><td>ผ่าน</td></tr>
+      <tr><td>ข้อความ 60% (#a0a0a0) บน #121212</td><td class="num">7.16</td><td>ผ่าน</td></tr>
+      <tr><td>ข้อความ 60% (#a0a0a0) บนพื้น 24dp (#383838)</td><td class="num">4.48</td><td>ตก (เฉียด 4.5)</td></tr>
+      <tr><td>accent โหมดสว่าง #b03f17 บน #121212</td><td class="num">3.18</td><td>ตกสำหรับข้อความ</td></tr>
+      <tr><td>accent โหมดมืด #e8855f บน #121212</td><td class="num">7.09</td><td>ผ่าน</td></tr>
+      <tr><td>ตัวอักษรขาวบนปุ่ม #e8855f</td><td class="num">2.64</td><td>ตก ต้องใช้ตัวอักษรเข้ม (7.09)</td></tr>
+    </tbody>
+  </table>
+  <p>ข้อสรุป: สีที่ผ่านในโหมดสว่างไม่ได้ผ่านในโหมดมืดโดยอัตโนมัติ และชั้นที่สว่างที่สุดคือจุดเสี่ยงของข้อความรอง</p>
+
+  <h2>ทำไมถึงต้องระวัง: งานวิจัยไม่ได้บอกว่า dark mode ดีกว่าเสมอ</h2>
+  <p>NN/g (Moran และ Pernice) สรุปงานวิจัยไว้ว่า สำหรับคนสายตาปกติ โหมดสว่าง (ตัวอักษรเข้มบนพื้นสว่าง) ให้ผลอ่านและตรวจคำผิดดีกว่า ยิ่งตัวเล็กยิ่งต่างมาก และผู้ทดลองไม่รู้สึกถึงความต่างนั้นเลย (Piepenbrock และคณะ, 2013) ตอนกลางวันจำลอง รูปแบบสีไม่มีผล แต่กลางคืนโหมดสว่างยังอ่านแวบเดียวได้ดีกว่า (Dobres และคณะ, 2017) ในทางกลับกัน ผู้ที่ตาขุ่นเช่นต้อกระจกอ่านโหมดมืดได้เร็วกว่า (Legge และคณะ, 1985, 7 คน) งานที่โยงโหมดสว่างกับสายตาสั้น (Aleman และคณะ, 2018) มีผู้ร่วมแค่ 7 คน อย่านำไปอ้างเป็นข้อสรุป</p>
+  <p>ข้อแนะนำของ NN/g: อย่าตั้ง dark เป็น default ให้ทุกคน แต่ให้ผู้ใช้เลือกได้ และใช้ค่าจากระบบปฏิบัติการ ส่วน Apple ก็แนะนำไม่ทำตัวเลือก appearance เฉพาะแอป เพราะผู้ใช้จะต้องตั้งซ้ำสองที่</p>
+
+  <h2>ลองเอง: ปรับพื้นและ elevation เอง</h2>
+  <div class="demo">
+    <div class="ctl">
+      <div>
+        <label for="bg">ความสว่างพื้นฐาน (0 = ดำสนิท): <output id="bgo"></output></label>
+        <input type="range" id="bg" min="0" max="40" value="18">
+      </div>
+      <div>
+        <label for="ov">overlay ขาวของชั้นสูงสุด (%): <output id="ovo"></output></label>
+        <input type="range" id="ov" min="0" max="24" value="16">
+      </div>
+      <div>
+        <label for="tx">ข้อความรอง ความทึบขาว (%): <output id="txo"></output></label>
+        <input type="range" id="tx" min="30" max="100" value="60">
+      </div>
+      <div>
+        <label for="ac">accent: ความสว่าง (L%): <output id="aco"></output></label>
+        <input type="range" id="ac" min="35" max="85" value="70">
+      </div>
+    </div>
+    <div class="scene" id="scene">
+      <div class="card1" id="c1">
+        <h4 id="t1">การ์ดชั้นที่ 1</h4>
+        <p id="s1">ข้อความรองบนพื้นชั้นที่ 1</p>
+        <button class="btn-x" id="bt" type="button">ปุ่มหลัก</button>
+        <div class="card2" id="c2">
+          <h4 id="t2">เมนูหรือ modal (ชั้นสูงสุด)</h4>
+          <p id="s2">ข้อความรองบนพื้นชั้นสูงสุด</p>
+        </div>
+      </div>
+    </div>
+    <ul class="res" id="res" aria-live="polite"></ul>
+    <p class="small muted">ลองลดความสว่างพื้นฐานเป็น 0 แล้วดูว่าชั้นต่างๆ ยังแยกกันออกไหม แล้วลองดัน overlay ขึ้นสูงดูว่าข้อความรองบนชั้นสูงสุดเริ่มตกเมื่อไหร่ สี accent ใช้ hue คงที่ ลด chroma เมื่อสว่างขึ้นเพื่อให้ไม่สั่นตา</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <strong>สรุปคำสั่งซื้อ</strong>
+        <div class="a">พื้นชั้น 1 (#1e1e1e)
+          <div class="b">ชั้น 2 สว่างกว่า (#2c2c2c) แยกชั้นได้โดยไม่ต้องใช้เงา</div>
+        </div>
+        <span class="acc good-acc">ชำระเงิน</span>
+      </div>
+      <p class="small">พื้นเทาเข้ม ชั้นสูงสว่างขึ้น accent อ่อนลงและตัวอักษรบนปุ่มเป็นสีเข้ม</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock black">
+        <strong>สรุปคำสั่งซื้อ</strong>
+        <div class="a">ดำสนิทกับขาวสนิท ทุกชั้นพื้นเดียวกัน ต้องพึ่งเส้นขอบและเงา
+          <div class="b">เงาดำบนพื้นดำมองไม่เห็น</div>
+        </div>
+        <span class="acc bad-acc">ชำระเงิน</span>
+      </div>
+      <p class="small">ใช้ accent เดิมของโหมดสว่างบนพื้นมืด (3.18:1) ตัวปุ่มเกือบกลืนกับพื้น</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>myth: dark mode ถนอมสายตากว่าเสมอ</strong> ไม่จริง ดูหัวข้องานวิจัยด้านบน ผลขึ้นกับสายตา ขนาดตัวอักษร และแสงรอบข้าง</li>
+    <li><strong>myth: ประหยัดแบตเสมอ</strong> ได้ผลหลักๆ บนจอ OLED/AMOLED เท่านั้น จอ LCD ไฟหลังยังเปิดเท่าเดิม (ข้อมูลจากแหล่งรอง ถ้าจะอ้างตัวเลขต้องหางานวัดจริง)</li>
+    <li><strong>ห้ามแค่ <code>filter: invert()</code> ทั้งหน้า</strong> รูปและสีจะเพี้ยน ต้องกำหนด token แยก</li>
+    <li><strong>ภาพพื้นขาวจะเรืองแสง</strong> Apple แนะนำให้ทำให้มืดลงเล็กน้อยหรือทำ asset แยก</li>
+    <li><strong>ตัวบางๆ เสี่ยงกว่า</strong> ตัวอักษรไทยมี mark เล็ก ข้อความรอง 60% ที่ขนาดเล็กควรเผื่อ ratio เกิน 4.5 (ข้อสังเกตของผู้เขียนโน้ต ไม่ใช่ค่าจาก spec)</li>
+    <li>เกณฑ์ WCAG ใช้เท่ากันทั้งสองโหมด dark theme ที่เราเขียนใน CSS เอง เราต้องรับผิดชอบความผ่านเอง ส่วนที่เบราว์เซอร์แปลงให้เองไม่นับ</li>
+    <li>รอบนี้ไม่พบแหล่งภาษาไทยที่เป็นแนวทางทางการเรื่อง dark mode ผลค้นหาเป็นภาษาอังกฤษทั้งหมด</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>token ตามบทบาท (<code>--surface</code>, <code>--text</code>, <code>--accent</code>) มีสองชุด ไม่ hard-code hex ในคอมโพเนนต์</li>
+    <li>พื้นเทาเข้ม (เช่น #121212) ไม่ใช้ #000 กับข้อความ #fff สนิท</li>
+    <li>3–4 ชั้น surface แต่ละชั้นสว่างขึ้น ไม่พึ่งเงาอย่างเดียว</li>
+    <li>ข้อความหลักและรอง ≥ 4.5:1 บนชั้นสว่างที่สุดที่มันอยู่จริง</li>
+    <li>ขอบ input และ icon ≥ 3:1 กับพื้น</li>
+    <li>accent โหมดมืดอ่อนและอิ่มน้อยกว่าเดิม ตัวอักษรบนปุ่มสลับเป็นสีเข้มและผ่าน 4.5:1</li>
+    <li>semantic color (error/success) มี icon หรือข้อความคู่เสมอ</li>
+    <li>ตั้ง <code>color-scheme: light dark</code> และ meta tag ตามค่าระบบ และให้ผู้ใช้สลับได้</li>
+    <li>รูปและภาพประกอบพื้นขาวไม่เรืองแสงในโหมดมืด</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/dark-mode">Dark Mode</a> — Apple, Human Interface Guidelines (แหล่งปฐมภูมิ)</li>
+    <li><a href="https://m2.material.io/design/color/dark-theme">Dark theme</a> — Google, Material Design 2 (แหล่งปฐมภูมิ; ตารางเปอร์เซ็นต์ยืนยันผ่านผลค้นหา)</li>
+    <li><a href="https://codelabs.developers.google.com/codelabs/design-material-darktheme/">Design a dark theme with Material and Figma</a> — Google codelab</li>
+    <li><a href="https://developer.android.com/reference/com/google/android/material/elevation/ElevationOverlayProvider">ElevationOverlayProvider</a> — Android reference</li>
+    <li><a href="https://www.nngroup.com/articles/dark-mode/">Dark Mode vs. Light Mode: Which Is Better?</a> — Nielsen Norman Group (Moran และ Pernice)</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding SC 1.4.3 Contrast (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://web.dev/articles/prefers-color-scheme">prefers-color-scheme</a> — web.dev</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme">color-scheme</a> — MDN</li>
+    <li><a href="https://www.toptal.com/designers/ui/dark-ui-design">The Principles of Dark UI Design</a> — Miklos Philips, Toptal, 2024 (แหล่งรอง)</li>
+    <li><a href="https://blog.superhuman.com/how-to-design-delightful-dark-themes-7b3da644ff1f">How to design delightful dark themes</a> — Superhuman (แหล่งรอง)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lum(r, g, b) { return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b); }
+  function ratio(a, b) { var x = Math.max(lum.apply(0, a), lum.apply(0, b)), y = Math.min(lum.apply(0, a), lum.apply(0, b)); return (x + 0.05) / (y + 0.05); }
+  function mix(fg, bg, a) { return [0, 1, 2].map(function (i) { return fg[i] * a + bg[i] * (1 - a); }); }
+  function css(c) { return 'rgb(' + c.map(Math.round).join(',') + ')'; }
+  var $ = function (id) { return document.getElementById(id); };
+  var W = [255, 255, 255];
+  function row(label, r) {
+    var li = document.createElement('li');
+    var ok = r >= 4.5;
+    li.innerHTML = label + ': <code>' + r.toFixed(2) + ':1</code> <span class="' + (ok ? 'ok-t' : 'no-t') + '">' + (ok ? 'ผ่าน' : 'ตก') + '</span>';
+    return li;
+  }
+  function update() {
+    var base = +$('bg').value, ov = +$('ov').value / 100, tx = +$('tx').value / 100, L = +$('ac').value / 100;
+    $('bgo').textContent = '#' + (base < 16 ? '0' : '') + base.toString(16).repeat(3);
+    $('ovo').textContent = $('ov').value + '%';
+    $('txo').textContent = $('tx').value + '%';
+    $('aco').textContent = $('ac').value;
+    var b = [base, base, base];
+    var s1 = mix(W, b, ov * 0.35), s2 = mix(W, b, ov);
+    var t = mix(W, s1, 0.87), t2 = mix(W, s1, tx), t2top = mix(W, s2, tx);
+    // accent: hue ~ 30deg, chroma shrinks toward light; approximate in HSL
+    var l = L, sat = Math.max(0.35, 0.85 - (L - 0.35) * 1.0);
+    var a = hsl(24, sat, l);
+    var dark = [18, 18, 18];
+    $('scene').style.background = css(b);
+    $('c1').style.background = css(s1);
+    $('c2').style.background = css(s2);
+    $('t1').style.color = css(t); $('t2').style.color = css(mix(W, s2, 0.87));
+    $('s1').style.color = css(t2); $('s2').style.color = css(t2top);
+    $('bt').style.background = css(a);
+    var onw = ratio(W, a), ond = ratio(dark, a);
+    $('bt').style.color = onw >= ond ? '#fff' : '#121212';
+    var r = $('res'); r.innerHTML = '';
+    r.appendChild(row('ข้อความรองบนชั้น 1', ratio(t2, s1)));
+    r.appendChild(row('ข้อความรองบนชั้นสูงสุด', ratio(t2top, s2)));
+    r.appendChild(row('accent เป็นข้อความบนพื้นฐาน', ratio(a, b)));
+    r.appendChild(row('ตัวอักษรบนปุ่ม (' + (onw >= ond ? 'ขาว' : 'เข้ม') + ')', Math.max(onw, ond)));
+  }
+  function hsl(h, s, l) {
+    var k = function (n) { return (n + h / 30) % 12; };
+    var a = s * Math.min(l, 1 - l);
+    var f = function (n) { return l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); };
+    return [f(0) * 255, f(8) * 255, f(4) * 255];
+  }
+  ['bg', 'ov', 'tx', 'ac'].forEach(function (id) { $(id).addEventListener('input', update); });
+  update();
+})();
+</script>
+</body>
+</html>

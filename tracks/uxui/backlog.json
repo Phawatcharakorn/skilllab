@@ -148,10 +148,12 @@
       "title": "Dark Mode",
       "category": "color",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ไม่ใช้ดำสนิท, elevation ด้วยความสว่าง, ลด saturation, การ map token สองโหมด",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:05:47Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-dark-mode.html"
+      ]
     },
     {
       "slug": "color-blindness",

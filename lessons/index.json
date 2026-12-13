@@ -9,6 +9,15 @@
     "summary": "Spacing scale ฐาน 4/8 และ internal ≤ external เป็น convention จาก proximity, CSS Grid gap/auto-fit, 12 คอลัมน์เป็นค่าของ Bootstrap, WCAG 1.4.12"
   },
   {
+    "file": "lessons/2026-12-13-dark-mode.html",
+    "track": "uxui",
+    "slug": "dark-mode",
+    "title": "Dark Mode",
+    "category": "color",
+    "night": "2026-12-13",
+    "summary": "Dark mode เป็นธีมแสงน้อยที่ออกแบบแยก: พื้นเทาเข้ม, elevation ด้วยความสว่าง, accent อิ่มน้อยลง, token สองชุดที่ผ่าน contrast ทั้งคู่ และไม่ใช่ตัวเลือกที่ดีกว่าเสมอสำหรับสายตาปกติ"
+  },
+  {
     "file": "lessons/2026-12-13-thai-typography.html",
     "track": "uxui",
     "slug": "thai-typography",

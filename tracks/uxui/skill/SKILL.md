@@ -63,7 +63,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - semantic colors (success/warning/error/info) ต้องสม่ำเสมอทั้งระบบ hue ตายตัวไม่ตามแบรนด์ ไม่ใช้ตกแต่ง และต้องมี icon/ข้อความคู่เสมอ (WCAG 1.4.1)
 - สร้างสเกล 50–900 ด้วย OKLCH: ตรึง L ต่อขั้น (50≈0.97 … 900≈0.30) ลด chroma ที่ปลายสว่าง/มืด แล้ว**ตรวจ ratio จริงทุกคู่** (L ไม่ใช่ตัววัด WCAG); HSL ใช้ `l` เท่ากันไม่ได้แปลว่าสว่างเท่ากัน
 - ข้อความเหลือง/warning บนขาวผ่าน 4.5:1 ยาก ให้ใช้พื้นอ่อน + ตัวอักษรเข้ม
-- dark mode ไม่ใช้ดำสนิท #000 กับขาวสนิท ให้ใช้พื้นเทาเข้ม และแสดงระดับความลึก (elevation) ด้วยความสว่าง ไม่ใช้เงา
+- **Dark mode** (`references/dark-mode.md`): ออกแบบแยก ไม่ invert; พื้นเทาเข้ม (เช่น #121212) ไม่ใช้ #000/#fff สนิทกับข้อความ; elevation = พื้นชั้นบนสว่างขึ้น (3–4 ชั้น) ไม่พึ่งเงา; accent ใช้โทนสว่างและอิ่มน้อยลง และสลับสีตัวอักษรบนปุ่มเป็นสีเข้ม; ข้อความหลัก ~87%/รอง ~60% ของขาว แล้ว**วัดซ้ำทุกคู่ในโหมดมืด** (ชั้นสว่างสุด, ขอบ input ≥ 3:1); map token ตามบทบาท (`--surface`, `--text`) สองชุด + `color-scheme: light dark`; ตามค่าระบบและให้ผู้ใช้สลับได้
 - ลักษณะที่ทำให้ดูเป็นงาน AI template ห้ามใช้: gradient ม่วง-น้ำเงิน, ข้อความ gradient, glow, glassmorphism ทุกจุด (ดู unslop)
 
 ## 7. Typography: `references/typography-basics.md`, `references/thai-typography.md`
@@ -132,7 +132,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
-- [ ] contrast ผ่าน (ข้อความ 4.5:1, UI 3:1) และไม่มีจุดไหนสื่อด้วยสีอย่างเดียว
+- [ ] contrast ผ่าน (ข้อความ 4.5:1, UI 3:1) และไม่มีจุดไหนสื่อด้วยสีอย่างเดียว (ถ้ามี dark mode: ตรวจทั้งสองโหมด)
 - [ ] spacing มาจาก scale เดียวกัน และระยะในกลุ่ม < ระยะระหว่างกลุ่ม
 - [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
 - [ ] ครบทุก state: empty, loading, error, focus-visible

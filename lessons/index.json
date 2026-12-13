@@ -9,6 +9,15 @@
     "summary": "ฟอร์มที่ดี: label เหนือช่อง, placeholder เป็นคำสั่ง, คอลัมน์เดียว, จัดกลุ่ม, ติดป้ายช่องไม่บังคับ, ตั้ง type/autocomplete ให้ถูก"
   },
   {
+    "file": "lessons/2026-12-13-microinteractions-motion.html",
+    "track": "uxui",
+    "slug": "microinteractions-motion",
+    "title": "Microinteractions และ Motion",
+    "category": "interaction",
+    "night": "2026-12-13",
+    "summary": "Saffer 4 ส่วน + duration/easing ตาม NN/g และ prefers-reduced-motion กับ WCAG 2.3.3/2.2.2"
+  },
+  {
     "file": "lessons/2026-12-13-states-feedback.html",
     "track": "uxui",
     "slug": "states-feedback",

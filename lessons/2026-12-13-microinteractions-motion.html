@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microinteractions และ Motion · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .track { position: relative; height: 56px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); margin: var(--s3) 0; overflow: hidden; }
+  .ball { position: absolute; left: 8px; top: 12px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); }
+  .ball.go { left: calc(100% - 40px); }
+  .demo label { font-weight: 600; margin-right: var(--s2); }
+  .demo input[type=range] { vertical-align: middle; min-height: 44px; width: 180px; max-width: 100%; }
+  .demo select { font: inherit; min-height: 44px; }
+  .readout { font-family: var(--mono); background: var(--paper-2); padding: var(--s2) var(--s3); border-radius: var(--radius); margin: var(--s3) 0 0; overflow-wrap: anywhere; }
+  .tg { position: relative; width: 52px; height: 30px; border-radius: 15px; border: 2px solid var(--line-strong); background: var(--paper); padding: 0; cursor: pointer; }
+  .tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink-2); transition: transform 120ms cubic-bezier(0,0,.2,1), background-color 120ms; }
+  .tg[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .tg[aria-checked="true"]::after { transform: translateX(22px); background: var(--accent); }
+  .tg:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .slow::after { transition-duration: 900ms; transition-timing-function: linear; }
+  .m-btn { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+  .m-btn.ok { background: var(--ok); border-color: var(--ok); }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); margin: var(--s4) 0; padding: 0; list-style: none; }
+  .four li { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--card); }
+  .four b { display: block; color: var(--accent); margin-bottom: var(--s1); }
+  @media (max-width: 640px) { .four { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · interaction · คืนวันที่ 2026-12-13</p>
+  <h1>Microinteractions และ Motion</h1>
+  <p class="lede">กดถูกใจแล้วหัวใจเด้ง ดึงหน้าจอแล้วรีเฟรช สวิตช์เลื่อนไปอีกฝั่ง ทั้งหมดคือ microinteraction ช่วงเล็กๆ ที่มีงานเดียว บทเรียนนี้สอนวิธีคิดแบบ Dan Saffer (trigger, rules, feedback, loops/modes) และวิธีกำหนดความยาว easing ของ motion ให้ช่วยผู้ใช้ ไม่ใช่รบกวน รวมถึงการเคารพคนที่ตั้งค่าให้ลดการเคลื่อนไหว</p>
+
+  <h2>หลักการ</h2>
+  <p>Dan Saffer ในหนังสือ <em>Microinteractions</em> (O'Reilly, 2013) แบ่งทุก microinteraction เป็น 4 ส่วน เมื่อออกแบบให้ไล่ครบทีละส่วน</p>
+  <ul class="four">
+    <li><b>Trigger</b>อะไรเริ่ม: ผู้ใช้กด/ปัด/พูด หรือระบบเริ่มเองเมื่อเงื่อนไขเป็นจริง (เมลใหม่, แบตใกล้หมด)</li>
+    <li><b>Rules</b>เกิดอะไรหลังเริ่ม ผู้ใช้ควบคุมอะไรได้ ผู้ใช้มักไม่เห็นตรงๆ เห็นแค่ผลของมัน</li>
+    <li><b>Feedback</b>บอกผล ด้วยภาพ เสียง หรือ haptic เช่น ติ๊กเขียว ขอบ input แดง</li>
+    <li><b>Loops และ modes</b>เกิดซ้ำหรือจบเมื่อไหร่ และถ้าเงื่อนไขเปลี่ยน (เช่น โหมดห้ามรบกวน) พฤติกรรมเปลี่ยนอย่างไร</li>
+  </ul>
+  <p>ข้อสังเกตสำคัญ: microinteraction ไม่เท่ากับ animation ภาพเคลื่อนไหวเป็นแค่ feedback แบบหนึ่ง ส่วน rules (เช่น กดซ้ำคือยกเลิก) คือสิ่งที่ทำให้ใช้งานได้จริง</p>
+  <p>ส่วน motion มีหน้าที่ 3 อย่างที่คุ้มกับเวลาของผู้ใช้: ยืนยันว่าระบบรับคำสั่งแล้ว, แสดงว่าของมาจากไหนไปไหน, และนำสายตาไปที่จุดที่เปลี่ยน ถ้าอธิบายประโยชน์ของ animation ชิ้นใดไม่ได้ ให้ตัด</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ช่วงที่ระบบเงียบหลังผู้ใช้กด คือช่วงที่ผู้ใช้สงสัยว่ากดติดไหม (ดูบทเรียน Doherty Threshold) feedback ที่เร็วและสั้นตอบคำถามนี้ ส่วน motion ที่ช้าเกินจะกลายเป็นการให้ผู้ใช้รอ Nielsen Norman Group สรุปว่า animation ส่วนใหญ่อยู่ในช่วง 100–500 ms ขึ้นกับความซับซ้อนและระยะเคลื่อน โดยช่วงที่เหมาะส่วนมากคือ 100–400 ms และ "พบ animation ที่ยาวเกินไปบ่อยกว่าสั้นเกินไปมาก"</p>
+  <table class="data">
+    <thead><tr><th>กรณี</th><th class="num">ช่วงเวลา</th><th>แหล่ง</th></tr></thead>
+    <tbody>
+      <tr><td>toggle, checkbox, feedback ง่ายๆ</td><td class="num">~100 ms</td><td>NN/g</td></tr>
+      <tr><td>modal เข้า / เปลี่ยนจอใหญ่</td><td class="num">200–300 ms</td><td>NN/g</td></tr>
+      <tr><td>ช้ามาก ใช้เมื่อเคลื่อนไกลบนจอใหญ่</td><td class="num">400 ms</td><td>NN/g</td></tr>
+      <tr><td>เริ่มรู้สึกลาก</td><td class="num">500 ms</td><td>NN/g</td></tr>
+      <tr><td>Material v1: mobile / desktop</td><td class="num">~300 / 150–200 ms</td><td>Google</td></tr>
+    </tbody>
+  </table>
+  <p>เรื่อง easing: การเคลื่อนที่เส้นตรงแบบ linear ดูแข็งและไม่เป็นธรรมชาติ NN/g แนะนำ <strong>ease-out</strong> (เริ่มเร็วแล้วช้าลง) เป็นค่าเริ่มต้น ของที่เข้ามาจะลงจอดตรงจุดที่ตาคาดไว้ ส่วนของที่ออกใช้ ease-in (เร่งออกไป) แต่ ease-in เมื่อใช้กับ feedback จะรู้สึกอืดเพราะช่วงแรกขยับช้า</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ปรับความยาวและ easing แล้วกด "เล่น" เพื่อเปรียบเทียบ ลองเทียบ linear 800 ms กับ ease-out 200 ms ว่าอันไหนรู้สึกตอบสนองกว่า ถ้าเครื่องคุณเปิด reduce motion ลูกบอลจะกระโดดไปทันที ซึ่งเป็นพฤติกรรมที่ถูกต้อง</p>
+    <div class="row">
+      <label for="dur">ความยาว</label>
+      <input id="dur" type="range" min="50" max="1000" step="50" value="300">
+      <output id="durv" for="dur">300 ms</output>
+    </div>
+    <div class="row">
+      <label for="eas">easing</label>
+      <select id="eas">
+        <option value="linear">linear</option>
+        <option value="ease-in">ease-in</option>
+        <option value="ease-out" selected>ease-out</option>
+        <option value="ease-in-out">ease-in-out</option>
+      </select>
+      <button class="btn" id="play" type="button">เล่น</button>
+    </div>
+    <div class="track" aria-hidden="true"><div class="ball" id="ball"></div></div>
+    <p class="readout" id="code" role="status">transition: left 300ms ease-out;</p>
+    <p class="small" id="hint"></p>
+
+    <h3>เปรียบเทียบ toggle</h3>
+    <p>สองสวิตช์เดียวกัน ต่างกันแค่ motion อันซ้ายใช้ 120 ms ease-out อันขวาใช้ 900 ms linear กดทั้งสองด้วยเมาส์หรือคีย์บอร์ด (Tab แล้ว Space)</p>
+    <div class="row">
+      <button class="tg" id="t1" type="button" role="switch" aria-checked="false" aria-label="สวิตช์เร็ว 120 ms"></button>
+      <span>เร็ว 120 ms</span>
+      <button class="tg slow" id="t2" type="button" role="switch" aria-checked="false" aria-label="สวิตช์ช้า 900 ms"></button>
+      <span>ช้า 900 ms</span>
+    </div>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <p><button class="m-btn" id="save1" type="button">บันทึก</button></p>
+      <p class="small" id="save1s" role="status">กดแล้วปุ่มเปลี่ยนเป็น "บันทึกแล้ว" ทันทีด้วยสี + ข้อความ ใช้เวลาแค่ ~150 ms ผู้ใช้ไม่ต้องรอและยังรู้ผลแม้ปิด animation</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <p><button class="m-btn" id="save2" type="button">บันทึก</button></p>
+      <p class="small" id="save2s" role="status">กดแล้วต้องรอ animation 900 ms กว่าข้อความจะเปลี่ยน และถ้าปิด animation ผู้ใช้ไม่เห็นอะไรเลย</p>
+    </div>
+  </div>
+
+  <h3>ตัวอย่างโค้ด</h3>
+  <pre><code>:root {
+  --dur-fast: 120ms;  --dur-base: 200ms;  --dur-slow: 300ms;
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-in:  cubic-bezier(.4, 0, 1, 1);
+}
+.sheet.open    { transition: transform var(--dur-slow) var(--ease-out); }
+.sheet.closing { transition: transform var(--dur-base) var(--ease-in); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .sheet.open, .sheet.closing {
+    transform: none;
+    transition: opacity var(--dur-base) linear;  /* ลดการเคลื่อนที่ แต่คง feedback */
+  }
+}</code></pre>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>เคารพ prefers-reduced-motion:</strong> ค่า <code>reduce</code> หมายถึงผู้ใช้ขอให้ลดการเคลื่อนไหวที่ไม่จำเป็น ตัว motion ที่ใหญ่ เช่น parallax, zoom, slide ทั้งหน้า, วิดีโอพื้นหลัง อาจทำให้คนที่มีอาการ vestibular เวียนหัว คลื่นไส้ หรือไมเกรน (W3C, web.dev)</li>
+    <li><strong>ลด ไม่ใช่ลบทุกอย่าง:</strong> web.dev และ MDN แนะนำให้คง feedback ที่จำเป็น เช่น ตัวโหลด หรือเปลี่ยนเป็น fade แทนการเลื่อน</li>
+    <li><strong>ระดับ WCAG:</strong> 2.3.3 Animation from Interactions เป็นระดับ AAA (motion จากการโต้ตอบต้องปิดได้ เว้นแต่จำเป็น และการเปลี่ยนแค่สี/opacity ไม่นับเป็น motion) ส่วน 2.2.2 Pause, Stop, Hide เป็นระดับ A: เนื้อหาที่ขยับเองเกิน 5 วินาทีและอยู่คู่กับเนื้อหาอื่นต้องมีปุ่มหยุด</li>
+    <li><strong>JavaScript animation ไม่ตามเอง:</strong> CSS ปรับตามค่าที่เปลี่ยนให้เอง แต่ JS ต้องฟัง <code>matchMedia('(prefers-reduced-motion: reduce)')</code> เอง (ต้องมีวงเล็บ)</li>
+    <li><strong>"100–300 ms" ไม่ใช่ตัวเลขของ Saffer:</strong> เป็นกฎที่บล็อกต่างๆ สรุปกันต่อๆ มา แหล่งที่เป็นหลักอย่าง NN/g ให้ช่วง 100–500 ms (ใช้บ่อย 100–400) และบางเว็บอ้าง NN/g ผิดเป็น 200–500 ms ตัวเลขทุกค่าเป็นแนวปฏิบัติ ไม่ใช่ผลทดลองที่ฟันธงค่าเดียว ต้องลองกับของจริง (NN/g บอกว่า 250 กับ 300 ms อาจรู้สึกต่างกันมาก)</li>
+    <li><strong>ความสนุกสึกหรอ:</strong> เอฟเฟกต์ที่น่ารักครั้งแรกอาจน่ารำคาญเมื่อเจอวันละร้อยครั้ง ยิ่งเกิดบ่อยยิ่งต้องสั้นและแผ่ว</li>
+    <li><strong>เสียงและ haptic เป็นส่วนเสริม:</strong> ห้ามเป็นช่องทางเดียวของ feedback</li>
+    <li>ค้นแล้วไม่พบแหล่งภาษาไทยที่น่าเชื่อถือ หนังสือต้นฉบับของ Saffer ไม่สามารถเปิดอ่านเต็มได้ในการค้นคว้ารอบนี้ รายละเอียด 4 ส่วนมาจากหน้าหนังสือและแหล่งรอง และไม่ได้ตรวจเนื้อหา Apple HIG ส่วน Motion โดยตรง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>เขียนได้ว่า trigger, rules, feedback, loop/mode ของ microinteraction นี้คืออะไร และ motion นี้ช่วยผู้ใช้อย่างไร</li>
+    <li>feedback ของสิ่งที่ผู้ใช้กดปรากฏภายใน ~100 ms และ ผลลัพธ์จริงไม่ถูก animation ถ่วง</li>
+    <li>ความยาว: ของเล็ก ~100–150 ms, dropdown/tooltip 150–200 ms, modal/sheet 200–300 ms, ไม่เกิน 400 ms; ออกเร็วกว่าเข้า</li>
+    <li>ease-out ตอนเข้า, ease-in ตอนออก, ไม่ใช้ linear กับการเคลื่อนที่ของ UI</li>
+    <li>animate เฉพาะ transform และ opacity ไม่ใช้ <code>transition: all</code></li>
+    <li>มี <code>@media (prefers-reduced-motion: reduce)</code> ที่ตัด slide/zoom/parallax/autoplay แต่คง feedback ด้วยสีหรือ opacity</li>
+    <li>JS animation ฟังการเปลี่ยนค่า reduced motion</li>
+    <li>เคลื่อนไหวที่เริ่มเองเกิน 5 วินาทีมีปุ่ม pause/stop</li>
+    <li>ทุกสถานะสุดท้ายถูกต้องแม้ animation ไม่เล่น และ focus-visible ตอบเท่ากับ hover</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/animation-duration/">Executing UX Animations: Duration and Motion Characteristics</a> — Nielsen Norman Group</li>
+    <li><a href="https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md">Material 3 Motion (duration และ easing tokens)</a> — Google, material-components-android</li>
+    <li><a href="https://m1.material.io/motion/duration-easing.html">Duration &amp; easing (Material Design 1)</a> — Google</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion">prefers-reduced-motion</a> — MDN, Mozilla</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timing-function">animation-timing-function</a> — MDN, Mozilla</li>
+    <li><a href="https://web.dev/articles/prefers-reduced-motion">prefers-reduced-motion: Sometimes less movement is more</a> — web.dev, Google</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">Understanding SC 2.3.3: Animation from Interactions</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">Understanding SC 2.2.2: Pause, Stop, Hide</a> — W3C WAI</li>
+    <li><a href="https://www.oreilly.com/library/view/microinteractions/9781449342760/">Microinteractions: Designing with Details</a> — Dan Saffer, O'Reilly, 2013 (เข้าถึงเนื้อหาเต็มไม่ได้)</li>
+    <li><a href="https://www.shopify.com/partners/blog/microinteractions">Microinteractions</a> — Shopify Partners (แหล่งรอง สรุปแนวคิดของ Saffer)</li>
+    <li><a href="https://thuongthanhto.medium.com/micro-interactions-and-micro-animations-88343702d3c6">Micro-interactions and micro-animations</a> — Medium (แหล่งรอง ที่มาของกฎ 100–300 ms)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var dur = document.getElementById('dur'), durv = document.getElementById('durv');
+  var eas = document.getElementById('eas'), ball = document.getElementById('ball');
+  var code = document.getElementById('code'), hint = document.getElementById('hint');
+  var play = document.getElementById('play');
+  function sync() {
+    var t = 'transition: left ' + dur.value + 'ms ' + eas.value + ';';
+    durv.textContent = dur.value + ' ms'; code.textContent = t;
+    var d = +dur.value, h;
+    if (d <= 150) h = 'สั้นมาก เหมาะกับ feedback เล็กๆ เช่น toggle, press';
+    else if (d <= 300) h = 'ช่วงที่ใช้บ่อยสุด เหมาะกับ dropdown, modal';
+    else if (d <= 400) h = 'ช้าแล้ว ใช้เมื่อเคลื่อนไกลหรือเปลี่ยนทั้งจอ';
+    else h = 'ยาวเกิน 400 ms ผู้ใช้เริ่มรู้สึกว่าต้องรอ (NN/g: ที่ 500 ms รู้สึกลาก)';
+    if (eas.value === 'linear') h += ' · linear ดูแข็ง ไม่เป็นธรรมชาติ';
+    hint.textContent = h;
+  }
+  function run() {
+    ball.style.transition = 'none'; ball.classList.remove('go'); void ball.offsetWidth;
+    ball.style.transition = 'left ' + dur.value + 'ms ' + eas.value;
+    ball.classList.add('go');
+  }
+  dur.addEventListener('input', sync); eas.addEventListener('change', sync);
+  play.addEventListener('click', run); sync();
+  ['t1', 't2'].forEach(function (id) {
+    var b = document.getElementById(id);
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+    });
+  });
+  function save(btnId, statusId, delay, okText, idle) {
+    var b = document.getElementById(btnId), s = document.getElementById(statusId);
+    b.addEventListener('click', function () {
+      setTimeout(function () { b.textContent = okText; b.classList.add('ok'); }, delay);
+      setTimeout(function () { b.textContent = 'บันทึก'; b.classList.remove('ok'); }, delay + 1500);
+    });
+  }
+  save('save1', 'save1s', 150, 'บันทึกแล้ว');
+  save('save2', 'save2s', 900, 'บันทึกแล้ว');
+})();
+</script>
+</body>
+</html>

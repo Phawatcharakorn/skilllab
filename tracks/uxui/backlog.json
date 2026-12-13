@@ -244,10 +244,12 @@
       "title": "Microinteractions และ Motion",
       "category": "interaction",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "Dan Saffer: trigger-rules-feedback-loops, duration 100–300ms, easing, prefers-reduced-motion",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:05:47Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-microinteractions-motion.html"
+      ]
     },
     {
       "slug": "navigation-ia",

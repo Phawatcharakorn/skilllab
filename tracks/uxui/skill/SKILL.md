@@ -89,7 +89,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - thumb zone: ห้ามอ้างแผนภาพโซนเป็นข้อเท็จจริง (Hoober เองขอให้เพิกเฉย) คนจับเครื่องเปลี่ยนบ่อย ให้เป้าใหญ่พอและไม่พึ่งมุมบนเพียงจุดเดียว
 - จัด alignment ให้ตรงกันทั้งหน้า ใช้แนวซ้ายร่วมกันน้อยเส้นที่สุด
 
-## 9. States และ feedback: `references/states-feedback.md`, `references/doherty-threshold-feedback.md`
+## 9. States และ feedback: `references/states-feedback.md`, `references/doherty-threshold-feedback.md`, `references/microinteractions-motion.md`
 - component ต้องครบทุก state: default, hover, **focus-visible**, active, disabled, loading
 - ทุกหน้ามี **empty state** (บอกว่าทำไมว่าง และปุ่มทำต่อ), **error state** (บอกว่าผิดอะไรและแก้อย่างไร) และ **loading state**
 - focus-visible ต้องเห็นชัด ring ≥ 3:1 กับพื้น ห้าม `outline:none` โดยไม่ทดแทน (WCAG 2.4.7/1.4.11) hover เป็นส่วนเสริม ห้ามเป็นสัญญาณเดียว disabled ต้องมีเหตุผลบอก
@@ -98,7 +98,10 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - เลือก indicator ตามเวลารอ: < 1s ไม่ต้องมี, ~2–10s ใช้ skeleton (ทั้งหน้า/รายการ) หรือ spinner + ข้อความ (ส่วนเดียว), ≥ 10s ใช้ progress bar แบบ determinate + ประมาณเวลา + ปุ่มยกเลิก ไม่แสดง "Loading…" ลอยๆ
 - optimistic UI ใช้เฉพาะ action ที่คาดผลได้และย้อนได้ ต้อง rollback + บอกสาเหตุ + ให้ลองใหม่ ห้ามใช้กับจ่ายเงินหรือลบถาวร แจ้งสถานะให้ screen reader ด้วย `role="status"` / `aria-busy` (WCAG 4.1.3)
 - action ที่ย้อนกลับไม่ได้ต้องให้ยืนยัน หรือดีกว่านั้นคือให้ **undo** ได้
-- motion ใช้ 150–300ms, ease-out สำหรับสิ่งที่เข้ามา และต้องรองรับ `prefers-reduced-motion`
+- **Microinteraction/motion** (`references/microinteractions-motion.md`): ก่อนทำ animation ระบุ trigger → rules → feedback → loop/mode และตอบได้ว่ามันช่วยผู้ใช้อย่างไร ถ้าตอบไม่ได้ให้ตัด
+- ระยะเวลา: toggle/hover/press ~100–150ms, dropdown/tooltip 150–200ms, modal/sheet 200–300ms, ไม่เกิน 400ms (NN/g: 100–500ms, 500 รู้สึกลาก) ของที่เกิดบ่อยให้สั้นกว่า ออกเร็วกว่าเข้า ไม่ใช้ค่าเดียวทั้งระบบ
+- easing: ease-out ตอนเข้า/ตอบ input, ease-in ตอนออก ห้าม `linear` ยกเว้น progress/loop; animate เฉพาะ `transform`/`opacity` ห้าม `transition: all`
+- ต้องมี `@media (prefers-reduced-motion: reduce)` ตัด parallax/slide/zoom/autoplay แต่**คง feedback** (fade/สี) ไม่ลบทั้งหมด; JS animation ต้องฟัง `matchMedia(...).change`; เคลื่อนไหวที่เริ่มเอง > 5 วินาทีต้องมี pause/stop (WCAG 2.2.2)
 
 ## 10. ฟอร์ม: `references/form-design.md`, `references/validation-errors.md`
 - **label อยู่เหนือช่อง**เสมอ ห้ามใช้ placeholder แทน label

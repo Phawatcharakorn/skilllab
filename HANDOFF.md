@@ -11,11 +11,11 @@
   - เว็บ: บทเรียน, หลักสูตร, การใช้โทเคน, ตั้งค่า (มีตัวเลือกโมเดล haiku/sonnet/opus)
   - workflows: deploy-pages, merge-claude-branch, run-now
   - `sync-skill.ps1`
-- **ยังไม่ได้สร้าง cloud scheduled task** เพราะ API ตอบว่า "Connect your GitHub account" (บัญชี claude.ai ยังไม่ได้เชื่อม GitHub)
+- cloud scheduled task สร้างแล้ว 2026-12-13: `trig_01FccXuRhcWxTrMQSvQPbqoQ` · https://claude.ai/code/routines/trig_01FccXuRhcWxTrMQSvQPbqoQ (ดีบักด้วย RemoteTrigger list_runs / get_run_log)
 
 ## เจ้าของต้องทำเอง (ตามลำดับ)
-1. เชื่อม GitHub กับ claude.ai: เปิด https://claude.ai/code แล้วกด connect GitHub / ติดตั้ง Claude GitHub App ให้ repo `skilllab` (แค่ repo นี้ก็พอ)
-2. บอก Claude ว่า "เชื่อม GitHub แล้ว" แล้ว Claude จะสร้าง task ตามค่าข้างล่าง
+1. ~~เชื่อม GitHub กับ claude.ai~~ เสร็จแล้ว
+2. ~~สร้าง task~~ เสร็จแล้ว
 3. (สำหรับปุ่ม "รันเลย") ในหน้า task บน claude.ai ให้เพิ่ม **API trigger** แล้วคัดลอก Fire URL กับ token ไปใส่ใน repo → Settings → Secrets and variables → Actions:
    - `ROUTINE_FIRE_URL`
    - `ROUTINE_FIRE_TOKEN`

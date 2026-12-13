@@ -174,6 +174,11 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - journey map: 1 actor ต่อ 1 map + scenario ที่มีข้อมูลรองรับ, phases → action สำคัญ → mindset (คำพูดจริง) → อารมณ์ → opportunity ที่มี owner/metric
 - JTBD statement = งานในสถานการณ์เฉพาะ ไม่มีชื่อ solution/อุปกรณ์/demographics ("Help me…" หรือ "When…, I want to…, so I can…")
 
+## 19. ความต่างที่เด่นและความสวย (Von Restorff / Aesthetic-Usability): `references/von-restorff-aesthetic-usability.md`
+- ในกลุ่มของที่เหมือนกัน ให้ของ "ต่าง" แค่ 1 อย่าง (ปกติคือ primary action) ที่เหลือเงียบและสม่ำเสมอ ถ้าเน้นหลายจุดจะแย่งกันเอง
+- ความต่างต้องมีมากกว่าสีอย่างเดียว (พื้น+น้ำหนัก+ป้าย, WCAG 1.4.1) และห้ามหน้าตาเหมือนโฆษณา (กล่องสีสด, animation, ตำแหน่ง banner/right rail) เพราะถูกข้าม (banner blindness)
+- ความสวยทำให้ผู้ใช้ให้อภัยปัญหา**เล็ก**เท่านั้น ห้ามใช้เป็นข้ออ้างข้าม usability test และตอนทดสอบให้ดูสิ่งที่ผู้ใช้ทำ ไม่ใช่แค่คำชม
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -188,6 +193,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก
 - [ ] navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่
 - [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
+- [ ] ของที่เน้นมี 1 จุดต่อกลุ่ม ต่างด้วยหลายสัญญาณ ไม่ใช่สีอย่างเดียว และไม่เหมือนโฆษณา
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

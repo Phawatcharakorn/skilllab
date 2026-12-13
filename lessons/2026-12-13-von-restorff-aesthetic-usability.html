@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Von Restorff และ Aesthetic-Usability Effect · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .vr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--s2); margin: var(--s3) 0; }
+  .vr-grid button, .demo button.act { font: inherit; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); cursor: pointer; }
+  .vr-grid button.hi { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .vr-grid button:focus-visible, .demo button.act:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .demo .btn-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s2) 0; }
+  .demo button.act[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+  .vr-out { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: var(--s3); }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); }
+  .mock .row2 { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
+  .mock .b { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); }
+  .mock .b.p { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .mock .b.loud { background: #e8b800; border-color: #e8b800; color: #000; font-weight: 700; }
+  .mock .b.red { background: #c0392b; border-color: #c0392b; color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ลำดับความสำคัญทางสายตา · คืนวันที่ 2026-12-13</p>
+  <h1>Von Restorff และ Aesthetic-Usability Effect</h1>
+  <p class="lede">สองเรื่องนี้เป็นเรื่องของ "สิ่งที่ตาและสมองรู้สึก" มากกว่า "สิ่งที่ระบบทำได้จริง" เรื่องแรก: ของที่ต่างจากพวกถูกจำและถูกสังเกตมากที่สุด จึงควรต่างแค่จุดเดียว เรื่องที่สอง: ของที่ดูสวยถูกมองว่าใช้ง่ายและได้รับการให้อภัยมากขึ้น แต่ความสวยบังปัญหาจริงได้เหมือนกัน</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>Von Restorff effect (isolation effect):</strong> ในกลุ่มของที่คล้ายกัน ชิ้นที่ต่างออกไปมีโอกาสถูกจำมากที่สุด (Laws of UX) นำมาใช้กับ UI คือทำให้สิ่งสำคัญ เช่น ปุ่มหลัก ต่างจากรอบข้างอย่างตั้งใจ</p>
+  <p><strong>Aesthetic-Usability effect:</strong> คนมักตัดสินว่าดีไซน์ที่น่าดูใช้ง่ายกว่าที่เป็นจริง และยอมรับปัญหาเล็กๆ ได้มากขึ้น</p>
+  <div class="formula">ต่างได้ = มีบริบทที่เหมือนกันก่อน + ต่างแค่ 1 จุด</div>
+  <p>สูตรนี้เป็นสรุปแนวคิดเพื่อจำง่าย ไม่ใช่สมการจากงานวิจัย</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p><strong>Von Restorff (1933):</strong> Hedwig von Restorff ให้รายการของหมวดเดียวกันและแทรกของที่ต่างออกไป 1 ชิ้น พบว่าชิ้นนั้นถูกจำได้ดีขึ้น ความต่างเป็นได้ทั้งขนาด สี ระยะ หรือความหมาย คำอธิบายที่เสนอมีหลายแบบ เช่น ชิ้นนั้นถูกดึง attention ตอนจำมากกว่า Hunt (1995) ชี้ว่าตัวขับน่าจะเป็น "ความขัดกับบริบท" คือต้องมีรูปแบบที่สม่ำเสมอให้ฝ่าฝืนก่อน นี่คือเหตุผลที่ถ้าเน้นทุกอย่าง ก็ไม่มีอะไรต่าง งานส่วนใหญ่ทดลองกับรายการคำ การเอามาใช้กับหน้าจอจึงเป็นการขยายความ</p>
+  <p><strong>Aesthetic-Usability (1995):</strong> Kurosu และ Kashimura จาก Hitachi Design Center ให้ผู้เข้าร่วม 252 คนประเมิน ATM 26 แบบ ทั้งความสวยและความใช้ง่าย พบว่าความสวยสัมพันธ์กับความใช้ง่ายที่ "รับรู้" มากกว่าความใช้ง่ายจริง Tractinsky และคณะ (2000) ทำซ้ำกับ ATM จำลองและพบว่าความสวยกำหนดการรับรู้ usability หลังใช้</p>
+  <p><strong>แต่ผลไม่ใช่ทางเดียว:</strong> Tuch และคณะ (2012) ทดลองร้านค้าออนไลน์ 4 เวอร์ชัน (80 คน) พบว่าความสวยไม่เปลี่ยน usability ที่รับรู้ แต่ usability ที่แย่ทำให้คนให้คะแนนความสวยต่ำลงหลังใช้ ผู้เขียนสรุปว่า "สวยแล้วใช้ง่าย" กลับทิศได้ในบางเงื่อนไข และ NN/g บอกว่าความสวยให้อภัยได้เฉพาะปัญหาเล็ก ถ้าแอปพังหรือช้ามาก ความสวยช่วยไม่ได้</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>เป้าหมาย: กดปุ่ม <strong>"ส่งใบสมัคร"</strong> ให้เร็วที่สุด เลือกจำนวนปุ่มที่เน้นสี แล้วกดเริ่ม ตำแหน่งปุ่มจะสุ่มทุกรอบ ลองเทียบเวลาระหว่าง "ไม่เน้น", "เน้น 1 ปุ่ม" (คือปุ่มเป้าหมาย) และ "เน้น 6 ปุ่ม"</p>
+    <div class="btn-row" role="group" aria-label="โหมดการเน้น">
+      <button class="act" type="button" data-mode="0" aria-pressed="false">ไม่เน้น</button>
+      <button class="act" type="button" data-mode="1" aria-pressed="true">เน้น 1 ปุ่ม</button>
+      <button class="act" type="button" data-mode="6" aria-pressed="false">เน้น 6 ปุ่ม</button>
+      <button class="act" type="button" id="vrStart">เริ่มรอบใหม่</button>
+    </div>
+    <div class="vr-grid" id="vrGrid" role="group" aria-label="ปุ่มทดลอง"></div>
+    <div class="vr-out" id="vrOut" aria-live="polite">กด "เริ่มรอบใหม่" เพื่อเริ่มจับเวลา</div>
+    <p class="small muted">เวลาในเครื่องคุณเป็นแค่ตัวอย่างให้รู้สึก ไม่ใช่การทดลองที่ควบคุมตัวแปร ถ้าเทียบหลายครั้งจะเห็นว่า "เน้น 6 ปุ่ม" ไม่ช่วยหาปุ่มเป้าหมาย และหากเป็นโหมดเน้น 1 ปุ่ม ปุ่มเป้าหมายคือปุ่มที่ต่างเพียงปุ่มเดียว</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock"><strong>ใบสมัครพร้อมส่ง</strong>
+        <div class="row2"><span class="b">ดูตัวอย่าง</span><span class="b">บันทึกร่าง</span><span class="b p">ส่งใบสมัคร</span></div>
+      </div>
+      <p class="small">ปุ่มหลักต่างด้วยพื้นเติมและน้ำหนักตัวอักษร ที่เหลือเงียบเหมือนกัน</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock"><strong>ใบสมัครพร้อมส่ง</strong>
+        <div class="row2"><span class="b loud">ดูตัวอย่าง</span><span class="b red">บันทึกร่าง</span><span class="b p">ส่งใบสมัคร</span></div>
+      </div>
+      <p class="small">ทุกปุ่มมีสีของตัวเอง ไม่มีอะไรต่างอีกต่อไป และสีแดง/เหลืองดูเหมือนคำเตือนหรือโฆษณา</p></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>เน้นสีอย่างเดียวไม่พอ:</strong> WCAG 1.4.1 ห้ามสื่อความต่างด้วยสีอย่างเดียว ให้เพิ่มพื้นเติม น้ำหนักตัวอักษร หรือป้ายกำกับ</li>
+    <li><strong>อย่าให้ดูเหมือนโฆษณา:</strong> NN/g รายงานว่าผู้ใช้ข้ามของที่หน้าตาเหมือนโฆษณา (พื้นสีสด, animation, ตำแหน่ง right rail ได้ fixation แค่ 0.8% ในการศึกษาหนึ่ง) ความต่างต้องอยู่ในภาษาของหน้านั้น</li>
+    <li><strong>animation เพื่อเน้น</strong> ต้องเคารพ <code>prefers-reduced-motion</code></li>
+    <li><strong>ความสวยบัง usability test:</strong> ผู้ร่วมทดสอบอาจชมทั้งที่ทำงานไม่สำเร็จ ให้ดูสิ่งที่ทำ ไม่ใช่แค่สิ่งที่พูด และอย่าถามนำ</li>
+    <li><strong>ความเชื่อที่ไม่มีหลักฐาน:</strong> งานต้นฉบับเป็นการจำรายการ ไม่ใช่ conversion ห้ามอ้างว่า "ปุ่มสีส้มเพิ่มยอดขาย x%" จากกฎนี้</li>
+    <li>ข้อมูลของ Kurosu, Tractinsky, Tuch และ Hunt ในบทเรียนนี้ได้จากแหล่งรองและบทคัดย่อ ไม่ได้อ่านเปเปอร์เต็ม และไม่พบแหล่งภาษาไทยที่ตรวจสอบได้</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ในหนึ่งกลุ่มมีของที่ "ต่าง" แค่ 1 อย่าง และที่เหลือสม่ำเสมอ</li>
+    <li>ความต่างใช้อย่างน้อย 2 สัญญาณ (พื้น + น้ำหนัก/ป้าย) ไม่ใช่สีอย่างเดียว</li>
+    <li>ของที่เน้นไม่เหมือนโฆษณา (ไม่ใช่กล่องสีสด ไม่ลอยที่ right rail)</li>
+    <li>animation เน้นปิดหรือลดได้เมื่อผู้ใช้ตั้ง reduced motion</li>
+    <li>ตกแต่งเพื่อสนับสนุนเนื้อหา ไม่ใช่แทนการแก้ปัญหา usability</li>
+    <li>usability test วัดจากพฤติกรรม (สำเร็จ/เวลา/error) ไม่ใช่คำชมความสวย</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://lawsofux.com/von-restorff-effect/">Von Restorff Effect</a> — Laws of UX (Jon Yablonski)</li>
+    <li><a href="https://lawsofux.com/aesthetic-usability-effect/">Aesthetic-Usability Effect</a> — Laws of UX</li>
+    <li><a href="https://www.nngroup.com/articles/aesthetic-usability-effect/">The Aesthetic-Usability Effect</a> — Kate Moran, Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/">Banner Blindness: Old and New Findings</a> — Nielsen Norman Group</li>
+    <li><a href="https://en.wikipedia.org/wiki/Von_Restorff_effect">Von Restorff effect</a> — Wikipedia (แหล่งรอง สรุป von Restorff 1933, Hunt 1995)</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">Understanding SC 1.4.1 Use of Color</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://academic.oup.com/iwc/article-abstract/13/2/127/898608">What is beautiful is usable</a> — Tractinsky, Shoval-Katz &amp; Ikar, 2000</li>
+    <li><a href="https://research.google/pubs/is-beautiful-really-usable-toward-understanding-the-relation-between-usability-aesthetics-and-affect-in-hci/">Is beautiful really usable?</a> — Tuch et al., 2012</li>
+    <li>Hunt, R. R. (1995). The subtlety of distinctiveness: What von Restorff really did. Psychonomic Bulletin &amp; Review 2, 105-112</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var grid=document.getElementById('vrGrid'), out=document.getElementById('vrOut');
+  var labels=['ดูตัวอย่าง','บันทึกร่าง','ยกเลิก','แชร์','พิมพ์','ส่งออก','ตั้งค่า','ช่วยเหลือ','ส่งใบสมัคร','ลบ','คัดลอก','ย้อนกลับ'];
+  var target='ส่งใบสมัคร', mode=1, t0=0, running=false;
+  var modeBtns=document.querySelectorAll('[data-mode]');
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function render(){
+    grid.innerHTML='';
+    var order=shuffle(labels.slice());
+    var others=order.filter(function(l){return l!==target;});
+    var hi={};
+    if(mode===1){hi[target]=1;}
+    if(mode===6){hi[target]=1;shuffle(others.slice()).slice(0,5).forEach(function(l){hi[l]=1;});}
+    order.forEach(function(l){
+      var b=document.createElement('button');b.type='button';b.textContent=l;
+      if(hi[l])b.className='hi';
+      b.addEventListener('click',function(){
+        if(!running){out.textContent='กด "เริ่มรอบใหม่" ก่อนเพื่อจับเวลา';return;}
+        if(l===target){var ms=Math.round(performance.now()-t0);running=false;
+          out.textContent='ถูกต้อง ใช้เวลา '+ms+' ms (โหมด: '+(mode===0?'ไม่เน้น':mode===1?'เน้น 1 ปุ่ม':'เน้น 6 ปุ่ม')+')';
+        } else {out.textContent='ไม่ใช่ปุ่ม "'+target+'" ลองใหม่';}
+      });
+      grid.appendChild(b);
+    });
+  }
+  function start(){render();running=true;t0=performance.now();out.textContent='เริ่มแล้ว: หาปุ่ม "'+target+'"';}
+  document.getElementById('vrStart').addEventListener('click',start);
+  modeBtns.forEach(function(b){b.addEventListener('click',function(){
+    mode=parseInt(b.getAttribute('data-mode'),10);
+    modeBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    running=false;render();out.textContent='เปลี่ยนโหมดแล้ว กด "เริ่มรอบใหม่" เพื่อจับเวลา';
+  });});
+  render();
+})();
+</script>
+</body>
+</html>

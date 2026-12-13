@@ -330,10 +330,12 @@
       "title": "Von Restorff และ Aesthetic-Usability Effect",
       "category": "laws",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ทำให้สิ่งสำคัญต่างออกไปแค่จุดเดียว, ความสวยทำให้คนให้อภัยปัญหา (Kurosu & Kashimura 1995)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:13Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-von-restorff-aesthetic-usability.html"
+      ]
     },
     {
       "slug": "teslers-law-postel",

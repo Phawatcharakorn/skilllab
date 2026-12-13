@@ -510,6 +510,134 @@
       "priority": 2,
       "status": "todo",
       "hint": "รีวิวตามเป้าหมายไม่ใช่รสนิยม, checklist ก่อนส่งงาน, ลำดับการแก้ (spacing → color → type → ...)"
+    },
+    {
+      "slug": "modals-dialogs-sheets",
+      "title": "Modal, dialog และ bottom sheet",
+      "category": "interaction",
+      "priority": 3,
+      "status": "todo",
+      "hint": "ใช้เมื่อไหร่/ไม่ควรใช้, focus trap, ปิดด้วย Esc/คลิกนอก, non-modal vs modal, sheet บนมือถือ"
+    },
+    {
+      "slug": "notifications-toasts",
+      "title": "Notification, toast และ banner",
+      "category": "interaction",
+      "priority": 3,
+      "status": "todo",
+      "hint": "ระดับความสำคัญ, เวลาแสดง (WCAG 2.2.1), role=status, undo ใน toast, push notification ไม่รบกวน"
+    },
+    {
+      "slug": "loading-skeleton-perceived-performance",
+      "title": "Loading, skeleton และ perceived performance",
+      "category": "interaction",
+      "priority": 3,
+      "status": "todo",
+      "hint": "spinner vs skeleton vs progress, optimistic UI, Core Web Vitals (LCP/INP/CLS) มุม UX"
+    },
+    {
+      "slug": "cards-lists-content-layout",
+      "title": "Card, list และการจัดวางเนื้อหา",
+      "category": "layout",
+      "priority": 3,
+      "status": "todo",
+      "hint": "card vs list vs table, scanning pattern F/Z, ความยาวบรรทัด, density"
+    },
+    {
+      "slug": "visual-rhythm-alignment",
+      "title": "Alignment, rhythm และ whitespace",
+      "category": "visual",
+      "priority": 3,
+      "status": "todo",
+      "hint": "grid ที่มองเห็น, optical alignment, vertical rhythm, whitespace เป็นเครื่องมือจัดกลุ่ม"
+    },
+    {
+      "slug": "shadow-elevation-depth",
+      "title": "Shadow, elevation และ depth",
+      "category": "visual",
+      "priority": 3,
+      "status": "todo",
+      "hint": "ระบบ elevation, เงาสมจริง, depth ใน dark mode, ไม่ใช้เงาเป็นของตกแต่ง"
+    },
+    {
+      "slug": "color-palette-building",
+      "title": "สร้าง palette และ color tokens",
+      "category": "color",
+      "priority": 3,
+      "status": "todo",
+      "hint": "OKLCH/HSL ramp, tint/shade, semantic colors, ทดสอบ contrast ทั้งชุด"
+    },
+    {
+      "slug": "type-scale-fluid",
+      "title": "Type scale และ fluid typography",
+      "category": "type",
+      "priority": 3,
+      "status": "todo",
+      "hint": "modular scale, clamp(), responsive type, ตัวเลขในตาราง, variable fonts"
+    },
+    {
+      "slug": "touch-gestures-haptics",
+      "title": "Touch target, gesture และ haptics ขั้นสูง",
+      "category": "interaction",
+      "priority": 3,
+      "status": "todo",
+      "hint": "thumb zone จากงานวิจัยจริง, gesture ต้องมีทางเลือก (WCAG 2.5.1), haptic feedback"
+    },
+    {
+      "slug": "checkout-payment-ux",
+      "title": "Checkout และ payment UX",
+      "category": "patterns",
+      "priority": 3,
+      "status": "todo",
+      "hint": "Baymard findings, guest checkout, ค่าส่งที่เห็นก่อน, PromptPay/QR บริบทไทย, trust signals"
+    },
+    {
+      "slug": "auth-login-signup",
+      "title": "Login, sign-up และ authentication UX",
+      "category": "forms",
+      "priority": 3,
+      "status": "todo",
+      "hint": "passkeys, magic link, OTP (autocomplete=one-time-code), password rules, WCAG 3.3.8"
+    },
+    {
+      "slug": "settings-preferences",
+      "title": "หน้า Settings และ preferences",
+      "category": "patterns",
+      "priority": 3,
+      "status": "todo",
+      "hint": "จัดกลุ่ม, toggle vs checkbox, save ทันที vs ปุ่ม save, ค่า default"
+    },
+    {
+      "slug": "charts-data-viz-ux",
+      "title": "กราฟและ data visualization สำหรับ UI",
+      "category": "patterns",
+      "priority": 3,
+      "status": "todo",
+      "hint": "เลือกชนิดกราฟ, สีสำหรับ category/sequential, label โดยตรงแทน legend, a11y ของกราฟ"
+    },
+    {
+      "slug": "cognitive-biases-ux",
+      "title": "Cognitive bias ที่ใช้ใน UX (อย่างมีจริยธรรม)",
+      "category": "laws",
+      "priority": 3,
+      "status": "todo",
+      "hint": "anchoring, default effect, framing, social proof, choice overload ต่างจาก dark pattern อย่างไร"
+    },
+    {
+      "slug": "ux-metrics-analytics",
+      "title": "วัดผล UX: metrics และ analytics",
+      "category": "research",
+      "priority": 3,
+      "status": "todo",
+      "hint": "SUS, task success, time on task, HEART framework, funnel, A/B test เบื้องต้น"
+    },
+    {
+      "slug": "inclusive-design-older-users",
+      "title": "Inclusive design และผู้ใช้สูงอายุ",
+      "category": "a11y",
+      "priority": 3,
+      "status": "todo",
+      "hint": "ผู้สูงอายุไทย, cognitive a11y (COGA), ภาษาง่าย, ขนาดตัวอักษร/เป้ากด, low literacy"
     }
   ]
 }

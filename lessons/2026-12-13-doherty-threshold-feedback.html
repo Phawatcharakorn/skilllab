@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doherty Threshold และ Response Time · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .sim-out { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: var(--s4); min-height: 150px; margin-top: var(--s3); }
+  .sim-out .sk { height: 14px; background: var(--line); border-radius: 4px; margin-bottom: var(--s3); }
+  .sim-out .sk.w1 { width: 40%; } .sim-out .sk.w2 { width: 90%; } .sim-out .sk.w3 { width: 70%; }
+  .spin { width: 24px; height: 24px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: var(--s2); }
+  .pbar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; margin: var(--s2) 0; }
+  .pbar > i { display: block; height: 100%; width: 0; background: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .spin { animation: sp .8s linear infinite; }
+    .sim-out .sk { animation: pu 1.2s ease-in-out infinite alternate; }
+    @keyframes sp { to { transform: rotate(360deg); } }
+    @keyframes pu { to { opacity: .5; } }
+  }
+  .demo select { font: inherit; min-height: 44px; }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--paper); }
+  .mock .b { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+  .mock .b[disabled] { background: var(--ink-3); border-color: var(--ink-3); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · states และ feedback · คืนวันที่ 2026-12-13</p>
+  <h1>Doherty Threshold และ Response Time</h1>
+  <p class="lede">ผู้ใช้ทนรอได้แค่ไหน และเราควรโชว์อะไรระหว่างที่เขารอ? คำตอบสั้นๆ คือ ตอบรับให้ทันที (ไม่เกินราว 0.1 วินาที) พยายามให้ระบบกับคนไม่ต้องรอกัน (ราว 0.4 วินาทีตาม Doherty) และเลือกตัวบอกสถานะตามความยาวของการรอ ตัวเลขทั้งหมดเป็นแนวทางเชิงปฏิบัติ ไม่ใช่ค่าคงที่ของสมองมนุษย์</p>
+
+  <h2>หลักการ</h2>
+  <p>มีสองกรอบที่มักถูกพูดถึงคู่กัน:</p>
+  <ul>
+    <li><strong>Doherty Threshold:</strong> Walter Doherty และ Ahrvind Thadani จาก IBM (1982) รายงานว่าเมื่อคอมพิวเตอร์ตอบภายในราว <strong>400 ms</strong> (จากมาตรฐานเดิมราว 2 วินาที) ผู้ใช้ทำงานต่อเนื่องและผลิตภาพเพิ่มขึ้นมาก แปลว่าไม่มีใครต้องรอใคร (ข้อมูลจาก Laws of UX)</li>
+    <li><strong>Nielsen 3 limits:</strong> Jakob Nielsen (1993) แบ่งการรอเป็น 3 ช่วง</li>
+  </ul>
+  <table class="data">
+    <thead><tr><th>ช่วง</th><th>ผู้ใช้รู้สึกอย่างไร</th><th>ควรทำอะไร</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0.1 วินาที</td><td>ระบบตอบสนองทันที เหมือนตัวเองเป็นคนทำ</td><td>แสดงผลลัพธ์เลย ไม่ต้องมี feedback พิเศษ</td></tr>
+      <tr><td class="num">1 วินาที</td><td>สังเกตเห็นการหน่วง แต่ความคิดไม่ขาดตอน</td><td>เกิน 1 วินาทีให้บอกว่าระบบกำลังทำงาน</td></tr>
+      <tr><td class="num">10 วินาที</td><td>ความสนใจเริ่มหลุด ไปทำอย่างอื่น</td><td>ต้องมี percent-done และให้ยกเลิกได้</td></tr>
+    </tbody>
+  </table>
+  <p>สองกรอบนี้ไม่ใช่ค่าเดียวกัน 400 ms อยู่ระหว่าง "ทันที" กับ "flow ไม่ขาด" ใช้คู่กันได้ดังนี้: 400 ms เป็นเป้าหมายว่าอย่างน้อยต้อง "ตอบรับ" ให้ทัน ส่วน 0.1/1/10 วินาทีช่วยเลือกว่าจะโชว์อะไร</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>งานของ Doherty และ Thadani เป็นรายงานของ IBM เรื่อง "The Economic Value of Rapid Response Time" (1982) ผู้เขียนบทเรียนนี้เข้าถึงเนื้อหาเต็มไม่ได้ ตัวเลข 400 ms จึงมาจาก Laws of UX ซึ่งเป็นแหล่งรอง ส่วนกรอบ 0.1/1/10 วินาทีของ Nielsen เขาเองบอกว่ารวบรวมมาจากงานเก่า (Miller 1968 และ Card และคณะ 1991) และยืนยันในปี 2014 ว่าใช้กับเว็บเหมือนเดิม</p>
+  <p>มีคำเตือนที่ควรรู้: Kent Beck เขียนว่าไม่มีงานวิจัยที่บอกว่า "ความสนใจเริ่มหลุดที่ 400 ms พอดี" เขาเรียกมันว่า threshold ที่เกิดจากการใช้งานจริง (practically motivated) ไม่ใช่กฎของการรับรู้ แต่ผลของความหน่วงที่คนส่วนใหญ่เคยรู้สึกนั้นจริง</p>
+  <p>อีกด้านคือ <strong>perceived performance</strong> ความเร็วที่รู้สึกปรับได้ด้วย UI เช่น งานของ Nah (2004 อ้างใน NN/g) พบว่าคนที่เห็น progress bar เคลื่อนไหวยอมรอเฉลี่ยนานกว่าคนที่ไม่เห็นอะไรราว 3 เท่า และพึงพอใจกว่า</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>เลือกเวลารอและตัวบอกสถานะ แล้วกดปุ่มดูว่ารู้สึกอย่างไร เวลาที่ตั้งเป็นการจำลองในเบราว์เซอร์นี้ ไม่ใช่การวัดจริง ลองจับความรู้สึกว่าที่ช่วงไหน indicator ช่วย และช่วงไหนกลับรบกวน ใช้คีย์บอร์ดได้ด้วย Tab และ Enter</p>
+    <div class="row">
+      <label for="dly">เวลารอ</label>
+      <select id="dly">
+        <option value="80">0.08 วินาที</option>
+        <option value="400">0.4 วินาที</option>
+        <option value="1000">1 วินาที</option>
+        <option value="3000" selected>3 วินาที</option>
+        <option value="10000">10 วินาที</option>
+      </select>
+      <label for="ind">ตัวบอกสถานะ</label>
+      <select id="ind">
+        <option value="none">ไม่มีอะไร</option>
+        <option value="spin">spinner + ข้อความ</option>
+        <option value="skel" selected>skeleton</option>
+        <option value="bar">progress bar พร้อมยกเลิก</option>
+      </select>
+      <button class="btn" id="run" type="button">โหลดรายการ</button>
+    </div>
+    <div class="sim-out" id="out" aria-live="polite" aria-busy="false">กดปุ่ม "โหลดรายการ"</div>
+    <p class="small" id="note"></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p><button class="b" type="button" disabled>กำลังบันทึก</button></p>
+        <p class="small" role="status">ปุ่มเปลี่ยนสถานะทันทีและบอกสิ่งที่กำลังทำ ผู้ใช้เห็นว่าคลิกแรกสำเร็จแล้ว ไม่ต้องกดซ้ำ</p>
+      </div>
+      <p class="small">ถ้าล้มเหลว ให้ย้อนกลับพร้อมบอกสาเหตุและให้ลองใหม่ เช่น "บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง"</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p><button class="b" type="button">บันทึก</button></p>
+        <p class="small">กดแล้วไม่มีอะไรเปลี่ยนเป็นเวลา 2 วินาที แล้วมีข้อความ "ห้ามกดซ้ำ" ผู้ใช้ไม่รู้ว่ากดติดหรือไม่ จึงกดอีก</p>
+      </div>
+      <p class="small">ข้อความ "Loading…" ลอยๆ ก็ใช้ไม่ได้เช่นกัน เพราะไม่บอกความคืบหน้าเลย (NN/g)</p>
+    </div>
+  </div>
+
+  <h3>ตัวอย่างโค้ด: ตอบรับทันทีและแจ้งสถานะให้ screen reader</h3>
+  <pre><code>&lt;button id="save" type="button"&gt;บันทึกการเปลี่ยนแปลง&lt;/button&gt;
+&lt;p id="status" role="status"&gt;&lt;/p&gt;
+
+save.addEventListener('click', async () =&gt; {
+  save.disabled = true; save.textContent = 'กำลังบันทึก';
+  status.textContent = 'กำลังบันทึก';
+  try { await fetch('/api/save', { method: 'POST' }); status.textContent = 'บันทึกแล้ว'; }
+  catch { status.textContent = 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; }
+  finally { save.disabled = false; save.textContent = 'บันทึกการเปลี่ยนแปลง'; }
+});</code></pre>
+
+  <h3>เลือกตัวบอกสถานะตามเวลารอ</h3>
+  <ul>
+    <li><strong>ต่ำกว่า 1 วินาที:</strong> ไม่ต้องมี skeleton หรือ spinner การวาบสั้นๆ ทำให้รู้สึกกระตุก (NN/g) แต่ปุ่มที่กดต้องตอบรับทันที</li>
+    <li><strong>ประมาณ 2 ถึง 10 วินาที:</strong> skeleton สำหรับทั้งหน้าหรือรายการ, spinner พร้อมข้อความสำหรับส่วนเดียว เช่น card หรือวิดีโอ</li>
+    <li><strong>10 วินาทีขึ้นไป หรือเป็น process เช่น upload:</strong> progress bar แบบ determinate พร้อมประมาณเวลาและปุ่มยกเลิก ไม่ใช้ skeleton เพราะชวนเข้าใจผิด</li>
+    <li><strong>optimistic UI:</strong> แสดงผลล่วงหน้าทันทีสำหรับ action ที่คาดผลได้และย้อนได้ เช่น กดถูกใจ ติ๊กรายการ ถ้าล้มเหลวต้อง rollback บอกสาเหตุ และให้ลองใหม่ ห้ามใช้กับการจ่ายเงินหรือลบถาวร</li>
+  </ul>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>400 ms ไม่ใช่ค่าทางวิทยาศาสตร์:</strong> ใช้เป็นเป้าหมายการออกแบบ ไม่ใช่เส้นแบ่งตายตัวของความสนใจ</li>
+    <li><strong>"ต่ำกว่า 400 ms ผู้ใช้จะติด" เป็นสำนวนเล่าต่อ:</strong> อย่าใช้เป็นหลักฐานเชิงปริมาณ</li>
+    <li><strong>แหล่งต่างกันเล็กน้อย:</strong> NN/g เขียนช่วง spinner เป็น "2 ถึง 10 วินาที" ในบทความ skeleton และ "2 ถึง 9 วินาที" ในสรุปของบทความ progress indicators ถือเป็นช่วงเดียวกัน จุดเปลี่ยนคือ 10 วินาที</li>
+    <li><strong>skeleton ไม่ได้ชนะ spinner เสมอไป:</strong> NN/g เขียนข้อดีของมันเป็นเหตุผลเชิงออกแบบ ไม่ได้สรุปผลการทดลอง อย่ามองว่ามันแก้ความช้าจริง ต้อง optimize เองด้วย</li>
+    <li><strong>animation ต้องเคารพ <code>prefers-reduced-motion</code></strong> และ shimmer แรงๆ รบกวนบางคน</li>
+    <li><strong>วัดของจริง:</strong> บนเว็บใช้ INP (Core Web Vitals) ดี ≤ 200 ms, ต้องปรับปรุง ≤ 500 ms, แย่ &gt; 500 ms ที่ percentile 75 ของข้อมูลจริง (web.dev)</li>
+    <li><strong>ความหน่วงที่ตั้งใจ</strong> อาจทำให้กระบวนการดูน่าเชื่อถือ (Laws of UX) แต่ไม่ควรใช้หลอกผู้ใช้หรือทำให้ช้ากว่าที่จำเป็น</li>
+    <li>ค้นแล้วไม่พบแหล่งภาษาไทยที่น่าเชื่อถือสำหรับหัวข้อนี้ หลักการไม่ขึ้นกับภาษา แต่ข้อความสถานะควรเป็นไทยสั้นๆ ที่บอกผลลัพธ์ เช่น "กำลังบันทึก" "บันทึกแล้ว"</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>กดแล้วเห็นการเปลี่ยนแปลงภายใน ~100 ms (ปุ่มเปลี่ยน state หรือผลล่วงหน้า)</li>
+    <li>การรอเกิน 1 วินาทีมีตัวบอกสถานะ ไม่ใช่ "Loading…" ลอยๆ</li>
+    <li>2–10 วินาที: skeleton หรือ spinner พร้อมข้อความ; ≥ 10 วินาที: progress bar + ประมาณเวลา + ยกเลิกได้</li>
+    <li>optimistic UI มี rollback, ข้อความบอกสาเหตุ และปุ่มลองใหม่; ไม่ใช้กับการจ่ายเงินหรือลบถาวร</li>
+    <li>ผลลัพธ์ที่โหลดไม่ทำให้ layout ขยับ</li>
+    <li>สถานะ loading/สำเร็จ/ผิดพลาดถูกประกาศให้ screen reader (<code>role="status"</code>, <code>aria-busy</code>) โดยไม่ย้าย focus</li>
+    <li>animation เคารพ <code>prefers-reduced-motion</code></li>
+    <li>วัด INP จากข้อมูลจริง ไม่ใช้แค่ความรู้สึก</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/response-times-3-important-limits/">Response Times: The 3 Important Limits</a> — Jakob Nielsen, Nielsen Norman Group, 1993 (ปรับปรุง 2014)</li>
+    <li><a href="https://lawsofux.com/doherty-threshold/">Doherty Threshold</a> — Laws of UX</li>
+    <li><a href="https://www.vm.ibm.com/devpages/jelliott/evrrt1.html">The Economic Value of Rapid Response Time</a> — Doherty &amp; Thadani, IBM GE20-0752, 1982 (ต้นฉบับ เข้าถึงเนื้อหาเต็มไม่ได้)</li>
+    <li><a href="https://www.nngroup.com/articles/progress-indicators/">Progress Indicators Make a Slow System Less Insufferable</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/skeleton-screens/">Skeleton Screens 101</a> — Nielsen Norman Group</li>
+    <li><a href="https://web.dev/articles/rail">Measure performance with the RAIL model</a> — web.dev, Google</li>
+    <li><a href="https://web.dev/articles/inp">Interaction to Next Paint (INP)</a> — web.dev, Google</li>
+    <li><a href="https://newsletter.kentbeck.com/p/the-precious-eyeblink">The Precious Eyeblink</a> — Kent Beck</li>
+    <li><a href="https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates">Optimistic Updates</a> — TanStack Query docs</li>
+    <li><a href="https://developer.android.com/develop/ui/compose/components/progress">Progress indicators</a> — Android Developers / Material Design</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">Understanding SC 4.1.3: Status Messages</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy">aria-busy</a> — MDN</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var out = document.getElementById('out'), note = document.getElementById('note'), btn = document.getElementById('run');
+  var timer = null, tick = null;
+  var hints = {
+    80: 'ต่ำกว่า 0.1 วินาที: รู้สึกทันที ไม่ควรมี indicator ใดๆ',
+    400: 'ราว 0.4 วินาที: ยังอยู่ในกรอบ Doherty ถ้ามี indicator มักวาบจนรู้สึกกระตุก',
+    1000: 'ราว 1 วินาที: ความคิดยังไม่ขาด แต่ควรเริ่มบอกว่ากำลังทำงาน',
+    3000: 'ช่วง 2–10 วินาที: skeleton หรือ spinner พร้อมข้อความเหมาะสม',
+    10000: 'ถึง 10 วินาที: ควรเป็น progress bar ที่ประมาณเวลาและยกเลิกได้'
+  };
+  function done() {
+    clearTimeout(timer); clearInterval(tick);
+    out.setAttribute('aria-busy', 'false');
+    out.textContent = 'โหลดเสร็จ: มีรายการ 3 อย่าง (จำลอง)';
+    btn.disabled = false;
+  }
+  btn.addEventListener('click', function () {
+    var d = +document.getElementById('dly').value, kind = document.getElementById('ind').value;
+    note.textContent = hints[d] || '';
+    btn.disabled = true; out.setAttribute('aria-busy', 'true');
+    clearTimeout(timer); clearInterval(tick);
+    if (kind === 'none') out.textContent = '';
+    else if (kind === 'spin') out.innerHTML = '<span class="spin" aria-hidden="true"></span>กำลังโหลดรายการ';
+    else if (kind === 'skel') out.innerHTML = '<div class="sk w1"></div><div class="sk w2"></div><div class="sk w3"></div>';
+    else {
+      out.innerHTML = '<div>กำลังโหลดรายการ <span id="pc">0</span>%</div><div class="pbar"><i id="pf"></i></div><button class="btn" id="cx" type="button">ยกเลิก</button>';
+      var t0 = performance.now();
+      tick = setInterval(function () {
+        var p = Math.min(99, Math.round((performance.now() - t0) / d * 100));
+        document.getElementById('pc').textContent = p;
+        document.getElementById('pf').style.width = p + '%';
+      }, 100);
+      document.getElementById('cx').addEventListener('click', function () {
+        clearTimeout(timer); clearInterval(tick);
+        out.setAttribute('aria-busy', 'false'); out.textContent = 'ยกเลิกแล้ว'; btn.disabled = false;
+      });
+    }
+    timer = setTimeout(done, d);
+  });
+})();
+</script>
+</body>
+</html>

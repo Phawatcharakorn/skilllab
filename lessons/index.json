@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-doherty-threshold-feedback.html",
+    "track": "uxui",
+    "slug": "doherty-threshold-feedback",
+    "title": "Doherty Threshold และ Response Time",
+    "category": "laws",
+    "night": "2026-12-13",
+    "summary": "Doherty ~400 ms (แนวทางเชิงปฏิบัติ ไม่ใช่ค่าวิทยาศาสตร์ตายตัว) และ Nielsen 0.1/1/10 วินาที: ตอบรับทันที เลือก skeleton/spinner/progress bar ตามเวลารอ และใช้ optimistic UI พร้อม rollback"
+  },
+  {
     "file": "lessons/2026-12-13-gestalt-principles.html",
     "track": "uxui",
     "slug": "gestalt-principles",

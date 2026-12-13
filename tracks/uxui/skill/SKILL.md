@@ -77,7 +77,9 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 ## 9. States และ feedback: `references/states-feedback.md`, `references/doherty-threshold-feedback.md`
 - component ต้องครบทุก state: default, hover, **focus-visible**, active, disabled, loading
 - ทุกหน้ามี **empty state** (บอกว่าทำไมว่าง และปุ่มทำต่อ), **error state** (บอกว่าผิดอะไรและแก้อย่างไร) และ **loading state**
-- ระบบตอบสนองภายใน ~100ms ให้ผู้ใช้รู้สึกว่าทันที ถ้าเกิน ~400ms ควรแสดงสิ่งที่กำลังเกิดขึ้น (skeleton หรือ progress) และถ้าเกิน ~10 วินาที ต้องบอกความคืบหน้าและให้ยกเลิกได้
+- ตอบรับ input ภายใน ~100ms (pressed/disabled/optimistic) ให้ดูทันที ตั้งเป้าให้ผู้ใช้กับระบบไม่รอกันที่ < ~400ms (Doherty เป็นแนวทาง ไม่ใช่ค่าตายตัว) INP ดี ≤ 200ms
+- เลือก indicator ตามเวลารอ: < 1s ไม่ต้องมี, ~2–10s ใช้ skeleton (ทั้งหน้า/รายการ) หรือ spinner + ข้อความ (ส่วนเดียว), ≥ 10s ใช้ progress bar แบบ determinate + ประมาณเวลา + ปุ่มยกเลิก ไม่แสดง "Loading…" ลอยๆ
+- optimistic UI ใช้เฉพาะ action ที่คาดผลได้และย้อนได้ ต้อง rollback + บอกสาเหตุ + ให้ลองใหม่ ห้ามใช้กับจ่ายเงินหรือลบถาวร แจ้งสถานะให้ screen reader ด้วย `role="status"` / `aria-busy` (WCAG 4.1.3)
 - action ที่ย้อนกลับไม่ได้ต้องให้ยืนยัน หรือดีกว่านั้นคือให้ **undo** ได้
 - motion ใช้ 150–300ms, ease-out สำหรับสิ่งที่เข้ามา และต้องรองรับ `prefers-reduced-motion`
 

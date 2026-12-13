@@ -80,8 +80,12 @@
       "title": "Doherty Threshold และ Response Time",
       "category": "laws",
       "priority": 1,
-      "status": "todo",
-      "hint": "400ms, Nielsen 0.1/1/10 วินาที, optimistic UI, skeleton vs spinner, perceived performance"
+      "status": "done",
+      "hint": "400ms, Nielsen 0.1/1/10 วินาที, optimistic UI, skeleton vs spinner, perceived performance",
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-doherty-threshold-feedback.html"
+      ]
     },
     {
       "slug": "nielsen-10-heuristics",

@@ -215,6 +215,12 @@ def main():
     in_blackout = (bo_s <= hm < bo_e) if bo_s <= bo_e else (hm >= bo_s or hm < bo_e)
     out["in_blackout"] = in_blackout
 
+    # --claim is once per sandbox: a second call returns the first claim instead of grabbing more topics
+    marker = ROOT / ".claimed.json"
+    if claim and marker.exists():
+        print(marker.read_text(encoding="utf-8"))
+        return
+
     if check:
         # a topic takes ~10-15 min, so stop starting new ones 20 min before the blackout
         soon = (bo_s - hm) % 1440 < 20
@@ -242,6 +248,8 @@ def main():
             if claim:
                 write_claims(topics, now_utc)
                 out["claimed"] = True
+    if claim and out.get("go"):
+        marker.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(json.dumps(out, ensure_ascii=False, indent=2))
 

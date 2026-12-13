@@ -17,7 +17,7 @@ python3 scripts/plan_run.py
   git add -A && git commit -m "claim: <slug>, <slug> [<night>]"
   git pull --rebase origin main && git push origin HEAD:main
   ```
-  ถ้า rebase ชนกัน ให้รัน `git rebase --abort && git reset --hard origin/main` แล้วเริ่มขั้นที่ 0 ใหม่ (ทำซ้ำได้ไม่เกิน 2 ครั้ง)
+  รัน `--claim` แค่ครั้งเดียว ถ้ารันซ้ำ ระบบจะคืนรายการเดิม ถ้า rebase ชนกัน ให้รัน `git rebase --abort && git reset --hard origin/main && rm -f .claimed.json` แล้วเริ่มขั้นที่ 0 ใหม่ (ทำซ้ำได้ไม่เกิน 2 ครั้ง)
   จากนั้นทำทุกหัวข้อใน `topics` ทีละหัวข้อตามลำดับ (`night` ใช้ตามที่ planner ให้มา)
 - **ก่อนเริ่มหัวข้อถัดไปทุกครั้ง** (ยกเว้นหัวข้อแรก) ให้รัน `python3 scripts/plan_run.py --check` ถ้าได้ `"start_next_topic": false` ให้หยุดทันที แล้วไปตอบคำตอบสุดท้าย เพราะเจ้าของห้ามรันช่วง 08:00–22:00 หัวข้อที่จองไว้แต่ยังไม่ได้ทำ ระบบจะปล่อยคืนเองหลัง 3 ชั่วโมง
 

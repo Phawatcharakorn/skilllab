@@ -26,6 +26,7 @@
 ## ค่าของ task ที่จะสร้าง (เจ้าของอนุมัติแล้ว 2026-12-13)
 - ชื่อ: SkillLab night research · environment Default (env_01RmWCDjFPQHULnrTV4SLn2u)
 - cron: `CRON_TZ=Asia/Bangkok 5 0-6,22-23 * * *` (นาทีที่ 5 ของทุกชั่วโมง ช่วง 22:00–06:00; ช่วงจริงตั้งในเว็บ)
+- **ห้ามรัน 08:00–22:00** (เจ้าของสั่ง 2026-12-14 ให้ใช้จนกว่าจะสั่งในแชตอีกครั้ง): `config.json` → `blackout` ถูกบังคับใน `scripts/plan_run.py` ก่อนเงื่อนไขอื่น ปุ่ม "รันเลย"/force_until ก็ข้ามไม่ได้ ส่วน cron ไม่มีรอบในช่วงนี้อยู่แล้ว
 - model: claude-sonnet-5-5 (เป็นตัวควบคุม งานค้นคว้าส่งให้ subagent ตาม `config.model`)
 - ไม่ต่อ connector (`clear_mcp_connections: true`)
 - tools: Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Agent

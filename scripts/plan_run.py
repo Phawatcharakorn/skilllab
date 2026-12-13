@@ -168,7 +168,16 @@ def main():
         "units_used_tonight": used,
     }
 
-    if config.get("paused") and not forced:
+    # Hard blackout (owner rule): never run in this daytime range, not even forced runs.
+    bo = config.get("blackout", {"start": "08:00", "end": "22:00"})
+    bo_s, bo_e = parse_hm(bo["start"]), parse_hm(bo["end"])
+    hm = now_local.hour * 60 + now_local.minute
+    in_blackout = (bo_s <= hm < bo_e) if bo_s <= bo_e else (hm >= bo_s or hm < bo_e)
+    out["in_blackout"] = in_blackout
+
+    if in_blackout:
+        out.update(go=False, reason="blackout %s-%s" % (bo["start"], bo["end"]))
+    elif config.get("paused") and not forced:
         out.update(go=False, reason="paused")
     elif not in_window and not forced:
         out.update(go=False, reason="outside window")

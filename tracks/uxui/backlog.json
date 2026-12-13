@@ -318,10 +318,12 @@
       "title": "Peak-End Rule และ Serial Position Effect",
       "category": "laws",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "Kahneman, primacy/recency, ใช้กับ onboarding/checkout/เมนู",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:13Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-peak-end-serial-position.html"
+      ]
     },
     {
       "slug": "von-restorff-aesthetic-usability",

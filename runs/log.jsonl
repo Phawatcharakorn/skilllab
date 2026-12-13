@@ -24,3 +24,4 @@
 {"ts": "2026-12-13T21:26:16+00:00", "night": "2026-12-13", "track": "uxui", "slug": "navigation-ia", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-navigation-ia.html", "sources": 10, "model": "sonnet"}
 {"ts": "2026-12-13T21:27:58+00:00", "night": "2026-12-13", "track": "uxui", "slug": "accessibility-foundations", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-accessibility-foundations.html", "sources": 18, "model": "sonnet"}
 {"ts": "2026-12-13T21:29:09+00:00", "night": "2026-12-13", "track": "uxui", "slug": "screen-readers-aria", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-screen-readers-aria.html", "sources": 12, "model": "sonnet"}
+{"ts": "2026-12-13T21:37:45+00:00", "night": "2026-12-13", "track": "uxui", "slug": "peak-end-serial-position", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-peak-end-serial-position.html", "sources": 11, "model": "sonnet"}

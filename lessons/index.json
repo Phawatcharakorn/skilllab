@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-peak-end-serial-position.html",
+    "track": "uxui",
+    "slug": "peak-end-serial-position",
+    "title": "Peak-End Rule และ Serial Position Effect",
+    "category": "laws",
+    "night": "2026-12-13",
+    "summary": "คนจำประสบการณ์จากจุดพีคกับตอนจบ และจำต้น/ท้ายลิสต์ได้ดี จึงควรออกแบบหน้าจบ ลดพีคลบ และวางของสำคัญที่ขอบเมนู แต่ผลไม่ใช่กฎตายตัว"
+  },
+  {
     "file": "lessons/2026-12-13-accessibility-foundations.html",
     "track": "uxui",
     "slug": "accessibility-foundations",

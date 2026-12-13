@@ -60,14 +60,17 @@ def window_state(now_local, start, end):
     today = now_local.date()
     if s == e:  # whole day
         return True, today.isoformat()
+    # outside the window (e.g. a forced morning run) counts toward the most recent night,
+    # so it never eats the budget of the night that has not started yet
+    last = today.isoformat() if mins >= s else (today - timedelta(days=1)).isoformat()
     if s < e:
-        return s <= mins < e, today.isoformat()
+        return s <= mins < e, last
     # window wraps midnight, e.g. 22:00-05:00
     if mins >= s:
         return True, today.isoformat()
     if mins < e:
         return True, (today - timedelta(days=1)).isoformat()
-    return False, today.isoformat()
+    return False, last
 
 
 MODEL_COST = {"haiku": 0.4, "sonnet": 1.0, "opus": 2.5}  # rough relative quota cost, used until calibrated
@@ -99,7 +102,24 @@ def percent_per_unit(config, log, calib):
     return round(float(config.get("default_percent_per_unit", 5)) * MODEL_COST[model], 2), 0
 
 
-def pick_topics(config, n):
+CLAIM_TTL = timedelta(hours=3)
+
+
+def claim_is_fresh(t, now_utc):
+    try:
+        return now_utc - datetime.fromisoformat(t["claimed_at"].replace("Z", "+00:00")) < CLAIM_TTL
+    except (KeyError, ValueError, AttributeError):
+        return False
+
+
+def base_status(t, now_utc):
+    """in-progress claims older than CLAIM_TTL go back to their previous status."""
+    if t.get("status") == "in-progress" and not claim_is_fresh(t, now_utc):
+        return t.get("prev_status", "todo")
+    return t.get("status")
+
+
+def pick_topics(config, n, now_utc):
     picks = []
     queues = []
     for track, tcfg in config.get("tracks", {}).items():
@@ -108,9 +128,9 @@ def pick_topics(config, n):
         bl = load_json(ROOT / "tracks" / track / "backlog.json", None)
         if not bl:
             continue
-        cand = [t for t in bl.get("topics", []) if t.get("status") in ("todo", "needs-depth")]
+        cand = [t for t in bl.get("topics", []) if base_status(t, now_utc) in ("todo", "needs-depth")]
         # todo before needs-depth, then priority, then file order
-        cand.sort(key=lambda t: (t.get("status") != "todo", t.get("priority", 2)))
+        cand.sort(key=lambda t: (base_status(t, now_utc) != "todo", t.get("priority", 2)))
         for t in cand:
             t["track"] = track
         queues.append((track, max(1, int(tcfg.get("weight", 1))), cand))
@@ -121,9 +141,26 @@ def pick_topics(config, n):
                 if cand and len(picks) < n:
                     picks.append(cand.pop(0))
     return [
-        {k: t.get(k) for k in ("track", "slug", "title", "category", "status", "hint")}
+        dict({k: t.get(k) for k in ("track", "slug", "title", "category", "hint")}, status=base_status(t, now_utc))
         for t in picks
     ]
+
+
+def write_claims(topics, now_utc):
+    stamp = now_utc.isoformat(timespec="seconds").replace("+00:00", "Z")
+    by_track = {}
+    for t in topics:
+        by_track.setdefault(t["track"], set()).add(t["slug"])
+    for track, slugs in by_track.items():
+        path = ROOT / "tracks" / track / "backlog.json"
+        bl = load_json(path, None)
+        for t in bl.get("topics", []):
+            if t.get("slug") in slugs:
+                if t.get("status") != "in-progress":
+                    t["prev_status"] = t.get("status", "todo")
+                t["status"] = "in-progress"
+                t["claimed_at"] = stamp
+        path.write_text(json.dumps(bl, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
@@ -132,9 +169,12 @@ def main():
     calib = load_jsonl(ROOT / "runs" / "calibration.jsonl")
 
     tz = get_tz(config.get("timezone", "Asia/Bangkok"))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    claim = "--claim" in sys.argv   # mark picked topics in-progress so parallel runs skip them
+    check = "--check" in sys.argv   # before each next topic: may I start another one?
     now_utc = datetime.now(timezone.utc)
-    if len(sys.argv) > 1:  # test hook: plan_run.py 2026-12-14T01:30
-        now_utc = datetime.fromisoformat(sys.argv[1]).replace(tzinfo=tz).astimezone(timezone.utc)
+    if args:  # test hook: plan_run.py 2026-12-14T01:30
+        now_utc = datetime.fromisoformat(args[0]).replace(tzinfo=tz).astimezone(timezone.utc)
     now_local = now_utc.astimezone(tz)
 
     win = config.get("window", {"start": "01:00", "end": "05:00"})
@@ -175,6 +215,13 @@ def main():
     in_blackout = (bo_s <= hm < bo_e) if bo_s <= bo_e else (hm >= bo_s or hm < bo_e)
     out["in_blackout"] = in_blackout
 
+    if check:
+        # a topic takes ~10-15 min, so stop starting new ones 20 min before the blackout
+        soon = (bo_s - hm) % 1440 < 20
+        ok = not in_blackout and not soon and not config.get("paused") and (in_window or forced)
+        print(json.dumps({"now_local": out["now_local"], "start_next_topic": ok}))
+        return
+
     if in_blackout:
         out.update(go=False, reason="blackout %s-%s" % (bo["start"], bo["end"]))
     elif config.get("paused") and not forced:
@@ -187,11 +234,14 @@ def main():
         n = int(config.get("max_units_per_run", 2))
         if not forced:
             n = min(n, allowed - used)
-        topics = pick_topics(config, n)
+        topics = pick_topics(config, n, now_utc)
         if not topics:
             out.update(go=False, reason="backlog empty")
         else:
             out.update(go=True, reason="forced run" if forced else "in window", units=len(topics), topics=topics)
+            if claim:
+                write_claims(topics, now_utc)
+                out["claimed"] = True
 
     print(json.dumps(out, ensure_ascii=False, indent=2))
 

@@ -49,6 +49,8 @@ def main():
     if topic is None:
         sys.exit(f"slug not in backlog: {a.slug}")
     topic["status"] = a.status
+    topic.pop("claimed_at", None)
+    topic.pop("prev_status", None)
     topic["last_studied"] = a.night
     topic.setdefault("lessons", [])
     if a.lesson not in topic["lessons"]:

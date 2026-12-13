@@ -11,7 +11,15 @@ python3 scripts/plan_run.py
 ```
 
 - ถ้า `"go": false` → **จบทันที** ไม่ค้นเว็บ ไม่แก้ไฟล์ ไม่ commit ตอบสั้นๆ ว่า `skip: <reason>` เพราะรอบที่ไม่มีงานควรใช้โทเคนให้น้อยที่สุด
-- ถ้า `"go": true` → ทำทุกหัวข้อใน `topics` ทีละหัวข้อตามลำดับ (`night` ใช้ตามที่ planner ให้มา)
+- ถ้า `"go": true` → **จองหัวข้อก่อน** เพราะอาจมีรอบอื่นรันขนานกันอยู่ ถ้าไม่จองจะได้หัวข้อซ้ำกัน:
+  ```
+  python3 scripts/plan_run.py --claim      # ใช้รายการ topics จาก output นี้ (ไม่ใช่ของรอบแรก)
+  git add -A && git commit -m "claim: <slug>, <slug> [<night>]"
+  git pull --rebase origin main && git push origin HEAD:main
+  ```
+  ถ้า rebase ชนกัน ให้รัน `git rebase --abort && git reset --hard origin/main` แล้วเริ่มขั้นที่ 0 ใหม่ (ทำซ้ำได้ไม่เกิน 2 ครั้ง)
+  จากนั้นทำทุกหัวข้อใน `topics` ทีละหัวข้อตามลำดับ (`night` ใช้ตามที่ planner ให้มา)
+- **ก่อนเริ่มหัวข้อถัดไปทุกครั้ง** (ยกเว้นหัวข้อแรก) ให้รัน `python3 scripts/plan_run.py --check` ถ้าได้ `"start_next_topic": false` ให้หยุดทันที แล้วไปตอบคำตอบสุดท้าย เพราะเจ้าของห้ามรันช่วง 08:00–22:00 หัวข้อที่จองไว้แต่ยังไม่ได้ทำ ระบบจะปล่อยคืนเองหลัง 3 ชั่วโมง
 
 ### ใครเป็นคนค้นคว้า (ดูจาก `model` ใน output ของ planner)
 - คุณ (session นี้) เป็น**ตัวควบคุม** หน้าที่: รัน planner, แบ่งงาน, ตรวจผล, commit และ push
@@ -88,6 +96,7 @@ git push origin HEAD:main
 ```
 
 - ถ้า rebase ชนกันที่ `config.json` ให้ใช้เวอร์ชันของ remote (เจ้าของตั้งค่าจากเว็บ) ถ้าชนที่ `backlog.json` หรือ `lessons/index.json` ให้ใช้เวอร์ชัน remote แล้วรัน `finish_topic.py` ใหม่
+- อาจมีรอบอื่นรันขนานกัน ถ้า rebase ชนที่ `SKILL.md`, `references/INDEX.md` หรือ `runs/log.jsonl` ให้**เก็บเนื้อหาของทั้งสองฝั่ง** (ลบ conflict marker และตัดบรรทัดที่ซ้ำ) จากนั้นตรวจว่า SKILL.md ยังไม่เกิน 300 บรรทัด แล้วรัน `git add` และ `git rebase --continue` ห้ามทิ้งงานของอีกรอบ
 - ถ้า push เข้า `main` ไม่ได้เพราะไม่มีสิทธิ์ ให้ push ไป branch `claude/learn-<night>` แทน GitHub Action `merge-claude.yml` จะ merge ให้เอง
 - ทำหัวข้อละ 1 commit แล้วค่อยเริ่มหัวข้อถัดไป ถ้าระหว่างทางโควตาหมด งานที่ commit ไปแล้วจะไม่หาย
 

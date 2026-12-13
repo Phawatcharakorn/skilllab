@@ -13,9 +13,9 @@
   },
   "budget_percent": 50,
   "model": "sonnet",
-  "max_units_per_run": 3,
+  "max_units_per_run": 8,
   "default_percent_per_unit": 5,
-  "force_until": null,
+  "force_until": "2026-12-14T00:55:00Z",
   "tracks": {
     "uxui": {
       "enabled": true,

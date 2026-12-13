@@ -140,8 +140,10 @@
       "title": "จิตวิทยาสีและวัฒนธรรม",
       "category": "color",
       "priority": 3,
-      "status": "todo",
-      "hint": "แยกสิ่งที่มีงานวิจัยรองรับออกจากความเชื่อ, ความหมายสีในบริบทไทย (สีประจำวัน, แดง=ราคา/ลด)"
+      "status": "in-progress",
+      "hint": "แยกสิ่งที่มีงานวิจัยรองรับออกจากความเชื่อ, ความหมายสีในบริบทไทย (สีประจำวัน, แดง=ราคา/ลด)",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:18Z"
     },
     {
       "slug": "dark-mode",
@@ -316,48 +318,60 @@
       "title": "Peak-End Rule และ Serial Position Effect",
       "category": "laws",
       "priority": 2,
-      "status": "todo",
-      "hint": "Kahneman, primacy/recency, ใช้กับ onboarding/checkout/เมนู"
+      "status": "in-progress",
+      "hint": "Kahneman, primacy/recency, ใช้กับ onboarding/checkout/เมนู",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:13Z"
     },
     {
       "slug": "von-restorff-aesthetic-usability",
       "title": "Von Restorff และ Aesthetic-Usability Effect",
       "category": "laws",
       "priority": 2,
-      "status": "todo",
-      "hint": "ทำให้สิ่งสำคัญต่างออกไปแค่จุดเดียว, ความสวยทำให้คนให้อภัยปัญหา (Kurosu & Kashimura 1995)"
+      "status": "in-progress",
+      "hint": "ทำให้สิ่งสำคัญต่างออกไปแค่จุดเดียว, ความสวยทำให้คนให้อภัยปัญหา (Kurosu & Kashimura 1995)",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:13Z"
     },
     {
       "slug": "teslers-law-postel",
       "title": "Tesler's Law และ Postel's Law",
       "category": "laws",
       "priority": 3,
-      "status": "todo",
-      "hint": "conservation of complexity, รับ input ยืดหยุ่น ส่งออกเข้มงวด (เช่น รับเบอร์โทรหลายรูปแบบ)"
+      "status": "in-progress",
+      "hint": "conservation of complexity, รับ input ยืดหยุ่น ส่งออกเข้มงวด (เช่น รับเบอร์โทรหลายรูปแบบ)",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:18Z"
     },
     {
       "slug": "goal-gradient-zeigarnik",
       "title": "Goal-Gradient และ Zeigarnik Effect",
       "category": "laws",
       "priority": 3,
-      "status": "todo",
-      "hint": "progress bar, checklist onboarding, ข้อควรระวังเรื่อง dark pattern"
+      "status": "in-progress",
+      "hint": "progress bar, checklist onboarding, ข้อควรระวังเรื่อง dark pattern",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:18Z"
     },
     {
       "slug": "dark-patterns-ethics",
       "title": "Dark patterns และจริยธรรม",
       "category": "research",
       "priority": 2,
-      "status": "todo",
-      "hint": "ประเภทของ deceptive patterns (Brignull), กฎหมาย/PDPA consent, วิธีออกแบบทางเลือกที่ซื่อตรง"
+      "status": "in-progress",
+      "hint": "ประเภทของ deceptive patterns (Brignull), กฎหมาย/PDPA consent, วิธีออกแบบทางเลือกที่ซื่อตรง",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:13Z"
     },
     {
       "slug": "user-research-methods",
       "title": "วิธีทำ UX research",
       "category": "research",
       "priority": 2,
-      "status": "todo",
-      "hint": "interview, usability test 5 คน (และข้อจำกัด), survey, analytics, เลือกวิธีตามคำถาม"
+      "status": "in-progress",
+      "hint": "interview, usability test 5 คน (และข้อจำกัด), survey, analytics, เลือกวิธีตามคำถาม",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:13Z"
     },
     {
       "slug": "personas-journey-maps",
@@ -372,24 +386,30 @@
       "title": "Usability testing ฉบับลงมือทำ",
       "category": "research",
       "priority": 2,
-      "status": "todo",
-      "hint": "เขียน task, think-aloud, SUS score, สรุปผลเป็น severity"
+      "status": "in-progress",
+      "hint": "เขียน task, think-aloud, SUS score, สรุปผลเป็น severity",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:13Z"
     },
     {
       "slug": "design-tokens-systems",
       "title": "Design tokens และ Design system",
       "category": "systems",
       "priority": 2,
-      "status": "todo",
-      "hint": "primitive → semantic → component tokens, ตั้งชื่อ, CSS variables, ตัวอย่าง Material 3, Carbon, Polaris"
+      "status": "in-progress",
+      "hint": "primitive → semantic → component tokens, ตั้งชื่อ, CSS variables, ตัวอย่าง Material 3, Carbon, Polaris",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:13Z"
     },
     {
       "slug": "iconography",
       "title": "Icon",
       "category": "visual",
       "priority": 2,
-      "status": "todo",
-      "hint": "icon + label, ชุด icon ที่สม่ำเสมอ (stroke/size), เมื่อไหร่ไม่ควรใช้ icon, ไม่ใช้ emoji แทน icon"
+      "status": "in-progress",
+      "hint": "icon + label, ชุด icon ที่สม่ำเสมอ (stroke/size), เมื่อไหร่ไม่ควรใช้ icon, ไม่ใช้ emoji แทน icon",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:13Z"
     },
     {
       "slug": "imagery-illustration",
@@ -416,32 +436,40 @@
       "title": "Onboarding และ First-run",
       "category": "patterns",
       "priority": 2,
-      "status": "todo",
-      "hint": "ลดขั้นตอนก่อนเห็นคุณค่า, progressive onboarding, empty state ตอนเริ่มใช้"
+      "status": "in-progress",
+      "hint": "ลดขั้นตอนก่อนเห็นคุณค่า, progressive onboarding, empty state ตอนเริ่มใช้",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:13Z"
     },
     {
       "slug": "search-filter",
       "title": "Search และ Filter",
       "category": "patterns",
       "priority": 2,
-      "status": "todo",
-      "hint": "autocomplete, faceted filter, no-results state, ค้นภาษาไทย (ตัดคำ/สะกดผิด)"
+      "status": "in-progress",
+      "hint": "autocomplete, faceted filter, no-results state, ค้นภาษาไทย (ตัดคำ/สะกดผิด)",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:18Z"
     },
     {
       "slug": "landing-pages",
       "title": "Landing page และ Marketing page",
       "category": "patterns",
       "priority": 2,
-      "status": "todo",
-      "hint": "hero ที่บอกคุณค่าใน 5 วินาที, social proof, โครงสร้าง section, สิ่งที่ทำให้ดูเป็น AI template และวิธีหลีกเลี่ยง"
+      "status": "in-progress",
+      "hint": "hero ที่บอกคุณค่าใน 5 วินาที, social proof, โครงสร้าง section, สิ่งที่ทำให้ดูเป็น AI template และวิธีหลีกเลี่ยง",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:18Z"
     },
     {
       "slug": "mobile-patterns-gestures",
       "title": "Mobile patterns และ Gesture",
       "category": "patterns",
       "priority": 2,
-      "status": "todo",
-      "hint": "Apple HIG vs Material, bottom sheet, swipe ที่ต้องมีทางเลือก, safe area"
+      "status": "in-progress",
+      "hint": "Apple HIG vs Material, bottom sheet, swipe ที่ต้องมีทางเลือก, safe area",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:18Z"
     },
     {
       "slug": "ux-writing",
@@ -460,16 +488,20 @@
       "title": "บริบทผู้ใช้ไทย",
       "category": "thai",
       "priority": 2,
-      "status": "todo",
-      "hint": "LINE login, PromptPay/QR, วันที่ พ.ศ./ค.ศ., รูปแบบเบอร์โทร/ที่อยู่/เลขบัตร, ความคาดหวังต่อแอปไทย"
+      "status": "in-progress",
+      "hint": "LINE login, PromptPay/QR, วันที่ พ.ศ./ค.ศ., รูปแบบเบอร์โทร/ที่อยู่/เลขบัตร, ความคาดหวังต่อแอปไทย",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:18Z"
     },
     {
       "slug": "design-critique-checklist",
       "title": "วิธีรีวิวงานดีไซน์ (Design critique)",
       "category": "research",
       "priority": 2,
-      "status": "todo",
-      "hint": "รีวิวตามเป้าหมายไม่ใช่รสนิยม, checklist ก่อนส่งงาน, ลำดับการแก้ (spacing → color → type → ...)"
+      "status": "in-progress",
+      "hint": "รีวิวตามเป้าหมายไม่ใช่รสนิยม, checklist ก่อนส่งงาน, ลำดับการแก้ (spacing → color → type → ...)",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T21:35:18Z"
     }
   ]
 }

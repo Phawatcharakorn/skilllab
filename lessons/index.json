@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-color-theory-ui.html",
+    "track": "uxui",
+    "slug": "color-theory-ui",
+    "title": "ทฤษฎีสีสำหรับ UI",
+    "category": "color",
+    "night": "2026-12-13",
+    "summary": "สี UI = neutral มี tint + accent สีเดียว + semantic คงที่; 60-30-10 เป็น heuristic; OKLCH คาดเดา lightness ได้กว่า HSL แต่ต้องคำนวณ WCAG ratio จริง และสเกล 50–900 ตรึง L ต่อขั้น"
+  },
+  {
     "file": "lessons/2026-12-13-visual-hierarchy.html",
     "track": "uxui",
     "slug": "visual-hierarchy",

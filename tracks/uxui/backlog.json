@@ -116,8 +116,12 @@
       "title": "ทฤษฎีสีสำหรับ UI",
       "category": "color",
       "priority": 1,
-      "status": "todo",
-      "hint": "HSL/OKLCH, 60-30-10, accent สีเดียว, semantic colors, สร้าง palette เป็นสเกล 50–900, การเลือก neutral ที่มี tint"
+      "status": "done",
+      "hint": "HSL/OKLCH, 60-30-10, accent สีเดียว, semantic colors, สร้าง palette เป็นสเกล 50–900, การเลือก neutral ที่มี tint",
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-color-theory-ui.html"
+      ]
     },
     {
       "slug": "contrast-wcag",

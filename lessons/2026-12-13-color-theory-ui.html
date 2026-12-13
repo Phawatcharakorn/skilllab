@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทฤษฎีสีสำหรับ UI · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s2); margin: var(--s4) 0; }
+  .sw { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s2) var(--s3); min-height: 84px; display: flex; flex-direction: column; justify-content: space-between; font-size: .8125rem; }
+  .sw b { font-size: 1.125rem; }
+  .sw .r { font-family: var(--mono); }
+  .ctl { display: grid; gap: var(--s2); margin-bottom: var(--s3); }
+  .ctl label { display: flex; justify-content: space-between; max-width: 420px; font-weight: 600; }
+  .ctl output { font-family: var(--mono); font-weight: 400; }
+  .mk { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: #fff; color: #1e2430; }
+  .mk h4 { margin: 0 0 var(--s2); font-size: 1rem; }
+  .mk .b { display: inline-block; padding: 10px 16px; border-radius: 6px; border: 0; font: inherit; font-weight: 600; min-height: 44px; }
+  .mk .b.p { background: #2848b8; color: #fff; }
+  .mk .b.s { background: transparent; color: #2c3445; border: 1px solid #6b7488; }
+  .mk .b.p2 { background: #c0392b; color: #fff; }
+  .mk .b.p3 { background: #e0a526; color: #fff; }
+  .mk .bar { height: 16px; display: flex; border-radius: 4px; overflow: hidden; margin: var(--s3) 0 var(--s1); }
+  .mk .msg { padding: 8px 12px; border-radius: 4px; margin-top: var(--s3); font-size: .9375rem; }
+  .mk .msg.err { background: #fbe9e7; color: #8e1f13; border-left: 4px solid #8e1f13; }
+  .mk .msg.err-bad { color: #e5604f; }
+  @media (max-width: 560px) { .scale { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · สีและ contrast · คืนวันที่ 2026-12-13</p>
+  <h1>ทฤษฎีสีสำหรับ UI</h1>
+  <p class="lede">สีใน UI ไม่ใช่เรื่องเลือกสีที่ชอบ แต่คือการตัดสินใจ 3 เรื่อง: neutral ใช้ทำพื้นและข้อความ, accent สีเดียวบอกว่า "กดตรงนี้", และ semantic colors บอกสถานะ ที่เหลือคือการสร้างสเกลสีให้ contrast คำนวณได้ ซึ่งเครื่องมือสมัยใหม่อย่าง OKLCH ช่วยได้มาก</p>
+
+  <h2>หลักการ</h2>
+  <h3>1. สามบทบาท</h3>
+  <ul>
+    <li><strong>Neutral</strong> พื้นหลัง ข้อความ เส้น มักกินพื้นที่ส่วนใหญ่ของหน้า</li>
+    <li><strong>Accent</strong> สีเดียว ใช้กับ action หลักและลิงก์ ถ้าทุกอย่างมีสี ก็ไม่มีอะไรเด่น</li>
+    <li><strong>Semantic</strong> success / warning / error / info ใช้ความหมายเดียวทั้งระบบ ห้ามเอาไปตกแต่ง (NN/g)</li>
+  </ul>
+
+  <h3>2. กฎ 60-30-10</h3>
+  <div class="formula">60% dominant (neutral) · 30% secondary · 10% accent</div>
+  <p>ยืมมาจากงานตกแต่งภายใน NN/g แนะนำให้เก็บ accent ไว้ที่ปุ่มหลัก ตัวเลขนี้เป็น <strong>heuristic</strong> ไม่ใช่กฎที่มีงานวิจัย UI รองรับ ไม่ต้องไปวัดพื้นที่เป็นเปอร์เซ็นต์ จำแค่ว่า "accent ต้องน้อยพอจะเด่น" และ UI จริงต้องมีสีสถานะเพิ่มด้วย</p>
+
+  <h3>3. สีต้องไม่ใช่ช่องทางเดียว</h3>
+  <p>WCAG 1.4.1 ห้ามใช้สีอย่างเดียวบอกข้อมูล เช่น เขียว = ผ่าน แดง = ไม่ผ่าน ต้องมีข้อความหรือ icon คู่ ส่วน contrast ต้อง 4.5:1 สำหรับข้อความปกติ 3:1 สำหรับข้อความใหญ่ และ 3:1 สำหรับขอบ input / icon / focus ring (1.4.3 และ 1.4.11) ไม่มีการปัดเศษ 4.499:1 ถือว่าไม่ผ่าน</p>
+
+  <h2>ทำไมถึงใช้ OKLCH แทน HSL</h2>
+  <p>ใน HSL ค่า <code>l</code> เท่ากันไม่ได้แปลว่าสว่างเท่ากัน เหลืองที่ <code>hsl(60 100% 50%)</code> สว่างกว่าน้ำเงินที่ <code>hsl(240 100% 50%)</code> มาก ถ้าสลับ hue ใน HSL ข้อความอาจอ่านไม่ออกทันที (Evil Martians) Björn Ottosson สร้าง Oklab ไว้ปี 2020 ให้ทำนาย lightness, chroma, hue ได้ดีกว่า (ตัวเลข error ในบทความเทียบกับข้อมูลจาก CAM16 ไม่ใช่การทดลองกับคนโดยตรง) แล้ว CSS ก็รับมาเป็น <code>oklch(L C h)</code> ซึ่งเบราว์เซอร์รองรับทั่วไปตั้งแต่ พ.ค. 2023 (MDN)</p>
+  <div class="formula">oklch(L C h) · L: 0–1 · C: ~0–0.4 (ใช้จริงไม่เกิน ~0.5) · h: 0–360</div>
+  <div class="notice"><strong>ระวัง:</strong> L ใน OKLCH ช่วยคาดการณ์ แต่ไม่ใช่ตัววัด WCAG ต้องคำนวณ contrast ratio จริงทุกคู่สีเสมอ</div>
+
+  <h2>ลองเอง: สร้างสเกล 50–900 จากสีเดียว</h2>
+  <div class="demo">
+    <p>ปรับ hue กับ chroma แล้วดูสเกล 10 ขั้น (ตรึง L ตามสูตรด้านล่าง) ตัวเลขใต้แต่ละขั้นคือ contrast ratio จริงกับตัวหนังสือสีขาว หรือสีเข้มถ้าขั้นนั้นสว่าง ใช้ลูกศรบนคีย์บอร์ดปรับ slider ได้</p>
+    <div class="ctl">
+      <label for="h">Hue <output id="ho">255</output></label>
+      <input type="range" id="h" min="0" max="360" value="255">
+      <label for="c">Chroma สูงสุด <output id="co">0.19</output></label>
+      <input type="range" id="c" min="0" max="0.3" step="0.005" value="0.19">
+      <label class="check" for="tint"><input type="checkbox" id="tint" checked> แสดงเทา neutral ที่ tint ตาม hue (C ≈ 0.012)</label>
+    </div>
+    <div class="scale" id="scale" aria-live="polite"></div>
+    <p class="small muted" id="note" role="status"></p>
+    <div class="formula">L ต่อขั้น: 50=.97 100=.93 200=.87 300=.79 400=.70 500=.62 600=.54 700=.46 800=.38 900=.30</div>
+    <p class="small muted">ค่า L นี้เป็นจุดเริ่มต้นที่เสนอไว้ ไม่ใช่มาตรฐาน (Tailwind ใช้ 50–950, Radix ใช้ 12 ขั้น) ที่ปลายสว่างและมืดลด chroma ลงเพื่อไม่ให้หลุดช่วงสีที่จอแสดงได้ ลองเลื่อน hue ไปที่เหลือง (~90) แล้วดูว่าขั้น 500–600 กับตัวหนังสือขาวผ่านหรือไม่</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mk">
+        <h4>ยืนยันการสั่งซื้อ</h4>
+        <p class="small" style="color:#4a5366;margin-bottom:var(--s3)">ตรวจรายการก่อนชำระเงิน</p>
+        <button class="b p" type="button">ชำระเงิน</button>
+        <button class="b s" type="button">กลับไปตะกร้า</button>
+        <div class="msg err">ข้อผิดพลาด: บัตรหมดอายุ ลองบัตรใบอื่น</div>
+      </div>
+      <p class="small">accent เดียวที่ปุ่มหลัก ปุ่มรองเป็น outline, error มีข้อความและเส้นข้างคู่กับสี ข้อความผ่าน contrast</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mk">
+        <h4 style="color:#c0392b">ยืนยันการสั่งซื้อ</h4>
+        <p class="small" style="color:#e0a526;margin-bottom:var(--s3)">ตรวจรายการก่อนชำระเงิน</p>
+        <button class="b p" type="button">ชำระเงิน</button>
+        <button class="b p2" type="button">กลับไปตะกร้า</button>
+        <button class="b p3" type="button">บันทึก</button>
+        <div class="msg err-bad">บัตรหมดอายุ</div>
+      </div>
+      <p class="small">ปุ่มสามสีแย่งกัน หัวข้อใช้สีแดงของ error ข้อความเหลืองและแดงอ่อนบนขาวต่ำกว่า 3:1 และ error สื่อด้วยสีล้วน</p>
+    </div>
+  </div>
+
+  <h2>Neutral ที่มี tint</h2>
+  <p>เทาสนิท (C = 0) ผ่าน contrast ได้ แต่มักดูแยกจากสีหลัก ถ้าเติม chroma นิดเดียว (ประมาณ 0.003–0.02) ใน hue เดียวกับ accent ทั้งหน้าจะดูเป็นชุดเดียวกัน หลักฐานคือ gray ทั้งห้าชุดของ Tailwind (slate, gray, zinc, neutral, stone) ต่างกันที่ tint เทาเย็นกับเบจอุ่นให้บุคลิกต่างกัน เลือกอย่างตั้งใจแล้วใช้ tint เดียวทั้งระบบ แล้วตรวจ contrast ใหม่หลังเติม tint</p>
+
+  <h2>Semantic colors ใช้ยังไง</h2>
+  <ul>
+    <li>hue ตายตัวต่อความหมาย ไม่ตามแบรนด์ ถ้าแบรนด์เป็นสีแดง ต้องแยก error ด้วย icon หรือตำแหน่ง</li>
+    <li>มี icon และข้อความคู่เสมอ เพราะมีผู้ใช้ที่แยกแดงกับเขียวไม่ได้</li>
+    <li>warning สีเหลืองผ่าน 4.5:1 บนขาวยาก ใช้พื้นเหลืองอ่อนกับตัวอักษรเข้มแทน</li>
+  </ul>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"60-30-10 เป็นกฎ":</strong> เป็น heuristic ไม่ได้มีงานวิจัย UI กำหนดสัดส่วน และข้ออ้างว่าแบรนด์ใหญ่ใช้ตามเป๊ะ ผมหาแหล่งยืนยันไม่ได้</li>
+    <li><strong>"OKLCH ทำให้ contrast ผ่านเอง":</strong> ไม่จริง ต้องคำนวณ ratio จริง</li>
+    <li><strong>"Perceptually uniform สมบูรณ์":</strong> ดีกว่า HSL/CIELAB แต่ไม่สมบูรณ์</li>
+    <li><strong>"ขั้น 500 ต้องเป็นสีหลัก":</strong> ไม่ใช่กฎ Radix ใช้ขั้น 9 เป็นสี solid ที่บริสุทธิ์ที่สุด</li>
+    <li><strong>ความหมายสีในบริบทไทย:</strong> รอบนี้หาแหล่งที่เชื่อถือได้ไม่เจอ จึงไม่สรุปเอง ให้ทดสอบกับผู้ใช้จริง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>accent สีเดียว ใช้กับ action หลัก 1 อย่างต่อหน้า</li>
+    <li>neutral มี tint (C ≈ 0.003–0.02) และ hue เดียวกันทั้งระบบ</li>
+    <li>ข้อความปกติ ≥ 4.5:1, ข้อความใหญ่ ≥ 3:1, ขอบ input / icon / focus ring ≥ 3:1</li>
+    <li>error / success / warning มี icon หรือข้อความคู่สีทุกจุด</li>
+    <li>semantic colors มี hue ตายตัวและไม่ใช้ตกแต่ง</li>
+    <li>สเกล 50–900 ตรึง L ต่อขั้น และตรวจ ratio จริงของทุกคู่ที่ใช้</li>
+    <li>สีเหลืองไม่ใช่สีข้อความบนพื้นขาว</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">Understanding SC 1.4.1 Use of Color</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding SC 1.4.3 Contrast (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Understanding SC 1.4.11 Non-text Contrast</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/TR/css-color-4/">CSS Color Module Level 4</a> — W3C</li>
+    <li><a href="https://bottosson.github.io/posts/oklab/">A perceptual color space for image processing</a> — Björn Ottosson, 2020</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch">oklch()</a> — MDN</li>
+    <li><a href="https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl">OKLCH in CSS: why we moved from RGB and HSL</a> — Evil Martians</li>
+    <li><a href="https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale">Understanding the scale</a> — Radix UI</li>
+    <li><a href="https://tailwindcss.com/docs/colors">Colors</a> — Tailwind CSS docs</li>
+    <li><a href="https://www.nngroup.com/articles/color-enhance-design/">Using Color to Enhance Your Design</a> — Nielsen Norman Group</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var Ls = [[50,.97],[100,.93],[200,.87],[300,.79],[400,.70],[500,.62],[600,.54],[700,.46],[800,.38],[900,.30]];
+  var $ = function (id) { return document.getElementById(id); };
+  function toLin(L, C, h) {
+    var a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+    var l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3);
+    var m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3);
+    var s = Math.pow(L - 0.0894841775 * a - 1.2914855480 * b, 3);
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+            -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+            -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+  }
+  function inGamut(v) { return v.every(function (x) { return x >= -0.0005 && x <= 1.0005; }); }
+  function fit(L, C, h) {
+    var lo = 0, hi = C, v = toLin(L, C, h);
+    if (inGamut(v)) return { c: C, lin: v, clipped: false };
+    for (var i = 0; i < 24; i++) {
+      var mid = (lo + hi) / 2;
+      if (inGamut(toLin(L, mid, h))) lo = mid; else hi = mid;
+    }
+    return { c: lo, lin: toLin(L, lo, h), clipped: true };
+  }
+  function enc(x) { x = Math.min(1, Math.max(0, x)); return x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; }
+  function lum(v) { var c = v.map(function (x) { return Math.min(1, Math.max(0, x)); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function css(v) { return 'rgb(' + v.map(function (x) { return Math.round(enc(x) * 255); }).join(',') + ')'; }
+  function ratio(a, b) { var hi = Math.max(a, b), lo = Math.min(a, b); return (hi + 0.05) / (lo + 0.05); }
+  var INK = toLin(0.2, 0.012, 255), WHITE = [1, 1, 1];
+  function chromaFor(L, cmax) {
+    var k = L > 0.62 ? 0.25 + 0.75 * (0.97 - L) / 0.35 : 1 - 0.55 * (0.62 - L) / 0.32;
+    return cmax * Math.max(0.15, Math.min(1, k));
+  }
+  function render() {
+    var h = +$('h').value, cmax = +$('c').value, tint = $('tint').checked;
+    $('ho').textContent = h; $('co').textContent = cmax.toFixed(3);
+    var out = '', clippedN = 0, passN = 0;
+    Ls.forEach(function (p) {
+      var C = tint ? 0.012 : chromaFor(p[1], cmax);
+      var f = fit(p[1], C, h);
+      if (f.clipped) clippedN++;
+      var bg = lum(f.lin), rw = ratio(bg, lum(WHITE)), rk = ratio(bg, lum(INK));
+      var useWhite = rw >= rk, r = Math.max(rw, rk);
+      if (r >= 4.5) passN++;
+      out += '<div class="sw" style="background:' + css(f.lin) + ';color:' + (useWhite ? '#fff' : css(INK)) + '">' +
+        '<b>' + p[0] + '</b><span class="r">' + (useWhite ? 'ขาว ' : 'เข้ม ') + r.toFixed(1) + ':1</span>' +
+        '<span>' + (r >= 4.5 ? 'ผ่าน 4.5' : r >= 3 ? 'ผ่านเฉพาะ 3' : 'ไม่ผ่าน') + '</span></div>';
+    });
+    $('scale').innerHTML = out;
+    $('note').textContent = (tint ? 'โหมด neutral tint: ' : 'โหมด accent: ') + passN + ' จาก 10 ขั้นผ่าน 4.5:1' +
+      (clippedN ? ' · ' + clippedN + ' ขั้นถูกลด chroma เพราะหลุดช่วงสี sRGB' : '');
+  }
+  ['h', 'c', 'tint'].forEach(function (id) { $(id).addEventListener('input', render); });
+  render();
+})();
+</script>
+</body>
+</html>

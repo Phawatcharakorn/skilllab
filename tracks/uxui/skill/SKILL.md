@@ -57,8 +57,10 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 ## 6. สีและ contrast: `references/color-theory-ui.md`, `references/contrast-wcag.md`
 - ข้อความปกติต้องมี contrast **≥ 4.5:1** ข้อความใหญ่ (≥ 24px หรือ ≥ 18.66px ตัวหนา) ต้อง **≥ 3:1** ขอบ input, icon และ focus ring ต้อง **≥ 3:1** กับพื้นหลัง
 - **ห้ามสื่อความหมายด้วยสีอย่างเดียว** (error ต้องมีข้อความหรือ icon ด้วย กราฟต้องมี label หรือ pattern)
-- ใช้สี accent **สีเดียว**กับ action หลัก, neutral ควรมี tint อ่อนๆ ของสีหลัก และสัดส่วนประมาณ 60-30-10
-- semantic colors (success/warning/error/info) ต้องสม่ำเสมอทั้งระบบ และไม่ใช้สีเหล่านี้ตกแต่ง
+- ใช้สี accent **สีเดียว**กับ action หลัก, neutral ควรมี tint อ่อนๆ ของสีหลัก (OKLCH chroma ~0.003–0.02, hue เดียวกันทั้งระบบ) และสัดส่วนประมาณ 60-30-10 (heuristic ไม่ใช่กฎวัดได้)
+- semantic colors (success/warning/error/info) ต้องสม่ำเสมอทั้งระบบ hue ตายตัวไม่ตามแบรนด์ ไม่ใช้ตกแต่ง และต้องมี icon/ข้อความคู่เสมอ (WCAG 1.4.1)
+- สร้างสเกล 50–900 ด้วย OKLCH: ตรึง L ต่อขั้น (50≈0.97 … 900≈0.30) ลด chroma ที่ปลายสว่าง/มืด แล้ว**ตรวจ ratio จริงทุกคู่** (L ไม่ใช่ตัววัด WCAG); HSL ใช้ `l` เท่ากันไม่ได้แปลว่าสว่างเท่ากัน
+- ข้อความเหลือง/warning บนขาวผ่าน 4.5:1 ยาก ให้ใช้พื้นอ่อน + ตัวอักษรเข้ม
 - dark mode ไม่ใช้ดำสนิท #000 กับขาวสนิท ให้ใช้พื้นเทาเข้ม และแสดงระดับความลึก (elevation) ด้วยความสว่าง ไม่ใช้เงา
 - ลักษณะที่ทำให้ดูเป็นงาน AI template ห้ามใช้: gradient ม่วง-น้ำเงิน, ข้อความ gradient, glow, glassmorphism ทุกจุด (ดู unslop)
 

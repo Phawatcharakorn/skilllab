@@ -9,6 +9,15 @@
     "summary": "ปุ่มแยกลำดับด้วยสไตล์ (primary 1 ตัว) ป้ายเป็นกริยาบอกผล ตำแหน่งยืนยัน/ยกเลิกแหล่งขัดกันจึงต้องคงที่ disabled ควรปล่อยกดแล้ว validate และ destructive ไม่เป็น primary ใช้ undo ก่อน confirm"
   },
   {
+    "file": "lessons/2026-12-13-color-blindness.html",
+    "track": "uxui",
+    "slug": "color-blindness",
+    "title": "ตาบอดสีและการออกแบบให้ทุกคนเห็น",
+    "category": "a11y",
+    "night": "2026-12-13",
+    "summary": "CVD (protan/deutan/tritan) ชายสูงสุด ~8% หญิง ~0.5%: ใช้สีเป็นสัญญาณเสริมเสมอ ใส่ shape/label/icon, ใช้ Okabe-Ito/Tol แล้วตรวจ contrast แยก และทดสอบด้วยตัวจำลอง"
+  },
+  {
     "file": "lessons/2026-12-13-spacing-grid.html",
     "track": "uxui",
     "slug": "spacing-grid",

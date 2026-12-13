@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตาบอดสีและการออกแบบให้ทุกคนเห็น · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .ctl { display: flex; gap: var(--s2); flex-wrap: wrap; margin-bottom: var(--s3); }
+  .ctl button { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+  .ctl button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .stage { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: var(--s5); color: #1d1b16; }
+  .stage .rows { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+  .stage .rows li { display: flex; align-items: center; gap: var(--s3); min-height: 44px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 4px; font-weight: 600; font-size: .9375rem; }
+  .badge svg { width: 16px; height: 16px; flex: none; }
+  .b-ok { background: #1a8a3c; color: #fff; }
+  .b-warn { background: #d4a000; color: #1d1b16; }
+  .b-bad { background: #d3302a; color: #fff; }
+  .stage:not(.cue) .badge .txt, .stage:not(.cue) .badge svg { display: none; }
+  .stage:not(.cue) .badge { width: 72px; height: 28px; padding: 0; }
+  .stage .key { margin: var(--s4) 0 0; font-size: .875rem; color: #4f4a40; }
+  .swatches { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
+  .sw { width: 72px; font-size: .75rem; font-family: var(--mono); text-align: center; }
+  .sw i { display: block; height: 40px; border-radius: 4px; border: 1px solid var(--line); margin-bottom: 2px; }
+  .note { min-height: 3.2em; }
+  .bar2 { display: flex; gap: var(--s2); align-items: flex-end; height: 90px; }
+  .bar2 div { flex: 1; color: #fff; font-size: .8125rem; font-weight: 600; text-align: center; padding-top: 2px; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · สีและ contrast · คืนวันที่ 2026-12-13</p>
+  <h1>ตาบอดสีและการออกแบบให้ทุกคนเห็น</h1>
+  <p class="lede">ผู้ชายสูงสุดราว 8% (เชื้อสายยุโรป) และผู้หญิงราว 0.5% แยกสีบางคู่ไม่ได้ โดยเฉพาะแดง-เขียว ถ้า UI ของเราบอกสถานะด้วยสีอย่างเดียว คนกลุ่มนี้จะพลาดข้อมูลไปเฉยๆ วิธีแก้ไม่ใช่การหาสีวิเศษ แต่คือทำให้สีเป็นแค่สัญญาณเสริม แล้วมี shape, label หรือตำแหน่งบอกซ้ำ</p>
+
+  <h2>หลักการ</h2>
+  <p>CVD (color vision deficiency) เกิดจาก cone ในตาทำงานผิดปกติ แบ่งเป็นสามกลุ่มใหญ่:</p>
+  <ul>
+    <li><strong>Protan</strong> (cone แดง): แดงดูมืดและกลืนกับเขียว/น้ำตาล/ดำ</li>
+    <li><strong>Deutan</strong> (cone เขียว): สับสนแดง-เขียว-ส้ม เป็นกลุ่มที่พบบ่อยที่สุด</li>
+    <li><strong>Tritan</strong> (cone น้ำเงิน): สับสนน้ำเงิน-เขียวอมฟ้า และเหลือง-ชมพู พบน้อยมาก และเกิดเท่ากันทั้งชายหญิง</li>
+  </ul>
+  <p>ทุกกลุ่มยังเห็น <strong>ความสว่าง</strong> รูปทรง ตำแหน่ง และข้อความตามปกติ นั่นคือเครื่องมือของเรา WCAG 1.4.1 (Level A) จึงบอกว่าห้ามใช้สีเป็นวิธีเดียวในการสื่อข้อมูล ไม่ได้ห้ามใช้สี และไม่ต้องทำเป็นขาวดำ</p>
+
+  <h2>ทำไมถึงเป็นแบบนี้</h2>
+  <p>ยีนของ cone แดงและเขียวอยู่บนโครโมโซม X (X-linked recessive) ผู้ชายมี X ตัวเดียวจึงแสดงอาการง่ายกว่า ตัวเลขจริงขึ้นกับกลุ่มประชากร: งานรวบรวมของ Birch (2012) พบ red-green ราว 8% ในชายยุโรป และราว 4–6.5% ในชายจีน/ญี่ปุ่น ส่วน meta-analysis เด็กปี 2025 ได้ชาย ~4.4% หญิง ~0.6% ตัวเลขจึงเป็นช่วง ไม่ใช่ค่าเดียว ส่วนเลขไทย 7% ที่เห็นในข่าวเป็นคำให้สัมภาษณ์ ไม่ใช่งานวิจัยที่อ้างอิงได้</p>
+
+  <h2>ลองเอง</h2>
+  <p>เลือกชนิดของ CVD แล้วดูว่าข้อมูลยังอ่านออกไหม สลับระหว่าง "สีอย่างเดียว" กับ "สี + icon + ข้อความ" (ตัวจำลองใช้ matrix ของ Machado et al. 2009 ที่ severity 1.0 เป็นการประมาณ ไม่ใช่สิ่งที่ทุกคนเห็นจริง)</p>
+  <div class="demo">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="f-protan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+        <filter id="f-deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+        <filter id="f-tritan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+      </defs>
+    </svg>
+    <div class="ctl" role="group" aria-label="ชนิดการมองเห็น" id="sim">
+      <button type="button" data-f="none" aria-pressed="true">ปกติ</button>
+      <button type="button" data-f="url(#f-protan)" aria-pressed="false">Protan</button>
+      <button type="button" data-f="url(#f-deutan)" aria-pressed="false">Deutan</button>
+      <button type="button" data-f="url(#f-tritan)" aria-pressed="false">Tritan</button>
+      <button type="button" data-f="grayscale(1)" aria-pressed="false">ขาวดำ</button>
+    </div>
+    <div class="ctl" role="group" aria-label="รูปแบบสัญญาณ" id="cue">
+      <button type="button" data-c="0" aria-pressed="true">สีอย่างเดียว</button>
+      <button type="button" data-c="1" aria-pressed="false">สี + icon + ข้อความ</button>
+    </div>
+    <div class="stage" id="stage">
+      <ul class="rows">
+        <li><span>เซิร์ฟเวอร์ A</span><span class="badge b-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 8.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="txt">ปกติ</span></span></li>
+        <li><span>เซิร์ฟเวอร์ B</span><span class="badge b-warn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5L15 14H1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6v4" stroke="currentColor" stroke-width="2"/></svg><span class="txt">ช้า</span></span></li>
+        <li><span>เซิร์ฟเวอร์ C</span><span class="badge b-bad"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 5l6 6M11 5l-6 6" stroke="currentColor" stroke-width="2"/></svg><span class="txt">ล่ม</span></span></li>
+      </ul>
+      <p class="key" id="key">สถานะมีแค่สี เขียว/เหลือง/แดง ลองสลับเป็น Deutan แล้วบอกว่าเครื่องไหนล่ม</p>
+    </div>
+    <p class="small note" id="note" aria-live="polite"></p>
+
+    <h3>จานสี Okabe-Ito (ปลอดภัยต่อ CVD) กับ contrast บนขาว</h3>
+    <div class="swatches" id="sws"></div>
+    <p class="small">ปลอดภัยต่อ CVD ไม่เท่ากับผ่าน WCAG: เหลือง ส้ม ฟ้า ต่ำกว่า 3:1 บนขาว ต้องมีขอบหรือ label ช่วย (คำนวณตามสูตร WCAG)</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <p>กราฟแท่งที่ label ติดบนแท่ง สีมาจาก Okabe-Ito และสว่างต่างกัน</p>
+      <div class="bar2" aria-label="ตัวอย่างกราฟแท่ง">
+        <div style="background:#0072B2;height:90%">A 90</div>
+        <div style="background:#D55E00;height:60%">B 60</div>
+        <div style="background:#009E73;height:40%">C 40</div>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <p>แท่งแดงกับเขียวที่สว่างใกล้กัน ไม่มี label ต้องไปจับคู่กับ legend</p>
+      <div class="bar2" aria-label="ตัวอย่างกราฟแท่งที่ไม่ดี">
+        <div style="background:#c0392b;height:90%"></div>
+        <div style="background:#3a8f3a;height:60%"></div>
+        <div style="background:#8a6d1c;height:40%"></div>
+      </div>
+      <p class="small">legend: แดง = A, เขียว = B, น้ำตาล = C</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>"ตาบอดสีเห็นเป็นขาวดำ" ไม่จริง ส่วนใหญ่เห็นสีได้แต่แยกบางคู่ไม่ได้ เห็นขาวดำจริงคือ achromatopsia ซึ่งหายากมาก</li>
+    <li>ใช้ palette ที่ "colour-blind safe" แล้วไม่ต้องมี label ก็ได้: ไม่จริง Okabe-Ito และ Paul Tol ช่วยให้แยกหมวดได้ดีขึ้น แต่ยังต้องมีสัญญาณอื่นและต้องผ่าน contrast แยกต่างหาก</li>
+    <li>Paul Tol ระบุว่าห้าม interpolate และไม่ผสมระหว่าง scheme; pale/dark ใช้เป็นพื้นหลังข้อความ ไม่ใช่สีแยกหมวด</li>
+    <li>ตัวจำลองเป็นการประมาณ (anomalous trichromacy มีหลายระดับ) ใช้หาจุดที่แยกไม่ออก ไม่ใช่ใบรับรอง</li>
+    <li>อย่าทำ "color blind mode" แยก ออกแบบให้ถูกตั้งแต่ต้น</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ทุกสถานะ (success/warning/error) มีรูปทรง icon ต่างกัน + ข้อความ + สี</li>
+    <li>ช่องบังคับ/ช่อง error มีข้อความ ไม่ใช่ขอบหรือดอกจันสีแดงอย่างเดียว</li>
+    <li>กราฟใช้ direct label หรือ marker/dash ต่างกัน ไม่พึ่ง legend สีล้วน</li>
+    <li>สีคู่ที่ใช้แยกกันมี lightness ต่างกันชัด (เช็กด้วย grayscale)</li>
+    <li>categorical ใช้ Okabe-Ito หรือ Tol แล้วตรวจ contrast แยก (UI/เส้น ≥ 3:1)</li>
+    <li>ลิงก์ในข้อความมีขีดเส้นใต้ หรือต่างจากข้อความรอบ ≥ 3:1</li>
+    <li>ทดสอบด้วย Chrome DevTools Rendering &gt; Emulate vision deficiencies ทั้งโหมดสว่างและมืด</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">Understanding SC 1.4.1: Use of Color</a> — W3C WAI, WCAG 2.2</li>
+    <li><a href="https://siegal.bio.nyu.edu/color-palette/">Okabe-Ito color palette</a> — Okabe &amp; Ito; สรุปโดย Siegal Lab NYU; Wong (2011) Nature Methods</li>
+    <li><a href="https://personal.sron.nl/~pault/data/colourschemes.pdf">Colour Schemes (SRON/EPS/TN/09-002 v3.2)</a> — Paul Tol, 2021</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/22472762/">Worldwide prevalence of red-green color deficiency</a> — Birch, 2012</li>
+    <li><a href="https://www.nature.com/articles/eye2009251">Review ความชุก CVD</a> — Nature Eye, 2009</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/40769301/">Global Prevalence of Congenital Color Vision Deficiency among Children and Adolescents, 1932-2022</a> — 2025</li>
+    <li>Viénot, Brettel &amp; Mollon — Digital video colourmaps for checking the legibility of displays by dichromats, Color Research &amp; Application 24, 1999</li>
+    <li><a href="https://developer.chrome.com/docs/chromium/cvd">Simulating color vision deficiencies in the Blink Renderer</a> — Chrome for Developers</li>
+    <li><a href="https://developer.apple.com/help/app-store-connect/manage-app-accessibility/differentiate-without-color-alone-evaluation-criteria">Differentiate without color alone</a> — Apple</li>
+    <li><a href="https://smashingmagazine.com/2024/02/designing-for-colorblindness">A Practical Guide To Designing For Colorblind People</a> — Smashing Magazine, 2024</li>
+    <li><a href="https://developer.mozilla.org/docs/Web/Accessibility/Understanding_WCAG/Perceivable/Use_of_color">Use of color</a> — MDN</li>
+    <li><a href="https://he01.tci-thaijo.org/index.php/eyesea/article/view/47573">ความชุกภาวะตาบอดสีแดงเขียวในเด็กวัยเรียน จ.ปทุมธานี</a> — Eye Sea (ThaiJo); และข่าวสัมภาษณ์ราชวิทยาลัยจักษุแพทย์ฯ ใน <a href="https://mgronline.com/qol/detail/9510000035450">MGR Online</a></li>
+  </ol>
+</article>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var note = document.getElementById('note');
+  var key = document.getElementById('key');
+  var filt = 'none', cue = false;
+  function pressed(group, btn) {
+    group.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+  }
+  function render() {
+    stage.style.filter = filt;
+    stage.classList.toggle('cue', cue);
+    key.textContent = cue
+      ? 'สถานะมี icon รูปทรงต่างกัน (วงกลม สามเหลี่ยม สี่เหลี่ยม) และข้อความกำกับ'
+      : 'สถานะมีแค่สี เขียว/เหลือง/แดง ลองสลับเป็น Deutan แล้วบอกว่าเครื่องไหนล่ม';
+    if (filt === 'none') note.textContent = cue ? 'มองปกติ: ข้อมูลซ้ำกันสองทาง' : 'มองปกติ: แยกสีได้ง่าย ลองสลับชนิดการมองเห็นดู';
+    else note.textContent = cue ? 'ยังอ่านสถานะได้ครบ เพราะ icon และข้อความไม่ขึ้นกับสี' : 'สามแถวเริ่มคล้ายกัน ต้องเดาจากความสว่างเท่านั้น นี่คือสิ่งที่ WCAG 1.4.1 ป้องกัน';
+  }
+  var sim = document.getElementById('sim'), cu = document.getElementById('cue');
+  sim.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; filt = b.dataset.f; pressed(sim, b); render(); });
+  cu.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cue = b.dataset.c === '1'; pressed(cu, b); render(); });
+  function lum(h) {
+    var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  var pal = [['ดำ', '#000000'], ['ส้ม', '#E69F00'], ['ฟ้า', '#56B4E9'], ['เขียว', '#009E73'], ['เหลือง', '#F0E442'], ['น้ำเงิน', '#0072B2'], ['แดงส้ม', '#D55E00'], ['ม่วงชมพู', '#CC79A7']];
+  var sws = document.getElementById('sws');
+  pal.forEach(function (p) {
+    var r = 1.05 / (lum(p[1]) + 0.05);
+    var d = document.createElement('div'); d.className = 'sw';
+    d.innerHTML = '<i style="background:' + p[1] + '"></i>' + p[0] + '<br>' + r.toFixed(2) + ':1';
+    sws.appendChild(d);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

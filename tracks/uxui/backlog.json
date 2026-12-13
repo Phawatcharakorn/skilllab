@@ -160,10 +160,12 @@
       "title": "ตาบอดสีและการออกแบบให้ทุกคนเห็น",
       "category": "a11y",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "protan/deutan/tritan, ชุดสีที่ปลอดภัย, ใช้ shape/label ร่วม, เครื่องมือจำลอง",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:05:47Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-color-blindness.html"
+      ]
     },
     {
       "slug": "typography-basics",

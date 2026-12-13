@@ -59,6 +59,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ratio **ไม่ปัดเศษ** (#777 บนขาว = 4.478 ไม่ผ่าน, #767676 ผ่าน) ข้อยกเว้นเฉพาะ disabled, ตกแต่งล้วน, logo; placeholder/hover/focus text ต้อง 4.5:1; ลด alpha ลด contrast; gradient/รูปพื้นหลังให้วัดจุดต่ำสุด; ใช้ WCAG 2.2 ตัดสินผ่าน/ไม่ผ่าน (APCA/Lc ยังไม่ใช่มาตรฐาน, WCAG 3 ยังไม่เลือก algorithm)
 - ลิงก์ในเนื้อความ: ขีดเส้นใต้ หรือต่างจากข้อความรอบ ≥ 3:1 และ ≥ 4.5:1 กับพื้น; ขอบ input ขอบ #ccc บนขาว (1.6:1) ไม่ผ่าน
 - **ห้ามสื่อความหมายด้วยสีอย่างเดียว** (error ต้องมีข้อความหรือ icon ด้วย กราฟต้องมี label หรือ pattern)
+- **ตาบอดสี** (`references/color-blindness.md`): ชาย ~4–8% หญิง ~0.5% สับสนแดง/เขียว/น้ำตาล/ส้มที่ lightness ใกล้กัน; สถานะใช้ **รูปทรงต่างกัน + ข้อความ + สี**, กราฟใช้ direct label/marker/dash, categorical ใช้ Okabe-Ito หรือ Tol (ไม่ผสม/ไม่ interpolate) แล้วเช็ก contrast แยก (เหลือง/ส้ม/ฟ้าบนขาวตก 3:1), ก่อนส่งทดสอบด้วย DevTools Rendering > Emulate vision deficiencies + grayscale
 - ใช้สี accent **สีเดียว**กับ action หลัก, neutral ควรมี tint อ่อนๆ ของสีหลัก (OKLCH chroma ~0.003–0.02, hue เดียวกันทั้งระบบ) และสัดส่วนประมาณ 60-30-10 (heuristic ไม่ใช่กฎวัดได้)
 - semantic colors (success/warning/error/info) ต้องสม่ำเสมอทั้งระบบ hue ตายตัวไม่ตามแบรนด์ ไม่ใช้ตกแต่ง และต้องมี icon/ข้อความคู่เสมอ (WCAG 1.4.1)
 - สร้างสเกล 50–900 ด้วย OKLCH: ตรึง L ต่อขั้น (50≈0.97 … 900≈0.30) ลด chroma ที่ปลายสว่าง/มืด แล้ว**ตรวจ ratio จริงทุกคู่** (L ไม่ใช่ตัววัด WCAG); HSL ใช้ `l` เท่ากันไม่ได้แปลว่าสว่างเท่ากัน
@@ -139,7 +140,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
-- [ ] contrast ผ่าน (ข้อความ 4.5:1, UI 3:1) และไม่มีจุดไหนสื่อด้วยสีอย่างเดียว (ถ้ามี dark mode: ตรวจทั้งสองโหมด)
+- [ ] contrast ผ่าน (ข้อความ 4.5:1, UI 3:1) และไม่มีจุดไหนสื่อด้วยสีอย่างเดียว, ทดสอบ vision deficiency emulation แล้ว (ถ้ามี dark mode: ตรวจทั้งสองโหมด)
 - [ ] spacing มาจาก scale เดียวกัน และระยะในกลุ่ม < ระยะระหว่างกลุ่ม
 - [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
 - [ ] ครบทุก state: empty, loading, error, focus-visible

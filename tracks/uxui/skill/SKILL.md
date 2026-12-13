@@ -204,6 +204,12 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - SUS (10 ข้อ ไม่แก้คำ/ลำดับ): ข้อคี่ −1, ข้อคู่ 5−คะแนน, รวม ×2.5; 68 = ค่าเฉลี่ย ไม่ใช่เกณฑ์ผ่าน และไม่ใช่ %; น้อยกว่า ~20 คนห้ามชูตัวเลข; SUS ไม่บอกว่าแก้อะไร ต้องคู่กับ task success และ quote
 - สรุปปัญหาเป็นข้อเท็จจริง (n/N คนเจอ) ให้ severity 0–4 (ความถี่, ผลกระทบ, ความถาวร) โดย ≥2–3 คนให้คะแนนแยกกัน; severity 4 แก้ก่อนปล่อย
 
+## 24. Design tokens และ Design system: `references/design-tokens-systems.md` (สี/dark `color-theory-ui.md`, `dark-mode.md`)
+- แยก 3 ชั้น: primitive (ค่าดิบ) → semantic (บทบาท เช่น `color-text`, `color-action`) → component (เฉพาะที่ต้อง override); component อ่านจาก semantic ไม่อ่าน primitive ตรงๆ; ธีม/dark เปลี่ยนที่ชั้น semantic
+- ตั้งชื่อตามบทบาท ไม่ตั้งตามค่า (`color-text-danger` ไม่ใช่ `color-red`); ไม่มีเลขจำนวน token ที่ "ถูก" และ 3 ชั้นเป็น convention (Material) ไม่ใช่มาตรฐาน
+- ใช้ CSS custom properties: นิยามที่ `:root` สลับธีมด้วยการ override ตัวแปร (var() ใช้ใน media query ไม่ได้), ค่าผิดชนิดตกเงียบๆ ใช้ `@property` ถ้าต้องการ fallback; ตรวจ contrast ของคู่ token ทุกธีม
+- DTCG ยังเป็น draft ของ Community Group; design system ต้องมี owner/governance และไม่รับประกัน accessibility เอง
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -223,6 +229,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ไม่มี deceptive pattern: ตัวเลือกยินยอม/ปฏิเสธเท่ากัน ไม่ติ๊กไว้ก่อน ถอน/ยกเลิกง่ายเท่าสมัคร ราคาไม่ซ่อน
 - [ ] usability test: task ไม่มีคำใบ้, มี pilot, ปัญหามี severity จากหลายคน, SUS ไม่ถูกอ่านเป็น %
 - [ ] การตัดสินใจจาก research: ตรงกับคำถาม (say vs do), test ทำซ้ำหลังแก้, ไม่อ้าง "5 คน = 85%" เป็นการรับประกัน
+- [ ] ค่าสี/spacing/radius มาจาก token ตามบทบาท ไม่ hard-code และคู่ token ผ่าน contrast ทุกธีม
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-design-tokens-systems.html",
+    "track": "uxui",
+    "slug": "design-tokens-systems",
+    "title": "Design tokens และ Design system",
+    "category": "systems",
+    "night": "2026-12-13",
+    "summary": "Design token 3 ชั้น (primitive → semantic → component) ตั้งชื่อตามบทบาท ใช้ CSS custom properties และเทียบ Material, Carbon, Polaris"
+  },
+  {
     "file": "lessons/2026-12-13-usability-testing.html",
     "track": "uxui",
     "slug": "usability-testing",

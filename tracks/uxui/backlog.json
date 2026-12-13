@@ -410,10 +410,12 @@
       "title": "Design tokens และ Design system",
       "category": "systems",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "primitive → semantic → component tokens, ตั้งชื่อ, CSS variables, ตัวอย่าง Material 3, Carbon, Polaris",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:13Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-design-tokens-systems.html"
+      ]
     },
     {
       "slug": "iconography",

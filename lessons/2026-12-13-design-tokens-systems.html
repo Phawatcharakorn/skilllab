@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design tokens และ Design system · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .tk-demo { --blue-600:#1a56db; --blue-300:#8fb4ff; --gray-900:#1d1b16; --gray-50:#f6f3ec; --gray-100:#121212; --gray-200:#e6e6e6; --red-700:#a3241c; --red-300:#ff9b93;
+    --color-surface: var(--gray-50); --color-text: var(--gray-900); --color-action: var(--blue-600); --color-on-action:#fff; --color-danger: var(--red-700); }
+  .tk-demo[data-theme="dark"] { --color-surface: var(--gray-100); --color-text: var(--gray-200); --color-action: var(--blue-300); --color-on-action: var(--gray-100); --color-danger: var(--red-300); }
+  .tk-demo[data-theme="brand"] { --blue-600:#0f6b4f; --color-action: var(--blue-600); }
+  .scene { background: var(--color-surface); color: var(--color-text); padding: var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); margin: var(--s4) 0; }
+  .scene .b1, .scene .b2 { font: inherit; font-weight: 600; min-height: 44px; padding: 0 var(--s4); border-radius: 6px; border: 0; margin-right: var(--s2); }
+  .scene .b1 { --btn-bg: var(--color-action); --btn-fg: var(--color-on-action); background: var(--btn-bg); color: var(--btn-fg); }
+  .scene .b2.danger { --btn-bg: var(--color-danger); background: var(--btn-bg); color: var(--color-surface); }
+  .seg { display: flex; gap: var(--s2); flex-wrap: wrap; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  table.tk { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.tk th, table.tk td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  pre { background: var(--paper-2); padding: var(--s4); border-radius: var(--radius); overflow-x: auto; font-size: .875rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · design system · คืนวันที่ 2026-12-13</p>
+  <h1>Design tokens และ Design system</h1>
+  <p class="lede">Design token คือชื่อที่คนอ่านรู้เรื่องคู่กับค่า เช่น <code>color-action</code> = สีน้ำเงินเฉดหนึ่ง ใช้แทนการพิมพ์ค่าสีซ้ำทั่วโปรเจกต์ ข้อดีคือเปลี่ยนธีมหรือแบรนด์ได้ที่จุดเดียว และทั้งทีมใช้ภาษาเดียวกัน</p>
+
+  <h2>หลักการ</h2>
+  <p>Design system ตาม NN/g คือ "living collection of assets and standards" ที่มี foundations (styles, tokens, คำแนะนำการใช้) บวก components และ patterns Token อยู่ชั้นล่างสุดของทั้งหมดนี้</p>
+  <h3>3 ชั้นของ token</h3>
+  <table class="tk">
+    <tr><th>ชั้น</th><th>ตอบคำถามว่า</th><th>ตัวอย่าง</th></tr>
+    <tr><td>Primitive (reference)</td><td>มีค่าอะไรบ้าง</td><td><code>blue-600 = #1a56db</code></td></tr>
+    <tr><td>Semantic (system)</td><td>ค่านี้ใช้ทำหน้าที่อะไร</td><td><code>color-action → blue-600</code></td></tr>
+    <tr><td>Component</td><td>ชิ้นนี้ใช้ค่าอะไร</td><td><code>btn-bg → color-action</code></td></tr>
+  </table>
+  <p>กฎสำคัญ: component อ่านจาก semantic ไม่อ่าน primitive ตรงๆ และตั้งชื่อตาม<strong>บทบาท</strong> ไม่ใช่สี (<code>color-text-danger</code> ไม่ใช่ <code>color-red</code>) เพราะใน dark mode สีเปลี่ยนแต่บทบาทเดิม</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ไม่ได้มาจากงานวิจัยเชิงทดลอง แต่เป็นแนวปฏิบัติของระบบใหญ่ Material Web แบ่งเป็น <code>--md-ref-*</code>, <code>--md-sys-*</code> และ component token ที่ใช้ชื่อ component นำหน้า (เช่น <code>--md-filled-button-container-color</code> ไม่มี prefix <code>comp</code>) Carbon มี 4 ธีม (White, Gray 10, Gray 90, Gray 100) ใช้ชุด token ตามบทบาทเดียวกันแล้วเปลี่ยนแค่ค่า Polaris ใช้ชื่อ lowercase มีหมวดนำหน้าและ prefix <code>--p-</code> (repo ถูก archive แล้ว)</p>
+  <p>มาตรฐานรูปแบบไฟล์ของ Design Tokens Community Group (DTCG) ระบุว่า token คือ object ที่มี <code>$value</code>, อ้างกันด้วย <code>{color.blue.600}</code> ได้ แต่วนอ้างกันเองเป็น error ตอนนี้ยังเป็น Community Group Report ไม่ใช่ W3C Standard</p>
+
+  <h2>ลองเอง: สลับธีมโดยแก้แค่ชั้น semantic</h2>
+  <div class="demo tk-demo" id="demo" data-theme="light">
+    <div class="seg" role="group" aria-label="เลือกธีม">
+      <button class="btn ghost" type="button" data-t="light" aria-pressed="true">Light</button>
+      <button class="btn ghost" type="button" data-t="dark" aria-pressed="false">Dark</button>
+      <button class="btn ghost" type="button" data-t="brand" aria-pressed="false">แบรนด์เขียว</button>
+    </div>
+    <div class="scene">
+      <p><strong>ยืนยันคำสั่งซื้อ</strong></p>
+      <p>ตัวหน้าจอด้านล่างไม่มี rule ใหม่เลย เปลี่ยนแค่ตัวแปร</p>
+      <button class="b1" type="button">ชำระเงิน</button>
+      <button class="b2 danger" type="button">ยกเลิกคำสั่งซื้อ</button>
+    </div>
+    <p class="small" id="note" aria-live="polite"></p>
+    <p class="small muted">ธีมแบรนด์เปลี่ยนแค่ primitive <code>--blue-600</code> ทุกอย่างที่ชี้ผ่าน semantic ตามไปเอง ปุ่มสีเข้ม/อ่อนต้องสลับสีตัวอักษรบนปุ่มด้วยเสมอ (ดูบท Dark Mode)</p>
+  </div>
+
+  <h2>ตัวอย่างโค้ด</h2>
+<pre><code>:root {                       /* primitive */
+  --blue-600: #1a56db;
+  --space-4: 16px;
+}
+:root {                       /* semantic */
+  --color-action: var(--blue-600);
+  --color-on-action: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --color-action: #8fb4ff; --color-on-action: #121212; }
+}
+.btn-primary {                /* component */
+  --btn-bg: var(--color-action);
+  background: var(--btn-bg);
+  color: var(--color-on-action);
+  padding: 8px var(--space-4);
+}</code></pre>
+  <p>เรื่อง CSS ที่ควรรู้ (MDN): custom property inherit ตาม cascade; <code>var(--x, fallback)</code> ใช้ fallback เมื่อไม่มีตัวแปร; ค่าผิดชนิดจะ invalid ตอนคำนวณและตกเป็นค่า inherited/initial เงียบๆ ใช้ <code>@property</code> กำหนดชนิดได้; และ <code>var()</code> ใช้ใน media query ไม่ได้</p>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+<pre><code>.card { background: var(--color-surface);
+  color: var(--color-text); }</code></pre>
+      <p class="small">ชื่อบอกบทบาท dark mode แก้ที่ตัวแปรจุดเดียว</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+<pre><code>.card { background: #f6f3ec;
+  color: var(--gray-3-lighter); }</code></pre>
+      <p class="small">hard-code ค่า และตั้งชื่อตามค่าที่เห็น เปลี่ยนธีมแล้วหลุดทันที</p></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>3 ชั้นเป็น convention (Material ชัดสุด) ไม่ใช่มาตรฐานกลาง และไม่มีเลข "จำนวน token ที่เหมาะสม" ที่มีหลักฐาน</li>
+    <li>ไม่ต้องทำ component token ทุกชิ้น สร้างเมื่อมีการ override จริง</li>
+    <li>Design system ไม่ทำให้ผลิตภัณฑ์ accessible เอง ต้องตรวจ contrast ของ<strong>คู่</strong> token ทุกธีม (ข้อความ 4.5:1, ขอบ/ไอคอน UI 3:1 ตาม WCAG 1.4.11)</li>
+    <li>ต้องมี owner และ governance ไม่งั้น design กับ code drift (NN/g) และงานเล็กหรือโปรโตไทป์อาจไม่คุ้มทำระบบเต็ม</li>
+    <li>ตัวเลข "เร็วขึ้น X%" จากบทความ vendor ไม่ใช่งานวิจัยอิสระ ไม่ควรยกมาใช้</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ค่าสี/spacing/radius ในโค้ดมาจาก token ไม่ hard-code</li>
+    <li>ชื่อ token บอกบทบาท ไม่บอกสีหรือเลข</li>
+    <li>component ไม่อ่าน primitive ตรงๆ</li>
+    <li>ธีมใหม่ = ชุด semantic ใหม่ ไม่ใช่ rule ใหม่</li>
+    <li>คู่ข้อความ/พื้นและขอบ/พื้น ผ่าน contrast ในทุกธีม</li>
+    <li>มี owner และขั้นตอน deprecate ก่อนลบ token</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.designtokens.org/tr/drafts/format/">Design Tokens Format Module (draft)</a> — Design Tokens Community Group, 2026</li>
+    <li><a href="https://github.com/material-components/material-web/blob/main/docs/theming/README.md">Material Web: Theming</a> — Google</li>
+    <li><a href="https://carbondesignsystem.com/elements/themes/overview/">Carbon: Themes</a> — IBM</li>
+    <li><a href="https://github.com/carbon-design-system/carbon/blob/main/packages/themes/docs/sass.md">@carbon/themes Sass docs</a> — IBM</li>
+    <li><a href="https://github.com/Shopify/polaris/blob/main/polaris-tokens/README.md">polaris-tokens README</a> — Shopify</li>
+    <li><a href="https://www.nngroup.com/articles/design-systems-101/">Design Systems 101</a> — Therese Fessenden, Nielsen Norman Group, 2026</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties">Using CSS custom properties</a> — MDN</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Understanding SC 1.4.11 Non-text Contrast</a> — W3C</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var demo=document.getElementById('demo'), note=document.getElementById('note');
+  var msg={light:'ธีม Light: semantic ชี้ primitive ชุดพื้นอ่อน',dark:'ธีม Dark: เปลี่ยน semantic 4 ตัว (surface, text, action, on-action) ปุ่มอ่อนลงและตัวอักษรบนปุ่มเป็นสีเข้ม',brand:'ธีมแบรนด์: เปลี่ยน primitive blue-600 ตัวเดียว ปุ่มหลักตามไปเอง'};
+  demo.querySelectorAll('[data-t]').forEach(function(b){
+    b.addEventListener('click',function(){
+      demo.setAttribute('data-theme',b.dataset.t);
+      demo.querySelectorAll('[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      note.textContent=msg[b.dataset.t];
+    });
+  });
+})();
+</script>
+</body>
+</html>

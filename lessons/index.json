@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-contrast-wcag.html",
+    "track": "uxui",
+    "slug": "contrast-wcag",
+    "title": "Contrast และ WCAG",
+    "category": "color",
+    "night": "2026-12-13",
+    "summary": "ข้อความ 4.5:1 (ใหญ่ 3:1), UI/กราฟิก 3:1 (1.4.11), ห้ามสีอย่างเดียว (1.4.1), ไม่ปัดเศษ; APCA ยังไม่ใช่มาตรฐาน WCAG 3 ยังไม่เลือก algorithm; เครื่องมือวัดและข้อจำกัด"
+  },
+  {
     "file": "lessons/2026-12-13-color-theory-ui.html",
     "track": "uxui",
     "slug": "color-theory-ui",

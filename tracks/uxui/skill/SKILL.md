@@ -56,6 +56,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 
 ## 6. สีและ contrast: `references/color-theory-ui.md`, `references/contrast-wcag.md`
 - ข้อความปกติต้องมี contrast **≥ 4.5:1** ข้อความใหญ่ (≥ 24px หรือ ≥ 18.66px ตัวหนา) ต้อง **≥ 3:1** ขอบ input, icon และ focus ring ต้อง **≥ 3:1** กับพื้นหลัง
+- ratio **ไม่ปัดเศษ** (#777 บนขาว = 4.478 ไม่ผ่าน, #767676 ผ่าน) ข้อยกเว้นเฉพาะ disabled, ตกแต่งล้วน, logo; placeholder/hover/focus text ต้อง 4.5:1; ลด alpha ลด contrast; gradient/รูปพื้นหลังให้วัดจุดต่ำสุด; ใช้ WCAG 2.2 ตัดสินผ่าน/ไม่ผ่าน (APCA/Lc ยังไม่ใช่มาตรฐาน, WCAG 3 ยังไม่เลือก algorithm)
+- ลิงก์ในเนื้อความ: ขีดเส้นใต้ หรือต่างจากข้อความรอบ ≥ 3:1 และ ≥ 4.5:1 กับพื้น; ขอบ input ขอบ #ccc บนขาว (1.6:1) ไม่ผ่าน
 - **ห้ามสื่อความหมายด้วยสีอย่างเดียว** (error ต้องมีข้อความหรือ icon ด้วย กราฟต้องมี label หรือ pattern)
 - ใช้สี accent **สีเดียว**กับ action หลัก, neutral ควรมี tint อ่อนๆ ของสีหลัก (OKLCH chroma ~0.003–0.02, hue เดียวกันทั้งระบบ) และสัดส่วนประมาณ 60-30-10 (heuristic ไม่ใช่กฎวัดได้)
 - semantic colors (success/warning/error/info) ต้องสม่ำเสมอทั้งระบบ hue ตายตัวไม่ตามแบรนด์ ไม่ใช้ตกแต่ง และต้องมี icon/ข้อความคู่เสมอ (WCAG 1.4.1)

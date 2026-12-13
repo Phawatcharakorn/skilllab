@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrast และ WCAG · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-bottom: var(--s4); }
+  .ctl .field { margin-bottom: 0; }
+  .ctl input[type="color"] { width: 100%; max-width: 420px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); padding: 2px; }
+  .prev { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s4); margin-bottom: var(--s4); }
+  .prev .big { font-size: 1.5rem; font-weight: 600; margin: 0 0 var(--s2); }
+  .prev .ui { display: inline-block; padding: 6px 14px; border: 2px solid currentColor; border-radius: 4px; margin-top: var(--s2); }
+  .res { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s2) var(--s4); margin: 0; padding: 0; list-style: none; }
+  .res li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .res .ratio { font-family: var(--mono); font-size: 1.5rem; font-weight: 500; grid-column: 1 / -1; border: 0; }
+  .ok-t { color: var(--ok); font-weight: 600; }
+  .no-t { color: var(--bad); font-weight: 600; }
+  .mk { font-size: .9375rem; }
+  .mk label { display: block; font-weight: 600; margin-bottom: 2px; }
+  .mk .in { padding: 8px 10px; border-radius: 4px; background: #fff; max-width: 100%; }
+  .mk .in.g { border: 1px solid #949494; color: #595959; }
+  .mk .in.b { border: 1px solid #ccc; color: #bbb; }
+  .mk .m1 { margin-top: 6px; color: #8e1f13; }
+  .mk .m1.x { color: #e5604f; }
+  .mk a.u { color: #0b57d0; text-decoration: underline; }
+  .mk a.n { color: #3a6fd6; text-decoration: none; }
+  @media (max-width: 560px) { .ctl, .res { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · สีและ contrast · คืนวันที่ 2026-12-13</p>
+  <h1>Contrast และ WCAG</h1>
+  <p class="lede">Contrast ratio คือตัวเลขบอกว่าสองสีต่างกันในแง่ความสว่างมากแค่ไหน ตั้งแต่ 1:1 ถึง 21:1 WCAG ใช้ตัวเลขนี้เป็นเส้นผ่าน/ไม่ผ่าน: ข้อความ 4.5:1, ข้อความใหญ่และ UI 3:1 และต้องไม่พึ่งสีอย่างเดียวบอกความหมาย</p>
+
+  <h2>หลักการ</h2>
+  <h3>เกณฑ์ที่ต้องจำ</h3>
+  <ul>
+    <li><strong>1.4.3 (AA):</strong> ข้อความปกติ ≥ 4.5:1 ข้อความใหญ่ ≥ 3:1 ใหญ่ = ตั้งแต่ 24px หรือ 18.67px ถ้าตัวหนา</li>
+    <li><strong>1.4.11 (AA):</strong> ขอบ input, ปุ่ม, checkbox, state ที่เลือก/โฟกัส, icon และเส้นกราฟที่จำเป็น ≥ 3:1 กับสีที่อยู่ติดกัน</li>
+    <li><strong>1.4.1 (A):</strong> ห้ามใช้สีเป็นวิธีเดียวบอกข้อมูล ต้องมีข้อความ icon หรือรูปร่างคู่</li>
+    <li><strong>1.4.6 (AAA):</strong> ถ้าอยากเกินขั้นต่ำ ข้อความ 7:1 ข้อความใหญ่ 4.5:1</li>
+  </ul>
+  <div class="formula">ratio = (L1 + 0.05) / (L2 + 0.05)<br>L = 0.2126·R + 0.7152·G + 0.0722·B (ช่อง sRGB แบบ linear)</div>
+  <p>L1 คือสีที่สว่างกว่า ช่อง R G B แปลงเป็น linear ก่อน: ถ้าค่า (0–1) ≤ 0.04045 หาร 12.92 ไม่งั้นใช้ ((c+0.055)/1.055)<sup>2.4</sup> สลับสีตัวอักษรกับพื้นแล้ว ratio เท่าเดิม</p>
+
+  <h3>ไม่มีการปัดเศษ</h3>
+  <p>WCAG บอกชัดว่า 4.499:1 ไม่ผ่าน เทาที่คนใช้กันบ่อย <code>#777777</code> บนขาวได้ 4.478:1 จึงตก ต้องเข้มขึ้นนิดเดียวเป็น <code>#767676</code> (4.542:1) ถึงจะผ่าน</p>
+
+  <h3>อะไรได้รับยกเว้น</h3>
+  <p>ส่วนประกอบที่ disabled, ข้อความตกแต่งล้วน, logo และ control ที่เบราว์เซอร์วาดเองโดยไม่ถูกแก้ แต่ placeholder และข้อความตอน hover/focus ถือเป็นข้อความ ต้อง 4.5:1 ปกติ</p>
+
+  <h2>ทำไมถึงเป็น 4.5:1</h2>
+  <p>W3C อธิบายว่า 4.5:1 เลือกมาเพื่อชดเชย contrast sensitivity ที่ลดลงของคนสายตาประมาณ 20/40 (ตามที่ web.dev สรุปจาก Understanding 1.4.3) ส่วน 7:1 ของ AAA ใกล้เคียงสายตาประมาณ 20/80 ดังนั้นเลขนี้ไม่ได้มาจากการทดลองของ UX แต่เป็นเกณฑ์ที่ตั้งจากสายตาคนที่เห็นลดลง และ NN/g ก็ชี้ว่าข้อความ low-contrast ทำให้เหนื่อยตา หาไม่เจอ และเข้าถึงยาก ถ้าอยากลดความเด่น ให้ลดด้วยขนาดหรือความหนาแน่น ไม่ใช่ทำให้จาง</p>
+
+  <h2>ลองเอง: วัด contrast เอง</h2>
+  <div class="demo">
+    <p>เลือกสีตัวอักษรกับสีพื้น (ใช้คีย์บอร์ดเปิด color picker ได้) ตัวเลขคำนวณด้วยสูตร W3C ด้านบนทันที ลองเอา <code>#777777</code> กับ <code>#ffffff</code> เพื่อดูของจริง</p>
+    <div class="ctl">
+      <div class="field"><label for="fg">สีตัวอักษร / ขอบ</label><input type="color" id="fg" value="#777777"></div>
+      <div class="field"><label for="bg">สีพื้น</label><input type="color" id="bg" value="#ffffff"></div>
+    </div>
+    <div class="prev" id="prev">
+      <p class="big">ข้อความใหญ่ 24px ตัวหนา</p>
+      <p style="margin:0">ข้อความปกติ 16px ที่ต้องอ่านให้ออกใน 1 วินาที</p>
+      <span class="ui">ขอบปุ่ม 3:1</span>
+    </div>
+    <ul class="res" aria-live="polite">
+      <li class="ratio" id="ratio">4.478 : 1</li>
+      <li>ข้อความปกติ (4.5) <span id="r1"></span></li>
+      <li>ข้อความใหญ่ (3) <span id="r2"></span></li>
+      <li>UI / ขอบ / icon (3) <span id="r3"></span></li>
+      <li>AAA ข้อความปกติ (7) <span id="r4"></span></li>
+    </ul>
+  </div>
+
+  <h2>APCA และ WCAG 3</h2>
+  <p>APCA คืออัลกอริทึมที่ให้ค่า Lc ซึ่งขึ้นกับขนาด น้ำหนักตัวอักษร และขั้วสี (ตัวอักษรเข้มบนพื้นสว่างกับกลับกันได้ค่าไม่เท่ากัน) ต่างจาก WCAG 2 ที่ใช้สูตรเดียว ณ เมษายน 2026 WCAG 3 draft ยังเขียนว่า contrast algorithm "yet to be determined" APCA ถูกถอดออกจาก Working Draft ปี 2023 (Adrian Roselli) เอกสารที่อ้างค่า Lc เช่น 75 หรือ 90 มาจากร่างเก่า ที่ผู้สร้างเองก็ว่าล้าสมัย บางแหล่งรองเขียนว่า APCA เป็นส่วนของ WCAG 3 ซึ่งขัดกับ draft ปัจจุบัน ให้เชื่อ draft</p>
+  <div class="notice"><strong>ใช้จริงตอนนี้:</strong> ตัดสินผ่าน/ไม่ผ่านด้วย WCAG 2.2 ก่อน ใช้ APCA เป็นข้อมูลเสริมได้ (Chrome DevTools มีแบบทดลอง) ถ้าสีผ่าน APCA แต่ไม่ผ่าน WCAG 2 ให้จดเหตุผลไว้</div>
+
+  <h2>เครื่องมือวัด</h2>
+  <ul>
+    <li><strong>WebAIM Contrast Checker</strong> และ Link Contrast Checker: ใส่ hex สองสี</li>
+    <li><strong>Chrome DevTools:</strong> Inspect แล้วดู ratio ใน tooltip หรือ Color picker (มีเส้น AA/AAA และปุ่ม suggested color)</li>
+    <li><strong>Lighthouse</strong> และ Firefox Accessibility inspector: ตรวจทั้งหน้า</li>
+    <li><strong>ข้อจำกัด:</strong> gradient, รูปพื้นหลัง และพื้นโปร่งใส WCAG ไม่มีวิธีวัดให้ ต้องทดสอบจุดที่ contrast ต่ำที่สุดเอง ลด opacity แล้ว contrast ก็ลดตาม และเส้นบางจะดูจางกว่าที่คำนวณเพราะ anti-aliasing</li>
+  </ul>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good mk"><p class="lab">ทำแบบนี้</p>
+      <label>อีเมล</label>
+      <div class="in g">name@example.com</div>
+      <div class="m1">&#9888; กรอกอีเมลให้ถูกต้อง เช่น name@example.com</div>
+      <p style="margin-top:12px">อ่าน<a class="u" href="#" onclick="return false">เงื่อนไขการใช้งาน</a>ก่อนสมัคร</p>
+      <p class="small muted" style="margin:0">ขอบ #949494 = 3.03:1, ข้อความ error ใช้ข้อความและ icon คู่สี, ลิงก์ขีดเส้นใต้</p>
+    </div>
+    <div class="bad mk"><p class="lab">อย่าทำแบบนี้</p>
+      <label style="color:#999">อีเมล</label>
+      <div class="in b">name@example.com</div>
+      <div class="m1 x">ไม่ถูกต้อง</div>
+      <p style="margin-top:12px">อ่าน<a class="n" href="#" onclick="return false">เงื่อนไขการใช้งาน</a>ก่อนสมัคร</p>
+      <p class="small muted" style="margin:0">ขอบ #ccc = 1.6:1, placeholder #bbb จาง, error บอกด้วยสีแดงจาง, ลิงก์ต่างด้วยสีอย่างเดียวและเกือบเท่าข้อความ</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"ผ่าน 4.5:1 แล้วอ่านง่ายเสมอ"</strong> ไม่เสมอ มันคือขั้นต่ำ ฟอนต์บางหรือตัวเล็กควรเผื่อไว้สูงกว่า</li>
+    <li><strong>"ปัด 4.47 เป็น 4.5 ได้"</strong> ไม่ได้</li>
+    <li><strong>"APCA คือ WCAG 3"</strong> ยังไม่จริง algorithm ยังไม่ถูกเลือก</li>
+    <li><strong>"contrast ผ่านแล้ว สีเขียว/แดงบอกสถานะได้"</strong> ไม่ได้ 1.4.1 ถามว่ามีสัญญาณอื่นคู่หรือไม่ ไม่ใช่ถามค่า ratio</li>
+    <li><strong>"Lighthouse ผ่านคือเข้าถึงได้"</strong> เครื่องมือวัด gradient, รูปพื้นหลัง และ state ที่ต้องโต้ตอบไม่ได้</li>
+    <li><strong>"ทุก icon ต้อง 3:1"</strong> เฉพาะส่วนที่จำเป็นต่อความเข้าใจ icon ที่มีข้อความกำกับครบแล้วอาจไม่ต้อง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ข้อความปกติ (รวม placeholder และ muted) ≥ 4.5:1 ข้อความใหญ่ ≥ 3:1 คำนวณจริง ไม่ปัดเศษ</li>
+    <li>ขอบ input, icon จำเป็น, focus ring, state ที่เลือก ≥ 3:1 กับสีที่อยู่ติดกัน</li>
+    <li>ลิงก์ในเนื้อความมีเส้นใต้ หรือต่างจากข้อความรอบ ≥ 3:1 และ ≥ 4.5:1 กับพื้น</li>
+    <li>error/success/required มีข้อความหรือ icon คู่กับสี</li>
+    <li>กราฟมี label ตรง series หรือ pattern และไม่ใช้ legend ที่พึ่งสีอย่างเดียว</li>
+    <li>ข้อความบนรูปหรือ gradient วัดที่จุดต่ำสุด ใส่ scrim ถ้าจำเป็น</li>
+    <li>เช็กทั้ง light และ dark, ทุก state (hover, focus, active) และ high contrast mode</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding SC 1.4.3 Contrast (Minimum)</a> — W3C WAI, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Understanding SC 1.4.11 Non-text Contrast</a> — W3C WAI, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">Understanding SC 1.4.1 Use of Color</a> — W3C WAI, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">Understanding SC 1.4.6 Contrast (Enhanced)</a> — W3C WAI, WCAG 2.2</li>
+    <li><a href="https://adrianroselli.com/2026/04/wcag3-contrast-as-of-april-2026.html">WCAG3 Contrast as of April 2026</a> — Adrian Roselli, 2026</li>
+    <li><a href="https://webaim.org/articles/contrast/">Contrast and Color Accessibility</a> — WebAIM</li>
+    <li><a href="https://web.dev/articles/color-and-contrast-accessibility">Color and contrast accessibility</a> — web.dev</li>
+    <li><a href="https://web.dev/learn/accessibility/color-contrast?hl=th">Color and contrast (หน้าแปลไทย)</a> — web.dev Learn Accessibility</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Perceivable/Color_Contrast">Color contrast</a> — MDN</li>
+    <li><a href="https://developer.chrome.com/docs/devtools/accessibility/contrast">Color contrast in DevTools</a> — Chrome for Developers</li>
+    <li><a href="https://www.nngroup.com/articles/low-contrast/">Low-Contrast Text Is Not the Answer</a> — Nielsen Norman Group, 2015</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lum(h) { var n = parseInt(h.slice(1), 16); return 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255); }
+  function tag(ok) { return ok ? '<span class="ok-t">ผ่าน</span>' : '<span class="no-t">ไม่ผ่าน</span>'; }
+  function render() {
+    var f = $('fg').value, b = $('bg').value, a = lum(f), c = lum(b);
+    var r = (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
+    $('prev').style.color = f; $('prev').style.background = b;
+    $('ratio').textContent = (Math.floor(r * 1000) / 1000).toFixed(3) + ' : 1';
+    $('r1').innerHTML = tag(r >= 4.5); $('r2').innerHTML = tag(r >= 3);
+    $('r3').innerHTML = tag(r >= 3); $('r4').innerHTML = tag(r >= 7);
+  }
+  $('fg').addEventListener('input', render); $('bg').addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

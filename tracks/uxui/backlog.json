@@ -532,64 +532,80 @@
       "title": "Modal, dialog และ bottom sheet",
       "category": "interaction",
       "priority": 3,
-      "status": "todo",
-      "hint": "ใช้เมื่อไหร่/ไม่ควรใช้, focus trap, ปิดด้วย Esc/คลิกนอก, non-modal vs modal, sheet บนมือถือ"
+      "status": "in-progress",
+      "hint": "ใช้เมื่อไหร่/ไม่ควรใช้, focus trap, ปิดด้วย Esc/คลิกนอก, non-modal vs modal, sheet บนมือถือ",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T22:06:11Z"
     },
     {
       "slug": "notifications-toasts",
       "title": "Notification, toast และ banner",
       "category": "interaction",
       "priority": 3,
-      "status": "todo",
-      "hint": "ระดับความสำคัญ, เวลาแสดง (WCAG 2.2.1), role=status, undo ใน toast, push notification ไม่รบกวน"
+      "status": "in-progress",
+      "hint": "ระดับความสำคัญ, เวลาแสดง (WCAG 2.2.1), role=status, undo ใน toast, push notification ไม่รบกวน",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T22:06:11Z"
     },
     {
       "slug": "loading-skeleton-perceived-performance",
       "title": "Loading, skeleton และ perceived performance",
       "category": "interaction",
       "priority": 3,
-      "status": "todo",
-      "hint": "spinner vs skeleton vs progress, optimistic UI, Core Web Vitals (LCP/INP/CLS) มุม UX"
+      "status": "in-progress",
+      "hint": "spinner vs skeleton vs progress, optimistic UI, Core Web Vitals (LCP/INP/CLS) มุม UX",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T22:06:11Z"
     },
     {
       "slug": "cards-lists-content-layout",
       "title": "Card, list และการจัดวางเนื้อหา",
       "category": "layout",
       "priority": 3,
-      "status": "todo",
-      "hint": "card vs list vs table, scanning pattern F/Z, ความยาวบรรทัด, density"
+      "status": "in-progress",
+      "hint": "card vs list vs table, scanning pattern F/Z, ความยาวบรรทัด, density",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T22:06:11Z"
     },
     {
       "slug": "visual-rhythm-alignment",
       "title": "Alignment, rhythm และ whitespace",
       "category": "visual",
       "priority": 3,
-      "status": "todo",
-      "hint": "grid ที่มองเห็น, optical alignment, vertical rhythm, whitespace เป็นเครื่องมือจัดกลุ่ม"
+      "status": "in-progress",
+      "hint": "grid ที่มองเห็น, optical alignment, vertical rhythm, whitespace เป็นเครื่องมือจัดกลุ่ม",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T22:06:11Z"
     },
     {
       "slug": "shadow-elevation-depth",
       "title": "Shadow, elevation และ depth",
       "category": "visual",
       "priority": 3,
-      "status": "todo",
-      "hint": "ระบบ elevation, เงาสมจริง, depth ใน dark mode, ไม่ใช้เงาเป็นของตกแต่ง"
+      "status": "in-progress",
+      "hint": "ระบบ elevation, เงาสมจริง, depth ใน dark mode, ไม่ใช้เงาเป็นของตกแต่ง",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T22:06:11Z"
     },
     {
       "slug": "color-palette-building",
       "title": "สร้าง palette และ color tokens",
       "category": "color",
       "priority": 3,
-      "status": "todo",
-      "hint": "OKLCH/HSL ramp, tint/shade, semantic colors, ทดสอบ contrast ทั้งชุด"
+      "status": "in-progress",
+      "hint": "OKLCH/HSL ramp, tint/shade, semantic colors, ทดสอบ contrast ทั้งชุด",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T22:06:11Z"
     },
     {
       "slug": "type-scale-fluid",
       "title": "Type scale และ fluid typography",
       "category": "type",
       "priority": 3,
-      "status": "todo",
-      "hint": "modular scale, clamp(), responsive type, ตัวเลขในตาราง, variable fonts"
+      "status": "in-progress",
+      "hint": "modular scale, clamp(), responsive type, ตัวเลขในตาราง, variable fonts",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-13T22:06:11Z"
     },
     {
       "slug": "touch-gestures-haptics",

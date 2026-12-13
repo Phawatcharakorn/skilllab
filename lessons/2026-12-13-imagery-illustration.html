@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพและ Illustration · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .im-ctl { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s3) 0; align-items: end; }
+  .im-ctl label { display: grid; gap: var(--s1); font-size: .9rem; }
+  .im-ctl select, .im-ctl input[type=range] { font: inherit; min-height: 44px; }
+  .im-ctl select { padding: 0 var(--s2); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); }
+  .im-ctl select:focus-visible, .im-ctl input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .im-frame { border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: var(--paper-2); max-width: 420px; }
+  .im-frame img { display: block; inline-size: 100%; block-size: auto; }
+  .im-note { font-family: var(--mono); font-size: .85rem; margin-top: var(--s2); }
+  .mk { display: grid; gap: var(--s2); }
+  .mk .ph { background: var(--paper-2); border: 1px dashed var(--line-strong); border-radius: var(--radius); aspect-ratio: 3 / 2; display: grid; place-items: center; color: var(--ink-3); font-size: .85rem; }
+  .mk .bd { font-weight: 600; }
+  .mk .tx { color: var(--ink-2); font-size: .9rem; }
+  .shift { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s2); background: var(--card); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ภาพและ visual · คืนวันที่ 2026-12-13</p>
+  <h1>ภาพและ Illustration</h1>
+  <p class="lede">ภาพไม่ใช่ของตกแต่ง ถ้าภาพไม่ช่วยให้คนเข้าใจหรือเชื่อใจอะไรเพิ่ม ผู้ใช้จะข้ามมันไปเฉยๆ บทนี้ว่าด้วยการเลือกชนิดภาพ จองที่ให้ภาพไม่ทำหน้ากระโดด ครอปให้ไม่ตัดจุดสำคัญ และทำให้ illustration ไม่เหมือนที่ทุกเว็บใช้</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. เลือกชนิดภาพตามหน้าที่</strong> การทดลอง eyetracking ของ Nielsen Norman Group (2010) พบว่าผู้ใช้มองข้ามภาพตกแต่ง แต่จ้องภาพที่ให้ข้อมูล เช่น ภาพสินค้าและภาพพนักงานจริง ส่วนภาพ stock ของ "คนทั่วไป" ถูกมองเป็นของแต่งหน้า บทความปี 2024 ของ NN/g แนะให้เลี่ยง stock เพราะคู่แข่งอาจใช้ภาพเดียวกัน ผู้ใช้เลยจำไม่ได้</p>
+  <ul>
+    <li>ต้องสร้างความเชื่อใจ (ทีม, สินค้า, สถานที่) → ภาพจริง หรือ screenshot จริงถ้าเป็นซอฟต์แวร์</li>
+    <li>อธิบายแนวคิดนามธรรมที่ถ่ายไม่ได้ → illustration</li>
+    <li>ตอบไม่ได้ว่าภาพนี้ให้ข้อมูลอะไร → ตัดออก</li>
+  </ul>
+  <p><strong>2. จองที่และครอปอย่างตั้งใจ</strong> <code>&lt;img&gt;</code> ที่ไม่มีขนาดจะกินที่ 0 จนโหลดพอ เนื้อหาข้างล่างจึงกระโดด วิธีกันคือใส่ <code>width</code>/<code>height</code> ตามไฟล์จริง browser จะแปลงเป็น aspect-ratio ให้เอง หรือใช้ CSS <code>aspect-ratio</code> เมื่อดีไซน์กำหนดสัดส่วนเอง แล้วใช้ <code>object-fit</code> กับ <code>object-position</code> เลือกว่าจะตัดส่วนไหน</p>
+  <p><strong>3. Art direction กับ resolution switching คนละเรื่อง</strong> Art direction คือส่ง <em>crop ต่างกัน</em> ตามจอ (ใช้ <code>&lt;picture&gt;</code>) ส่วน resolution switching คือภาพเดิม <em>ขนาดพิกเซลต่างกัน</em> (ใช้ <code>srcset</code> + <code>sizes</code>)</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ผู้ใช้ scan หน้าเพื่อหาข้อมูลที่ตรงกับงานของตัวเอง ภาพที่ไม่ตอบงานนั้นจึงถูกกรองทิ้งเร็ว NN/g ยกตัวอย่างหน้า staff ของ FreshBooks ที่คนใช้เวลากับรูปพนักงานจริงมากกว่าข้อความประวัติราว 10% ทั้งที่ข้อความกินพื้นที่มากกว่า 316% แต่นี่เป็นกรณีศึกษา ไม่ใช่กฎตายตัว ส่วน layout shift เกิดเพราะ browser ยังไม่รู้ขนาดภาพตอนจัดหน้า (Archibald, 2022)</p>
+  <p>ฝั่ง illustration Smashing Magazine (2017) แนะให้จำกัดรูปทรงและสี ใช้ชุดเดียวกันทั้งเว็บและแอป และเขียนกติกาเป็นเอกสาร เพราะความ "จำได้" มาจากความสม่ำเสมอ ไม่ใช่จากตัวภาพเดี่ยวๆ</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ภาพด้านล่างเป็นฉากกว้าง 3:2 ที่มี "ผู้ขาย" (วงกลมสีเข้ม) อยู่ทางขวา ลองเปลี่ยนสัดส่วนของกรอบและเลื่อน <code>object-position</code> ดูว่าครอปตัดอะไรทิ้ง</p>
+    <div class="im-ctl">
+      <label>aspect-ratio
+        <select id="im-ratio">
+          <option value="3 / 2">3 / 2 (เท่าไฟล์)</option>
+          <option value="1 / 1">1 / 1</option>
+          <option value="16 / 9">16 / 9</option>
+          <option value="2 / 3" selected>2 / 3 (portrait)</option>
+        </select>
+      </label>
+      <label>object-fit
+        <select id="im-fit">
+          <option value="cover" selected>cover</option>
+          <option value="contain">contain</option>
+          <option value="fill">fill</option>
+        </select>
+      </label>
+      <label>object-position แนวนอน: <output id="im-pos-out">50%</output>
+        <input type="range" id="im-pos" min="0" max="100" value="50" aria-describedby="im-note">
+      </label>
+    </div>
+    <div class="im-frame">
+      <img id="im-img" width="1200" height="800" alt="ภาพตัวอย่าง: ฉากกว้างที่มีวงกลมสีเข้มทางขวาเป็นจุดสนใจ"
+        src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%23e8e4da'/%3E%3Crect y='560' width='1200' height='240' fill='%23c9c2b0'/%3E%3Crect x='80' y='300' width='220' height='260' fill='%23a8a08c'/%3E%3Crect x='360' y='360' width='160' height='200' fill='%23b9b19d'/%3E%3Ccircle cx='900' cy='360' r='120' fill='%232b2a27'/%3E%3Crect x='820' y='480' width='160' height='200' fill='%232b2a27'/%3E%3C/svg%3E">
+    </div>
+    <p class="im-note" id="im-note" role="status">aspect-ratio: 2 / 3; object-fit: cover; object-position: 50% 50% → ผู้ขายครอปติดขอบ</p>
+    <p class="small muted">ลองตั้ง portrait + cover แล้วเลื่อนไปทางขวา จะเห็นผู้ขายเต็มตัว ลองเปลี่ยนเป็น <code>fill</code> จะเห็นวงกลมบิดเป็นวงรี นั่นคือเหตุผลที่ห้ามปล่อยค่าเริ่มต้น</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mk">
+        <div class="ph">ภาพจริงของร้าน 3:2 จองที่แล้ว</div>
+        <div class="bd">ร้านขนมปังที่บางรัก</div>
+        <div class="tx">รูปจริงของเตาอบและทีม ใส่ width/height และ alt บอกสิ่งที่เห็น</div>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mk">
+        <div class="shift">ข้อความเลื่อนลงทันทีที่ภาพโหลดเสร็จ เพราะไม่มี width/height</div>
+        <div class="ph" style="aspect-ratio: 3 / 1;">ภาพ stock คนยิ้มจับมือ (ใช้ได้กับทุกเว็บ)</div>
+        <div class="tx">ภาพไม่บอกอะไรเฉพาะของร้านนี้ ถูกมองข้าม</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"ยิ่งมีภาพยิ่งดี"</strong> ไม่จริง NN/g ให้อย่าใช้ภาพเกินจำเป็น และภาพตกแต่งถูกมองข้าม</li>
+    <li><strong>"illustration ดีกว่า stock เสมอ"</strong> ไม่จริง illustration สำเร็จรูปที่ทุกเว็บใช้ก็ generic เท่ากัน NN/g ยังยกตัวอย่าง illustration ที่ต้องใช้แรงตีความมากเกินไป</li>
+    <li>ตัวเลขจาก eyetracking ปี 2010 เป็นกรณีศึกษาไม่กี่หน้า อย่าอ้างเป็นเกณฑ์ทั่วไป</li>
+    <li>อย่าใส่ <code>width</code>/<code>height</code> ผิดสัดส่วนไฟล์ ภาพจะกระโดดตอนโหลดเสร็จ</li>
+    <li>ข้อความสำคัญไม่ควรฝังในรูป (WCAG 1.4.5) โดยเฉพาะข้อความไทย</li>
+    <li>เรื่อง "ภาพที่เจนด้วย AI" และสไตล์ illustration แบบสำเร็จรูป ไม่พบงานวิจัยของ NN/g โดยตรง ข้อแนะนำด้านล่างเป็น heuristic ไม่ใช่ผลวิจัย</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ตอบได้ว่าภาพนี้ให้ข้อมูลอะไรที่ข้อความให้ไม่ได้ ถ้าไม่ได้ให้ตัด</li>
+    <li>ทดสอบ generic: เอาไปไว้บนเว็บคู่แข่งแล้วใช้ได้เหมือนกัน = ไม่ผ่าน</li>
+    <li>ส่วนที่ต้องสร้างความเชื่อใจใช้ภาพจริงหรือ screenshot จริง</li>
+    <li>ชุด illustration มีกติกาเดียว: stroke, มุม, palette ไม่เกิน 4–5 สี, สัดส่วนตัวละคร</li>
+    <li>ทุก <code>&lt;img&gt;</code> มี <code>width</code>/<code>height</code> ตามไฟล์จริง หรือมี <code>aspect-ratio</code></li>
+    <li>ใช้ <code>object-fit: cover</code> พร้อม <code>object-position</code> ชี้จุดสนใจ และ <code>contain</code> กับโลโก้/screenshot/กราฟ ไม่ปล่อย <code>fill</code></li>
+    <li>จุดสนใจเปลี่ยนตามจอใช้ <code>&lt;picture&gt;</code> ส่วนภาพเดิมคนละขนาดใช้ <code>srcset</code> + <code>sizes</code></li>
+    <li>ตรวจที่ 320px ว่าใบหน้าและของสำคัญไม่ถูกตัด</li>
+    <li>alt ตามหน้าที่ (ตกแต่งใช้ <code>alt=""</code>) และไม่ฝังข้อความสำคัญในรูป</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/photos-as-web-content/">Photos as Web Content</a> — Jakob Nielsen, Nielsen Norman Group, 2010</li>
+    <li><a href="https://www.nngroup.com/articles/7-tips-memorable-imagery/">7 Tips for Memorable Imagery</a> — Sara Paul, Nielsen Norman Group, 2024</li>
+    <li><a href="https://www.smashingmagazine.com/2017/05/emotional-design-illustrations/">Make 'Em Shine: How To Use Illustrations To Elicit Emotions</a> — Blair Culbreth, Smashing Magazine, 2017</li>
+    <li><a href="https://web.dev/articles/aspect-ratio">The CSS aspect-ratio property</a> — web.dev</li>
+    <li><a href="https://web.dev/learn/design/responsive-images">Responsive images</a> — web.dev</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit">object-fit</a> — MDN</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images">Responsive images</a> — MDN</li>
+    <li><a href="https://jakearchibald.com/2022/img-aspect-ratio/">Avoiding &lt;img&gt; layout shifts</a> — Jake Archibald, 2022</li>
+    <li><a href="https://www.w3.org/WAI/tutorials/images/decision-tree/">Images Tutorial: Decision tree</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html">Understanding SC 1.4.5 Images of Text</a> — W3C, WCAG 2.2</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var img = document.getElementById('im-img'), r = document.getElementById('im-ratio'),
+      f = document.getElementById('im-fit'), p = document.getElementById('im-pos'),
+      o = document.getElementById('im-pos-out'), n = document.getElementById('im-note');
+  function upd() {
+    img.style.aspectRatio = r.value;
+    img.style.objectFit = f.value;
+    img.style.objectPosition = p.value + '% 50%';
+    o.textContent = p.value + '%';
+    var msg = f.value === 'fill' ? 'ภาพบิด' : (f.value === 'contain' ? 'เห็นทั้งภาพ มีที่ว่าง' : (p.value > 70 ? 'ผู้ขายอยู่ในกรอบ' : (r.value === '3 / 2' ? 'ไม่ถูกตัด' : 'ผู้ขายถูกตัดหรือติดขอบ')));
+    n.textContent = 'aspect-ratio: ' + r.value + '; object-fit: ' + f.value + '; object-position: ' + p.value + '% 50% → ' + msg;
+  }
+  [r, f, p].forEach(function (e) { e.addEventListener('input', upd); });
+  upd();
+})();
+</script>
+</body>
+</html>

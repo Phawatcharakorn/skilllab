@@ -259,5 +259,14 @@
     "category": "research",
     "night": "2026-12-13",
     "summary": "Persona ต้องมาจากวิจัยและติดป้าย assumption, journey map 1 actor, JTBD คืองานในสถานการณ์ ไม่ใช่ solution/demographics"
+  },
+  {
+    "file": "lessons/2026-12-13-imagery-illustration.html",
+    "track": "uxui",
+    "slug": "imagery-illustration",
+    "title": "ภาพและ Illustration",
+    "category": "visual",
+    "night": "2026-12-13",
+    "summary": "ภาพต้องให้ข้อมูล (ภาพจริงสำหรับความเชื่อใจ illustration สำหรับแนวคิด) จองที่ด้วย width/height หรือ aspect-ratio ครอปด้วย object-fit/position ใช้ picture สำหรับ art direction และทำชุด illustration ให้มีกติกาเดียวกันเพื่อไม่ให้ generic"
   }
 ]

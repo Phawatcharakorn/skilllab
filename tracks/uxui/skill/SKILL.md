@@ -179,6 +179,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ความต่างต้องมีมากกว่าสีอย่างเดียว (พื้น+น้ำหนัก+ป้าย, WCAG 1.4.1) และห้ามหน้าตาเหมือนโฆษณา (กล่องสีสด, animation, ตำแหน่ง banner/right rail) เพราะถูกข้าม (banner blindness)
 - ความสวยทำให้ผู้ใช้ให้อภัยปัญหา**เล็ก**เท่านั้น ห้ามใช้เป็นข้ออ้างข้าม usability test และตอนทดสอบให้ดูสิ่งที่ผู้ใช้ทำ ไม่ใช่แค่คำชม
 
+## 20. ภาพและ Illustration: `references/imagery-illustration.md`
+- ภาพต้องให้ข้อมูลที่ข้อความให้ไม่ได้ ไม่งั้นตัดออก (NN/g: ภาพตกแต่งและ stock คนทั่วไปถูกมองข้าม); ที่ต้องสร้างความเชื่อ (ทีม, สินค้า) ใช้ภาพจริง/screenshot จริง; illustration ใช้กับแนวคิดนามธรรม
+- ทดสอบ generic: เอาภาพไปไว้บนเว็บคู่แข่งแล้วใช้ได้เหมือนกัน = ไม่ผ่าน; ชุด illustration ต้องมีกติกาเดียว (stroke, มุม, palette ≤ 4–5 สี, สัดส่วน)
+- `<img>` ใส่ `width`/`height` ตามไฟล์จริง + `height:auto` กัน layout shift; ภาพที่ดีไซน์กำหนดสัดส่วนใช้ `aspect-ratio` + `object-fit: cover` + `object-position` ชี้จุดสนใจ; โลโก้/screenshot/กราฟใช้ `contain` ห้ามปล่อย `fill` (บิด)
+- จุดสนใจเปลี่ยนตามจอ = art direction ใช้ `<picture>`+`media`; ภาพเดิมคนละขนาดใช้ `srcset`+`sizes` (อย่าปนกัน)
+- ข้อความสำคัญไม่ฝังในรูป (WCAG 1.4.5); alt ตามหน้าที่ (ตกแต่ง `alt=""`) และตรวจที่ 320px ว่าใบหน้า/ของสำคัญไม่ถูก crop
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -194,6 +201,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่
 - [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
 - [ ] ของที่เน้นมี 1 จุดต่อกลุ่ม ต่างด้วยหลายสัญญาณ ไม่ใช่สีอย่างเดียว และไม่เหมือนโฆษณา
+- [ ] ภาพทุกภาพมีหน้าที่ มี width/height หรือ aspect-ratio, ครอปไม่ตัดจุดสนใจ และผ่านทดสอบ generic
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

@@ -424,10 +424,12 @@
       "title": "ภาพและ Illustration",
       "category": "visual",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ภาพจริงกับภาพ stock, aspect ratio, art direction, ภาพประกอบไม่ให้ดูเหมือน AI template",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:35:36Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-imagery-illustration.html"
+      ]
     },
     {
       "slug": "data-tables-dashboards",

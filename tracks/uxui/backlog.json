@@ -424,10 +424,12 @@
       "title": "UX writing และ Microcopy",
       "category": "interaction",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ชัด สั้น เป็นมิตร, ภาษาไทยที่เป็นธรรมชาติ (ไม่แปลตรงตัว), ปุ่มบอกผลลัพธ์, tone ตามบริบท",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:05:47Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-ux-writing.html"
+      ]
     },
     {
       "slug": "thai-ux-context",

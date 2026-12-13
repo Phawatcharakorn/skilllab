@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX writing และ Microcopy · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--paper); }
+  .mock .mt { font-weight: 600; margin: 0 0 var(--s2); }
+  .mock .mrow { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s3); }
+  .mock .mb { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .mock .mb.pri { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .mock .err { color: var(--bad); font-size: .9375rem; margin: var(--s1) 0 0; }
+  .lint { list-style: none; padding: 0; margin: var(--s3) 0 0; }
+  .lint li { padding-left: 24px; position: relative; margin-bottom: var(--s1); }
+  .lint li::before { position: absolute; left: 0; font-weight: 700; }
+  .lint li.ok { color: var(--ok); } .lint li.ok::before { content: "✓"; }
+  .lint li.no { color: var(--bad); } .lint li.no::before { content: "✗"; }
+  .demo textarea { max-width: 100%; min-height: 80px; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Interaction · คืนวันที่ 2026-12-13</p>
+  <h1>UX writing และ Microcopy</h1>
+  <p class="lede">ข้อความบนปุ่ม ใน error และใน empty state คือส่วนหนึ่งของ interface ไม่ใช่ของตกแต่งที่เติมทีหลัง ผู้ใช้ส่วนใหญ่สแกน ไม่ได้อ่านทีละคำ ข้อความที่ดีจึงบอกว่า "เกิดอะไรขึ้น" และ "กดแล้วจะได้อะไร" ตั้งแต่ครั้งแรกที่เห็น</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>Microcopy</strong> คือข้อความสั้น น้อยกว่า 3 ประโยค (นิยามของ NN/g) เช่น label ปุ่ม error tooltip placeholder NN/g แบ่งหน้าที่เป็น 3 อย่าง คือ <strong>Inform</strong> ให้ข้อมูลตัดสินใจ, <strong>Influence</strong> กระตุ้นให้ทำ (เช่น CTA), <strong>Interact</strong> ช่วยให้ใช้งานได้ (label, สถานะ) เขียนทีละชิ้นให้ทำหน้าที่หลักอย่างเดียว</p>
+  <ul>
+    <li><strong>ปุ่มบอกผลลัพธ์เป็นกริยา</strong> "บันทึกการเปลี่ยนแปลง" ไม่ใช่ "ตกลง" (Apple HIG: "almost always best to use a verb")</li>
+    <li><strong>Error = เกิดอะไร + ทำอย่างไรต่อ</strong> วางใกล้จุดที่ผิด ไม่โทษผู้ใช้</li>
+    <li><strong>คำเดียวต่อสิ่งเดียว</strong> อย่าสลับ "บัญชี" กับ "โปรไฟล์" หรือ "ลบ" กับ "นำออก"</li>
+    <li><strong>voice คงที่ tone ตามบริบท</strong> จริงจังตอนเงินหาย อุ่นตอนทำสำเร็จ</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Nielsen (1997) พบว่าผู้ทดสอบราว 79% สแกนหน้าใหม่เสมอ และมีแค่ 16% ที่อ่านทีละคำ ในการทดลองเปรียบเทียบเขียนเนื้อหาเว็บแบบกระชับ แบบสแกนง่าย และแบบเป็นกลาง usability ดีขึ้น 58%, 47%, 27% และ 124% เมื่อรวมกัน (เทียบกับเวอร์ชันโปรโมต) ตัวเลขเหล่านี้เก่าและมาจากเนื้อหาเว็บ ไม่ใช่ปุ่มหรือ error ใช้เป็นหลักฐานของทิศทาง ไม่ใช่ benchmark</p>
+  <p>เรื่อง tone Kate Moran (NN/g) ทดสอบข้อความคู่ที่ต่างกันแค่น้ำเสียง กับผู้ตอบ 50 คน พบว่าความต่างมีนัยสำคัญทางสถิติแต่เล็ก ราว 0.5 ถึง 1 จาก 5 คะแนน แปลว่า tone มีผลต่อความรู้สึกจริง แต่ไม่ควรสร้างทั้งแบรนด์บนมุก โดยเฉพาะเรื่องที่เสี่ยง</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3>1. ตรวจข้อความ error</h3>
+    <p>พิมพ์ข้อความ error ลงไป ตัวตรวจจะเช็กกฎง่ายๆ แบบคร่าวๆ ด้วยคำสำคัญ ไม่ใช่ตัวตัดสินที่ถูกต้องเสมอ ลองข้อความตัวอย่างด้านล่างดู</p>
+    <div class="field">
+      <label for="msg">ข้อความ error</label>
+      <textarea id="msg">อุ๊ปส์! อีเมลไม่ถูกต้อง</textarea>
+    </div>
+    <div class="row">
+      <button class="btn ghost" type="button" data-s="อุ๊ปส์! อีเมลไม่ถูกต้อง">ตัวอย่างแย่</button>
+      <button class="btn ghost" type="button" data-s="ใส่อีเมลในรูปแบบ name@example.com เช่น somchai@gmail.com">ตัวอย่างดี</button>
+    </div>
+    <ul class="lint" id="lint" aria-live="polite"></ul>
+
+    <h3>2. ปุ่มในกล่องยืนยัน</h3>
+    <p>เลือกแบบของปุ่ม แล้วลองอ่านเฉพาะปุ่ม ไม่อ่านข้อความด้านบน (เหมือนที่ผู้ใช้ส่วนใหญ่ทำ) ว่ารู้ไหมว่ากดแล้วเกิดอะไร</p>
+    <div class="row">
+      <label for="sty">แบบปุ่ม</label>
+      <select id="sty"><option value="gen">ใช่ / ไม่ใช่</option><option value="out">บอกผลลัพธ์</option></select>
+    </div>
+    <div class="mock" style="margin-top:12px">
+      <p class="mt">ออกจากหน้านี้โดยไม่บันทึกใช่ไหม</p>
+      <p class="small muted" style="margin:0">การเปลี่ยนแปลง 3 รายการจะหายไป</p>
+      <div class="mrow"><button class="mb" type="button" id="b1">ไม่ใช่</button><button class="mb pri" type="button" id="b2">ใช่</button></div>
+    </div>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p class="mt">ชำระเงินไม่สำเร็จ</p>
+        <p class="small" style="margin:0">ยังไม่มีการตัดเงิน ลองใช้บัตรใบอื่น หรือเปลี่ยนเป็นพร้อมเพย์</p>
+        <div class="mrow"><button class="mb pri" type="button">เลือกบัตรอื่น</button><button class="mb" type="button">จ่ายด้วยพร้อมเพย์</button></div>
+      </div>
+      <p class="small muted" style="margin-top:8px">บอกเหตุ บอกผลต่อเงิน มีทางไปต่อ tone เป็นกลาง</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p class="mt">อุ๊ปส์! บางอย่างผิดพลาดไป</p>
+        <p class="small" style="margin:0">เรากำลังมีปัญหาในการดำเนินการ Error 5021</p>
+        <div class="mrow"><button class="mb" type="button">ตกลง</button></div>
+      </div>
+      <p class="small muted" style="margin-top:8px">ไม่รู้ว่าเงินถูกตัดไหม "เรา" ไม่ชัดว่าใคร มุกในเรื่องเงิน ไม่มีทางไปต่อ</p>
+    </div>
+  </div>
+  <div class="compare">
+    <div class="good"><p class="lab">Empty state ที่ดี</p>
+      <div class="mock"><p class="mt">ยังไม่มีรายการโปรด</p><p class="small" style="margin:0">กดรูปหัวใจที่หน้าสินค้าเพื่อเก็บไว้ดูทีหลัง</p><div class="mrow"><button class="mb pri" type="button">ดูสินค้าทั้งหมด</button></div></div></div>
+    <div class="bad"><p class="lab">Empty state ที่แย่</p>
+      <div class="mock"><p class="mt">ไม่มีข้อมูล</p></div></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>ยิ่งสั้นยิ่งดี</strong> ไม่เสมอไป "Action required" สั้นแต่ทำให้กังวลโดยไม่บอกอะไร เป้าหมายคือชัด</li>
+    <li><strong>"Oops" ทำให้เป็นมิตร</strong> HIG บอกว่าอาจฟังดูไม่จริงใจ Smashing บอกว่าทำซ้ำแล้วรำคาญ</li>
+    <li><strong>"OK" ผิดเสมอ</strong> ไม่ถึงขนาดนั้น Material ยังมี OK, Got it, Done ไว้ใช้รับทราบข้อความที่ไม่มีทางเลือก ปัญหาคือเอาไปใช้กับการตัดสินใจที่มีผลต่างกัน</li>
+    <li><strong>แปลตรงตัว</strong> "Something went wrong" ไม่ควรเป็น "บางอย่างผิดพลาดไป" เขียนสิ่งที่คนไทยจะพูดในสถานการณ์นั้น ระบุสาเหตุถ้ารู้</li>
+    <li><strong>ภาษาไทยเฉพาะ</strong> ไม่พบแนวทางไทยทางการนอกจาก Material ฉบับแปล เรื่องลงท้าย ค่ะ/ครับ จึงเป็นแนวปฏิบัติ ไม่ใช่กฎ: เลือกอย่างเดียวแล้วคงที่ทั้งแอป และอ่านออกเสียงทดสอบ</li>
+    <li>เอกสาร Material ที่อ้างคือ Material 1 บางส่วนอาจเปลี่ยนใน Material 3 ถ้าโปรเจกต์มี style guide ให้ทำตามนั้นก่อน</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ปุ่มทุกปุ่มขึ้นต้นด้วยกริยาและบอกผลลัพธ์ ไม่มี "ตกลง" ในจุดที่ตัดสินใจ</li>
+    <li>กล่องยืนยันเสี่ยงใช้ปุ่มบอกผลแต่ละทาง ไม่ใช้ "ใช่/ไม่ใช่"</li>
+    <li>error บอกเกิดอะไรและแก้อย่างไร อยู่ใกล้จุดที่ผิด ไม่มี "ไม่ถูกต้อง", code เปล่าๆ, "อุ๊ปส์" และไม่โทษผู้ใช้</li>
+    <li>empty state มีทางไปต่อและปุ่ม</li>
+    <li>ข้อมูลเรื่องเงิน ค่าธรรมเนียม ข้อมูลส่วนตัว เห็นทันที ไม่ซ่อนใน tooltip</li>
+    <li>ใช้ศัพท์เดียวต่อสิ่งเดียว สรรพนามเดียว ระดับสุภาพเดียวทั้งระบบ</li>
+    <li>tone ตรงสถานการณ์: ไม่มีมุกในเรื่องเงินหรือข้อมูลหาย</li>
+    <li>อ่านออกเสียงแล้วให้คนอื่นเล่าความเข้าใจกลับ</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/writing">Human Interface Guidelines: Writing</a> — Apple, อัปเดต 2025</li>
+    <li><a href="https://m1.material.io/style/writing.html">Material Design 1: Writing</a> — Google</li>
+    <li><a href="https://codelabs.developers.google.com/codelabs/material-communication-guidance?hl=th">หลักการสื่อสารของ Material: ข้อมูลเบื้องต้นเกี่ยวกับการเขียน UX (ภาษาไทย)</a> — Google</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html">WCAG 2.2 SC 3.3.3 Error Suggestion</a> — W3C</li>
+    <li><a href="https://www.nngroup.com/articles/3-is-of-microcopy/">The 3 I's of Microcopy</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/ux-copy-sizes/">UX Copy Sizes</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/error-message-guidelines/">Error-Message Guidelines</a> — Neusesser และ Sunwall, NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/tone-of-voice-dimensions/">The Four Dimensions of Tone of Voice</a> — Kate Moran, NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/how-users-read-on-the-web/">How Users Read on the Web</a> — Jakob Nielsen, 1997</li>
+    <li><a href="https://www.smashingmagazine.com/2024/06/how-improve-microcopy-ux-writing-tips-non-ux-writers/">How To Improve Your Microcopy</a> — Smashing Magazine, 2024</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var msg = document.getElementById('msg'), out = document.getElementById('lint');
+  function check() {
+    var t = msg.value.trim();
+    var rules = [
+      ['ไม่โทษผู้ใช้/ไม่ใช้ "ไม่ถูกต้อง", "invalid", "ผิด"', !/ไม่ถูกต้อง|invalid|incorrect|ผิดพลาด|คุณผิด/i.test(t)],
+      ['ไม่เปิดด้วย "อุ๊ปส์/oops/ขออภัย"', !/อุ๊ปส์|อุ๊บส์|oops|uh-oh|ขออภัย/i.test(t)],
+      ['ไม่มีคำว่า "เรา" (ไม่ชัดว่าใคร)', !/เรา/.test(t)],
+      ['ไม่มี error code เปล่าๆ', !/error\s*\d+|code\s*\d+/i.test(t)],
+      ['บอกสิ่งที่ต้องทำหรือรูปแบบที่ถูก (มีคำเช่น ใส่ ใช้ เลือก ลอง ต้อง กรอก)', /ใส่|ใช้|เลือก|ลอง|ต้อง|กรอก|ตรวจ|เช่น/.test(t)],
+      ['ไม่ยาวเกินไป (ไม่เกิน 100 ตัวอักษร)', t.length > 0 && t.length <= 100]
+    ];
+    out.innerHTML = '';
+    rules.forEach(function (r) {
+      var li = document.createElement('li'); li.className = r[1] ? 'ok' : 'no';
+      li.textContent = (r[1] ? 'ผ่าน: ' : 'ไม่ผ่าน: ') + r[0]; out.appendChild(li);
+    });
+  }
+  msg.addEventListener('input', check);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-s]'), function (b) {
+    b.addEventListener('click', function () { msg.value = b.getAttribute('data-s'); check(); msg.focus(); });
+  });
+  check();
+  var sty = document.getElementById('sty'), b1 = document.getElementById('b1'), b2 = document.getElementById('b2');
+  sty.addEventListener('change', function () {
+    if (sty.value === 'out') { b1.textContent = 'อยู่ต่อ'; b2.textContent = 'ออกโดยไม่บันทึก'; }
+    else { b1.textContent = 'ไม่ใช่'; b2.textContent = 'ใช่'; }
+  });
+})();
+</script>
+</body>
+</html>

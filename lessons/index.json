@@ -9,6 +9,15 @@
     "summary": "ไทยมี mark ซ้อนหลายชั้นและไม่มีช่องว่างคำ: ใช้ line-height 1.6–1.8 (heuristic), ห้าม letter-spacing/break-all/justify, อ่านยาวใช้ฟอนต์มีหัว และตรวจ license ฟอนต์"
   },
   {
+    "file": "lessons/2026-12-13-ux-writing.html",
+    "track": "uxui",
+    "slug": "ux-writing",
+    "title": "UX writing และ Microcopy",
+    "category": "interaction",
+    "night": "2026-12-13",
+    "summary": "UX writing และ microcopy: ปุ่มบอกผลลัพธ์เป็นกริยา, error = เกิดอะไร + ทำอย่างไรต่อ, voice คงที่ tone ตามบริบท, แนวทางภาษาไทย และแยกตัวเลขเก่าของ NN/g ออกจาก benchmark"
+  },
+  {
     "file": "lessons/2026-12-13-typography-basics.html",
     "track": "uxui",
     "slug": "typography-basics",

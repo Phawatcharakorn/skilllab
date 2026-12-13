@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-typography-basics.html",
+    "track": "uxui",
+    "slug": "typography-basics",
+    "title": "Typography พื้นฐานสำหรับจอ",
+    "category": "type",
+    "night": "2026-12-13",
+    "summary": "ตัวเลขตั้งต้นของ typography บนจอ: body ≥16px, line-height ≥1.5 แบบไม่มีหน่วย, measure 50–75, type scale, weight และการจับคู่ฟอนต์ พร้อมแยกสิ่งที่ WCAG บังคับจริงออกจาก myth"
+  },
+  {
     "file": "lessons/2026-12-13-contrast-wcag.html",
     "track": "uxui",
     "slug": "contrast-wcag",

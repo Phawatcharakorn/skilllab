@@ -69,6 +69,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 ## 7. Typography: `references/typography-basics.md`, `references/thai-typography.md`
 - body text บนจอขนาด **16px ขึ้นไป** ความยาวบรรทัด (measure) ประมาณ **45–75 ตัวอักษร**
 - type scale ใช้อัตราส่วนคงที่ (1.2–1.333) และใช้ไม่เกิน 5–6 ขนาดต่อหน้า
+- ขนาดเป็น `rem` (root 100%) ไม่ล็อก px/`vw` ล้วน; line-height เป็นเลขไม่มีหน่วย ≥ 1.5; เพดาน measure 80 (`max-width: 65ch`); ห้ามใช้ weight บาง (≤300) กับ body; กล่องข้อความต้องไม่พังเมื่อผู้ใช้ปรับ text spacing (WCAG 1.4.12)
 - line-height: ภาษาอังกฤษประมาณ 1.5 ส่วน**ภาษาไทยใช้ 1.6–1.8** เพราะสระบน สระล่าง และวรรณยุกต์ซ้อนกันได้ หัวข้อใช้ค่าต่ำกว่า body ได้ แต่ต้องไม่ทำให้วรรณยุกต์ชนกัน
 - **ห้ามใส่ letter-spacing กับข้อความไทย** และห้ามใช้ uppercase หรือ tracked label กับข้อความไทย
 - ฟอนต์ไทยที่ใช้ได้ดี: IBM Plex Sans Thai, Noto Sans Thai, Anuphan, LINE Seed Sans TH, Sarabun ถ้าต้องอ่านยาวหรือผู้ใช้สูงอายุ ให้ใช้แบบมีหัว (looped)

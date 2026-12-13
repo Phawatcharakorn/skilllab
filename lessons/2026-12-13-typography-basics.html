@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography พื้นฐานสำหรับจอ · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-bottom: var(--s4); }
+  .ctl .field { margin-bottom: 0; }
+  .ctl input[type="range"], .ctl select { width: 100%; max-width: 420px; min-height: 44px; }
+  .ctl output { font-family: var(--mono); }
+  .sample { background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s4); margin-bottom: var(--s4); }
+  .sample p { margin: 0; }
+  .stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+  .stat li { border-top: 1px solid var(--line); padding: var(--s2) 0; font-size: .9375rem; }
+  .stat b { display: block; font-family: var(--mono); font-size: 1.25rem; font-weight: 500; }
+  .scale div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); border-bottom: 1px solid var(--line); padding: 4px 0; line-height: 1.3; }
+  .scale span.px { font-family: var(--mono); font-size: .875rem; color: var(--ink-3); white-space: nowrap; }
+  .mk-good { font: 400 16px/1.6 var(--font); max-width: 36ch; }
+  .mk-bad { font: 300 12px/1.1 var(--font); color: #999; max-width: 100%; }
+  @media (max-width: 560px) { .ctl, .stat { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Typography · คืนวันที่ 2026-12-13</p>
+  <h1>Typography พื้นฐานสำหรับจอ</h1>
+  <p class="lede">เกือบทุกหน้าเว็บคือข้อความ ถ้าอ่านไม่สบาย ต่อให้ layout สวยแค่ไหนคนก็เลิกอ่าน บทนี้รวมค่าตั้งต้นที่มีแหล่งรองรับ: ขนาด body, line-height, ความยาวบรรทัด, type scale, น้ำหนักตัวอักษร และการจับคู่ฟอนต์</p>
+
+  <h2>หลักการ</h2>
+  <ul>
+    <li><b>Body ตั้งแต่ 16px ขึ้นไป</b> เพราะเป็นค่า default ของเบราว์เซอร์ และ ODPHP (หน่วยงานสาธารณสุขสหรัฐฯ) แนะนำ 16px เป็นขั้นต่ำ ผู้สูงอายุหรือสายตาไม่ดีควรได้ 19px</li>
+    <li><b>line-height ≥ 1.5</b> สำหรับย่อหน้า (MDN อ้าง WCAG) เขียนเป็นตัวเลขไม่มีหน่วย เช่น <code>1.6</code> ไม่ใช่ <code>1.6em</code> เพราะ <code>em</code> จะคำนวณเป็นพิกเซลที่ parent แล้วส่งต่อให้ลูก ทำให้หัวข้อได้ค่าผิด</li>
+    <li><b>Measure (ความยาวบรรทัด)</b> ราว 50–75 ตัวอักษร (Baymard) เพดานคือ 80 (WCAG 1.4.8 ระดับ AAA) ในโค้ดใช้ <code>max-width: 65ch</code></li>
+    <li><b>Type scale</b> คือชุดขนาดที่คูณด้วยอัตราส่วนคงที่ เช่น 1.2, 1.25, 1.333 ทำให้หัวข้อกับ body ต่างกันอย่างมีระบบ</li>
+    <li><b>Weight</b> ไม่ใช้น้ำหนักบางมากกับ body (Apple HIG เตือนเรื่อง Ultralight/Thin) ใช้ Regular กับ body แล้วเพิ่มน้ำหนักเพื่อเน้น</li>
+    <li><b>จับคู่ฟอนต์</b> ให้ต่างกันชัด หรือใช้ family เดียวหลายน้ำหนัก ใช้น้อยเข้าไว้ (ODPHP: ไม่เกิน 3 ต่อหน้า)</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>บรรทัดยาวเกินไป ตาหาจุดเริ่มบรรทัดถัดไปไม่เจอ สั้นเกินไป ตาต้องกลับบ่อยจนจังหวะขาด (Baymard) line-height ที่พอเหมาะช่วยให้ตามบรรทัดได้ โดยเฉพาะคนสายตาเลือนรางหรือ dyslexia (MDN) ส่วนการใช้ <code>rem</code> ทำให้ตัวอักษรเปลี่ยนตามที่ผู้ใช้ตั้งในเบราว์เซอร์ ซึ่งคนที่ต้องการจริงๆ จะตั้งไว้แล้ว</p>
+  <p>ข้อสังเกตเรื่อง WCAG 1.4.12 (AA): ค่า 1.5 / paragraph 2 / letter 0.12 / word 0.16 เท่าของ font-size เป็นค่าที่ผู้ใช้ <em>override</em> ได้ และหน้าเว็บต้อง<b>ไม่พัง</b>ตอนนั้น (ข้อความไม่ถูกตัด ไม่ซ้อนกัน) ไม่ได้บังคับให้เป็น default ของคุณ</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ปรับค่าแล้วดูข้อความตัวอย่าง ลองให้ได้ 16px / 1.6 / 65 ตัวอักษร</p>
+    <div class="ctl">
+      <div class="field"><label for="fs">ขนาดตัวอักษร <output id="fso">16</output> px</label>
+        <input id="fs" type="range" min="11" max="24" step="1" value="12"></div>
+      <div class="field"><label for="lh">line-height <output id="lho">1.1</output></label>
+        <input id="lh" type="range" min="1" max="2" step="0.05" value="1.1"></div>
+      <div class="field"><label for="ms">ความกว้างกล่อง <output id="mso">110</output> ch</label>
+        <input id="ms" type="range" min="25" max="120" step="1" value="110"></div>
+      <div class="field"><label for="fw">น้ำหนัก</label>
+        <select id="fw"><option value="300" selected>300 (Light)</option><option value="400">400 (Regular)</option><option value="600">600 (Semibold)</option></select></div>
+    </div>
+    <div class="sample" id="sample">
+      <p lang="en">Good typography is mostly invisible. Readers should notice the content, not the effort of reading it. When lines run too long the eye loses its place, and when the leading is too tight the lines blur together and the page feels heavy. Set the body size first, then the spacing, then the width of the column.</p>
+    </div>
+    <ul class="stat" aria-live="polite">
+      <li>ขนาด<b id="r1"></b></li>
+      <li>line-height<b id="r2"></b></li>
+      <li>ตัวอักษรต่อบรรทัด (โดยประมาณ)<b id="r3"></b></li>
+    </ul>
+    <p class="small muted" id="verdict" role="status"></p>
+    <p class="small muted">ความยาวบรรทัดที่แสดงคำนวณจากความกว้างกล่องเป็นหน่วย <code>ch</code> เทียบกับความกว้างเฉลี่ยของตัวอักษร จึงเป็นค่าประมาณ ข้อความภาษาไทยที่ไม่เว้นวรรคระหว่างคำใช้ช่วงนี้ตรงๆ ไม่ได้ ให้ทดสอบกับข้อความจริง</p>
+
+    <h3>Type scale ฐาน 16px</h3>
+    <div class="field"><label for="ratio">อัตราส่วน</label>
+      <select id="ratio"><option value="1.2">1.2 (minor third)</option><option value="1.25" selected>1.25 (major third)</option><option value="1.333">1.333 (perfect fourth)</option></select></div>
+    <div class="scale" id="scale"></div>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mk-good"><p style="margin:0 0 6px;font-weight:600;font-size:1.25rem;line-height:1.3">ยืนยันการสั่งซื้อ</p>
+      <p style="margin:0">Your order ships in two to three days. You can change the address until it leaves the warehouse.</p></div>
+      <p class="small muted">16px, 400, line-height 1.6, กว้างจำกัด หัวข้อต่างจาก body ด้วยขนาดและน้ำหนัก</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mk-bad"><p style="margin:0 0 6px;font-weight:300;font-size:13px">ยืนยันการสั่งซื้อ</p>
+      <p style="margin:0">Your order ships in two to three days. You can change the address until it leaves the warehouse.</p></div>
+      <p class="small muted">12px, 300, #999 บนขาว (contrast ~2.8:1), line-height 1.1 หัวข้อแทบไม่ต่างจาก body</p></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>"16px คือกฎ"</b> ไม่ใช่ spec เป็นแนวปฏิบัติ ฟอนต์ที่ x-height ต่ำอาจต้อง 17–18px</li>
+    <li><b>"WCAG บังคับ line-height 1.5"</b> ไม่ถูก 1.4.12 บังคับว่าหน้าไม่พังเมื่อผู้ใช้ปรับ ส่วน 1.5 ของ 1.4.8 อยู่ระดับ AAA</li>
+    <li><b>แหล่งขัดกัน:</b> ODPHP แนะนำ line-height 130–150% แต่ MDN/WCAG ใช้ ≥ 1.5 ให้ใช้ 1.5 เป็นขั้นต่ำ (ภาษาไทยต้องสูงกว่านี้ ดูบทเรื่อง Thai typography)</li>
+    <li><b>Type scale ไม่ได้พิสูจน์ว่าอ่านง่ายกว่า</b> ratio ตามช่วงเสียงดนตรีเป็นที่มาเชิงสุนทรียะ Tim Brown ผู้ทำให้ modular scale แพร่หลายก็บอกเองว่าให้ปัดหรือออกนอกสเกลได้</li>
+    <li><b>Serif กับ sans:</b> งานวิจัยยังไม่ชัด อย่าอ้างว่าแบบใดอ่านง่ายกว่าเป็นข้อเท็จจริง</li>
+    <li><b>Fluid type ด้วย <code>vw</code> ล้วน</b> ทำให้ zoom ไม่ได้ ต้องผสมกับ <code>rem</code>/<code>em</code> และให้ max ไม่เกิน 2.5 เท่าของ min (web.dev)</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>body ≥ 16px (<code>1rem</code>) และไม่ล็อก px ที่ root</li>
+    <li>line-height ของ body ≥ 1.5 เป็นเลขไม่มีหน่วย</li>
+    <li>ข้อความอ่านยาวกว้างไม่เกิน ~65ch (ไม่เกิน 80)</li>
+    <li>ใช้ขนาดจาก scale เดียว ไม่สุ่มค่า</li>
+    <li>ไม่ใช้ weight บางมากกับ body และข้อความรองยังผ่าน contrast 4.5:1</li>
+    <li>ฟอนต์ไม่เกิน 2–3 family และต่างกันชัด</li>
+    <li>กล่องข้อความไม่ตายตัวที่ <code>height</code> และทนต่อ text spacing ของผู้ใช้ (1.4.12)</li>
+    <li>zoom 200% แล้วเนื้อหาไม่หาย</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing">Understanding SC 1.4.12 Text Spacing</a> — W3C WAI, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation">Understanding SC 1.4.8 Visual Presentation</a> — W3C WAI, WCAG 2.2</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/line-height">line-height</a> — MDN Web Docs</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length">CSS length (ch, rem)</a> — MDN Web Docs</li>
+    <li><a href="https://web.dev/articles/baseline-in-action-fluid-type">Fluid and responsive type</a> — web.dev, Google</li>
+    <li><a href="https://baymard.com/blog/line-length-readability">Readability: the optimal line length</a> — Baymard Institute</li>
+    <li><a href="https://odphp.health.gov/healthliteracyonline/design-easy-scanning/use-readable-font-thats-least-16-pixels">Use a readable font that's at least 16 pixels</a> — ODPHP, U.S. HHS</li>
+    <li><a href="https://www.smashingmagazine.com/2011/10/07/16-pixels-body-copy-anything-less-costly-mistake/">16 Pixels Font Size: For Body Copy</a> — Smashing Magazine, 2011</li>
+    <li><a href="https://alistapart.com/article/more-meaningful-typography/">More Meaningful Typography</a> — Tim Brown, A List Apart</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/typography">Typography</a> — Apple Human Interface Guidelines</li>
+    <li><a href="https://madegooddesigns.com/?p=192327">Thai Font Pairings: Looped and Loopless</a> — Made Good Designs (แหล่งรอง)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var s = $("sample");
+  function upd() {
+    var fs = +$("fs").value, lh = +$("lh").value, ms = +$("ms").value;
+    s.style.fontSize = fs + "px";
+    s.style.lineHeight = lh;
+    s.style.fontWeight = $("fw").value;
+    s.style.maxWidth = ms + "ch";
+    $("fso").textContent = fs; $("lho").textContent = lh.toFixed(2).replace(/0$/, ""); $("mso").textContent = ms;
+    var cpl = Math.round(ms * 1.05); // rough: avg Latin char slightly narrower than "0"
+    $("r1").textContent = fs + " px"; $("r2").textContent = lh.toFixed(2).replace(/0$/, "");
+    $("r3").textContent = "~" + cpl;
+    var issues = [];
+    if (fs < 16) issues.push("ขนาดต่ำกว่า 16px");
+    if (lh < 1.5) issues.push("line-height ต่ำกว่า 1.5");
+    if (cpl > 80) issues.push("บรรทัดยาวเกิน 80");
+    else if (cpl > 75) issues.push("บรรทัดยาวกว่า 75");
+    else if (cpl < 45) issues.push("บรรทัดสั้นกว่า 45");
+    if ($("fw").value === "300") issues.push("น้ำหนัก 300 ค่อนข้างบางสำหรับ body");
+    $("verdict").textContent = issues.length ? "ควรแก้: " + issues.join(", ") : "ผ่านเกณฑ์เริ่มต้นทั้งหมด";
+  }
+  ["fs", "lh", "ms", "fw"].forEach(function (i) { $(i).addEventListener("input", upd); });
+  function scale() {
+    var r = +$("ratio").value, h = "";
+    [-1, 0, 1, 2, 3, 4].reverse().forEach(function (n) {
+      var px = 16 * Math.pow(r, n);
+      h += '<div><span style="font-size:' + px.toFixed(1) + 'px">Typography</span><span class="px">step ' + (n > 0 ? "+" : "") + n + " · " + px.toFixed(1) + " px</span></div>";
+    });
+    $("scale").innerHTML = h;
+  }
+  $("ratio").addEventListener("input", scale);
+  upd(); scale();
+})();
+</script>
+</body>
+</html>

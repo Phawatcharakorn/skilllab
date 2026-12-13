@@ -168,10 +168,12 @@
       "title": "Typography พื้นฐานสำหรับจอ",
       "category": "type",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ขนาด body 16px+, line-height, measure 45–75 ตัวอักษร, type scale (1.2/1.25/1.333), weight, การจับคู่ฟอนต์",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:04:11Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-typography-basics.html"
+      ]
     },
     {
       "slug": "thai-typography",

@@ -180,10 +180,12 @@
       "title": "Typography ภาษาไทย",
       "category": "thai",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ฟอนต์มีหัว/ไม่มีหัว, line-height สำหรับสระบน-ล่างและวรรณยุกต์, ห้าม letter-spacing, word-break/การตัดคำ, ฟอนต์ไทยฟรีที่ดี (IBM Plex Sans Thai, Noto, Anuphan, Sarabun, LINE Seed)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:04:11Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-thai-typography.html"
+      ]
     },
     {
       "slug": "spacing-grid",

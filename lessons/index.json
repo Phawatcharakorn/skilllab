@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-thai-typography.html",
+    "track": "uxui",
+    "slug": "thai-typography",
+    "title": "Typography ภาษาไทย",
+    "category": "thai",
+    "night": "2026-12-13",
+    "summary": "ไทยมี mark ซ้อนหลายชั้นและไม่มีช่องว่างคำ: ใช้ line-height 1.6–1.8 (heuristic), ห้าม letter-spacing/break-all/justify, อ่านยาวใช้ฟอนต์มีหัว และตรวจ license ฟอนต์"
+  },
+  {
     "file": "lessons/2026-12-13-typography-basics.html",
     "track": "uxui",
     "slug": "typography-basics",

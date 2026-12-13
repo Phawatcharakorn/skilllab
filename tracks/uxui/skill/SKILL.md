@@ -74,6 +74,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - **ห้ามใส่ letter-spacing กับข้อความไทย** และห้ามใช้ uppercase หรือ tracked label กับข้อความไทย
 - ฟอนต์ไทยที่ใช้ได้ดี: IBM Plex Sans Thai, Noto Sans Thai, Anuphan, LINE Seed Sans TH, Sarabun ถ้าต้องอ่านยาวหรือผู้ใช้สูงอายุ ให้ใช้แบบมีหัว (looped)
 - ตัวเลขในตารางใช้ `font-variant-numeric: tabular-nums` และชิดขวา
+- ไทย: ตั้ง `lang="th"`, ห้าม `word-break: break-all` กับข้อความไทย (ตัดกลางคำ), จุดที่ต้องตัดเองใช้ `<wbr>`/ZWSP, ใช้ `text-align: start` ไม่ justify, ห้าม `height` ตายตัว/`line-height:1` กับกล่องข้อความไทย (วรรณยุกต์ถูกตัด); ค่า 1.6–1.8 เป็น heuristic ให้ทดสอบกับ "ปั้ ขึ้ ผู้"
 
 ## 8. Spacing และ layout: `references/spacing-grid.md`, `references/responsive-layout.md`
 - ใช้ spacing scale ฐาน 4 หรือ 8 (4, 8, 12, 16, 24, 32, 48, 64) ห้ามใช้ค่าสุ่ม

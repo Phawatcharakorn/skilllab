@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography ภาษาไทย · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .sample { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); margin: var(--s3) 0; max-width: 100%; overflow-wrap: break-word; }
+  .sample.clip { overflow: hidden; }
+  .controls { display: grid; gap: var(--s3); margin-bottom: var(--s3); }
+  .controls label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); min-height: 44px; }
+  .controls input[type=range] { flex: 1 1 160px; min-width: 120px; }
+  .val { font-family: var(--mono); font-size: .875rem; min-width: 4.5em; }
+  .loopless { font-family: "Anuphan", "LINE Seed Sans TH", "IBM Plex Sans Thai", system-ui, sans-serif; }
+  .looped { font-family: "IBM Plex Sans Thai Looped", "Noto Sans Thai Looped", "Sarabun", system-ui, sans-serif; }
+  .wrapbox { width: 240px; max-width: 100%; border: 1px dashed var(--line-strong); padding: var(--s2); background: #fff; }
+  .tight { line-height: 1.1; letter-spacing: .12em; }
+  .hi { font-size: 1.75rem; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ภาษาไทยและบริบทไทย · คืนวันที่ 2026-12-13</p>
+  <h1>Typography ภาษาไทย</h1>
+  <p class="lede">ตัวอักษรไทยซ้อนสระกับวรรณยุกต์ในแนวตั้ง ไม่เว้นวรรคระหว่างคำ และมีฟอนต์สองสายคือมีหัวกับไม่มีหัว กฎ typography ของละตินที่ copy มาตรงๆ จึงพังได้ง่าย บทนี้สรุปสิ่งที่ต้องปรับ และบอกตรงๆ ว่าตัวเลขไหนมีที่มา ตัวไหนเป็นแค่ heuristic</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. พยางค์หนึ่งสูงได้หลายชั้น.</strong> พยัญชนะตัวเดียวมีสระบน สระล่าง และวรรณยุกต์ซ้อนกันได้ Microsoft แบ่ง mark เป็นชั้นบน 4 ชั้นและชั้นล่าง 2 ชั้น W3C บอกว่าสระประกอบมีได้ถึง 4 glyph บวกวรรณยุกต์ ผลคือความสูงของ cluster มากกว่าละติน ต้องการ line-height มากกว่า และ mark ต้องถูกวางด้วย OpenType (<code>mark</code>, <code>mkmk</code>) ของฟอนต์ ฟอนต์ที่ไม่ได้ทำมาเพื่อไทยจะซ้อนชนกัน</p>
+  <p><strong>2. มีหัว (looped) กับไม่มีหัว (loopless).</strong> หัวคือวงกลมเล็กที่ปลายเส้นของ ก ถ ภ ฯลฯ แบบมีหัวคือขนบดั้งเดิม แบบไม่มีหัวเกิดราวทศวรรษ 1970 และนิยมในโฆษณา การเปรียบเทียบกับ serif/sans-serif ใช้ได้แค่คร่าวๆ</p>
+  <p><strong>3. ไม่มีช่องว่างระหว่างคำ.</strong> ช่องว่างในภาษาไทยคั่นวลีหรือประโยค เบราว์เซอร์ต้องใช้พจนานุกรมเพื่อหาจุดตัดบรรทัด (CSS Text 3 พูดชัดว่าต้องมี lexical resource)</p>
+  <p><strong>4. อย่าใส่ letter-spacing.</strong> เพราะ cluster ประกอบหลายชั้น การถ่างตัวอักษรทำให้สระและวรรณยุกต์ดูหลุดจากพยัญชนะ และ MDN บอกว่าค่าไม่เป็นศูนย์ปิด optional ligature ข้อนี้เป็นแนวปฏิบัติ ไม่ใช่ข้อห้ามใน spec</p>
+
+  <h2>ทำไมถึงเป็นแบบนี้</h2>
+  <ul>
+    <li>Discourse มี bug report จริงว่า ขึ้ ถูกตัดที่ line-height 1.1em ผู้รายงานบอกว่าแก้ที่ CSS ไม่ต้องเปลี่ยนฟอนต์ (แหล่งรอง กรณีเดียว)</li>
+    <li>Wikipedia อ้าง pilot study ปี 2018 ว่าผู้อ่านไทยพลาดมากขึ้นกับฟอนต์ไม่มีหัว และยกตัวอย่าง "พ.ร.บ." ที่ไม่มีหัวแล้วคล้าย "W.S.U." (แหล่งรอง ต้องระวังอย่าอ่านเกินจริง)</li>
+    <li><strong>ที่ไม่มีแหล่งปฐมภูมิ:</strong> เลข line-height 1.6–1.8 เป็น heuristic ที่ฟอนต์ส่วนใหญ่ปลอดภัย W3C Thai Layout Requirements ในส่วน line height ยังเขียนไม่เสร็จ (tbc) ให้ทดสอบกับฟอนต์ที่ใช้จริงเสมอ</li>
+  </ul>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ลากแถบแล้วดูว่าวรรณยุกต์ถูกตัดหรือชนกับบรรทัดบนเมื่อไร กล่องข้างล่าง <code>overflow: hidden</code> และกำหนดความสูงตามบรรทัด จึงเห็นการตัดจริง ผลขึ้นกับฟอนต์ในเครื่องคุณ</p>
+    <div class="controls">
+      <label for="lh">line-height <input id="lh" type="range" min="0.9" max="2" step="0.05" value="1.7"><span class="val" id="lhv">1.70</span></label>
+      <label for="ls">letter-spacing <input id="ls" type="range" min="0" max="0.2" step="0.01" value="0"><span class="val" id="lsv">0.00em</span></label>
+      <label class="check"><input id="loop" type="checkbox" checked> ใช้ฟอนต์แบบมีหัว (looped)</label>
+    </div>
+    <div class="sample looped hi" id="demo" lang="th" style="line-height:1.7">
+      <span id="demotext">ผู้ใหญ่ปั้นหม้อขึ้นที่ปู่ญี่ปุ่น<br>เด็กๆ ซื้อน้ำผึ้งมาให้ผู้เฒ่า</span>
+    </div>
+    <p class="small muted" id="verdict" role="status" aria-live="polite"></p>
+  </div>
+  <div class="demo">
+    <p>ลองตัดบรรทัดในกล่องแคบ ปรับโหมดแล้วดูว่าตัดตรงไหน</p>
+    <div class="row" role="radiogroup" aria-label="โหมดตัดบรรทัด">
+      <button class="btn ghost" type="button" data-wb="normal" aria-pressed="true">normal</button>
+      <button class="btn ghost" type="button" data-wb="break-all" aria-pressed="false">break-all</button>
+      <button class="btn ghost" type="button" data-wb="wbr" aria-pressed="false">normal + wbr</button>
+    </div>
+    <div class="wrapbox" id="wrap" lang="th" style="margin-top:12px"><span id="wraptext">ค่าธรรมเนียมการโอนเงินระหว่างประเทศ</span></div>
+    <p class="small muted" id="wrapnote">normal: เบราว์เซอร์ใช้พจนานุกรมตัดตามคำ</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="looped" lang="th" style="line-height:1.7;letter-spacing:normal">
+        <p style="margin:0">ผู้ใช้ที่ตั้งค่าขนาดตัวอักษรใหญ่ ยังอ่านข้อความนี้ได้ครบทุกบรรทัด วรรณยุกต์ไม่ชนกัน</p>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="loopless tight" lang="th" style="text-align:justify">
+        <p style="margin:0">ผู้ใช้ที่ตั้งค่าขนาดตัวอักษรใหญ่ ยังอ่านข้อความนี้ได้ครบทุกบรรทัด วรรณยุกต์ชนกัน</p>
+      </div>
+    </div>
+  </div>
+  <p class="small muted">ฝั่งแย่ใช้ line-height 1.1, letter-spacing 0.12em และ justify พร้อมกัน</p>
+
+  <h2>ฟอนต์ไทยฟรีที่ใช้ได้</h2>
+  <table class="data">
+    <thead><tr><th scope="col">ฟอนต์</th><th scope="col">แบบ</th><th scope="col">สถานะ license</th></tr></thead>
+    <tbody>
+      <tr><td>IBM Plex Sans Thai (+ Looped)</td><td>ไม่มีหัว / มีหัว</td><td>OFL-1.1 ยืนยันจาก repo</td></tr>
+      <tr><td>Noto Sans Thai (+ Looped)</td><td>ทั้งสองแบบ</td><td>ไม่ได้ตรวจรอบนี้</td></tr>
+      <tr><td>Sarabun</td><td>มีหัว</td><td>OFL (แหล่งรอง)</td></tr>
+      <tr><td>Anuphan</td><td>ไม่มีหัว</td><td>ยังไม่ยืนยัน ตรวจ GitHub ก่อน</td></tr>
+      <tr><td>LINE Seed Sans TH</td><td>ไม่มีหัว</td><td>ยังไม่ยืนยัน อ่าน README ต้นทาง</td></tr>
+    </tbody>
+  </table>
+  <p>แนวใช้: อ่านยาวใช้แบบมีหัว ส่วน UI สั้นๆ และหัวข้อใช้แบบไม่มีหัวได้</p>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>"ไทยต้อง 1.8 เสมอ" ไม่จริง ไม่มี spec ระบุ ฟอนต์ที่มี ascent/descent ใหญ่อยู่แล้วดูโล่งเกินได้</li>
+    <li>"ไม่มีหัวอ่านง่ายเพราะโมเดิร์น" หลักฐานเท่าที่พบชี้ทางตรงข้ามสำหรับข้อความยาว (pilot study ผ่านแหล่งรอง)</li>
+    <li>อย่าแก้การตัดคำด้วยการพิมพ์ space เทียม ใช้ <code>&lt;wbr&gt;</code> หรือ ZWSP (U+200B) แต่ ZWSP มีผลกับการค้นหาและคัดลอก ต้องทดสอบ</li>
+    <li><code>word-break: auto-phrase</code> ยังทดลอง และ <code>manual</code> ไม่มีเบราว์เซอร์ไหนรองรับ ส่วน <code>Intl.Segmenter</code> ใช้ได้แล้วทุกเบราว์เซอร์หลักตั้งแต่ เม.ย. 2024</li>
+    <li>ยังไม่ได้ยืนยันความต่างของการตัดบรรทัดไทยระหว่าง Safari กับ Chrome/Firefox</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li><code>&lt;html lang="th"&gt;</code> และใช้ <code>:lang(th)</code> แยกกฎของไทย</li>
+    <li>line-height body ไทย 1.6–1.8 และหัวข้อไม่ต่ำกว่า ~1.3 ทดสอบกับ "ปั้ ขึ้ ผู้ ปู่ ญี่"</li>
+    <li><code>letter-spacing: normal</code> และไม่มี uppercase/tracked label ในข้อความไทย</li>
+    <li>ไม่มี <code>word-break: break-all</code> กับข้อความไทย ใช้ <code>&lt;wbr&gt;</code> ในจุดที่ต้องตัดเอง</li>
+    <li>ไม่ justify ข้อความไทย (<code>text-align: start</code>)</li>
+    <li>กล่องข้อความไม่ล็อก height และไม่ตัดด้วย overflow hidden โดยไม่มี padding บน-ล่าง</li>
+    <li>อ่านยาวใช้ฟอนต์มีหัว และตรวจ license ของฟอนต์ก่อนใช้งานจริง</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/TR/thai-lreq/">Thai Layout Requirements</a> — W3C i18n WG (DNOTE)</li>
+    <li><a href="https://learn.microsoft.com/en-us/typography/script-development/thai">Developing OpenType Fonts for Thai Script</a> — Microsoft, 2022</li>
+    <li><a href="https://en.wikipedia.org/wiki/Thai_typography">Thai typography</a> — Wikipedia (แหล่งรอง)</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/word-break">word-break</a> — MDN</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing">letter-spacing</a> — MDN</li>
+    <li><a href="https://www.w3.org/TR/css-text-3/">CSS Text Module Level 3</a> — W3C</li>
+    <li><a href="https://github.com/IBM/plex">IBM Plex</a> — IBM (OFL-1.1)</li>
+    <li><a href="https://web.dev/blog/intl-segmenter">Intl.Segmenter is now part of Baseline</a> — web.dev, 2024</li>
+    <li><a href="https://meta.discourse.org/t/in-title-bar-n-and-similar-diacriticals-are-clipped-in-linux/67303">Diacriticals clipped (ขึ้)</a> — Discourse Meta</li>
+    <li><a href="https://fontsource.org/fonts/anuphan/about">Anuphan / Sarabun</a> — Fontsource</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var demo = $('demo'), lh = $('lh'), ls = $('ls'), loop = $('loop');
+  function update() {
+    var l = parseFloat(lh.value), s = parseFloat(ls.value);
+    demo.style.lineHeight = l;
+    demo.style.letterSpacing = s + 'em';
+    demo.style.height = (l * 1.75 * 16 * 2 + 32) + 'px';
+    demo.classList.add('clip');
+    demo.className = 'sample hi clip ' + (loop.checked ? 'looped' : 'loopless');
+    $('lhv').textContent = l.toFixed(2);
+    $('lsv').textContent = s.toFixed(2) + 'em';
+    var msg = l < 1.3 ? 'line-height ต่ำกว่า 1.3: วรรณยุกต์ถูกตัดหรือชนบรรทัดบนได้ง่าย' :
+              l < 1.6 ? 'พอไหวสำหรับหัวข้อ แต่ยังต่ำกว่า heuristic 1.6–1.8 ของ body' :
+                        'อยู่ในช่วง heuristic 1.6–1.8 สำหรับ body';
+    if (s > 0) msg += ' · มี letter-spacing: ไม่แนะนำกับข้อความไทย';
+    $('verdict').textContent = msg;
+  }
+  [lh, ls, loop].forEach(function (e) { e.addEventListener('input', update); });
+  update();
+
+  var wrap = $('wrap'), txt = $('wraptext'), note = $('wrapnote');
+  var plain = 'ค่าธรรมเนียมการโอนเงินระหว่างประเทศ';
+  var notes = {
+    'normal': 'normal: เบราว์เซอร์ใช้พจนานุกรมตัดตามคำ',
+    'break-all': 'break-all: ตัดที่จุดล้นพอดี อาจตัดกลางคำ อย่าใช้กับไทย',
+    'wbr': 'normal + wbr: ระบุจุดตัดที่ปลอดภัยเอง'
+  };
+  document.querySelectorAll('[data-wb]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.getAttribute('data-wb');
+      document.querySelectorAll('[data-wb]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      wrap.style.wordBreak = m === 'break-all' ? 'break-all' : 'normal';
+      wrap.style.width = '120px';
+      if (m === 'wbr') { txt.innerHTML = 'ค่าธรรมเนียม<wbr>การโอนเงิน<wbr>ระหว่างประเทศ'; } else { txt.textContent = plain; }
+      note.textContent = notes[m];
+    });
+  });
+  $('wrap').style.width = '120px';
+})();
+</script>
+</body>
+</html>

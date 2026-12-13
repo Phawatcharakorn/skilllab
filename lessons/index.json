@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-spacing-grid.html",
+    "track": "uxui",
+    "slug": "spacing-grid",
+    "title": "Spacing system และ Grid",
+    "category": "layout",
+    "night": "2026-12-13",
+    "summary": "Spacing scale ฐาน 4/8 และ internal ≤ external เป็น convention จาก proximity, CSS Grid gap/auto-fit, 12 คอลัมน์เป็นค่าของ Bootstrap, WCAG 1.4.12"
+  },
+  {
     "file": "lessons/2026-12-13-thai-typography.html",
     "track": "uxui",
     "slug": "thai-typography",

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacing system และ Grid · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .controls { display: grid; gap: var(--s2); margin-bottom: var(--s4); }
+  .controls label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); min-height: 44px; }
+  .controls input[type=range] { flex: 1 1 160px; min-width: 120px; }
+  .val { font-family: var(--mono); font-size: .875rem; min-width: 5em; }
+  .stage { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+  .stage .grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stage .tile { background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  .stage .tile b { display: block; }
+  .stage .tile span { font-size: .875rem; color: var(--ink-2); }
+  .mini { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); }
+  .mini .row2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .mini .t { background: var(--paper-2); border-radius: 4px; padding: 8px; font-size: .875rem; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Layout และ spacing · คืนวันที่ 2026-12-13</p>
+  <h1>Spacing system และ Grid</h1>
+  <p class="lede">ระยะห่างคือเครื่องมือจัดกลุ่มที่ถูกที่สุด ไม่ต้องใช้เส้นหรือสี เคล็ดลับคือเลือกชุดค่าที่จำกัด (เช่น 4/8/16/24/32/48) แล้วให้ระยะในกลุ่มแคบกว่าระยะระหว่างกลุ่มเสมอ บทนี้แยกให้ชัดว่าอะไรเป็นหลักการ และอะไรเป็นแค่ convention ที่คนในวงการใช้กัน</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. ใช้ scale ไม่ใช่ความรู้สึก.</strong> Bryn Jackson (spec.fm) อธิบายว่าการจำกัดระยะเป็นผลคูณของ 8 ตัดตัวเลือกส่วนใหญ่ทิ้ง ทำให้ไม่ต้องขยับเล่นและโค้ดเร็วขึ้น ส่วน 4 ใช้เป็นครึ่งขั้นสำหรับของเล็ก เช่น ระยะไอคอนกับข้อความ หรือ padding ใน chip</p>
+  <p><strong>2. Internal ≤ External.</strong> ช่องว่างภายในองค์ประกอบ (padding) ไม่ควรมากกว่าช่องว่างรอบนอก (margin หรือ gap) ที่มาคือ Gestalt proximity: NN/g บอกว่าของที่อยู่ใกล้กันถูกมองเป็นกลุ่มเดียวกัน ถ้า padding ใน card ใหญ่กว่า gap ระหว่าง card ตาจะแยกไม่ออกว่าข้อความไหนอยู่ card ไหน</p>
+  <p><strong>3. Grid คือโครงให้ของชิดเส้นเดียวกัน.</strong> คอลัมน์ + gutter + margin ขอบ ส่วน whitespace คือสัญญาณ: NN/g ชี้ว่าของที่มีที่ว่างรอบมากถูกมองเป็นกลุ่มแยกและได้ความสนใจมากขึ้น</p>
+
+  <h2>ทำไมถึงเป็นแบบนี้</h2>
+  <ul>
+    <li><strong>มีรากทฤษฎี:</strong> proximity เป็นหลัก Gestalt ที่ NN/g ใช้ในการอธิบายการจัดกลุ่มใน UI (หัวข้อชิดเนื้อหาที่มันนำ ห่างจากย่อหน้าก่อนหน้า)</li>
+    <li><strong>เป็น convention:</strong> เลข 8 มาจากความสะดวกเชิงปฏิบัติ (จอส่วนใหญ่หารด้วย 8 ลงตัวอย่างน้อยหนึ่งแกน, ต่อ 1rem=16px ได้ 0.5rem=8px) ไม่ใช่ผลทดลองว่า 8 ดีกว่า 7 หรือ 10</li>
+    <li><strong>เป็น heuristic ของผู้เขียนคนเดียว:</strong> ตัวคูณ "ระยะระหว่างกลุ่มควร 1.5–2× ของระยะในกลุ่ม" ไม่มีงานวิจัยรองรับ ให้ถือเป็นจุดเริ่มต้นแล้วตรวจด้วยตา</li>
+  </ul>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ปรับ padding (internal) กับ gap (external) ของ card แล้วดูว่ากลุ่มยังอ่านออกไหม และค่าที่เลือกอยู่บน scale หรือเปล่า</p>
+    <div class="controls">
+      <label for="pad">padding ใน card <input id="pad" type="range" min="0" max="48" step="1" value="16"><span class="val" id="padv">16px</span></label>
+      <label for="gap">gap ระหว่าง card <input id="gap" type="range" min="0" max="48" step="1" value="24"><span class="val" id="gapv">24px</span></label>
+    </div>
+    <div class="stage">
+      <div class="grid" id="grid">
+        <div class="tile"><b>แพ็กเกจ A</b><span>ส่งฟรีเมื่อซื้อครบ</span></div>
+        <div class="tile"><b>แพ็กเกจ B</b><span>รับประกัน 1 ปี</span></div>
+        <div class="tile"><b>แพ็กเกจ C</b><span>ผ่อน 0% นาน 6 เดือน</span></div>
+      </div>
+    </div>
+    <p class="small" id="verdict" role="status" aria-live="polite"></p>
+    <p class="small muted">scale ที่ใช้เช็ค: 4, 8, 12, 16, 24, 32, 48 (ตัวอย่าง ไม่ใช่มาตรฐาน)</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้ (ใน 8 / นอก 24)</p>
+      <div class="mini">
+        <div class="row2" style="gap:24px">
+          <div class="t" style="padding:8px"><b>ชื่อสินค้า</b><br>฿590</div>
+          <div class="t" style="padding:8px"><b>ชื่อสินค้า</b><br>฿690</div>
+        </div>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้ (ใน 24 / นอก 4)</p>
+      <div class="mini">
+        <div class="row2" style="gap:4px">
+          <div class="t" style="padding:24px 24px"><b>ชื่อสินค้า</b><br>฿590</div>
+          <div class="t" style="padding:24px 24px"><b>ชื่อสินค้า</b><br>฿690</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="small muted">ฝั่งแย่ ที่ว่างอยู่ในกล่องมากกว่าระหว่างกล่อง เลยดูเหมือนกล่องสองใบติดกันเป็นก้อนเดียว</p>
+
+  <h2>Grid ใน CSS</h2>
+  <div class="formula">grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));<br>gap: 24px;</div>
+  <p>ตัวอย่างนี้ตาม MDN: <code>auto-fit</code> สร้างคอลัมน์เท่าที่พอดี, <code>minmax</code> ตั้งความกว้างต่ำสุดต่อคอลัมน์, <code>min(100%, …)</code> กันล้นบนจอแคบ และ <code>gap</code> รับความยาวหรือเปอร์เซ็นต์ (ไม่รับ <code>fr</code>) ส่วน <code>subgrid</code> ให้ลูกใช้เส้น track ของแม่และสืบทอด gap มาด้วย</p>
+  <p>ตัวเลข grid ที่เห็นบ่อย (ระวังว่าเป็นของแต่ละระบบ ไม่ใช่กฎกลาง):</p>
+  <table class="data">
+    <thead><tr><th scope="col">ระบบ</th><th scope="col">คอลัมน์</th><th scope="col">Gutter / margin</th><th scope="col">สถานะแหล่ง</th></tr></thead>
+    <tbody>
+      <tr><td>Bootstrap 5.3</td><td>12 (breakpoint 576/768/992/1200/1400px)</td><td>gutter 1.5rem (24px)</td><td>เอกสารทางการ</td></tr>
+      <tr><td>Material 3</td><td>4 / 8 / 12 ตามกว้าง &lt;600 / 600–839 / ≥840dp</td><td>margin 16 (compact), 24 (medium+); gutter 8–24dp</td><td>แหล่งรอง; gutter ขัดกันระหว่างแหล่ง ต้องตรวจกับ spec ทางการ</td></tr>
+    </tbody>
+  </table>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"ทุกอย่างต้องหาร 8 ลงตัว"</strong> ไม่จริง ข้อความและไอคอนเป็นข้อยกเว้น เป้าหมายคือให้ความสัมพันธ์ระหว่างระยะคาดเดาได้</li>
+    <li><strong>"Apple และ Google บังคับ 8pt"</strong> ไม่ตรงนัก Material 3 อ้างอิง 4dp base (ผ่านแหล่งรอง) และ spec.fm บอกว่า iOS เป็น soft grid</li>
+    <li><strong>"12 คอลัมน์คือมาตรฐาน"</strong> เป็นค่าตั้งต้นของ Bootstrap (หารลงตัวหลายแบบ) ถ้าเนื้อหาไม่ต้องการก็ใช้ <code>auto-fit</code> ได้</li>
+    <li><strong>"เพิ่ม whitespace 20% จะอ่านดีขึ้น"</strong> หาแหล่งปฐมภูมิไม่เจอ อย่าอ้าง</li>
+    <li><strong>ล็อก height ของกล่องข้อความ:</strong> WCAG 1.4.12 ให้ผู้ใช้ตั้ง line-height ≥ 1.5×, ย่อหน้า ≥ 2×, letter-spacing ≥ 0.12×, word-spacing ≥ 0.16× แล้วเนื้อหาต้องไม่ถูกตัด ใช้ <code>min-height</code> แทน (ผู้เขียนไม่ต้องใช้ค่าพวกนี้เอง แค่ต้องไม่พังเมื่อถูก override)</li>
+    <li>ค้นแล้วไม่พบแหล่งภาษาไทยต้นฉบับของหัวข้อนี้ จึงไม่มีตัวเลขเฉพาะบริบทไทย</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>spacing ทุกค่ามาจาก token ชุดเดียว (4/8/12/16/24/32/48/64) ไม่มีค่าลอยอย่าง 13px หรือ 22px</li>
+    <li>padding ใน card ≤ gap ระหว่าง card และเห็นกลุ่มโดยไม่ต้องมีเส้น</li>
+    <li>ระยะ 3 ชั้นชัด: ในกลุ่ม &lt; ระหว่างกลุ่ม &lt; ระหว่าง section</li>
+    <li>heading ชิดเนื้อหาที่มันนำมากกว่าย่อหน้าก่อนหน้า</li>
+    <li>padding ปุ่มและ input อยู่บน scale (เช่น 8×16 ไม่ใช่ 6×10)</li>
+    <li>คอลัมน์ใช้ CSS Grid + <code>gap</code> และพับเป็นคอลัมน์เดียวที่ 320px โดยไม่เลื่อนซ้ายขวา</li>
+    <li>กล่องข้อความไม่ล็อก <code>height</code> และไม่พังเมื่อใช้ text spacing ตาม WCAG 1.4.12</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html">Understanding SC 1.4.12 Text Spacing</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/quickref/">How to Meet WCAG 2.2 (รวม 1.4.10 Reflow)</a> — W3C</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids">CSS grid layout</a> — MDN</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid">Subgrid</a> — MDN</li>
+    <li><a href="https://getbootstrap.com/docs/5.3/layout/grid/">Grid system v5.3</a> — Bootstrap</li>
+    <li><a href="https://spec.fm/specifics/8-pt-grid">The 8-pt grid</a> — Bryn Jackson, spec.fm</li>
+    <li><a href="https://cieden.com/book/sub-atomic/spacing/spacing-best-practices">Spacing best practices</a> — Cieden</li>
+    <li><a href="https://www.nngroup.com/articles/principles-visual-design/">5 Principles of Visual Design in UX</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/visual-hierarchy-ux-definition/">Visual Hierarchy in UX: Definition</a> — Nielsen Norman Group</li>
+    <li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes">Support different display sizes</a> — Android Developers, Google</li>
+    <li><a href="https://github.com/hamen/material-3-skill/blob/master/skills/material-3/references/layout-and-responsive.md">Material 3 layout reference (สรุป)</a> — hamen, GitHub (แหล่งรอง)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var scale = [0, 4, 8, 12, 16, 24, 32, 48];
+  var pad = $('pad'), gap = $('gap');
+  function update() {
+    var p = +pad.value, g = +gap.value;
+    $('grid').style.gap = g + 'px';
+    var tiles = document.querySelectorAll('#grid .tile');
+    for (var i = 0; i < tiles.length; i++) tiles[i].style.padding = p + 'px';
+    $('padv').textContent = p + 'px';
+    $('gapv').textContent = g + 'px';
+    var msgs = [];
+    msgs.push(p <= g ? 'internal ≤ external: กลุ่มแยกออกจากกันได้' : 'internal > external: ที่ว่างในกล่องมากกว่าระหว่างกล่อง กล่องจะดูติดกันเป็นก้อน');
+    var off = [];
+    if (scale.indexOf(p) < 0) off.push('padding ' + p);
+    if (scale.indexOf(g) < 0) off.push('gap ' + g);
+    msgs.push(off.length ? 'ไม่อยู่บน scale: ' + off.join(', ') : 'ทั้งสองค่าอยู่บน scale');
+    $('verdict').textContent = msgs.join(' · ');
+  }
+  pad.addEventListener('input', update);
+  gap.addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>

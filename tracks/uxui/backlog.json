@@ -192,10 +192,12 @@
       "title": "Spacing system และ Grid",
       "category": "layout",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "4/8pt grid, internal ≤ external rule, 12-column grid, baseline, การใช้ whitespace",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:04:11Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-spacing-grid.html"
+      ]
     },
     {
       "slug": "responsive-layout",

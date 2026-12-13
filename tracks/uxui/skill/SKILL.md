@@ -78,7 +78,9 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 
 ## 8. Spacing และ layout: `references/spacing-grid.md`, `references/responsive-layout.md`
 - ใช้ spacing scale ฐาน 4 หรือ 8 (4, 8, 12, 16, 24, 32, 48, 64) ห้ามใช้ค่าสุ่ม
-- กฎ internal ≤ external: padding ภายในกล่องต้องไม่มากกว่าระยะห่างระหว่างกล่อง
+- กฎ internal ≤ external: padding ภายในกล่องต้องไม่มากกว่าระยะห่างระหว่างกล่อง (ระยะในกลุ่ม < ในกลุ่มย่อย < ระหว่าง section ให้เห็นชั้นชัด) เป็น convention จาก proximity ไม่ใช่ spec
+- ประกาศ spacing เป็น token (`--s1..--s8`) ใช้ครึ่งขั้น 4 เฉพาะของเล็ก (chip, icon gap); ปุ่ม/input padding อยู่บน scale (เช่น 8×16 ไม่ใช่ 6×10); ไม่ต้องบังคับให้ทุกขนาดหาร 8 ลงตัว
+- คอลัมน์ใช้ CSS Grid + `gap` (ไม่ใช้ margin ซ้อน): `repeat(auto-fit, minmax(min(100%, 240px), 1fr))`; 12 คอลัมน์/gutter 24px เป็นค่าตั้งต้นของ Bootstrap ไม่ใช่กฎ; กล่องข้อความใช้ `min-height` ไม่ล็อก `height` (WCAG 1.4.12)
 - ออกแบบ mobile-first ตั้ง breakpoint ตามจุดที่เนื้อหาเริ่มพัง ไม่ใช่ตามรุ่นมือถือ
 - จัด alignment ให้ตรงกันทั้งหน้า ใช้แนวซ้ายร่วมกันน้อยเส้นที่สุด
 

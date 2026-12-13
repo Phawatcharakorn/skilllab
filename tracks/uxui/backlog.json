@@ -216,10 +216,12 @@
       "title": "ปุ่มและ Call to Action",
       "category": "interaction",
       "priority": 1,
-      "status": "in-progress",
+      "status": "done",
       "hint": "primary/secondary/tertiary, label เป็นคำกริยา, ตำแหน่งปุ่มยืนยัน/ยกเลิก, disabled vs ไม่แสดง, destructive",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-13T21:04:11Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-buttons-ctas.html"
+      ]
     },
     {
       "slug": "states-feedback",

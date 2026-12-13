@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-buttons-ctas.html",
+    "track": "uxui",
+    "slug": "buttons-ctas",
+    "title": "ปุ่มและ Call to Action",
+    "category": "interaction",
+    "night": "2026-12-13",
+    "summary": "ปุ่มแยกลำดับด้วยสไตล์ (primary 1 ตัว) ป้ายเป็นกริยาบอกผล ตำแหน่งยืนยัน/ยกเลิกแหล่งขัดกันจึงต้องคงที่ disabled ควรปล่อยกดแล้ว validate และ destructive ไม่เป็น primary ใช้ undo ก่อน confirm"
+  },
+  {
     "file": "lessons/2026-12-13-spacing-grid.html",
     "track": "uxui",
     "slug": "spacing-grid",

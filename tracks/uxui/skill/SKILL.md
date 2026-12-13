@@ -129,6 +129,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - KPI card = ป้าย → ค่า → บริบท (เทียบช่วงก่อน/เป้า) แนวขึ้น/ลงไม่ใช้สีอย่างเดียว
 - กราฟเริ่มจาก bar/line/scatter (position/length); เลี่ยง pie/donut/gauge/3D ใน dashboard; อย่าใช้สีบอกขนาด
 
+## 15. ปุ่มและ CTA: `references/buttons-ctas.md`
+- ปุ่ม = action, ลิงก์ = ไปที่อื่น; primary (เติมสี) **1 ตัวต่อหน้า/dialog** ที่เหลือ secondary (outline) / tertiary (text) แยกด้วย**สไตล์ ไม่ใช่ขนาด** ตำแหน่ง primary เหมือนกันทุกหน้า
+- ป้ายปุ่ม = กริยา + ผลลัพธ์ 2–4 คำ ("ลบโปรเจกต์" ไม่ใช่ "ตกลง"); กริยาเฉพาะดีกว่า "ถัดไป"; ใช้คำเดียวกับ action เดียวกันทั้งระบบ
+- ยืนยัน/ยกเลิก: **แหล่งขัดกัน** (Apple ยืนยันขวา, Microsoft ซ้าย) เลือกตามแพลตฟอร์มหลักของผู้ใช้แล้ว**คงที่ทั้งระบบ**; มือถือเรียงแนวตั้ง primary บน; DOM/tab order ต้องตรงกับที่เห็น; `Esc` = ยกเลิก
+- disabled: ค่าเริ่มต้นคือปล่อยให้กดได้แล้ว validate + บอกว่าขาดอะไร; ถ้าต้อง disable ให้มีข้อความเหตุผลที่เห็นตลอด (ไม่ซ่อนใน tooltip) และใช้ `aria-disabled` ถ้าปุ่มต้องค้นเจอด้วยคีย์บอร์ด; ไม่มีสิทธิ์ตลอดไป = ไม่แสดง
+- destructive: ห้ามเป็น primary/default, ไม่พึ่งสีแดงอย่างเดียว, ป้ายระบุสิ่งที่ลบ ("ลบโปรเจกต์"/"เก็บไว้"); action ที่ทำบ่อยและ undo ได้ใช้ undo แทน confirm, dialog เฉพาะของย้อนไม่ได้/หายาก
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -139,6 +146,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
 - [ ] ใช้คีย์บอร์ดได้ทั้งหน้า และ `prefers-reduced-motion` ใช้งานได้
 - [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท
+- [ ] ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก
 - [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 

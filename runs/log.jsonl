@@ -14,3 +14,4 @@
 {"ts": "2026-12-13T21:11:35+00:00", "night": "2026-12-13", "track": "uxui", "slug": "ux-writing", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-ux-writing.html", "sources": 11, "model": "sonnet"}
 {"ts": "2026-12-13T21:11:49+00:00", "night": "2026-12-13", "track": "uxui", "slug": "spacing-grid", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-spacing-grid.html", "sources": 11, "model": "sonnet"}
 {"ts": "2026-12-13T21:15:29+00:00", "night": "2026-12-13", "track": "uxui", "slug": "dark-mode", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-dark-mode.html", "sources": 10, "model": "sonnet"}
+{"ts": "2026-12-13T21:15:38+00:00", "night": "2026-12-13", "track": "uxui", "slug": "buttons-ctas", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-buttons-ctas.html", "sources": 14, "model": "sonnet"}

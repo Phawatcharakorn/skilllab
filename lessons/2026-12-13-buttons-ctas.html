@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปุ่มและ Call to Action · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--paper); }
+  .mock .mt { font-weight: 600; margin: 0 0 var(--s2); }
+  .mock .mrow { display: flex; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s3); }
+  .mb { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap; font-weight: 600; }
+  .mb.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mb.dan { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .mb.txt { border-color: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .mb.fake { background: var(--paper-2); color: var(--ink-3); border-color: var(--line); cursor: not-allowed; }
+  .mb[aria-disabled="true"] { background: var(--paper-2); color: var(--ink-2); border-color: var(--line-strong); cursor: not-allowed; }
+  .ctl { display: flex; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s3); }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
+  .status { font-size: .9375rem; color: var(--ink-2); min-height: 1.7em; margin: var(--s3) 0 0; }
+  .why { font-size: .9375rem; color: var(--ink-2); margin: var(--s2) 0 0; }
+  .vert { display: flex; flex-direction: column; gap: var(--s2); }
+  .vert .mb { width: 100%; }
+  table.cmp { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.cmp th, table.cmp td { text-align: left; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Interaction · คืนวันที่ 2026-12-13</p>
+  <h1>ปุ่มและ Call to Action</h1>
+  <p class="lede">ปุ่มคือจุดที่ผู้ใช้ตัดสินใจจริง ถ้า primary ไม่ชัด ป้ายไม่บอกผล หรือปุ่มลบอยู่ใกล้ปุ่มบันทึก คนจะกดพลาดหรือลังเล บทนี้สรุปแนวทางจาก Apple, Microsoft, NN/g, GOV.UK และ WCAG พร้อมจุดที่แหล่งเหล่านี้ขัดกันเอง</p>
+
+  <h2>หลักการ</h2>
+  <p><b>1. ลำดับชั้น.</b> Primary (เติมสี) คือ action ที่น่าจะเลือกที่สุด Secondary (outline) คือทางเลือกอื่น Tertiary (text) คือของสำคัญต่ำ GOV.UK และ SAP ให้มี primary <b>1 ตัวต่อหน้า</b> ส่วน Apple ผ่อนเป็น 1–2 ตัวต่อ view ให้ใช้ 1 เป็นค่าเริ่มต้น</p>
+  <p><b>2. ใช้สไตล์ ไม่ใช่ขนาด.</b> Apple HIG บอกว่าปุ่มขนาดเท่ากันสื่อว่าเป็นชุดตัวเลือกเดียวกัน ปุ่มคนละขนาดวางใกล้กันดูสับสน ให้ทำปุ่มที่ต้องการเน้นให้ต่างที่สี/น้ำหนัก</p>
+  <p><b>3. ป้ายเป็นกริยาที่บอกผล.</b> NN/g: ขึ้นต้นด้วยกริยา 2–4 คำ บอกว่ากดแล้วเกิดอะไร ไม่ใช้ "OK" ใน dialog เพราะคนกดโดยไม่อ่าน</p>
+  <p><b>4. ปุ่มที่ทำลายข้อมูลต้องไม่เป็น primary.</b> HIG: คนมัก "เลือกปุ่ม primary โดยไม่อ่าน"</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>คนไม่อ่านทุกคำ ปุ่มที่เด่นที่สุดจึงถูกกดก่อน ถ้าปุ่มเด่นคือปุ่มลบ ความเสียหายก็เกิดจากการออกแบบ ไม่ใช่ความผิดของผู้ใช้ ส่วนป้ายที่บอกผลช่วยให้ตัดสินใจเร็วขึ้นโดยไม่ต้องอ่านเนื้อความ (Microsoft: "Specific responses can be understood more quickly")</p>
+  <p>ข้อควรรู้: แหล่งเหล่านี้เป็น design guideline ที่มาจากหลักการและประสบการณ์ ไม่ใช่การทดลองควบคุม NN/g เองก็ยอมรับว่าเรื่องลำดับปุ่ม OK/Cancel ไม่มีข้อมูลทดลอง มีแต่เหตุผลเชิงโต้แย้ง</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">1. ลำดับปุ่มใน dialog</h3>
+    <p>กดสลับดูว่าแต่ละแนวทางวางปุ่มอย่างไร แล้วลองกด Esc ตอนโฟกัสอยู่ใน dialog (Esc ต้องเท่ากับยกเลิก)</p>
+    <div class="ctl" role="radiogroup" aria-label="รูปแบบการวางปุ่ม">
+      <label><input type="radio" name="ord" value="apple" checked> Apple: ยืนยันขวา</label>
+      <label><input type="radio" name="ord" value="ms"> Microsoft: ยืนยันซ้าย</label>
+      <label><input type="radio" name="ord" value="mob"> มือถือ: เรียงแนวตั้ง</label>
+    </div>
+    <div class="mock" id="dlg" role="group" aria-labelledby="dt" tabindex="-1">
+      <p class="mt" id="dt">ลบโปรเจกต์ "ร้านกาแฟ" ถาวร?</p>
+      <p style="margin:0">ไฟล์และคอมเมนต์ทั้งหมดจะหายและกู้คืนไม่ได้</p>
+      <div class="mrow" id="dbtns"></div>
+    </div>
+    <p class="status" id="dstat" role="status"></p>
+
+    <h3>2. ปุ่ม disabled กับปุ่มที่บอกเหตุผล</h3>
+    <p>ฟอร์มนี้ต้องกรอกอีเมลก่อนส่ง เลือกแบบที่ใช้ แล้วลองกดปุ่มโดยยังไม่กรอก</p>
+    <div class="ctl" role="radiogroup" aria-label="แบบปุ่มส่ง">
+      <label><input type="radio" name="dis" value="fake" checked> disabled เงียบๆ</label>
+      <label><input type="radio" name="dis" value="aria"> aria-disabled + เหตุผล</label>
+      <label><input type="radio" name="dis" value="open"> กดได้ แล้ว validate</label>
+    </div>
+    <div class="mock">
+      <label for="em" style="font-weight:600">อีเมล</label><br>
+      <input type="text" id="em" inputmode="email" autocomplete="email" style="margin:var(--s1) 0 var(--s3)">
+      <div><button type="button" class="mb pri" id="sbtn">ส่งคำขอ</button></div>
+      <p class="why" id="why" hidden>กรอกอีเมลก่อนจึงจะส่งได้</p>
+    </div>
+    <p class="status" id="sstat" role="status"></p>
+    <p class="small muted">แบบแรกคือปัญหาที่ NN/g เตือน: ดูเหมือนกดได้ แต่ไม่บอกเหตุผล และปุ่มที่ใช้ <code>disabled</code> จะข้ามไปตอนกด Tab ส่วนแบบสามเป็นค่าเริ่มต้นที่ GOV.UK แนะนำ</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p class="mt">ออกจากหน้านี้โดยไม่บันทึก?</p>
+        <p style="margin:0">การแก้ไข 3 จุดจะหายไป</p>
+        <div class="mrow"><button type="button" class="mb pri">กลับไปแก้ไข</button><button type="button" class="mb">ทิ้งการแก้ไข</button></div>
+      </div>
+      <p class="small">ป้ายบอกผลแต่ละทาง ปุ่มปลอดภัยเป็น primary ปุ่มที่ทิ้งข้อมูลเป็น secondary ขนาดเท่ากัน ต่างที่สไตล์</p>
+      <div class="mock" style="margin-top:var(--s3)">
+        <div class="mrow" style="margin-top:0"><button type="button" class="mb pri">บันทึก</button><button type="button" class="mb">ยกเลิก</button><span style="flex:1"></span><button type="button" class="mb txt">ลบโปรเจกต์</button></div>
+      </div>
+      <p class="small">ปุ่มลบเป็น tertiary แยกกลุ่ม ไม่ติดปุ่มบันทึก</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p class="mt">คุณแน่ใจหรือไม่?</p>
+        <div class="mrow"><button type="button" class="mb dan">ใช่</button><button type="button" class="mb">ไม่</button></div>
+      </div>
+      <p class="small">ไม่บอกว่าแน่ใจเรื่องอะไร "ใช่" เป็นปุ่มแดงเด่นสุด คนกดโดยไม่อ่าน</p>
+      <div class="mock" style="margin-top:var(--s3)">
+        <div class="mrow" style="margin-top:0"><button type="button" class="mb pri">บันทึก</button><button type="button" class="mb dan">ลบ</button><button type="button" class="mb pri">ส่ง</button><button type="button" class="mb fake">ถัดไป</button></div>
+      </div>
+      <p class="small">primary สองตัว ปุ่มลบติดปุ่มบันทึก ป้ายกว้างและปุ่มเทาที่ไม่บอกเหตุผล</p>
+    </div>
+  </div>
+
+  <h2>ตำแหน่งปุ่มยืนยัน/ยกเลิก: แหล่งขัดกัน</h2>
+  <table class="cmp">
+    <thead><tr><th>ระบบ</th><th>ปุ่มยืนยัน</th><th>ปุ่มยกเลิก</th></tr></thead>
+    <tbody>
+      <tr><td>Apple HIG (alerts)</td><td>ขวา / บนสุดเมื่อเรียงแนวตั้ง</td><td>ซ้าย / ล่างสุด</td></tr>
+      <tr><td>Microsoft (ContentDialog)</td><td>ซ้าย</td><td>ขวา</td></tr>
+      <tr><td>NN/g</td><td colspan="2">ให้ตามแพลตฟอร์มของผู้ใช้หมู่มาก ถ้าไม่ทราบให้ยืนยันก่อนยกเลิก (ซ้ายไปขวา) ที่สำคัญคือคงที่ทั้งระบบ</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:var(--s3)">ไม่มีคำตอบที่ถูกเพียงอย่างเดียว เลือกอย่างหนึ่งแล้วใช้ให้เหมือนกันทุกหน้า และอย่าลืมว่า DOM order ต้องตรงกับที่เห็น ไม่งั้นลำดับ Tab จะสลับ</p>
+
+  <h2>disabled กับไม่แสดง กับ destructive</h2>
+  <h3>จะ disable, ซ่อน หรือปล่อยให้กด</h3>
+  <p>คำถามตัดสินใจจาก Smashing: <b>"ผู้ใช้คนนี้จะมีโอกาสใช้ element นี้ไหม?"</b> ถ้าไม่มีวัน (สิทธิ์ admin) ให้ซ่อน ถ้ามีแต่ยังไม่พร้อม ให้ปล่อยกดได้แล้ว validate บอกว่าขาดอะไร ถ้าต้อง disable ให้มีเหตุผลที่เห็นตลอด WCAG ไม่บังคับ contrast ของ inactive component (1.4.3) แต่เหตุผลที่อธิบายต้องอ่านได้</p>
+  <p>เรื่องคีย์บอร์ด (ARIA APG): HTML <code>disabled</code> เอาปุ่มออกจากลำดับ Tab ส่วน <code>aria-disabled="true"</code> ยังโฟกัสได้ ใช้อย่างหลังเมื่อปุ่มต้องค้นพบได้ แต่ต้องกันการ submit เองใน JS</p>
+  <h3>ปุ่มอันตราย</h3>
+  <p>NN/g: อย่าใช้ confirmation กับ action ประจำ ("if you warn people too much, they stop paying attention") ถ้าทำบ่อยและย้อนได้ ให้ใช้ undo ถ้าย้อนไม่ได้และหายาก ใช้ dialog ที่ระบุชื่อสิ่งที่ลบและปุ่ม "ลบโปรเจกต์" / "เก็บไว้" ห้ามเป็น primary/default และไม่พึ่งสีแดงอย่างเดียว (GOV.UK) มีข้อยกเว้นของ Apple คือถ้าผู้ใช้เลือก action เอง เช่น Empty Trash ปุ่มยืนยันไม่ต้องใส่สไตล์ destructive</p>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>ไม่มีสีวิเศษ.</b> "ปุ่มสีเขียว/ส้มได้ conversion สูงสุด" มาจาก A/B test เฉพาะบริบท สิ่งที่ Baymard เน้นคือ primary ต้องต่างจากปุ่มอื่น ตำแหน่งคงที่ และป้ายบอกชัด</li>
+    <li><b>ปุ่ม disabled ไม่ได้ผิดเสมอ.</b> กรณีกำลังประมวลผลที่เหตุผลชัดอยู่แล้วเหมาะสม (Smashing)</li>
+    <li><b>ตัวเลขขนาดต่างกัน.</b> WCAG ขั้นต่ำ 24 px, Apple 44 pt, web.dev 48 px + ห่าง ~8 px ใช้ 44 เป็นขั้นต่ำบนมือถือ</li>
+    <li><b>ไม่พบแหล่งไทยทางการ</b> เรื่องป้ายปุ่ม ข้อความไทยไม่มีตัวพิมพ์ใหญ่/เล็ก ป้ายมักยาวกว่าอังกฤษ ให้ปุ่มขยายตามข้อความและใช้คำไทยชุดเดียวกันทั้งระบบ</li>
+    <li>ตัวเลขวินาทีของ undo toast ไม่มีใน spec ที่เปิดอ่านได้ ถือเป็น heuristic</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>มี primary 1 ตัวต่อหน้า/dialog ที่เหลือต่างด้วยสไตล์ ไม่ใช่ขนาด</li>
+    <li>ป้ายปุ่มเป็นกริยา + ผลลัพธ์ ไม่ใช้ "ตกลง", "OK", "ใช่/ไม่ใช่"</li>
+    <li>เป้ากด ≥ 44 px ห่างกัน ≥ 8 px</li>
+    <li>ลำดับยืนยัน/ยกเลิกเหมือนกันทุก dialog และ DOM order ตรงกับที่เห็น</li>
+    <li><code>Esc</code> และคลิกนอก dialog = ยกเลิก ไม่ทำ destructive</li>
+    <li>ปุ่ม destructive ไม่เป็น primary/default ป้ายระบุสิ่งที่ลบ และอยู่ห่างปุ่มที่กดบ่อย</li>
+    <li>ใช้ undo แทน confirm สำหรับ action ที่ทำบ่อยและย้อนได้</li>
+    <li>ปุ่ม disabled ต้องมีเหตุผลข้างปุ่ม (ไม่ใช่ tooltip อย่างเดียว) หรือเปลี่ยนเป็นกดได้แล้ว validate</li>
+    <li>ปุ่ม icon อย่างเดียวมี <code>aria-label</code> และมี focus-visible</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/buttons">Buttons</a> — Apple, Human Interface Guidelines, 2025</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/alerts">Alerts</a> — Apple, Human Interface Guidelines, 2024</li>
+    <li><a href="https://www.nngroup.com/articles/ui-copy/">Understanding UI Copy</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/ok-cancel-or-cancel-ok/">OK-Cancel or Cancel-OK?</a> — Jakob Nielsen, NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/confirmation-dialog/">Confirmation Dialogs Can Prevent User Errors</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/videos/why-disabled-buttons-hurt-ux-and-how-to-fix-them/">Why Disabled Buttons Hurt UX</a> — NN/g (หน้าวิดีโอ มีแต่สรุป)</li>
+    <li><a href="https://design-system.service.gov.uk/components/button/">Button</a> — GOV.UK Design System</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Understanding 2.5.8 Target Size (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding 1.4.3 Contrast (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/">Developing a Keyboard Interface</a> — W3C WAI, ARIA APG</li>
+    <li><a href="https://smashingmagazine.com/2024/05/hidden-vs-disabled-ux/">Hidden vs. Disabled In UX</a> — Smashing Magazine, 2024</li>
+    <li><a href="https://web.dev/articles/accessible-tap-targets">Accessible tap targets</a> — web.dev</li>
+    <li><a href="https://learn.microsoft.com/en-us/windows/apps/design/controls/dialogs-and-flyouts/dialogs">Dialog controls</a> — Microsoft Learn</li>
+    <li><a href="https://baymard.com/blog/button-design">Button Design: Best Practices</a> — Baymard Institute (อ่านเฉพาะ excerpt)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var dbtns = document.getElementById('dbtns'), dstat = document.getElementById('dstat'), dlg = document.getElementById('dlg');
+  function mk(label, cls) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mb ' + cls; b.textContent = label;
+    b.addEventListener('click', function () { dstat.textContent = 'กด "' + label + '"' + (label === 'เก็บไว้' ? ' (ปลอดภัย: ไม่มีอะไรเปลี่ยน)' : ' (ลบจริง)'); });
+    return b;
+  }
+  function render(mode) {
+    dbtns.textContent = '';
+    dbtns.classList.toggle('vert', mode === 'mob');
+    var keep = mk('เก็บไว้', 'pri'), del = mk('ลบโปรเจกต์', '');
+    var order = (mode === 'apple') ? [keep, del] : [del, keep];
+    order.forEach(function (b) { dbtns.appendChild(b); });
+    dstat.textContent = '';
+  }
+  document.querySelectorAll('input[name="ord"]').forEach(function (r) {
+    r.addEventListener('change', function () { render(r.value); });
+  });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') dstat.textContent = 'กด Esc = ยกเลิก (ไม่ลบ)';
+  });
+  render('apple');
+
+  var btn = document.getElementById('sbtn'), em = document.getElementById('em'), why = document.getElementById('why'), sstat = document.getElementById('sstat');
+  var mode = 'fake';
+  function setMode(m) {
+    mode = m; sstat.textContent = '';
+    btn.classList.remove('fake'); btn.classList.add('pri');
+    btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-describedby'); btn.disabled = false;
+    why.hidden = true;
+    if (m === 'fake') { btn.disabled = true; btn.classList.remove('pri'); btn.classList.add('fake'); }
+    if (m === 'aria') { btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('aria-describedby', 'why'); why.hidden = false; btn.classList.remove('pri'); }
+    if (m === 'fake') { sstat.textContent = 'ปุ่มจาง กดแล้วไม่มีอะไรเกิดขึ้น และไม่บอกว่าขาดอะไร'; }
+    sync();
+  }
+  function sync() {
+    var ok = em.value.trim() !== '';
+    if (mode === 'fake') btn.disabled = !ok;
+    if (mode === 'aria') { btn.setAttribute('aria-disabled', ok ? 'false' : 'true'); btn.classList.toggle('pri', ok); why.hidden = ok; }
+  }
+  em.addEventListener('input', sync);
+  btn.addEventListener('click', function () {
+    var ok = em.value.trim() !== '';
+    if (mode === 'aria' && !ok) { sstat.textContent = 'ยังส่งไม่ได้: กรอกอีเมลก่อน (โฟกัสยังอยู่ที่ปุ่ม อ่านเหตุผลได้)'; return; }
+    if (mode === 'open' && !ok) { sstat.textContent = 'กรอกอีเมลก่อนส่ง เช่น name@example.com'; em.focus(); return; }
+    sstat.textContent = 'ส่งคำขอแล้ว';
+  });
+  document.querySelectorAll('input[name="dis"]').forEach(function (r) {
+    r.addEventListener('change', function () { setMode(r.value); });
+  });
+  setMode('fake');
+})();
+</script>
+</body>
+</html>

@@ -131,12 +131,12 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - เป็น rules of thumb ไม่ใช่ pass/fail: ฝ่าฝืนโดยมีเหตุผลได้ (เช่น hamburger บนมือถือ) แต่ต้องบอกเหตุผล ไม่แทน usability test | รีวิวจริงใช้ผู้ตรวจ 3–5 คนแยกกัน อย่าอ้าง "5 คนหาได้ 85%" กับ HE (เป็นของ test user)
 - รีวิวงานดีไซน์ (`design-critique-checklist.md`): วัดกับเป้าหมาย/ผู้ใช้ที่ตกลงไว้ ไม่ใช่ "ชอบ/ไม่ชอบ"; ความเห็นเขียนเป็น `ที่ไหน → เป้าหมาย → ผลต่อผู้ใช้ → ทิศทาง` ห้ามคำคลุมเครือ (clean/pop); ลำดับแก้: เป้าหมาย/โครง → hierarchy → spacing → สี → type → รายละเอียด (a11y/ข้อมูลหายแก้ก่อนเสมอ)
 
-## 14. ตารางข้อมูลและ Dashboard: `references/data-tables-dashboards.md`
+## 14. ตารางข้อมูล, Dashboard และกราฟ: `references/data-tables-dashboards.md`, `references/charts-data-viz-ux.md`
 - ใช้ `<table>` จริง มี `caption` และ `th scope` ตัวเลขเชิงปริมาณชิดขวา (หัวคอลัมน์ด้วย) + `tabular-nums` + ทศนิยมเท่ากัน ส่วน ID/เบอร์โทร/รหัสไปรษณีย์ชิดซ้ายได้
 - sort = `button` ในหัวคอลัมน์ + `aria-sort` เฉพาะคอลัมน์ที่ sort; แยก sort / filter / hide ออกจากกัน filter ต้องเห็นและบอกจำนวนผล + ล้างได้
 - ให้สลับ density (ตัวอย่าง 40/48/56 px ไม่ใช่มาตรฐาน) จำค่าที่เลือก บนจอสัมผัสแถวที่กดได้ ≥ 44 px; ใช้ `role="grid"` เฉพาะตารางที่โต้ตอบระดับเซลล์
 - KPI card = ป้าย → ค่า → บริบท (เทียบช่วงก่อน/เป้า) แนวขึ้น/ลงไม่ใช้สีอย่างเดียว
-- กราฟเริ่มจาก bar/line/scatter (position/length); เลี่ยง pie/donut/gauge/3D ใน dashboard; อย่าใช้สีบอกขนาด
+- กราฟ: เลือกจากคำถามผู้ใช้ เริ่มที่ bar/line/scatter (position/length) เลี่ยง pie/donut/gauge/3D/stacked | สี: category=hue+lightness ต่าง, ลำดับ=ไล่ lightness, diverging เมื่อมีจุดกลางจริง, ไม่ใช้สีบอกขนาด/ไม่ใช้ rainbow | label ที่เส้น/แท่งแทน legend | ส่วนจำเป็น ≥3:1 มี alt สั้น+ยาว+ตาราง, tooltip เกิดตอน focus
 
 ## 15. ปุ่มและ CTA: `references/buttons-ctas.md`
 - ปุ่ม = action, ลิงก์ = ไปที่อื่น; primary (เติมสี) **1 ตัวต่อหน้า/dialog** ที่เหลือ secondary (outline) / tertiary (text) แยกด้วย**สไตล์ ไม่ใช่ขนาด** ตำแหน่ง primary เหมือนกันทุกหน้า

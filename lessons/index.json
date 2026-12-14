@@ -9,6 +9,15 @@
     "summary": "type scale = base×ratio^n; fluid type ด้วย clamp() ที่ขอบเป็น rem และ vw เล็ก ทดสอบซูม 200% (WCAG 1.4.4), variable fonts และ tabular-nums"
   },
   {
+    "file": "lessons/2026-12-13-charts-data-viz-ux.html",
+    "track": "uxui",
+    "slug": "charts-data-viz-ux",
+    "title": "กราฟและ data visualization สำหรับ UI",
+    "category": "patterns",
+    "night": "2026-12-13",
+    "summary": "เลือกชนิดกราฟตามคำถามและการรับรู้, สี categorical/sequential/diverging, label ตรงแทน legend และ a11y ของกราฟ"
+  },
+  {
     "file": "lessons/2026-12-13-color-palette-building.html",
     "track": "uxui",
     "slug": "color-palette-building",

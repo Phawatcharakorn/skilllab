@@ -686,10 +686,12 @@
       "title": "กราฟและ data visualization สำหรับ UI",
       "category": "patterns",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "เลือกชนิดกราฟ, สีสำหรับ category/sequential, label โดยตรงแทน legend, a11y ของกราฟ",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T06:35:08Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-charts-data-viz-ux.html"
+      ]
     },
     {
       "slug": "cognitive-biases-ux",

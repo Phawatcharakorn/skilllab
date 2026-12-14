@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กราฟและ data visualization สำหรับ UI · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:var(--s4);margin-bottom:var(--s4)}
+.ctl label{display:grid;gap:var(--s1);font-size:.9rem}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font:12px var(--font);fill:var(--ink)}
+.chart .ax{stroke:var(--line-strong);stroke-width:1}
+.read{font-family:var(--mono);font-size:.85rem;color:var(--ink-2);margin:var(--s3) 0 0}
+.lg{display:flex;gap:var(--s4);flex-wrap:wrap;font-size:.85rem;margin-bottom:var(--s2)}
+.lg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.tbl{border-collapse:collapse;font-size:.9rem;margin-top:var(--s3)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:var(--s1) var(--s3);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Patterns · คืนวันที่ 2026-12-13</p>
+  <h1>กราฟและ data visualization สำหรับ UI</h1>
+  <p class="lede">กราฟที่ดีตอบคำถามเดียวให้ได้ในไม่กี่วินาที ไม่ใช่โชว์ว่าเรามีข้อมูลเยอะ บทนี้ไล่สี่เรื่องที่ทำให้กราฟใช้ได้จริงใน UI: เลือกชนิดกราฟ, เลือกสี, เขียนป้ายที่ตัวข้อมูลแทน legend และทำให้คนที่มองไม่เห็นสีหรือใช้ screen reader อ่านได้ตัวเลขเดียวกัน</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. เริ่มจากคำถาม.</strong> NN/g ให้ตั้งเป้าก่อนว่าอยากให้คนดูเข้าใจอะไร แล้วค่อยเลือกกราฟ และอย่าแสดงตัวเลขเดี่ยวๆ ให้เทียบกับช่วงก่อน เป้า หรือกลุ่มอื่นเสมอ</p>
+  <p><strong>2. ใช้ตำแหน่งและความยาวก่อน.</strong> เลือกชนิดกราฟแล้วเทียบค่ากันด้วยตำแหน่งหรือความยาว (bar, line, dot, scatter) เพราะตาเราอ่านสองอย่างนี้แม่นที่สุด ส่วนมุม พื้นที่ และความเข้มสีแม่นน้อยลงตามลำดับ</p>
+  <p><strong>3. สีมี 3 หน้าที่.</strong> แยกหมวด (categorical) ไล่ลำดับ (sequential) หรือแยกสองขั้วจากจุดกลาง (diverging) ใช้ผิดหน้าที่แล้วคนอ่านจะตีความผิด</p>
+  <p><strong>4. ป้ายที่ตัวข้อมูล.</strong> ชื่อเส้นอยู่ที่ปลายเส้น ค่าอยู่ที่ปลายแท่ง คนไม่ต้องเดินสายตากลับไปที่ legend แล้วเดาว่าสีไหนคืออะไร</p>
+  <p><strong>5. กราฟคือรูป.</strong> screen reader อ่านรูปไม่ออก ต้องมีคำอธิบายสั้น คำอธิบายยาว และตัวเลขในรูปตารางหรือข้อความ</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Cleveland กับ McGill (1984, JASA) ให้คนตัดสินค่าจากกราฟด้วยงานรับรู้พื้นฐานสิบแบบ แล้วจัดอันดับตามความแม่น: position บนสเกลเดียวกันแม่นสุด ตามด้วย position ต่างสเกล, length/direction/angle, area, volume และ shading/ความอิ่มสี ในการทดลองเดิม error จากการตัดสินด้วย length มากกว่า position ราว 40–250% Heer กับ Bostock (CHI 2010) ทำซ้ำบน Mechanical Turk ได้ผลสอดคล้องกับของเดิม และพบว่า rectangular area แม่นพอๆ กับ circular area โดยเฉลี่ย</p>
+  <p>ส่วน legend มีต้นทุนที่ไม่เห็นง่าย: EU Data Visualisation Guide บอกว่าผู้อ่านต้องมองกลับไปกลับมาระหว่างกราฟกับ legend และ legend ใช้การไม่ได้เมื่อคนตาบอดสีหรือพิมพ์ขาวดำ ส่วน Datawrapper ตั้ง direct label เป็นค่าเริ่มต้นของ line, pie และ donut บน desktop</p>
+  <p class="small muted">หมายเหตุ: ตัวเลข 40–250% ผมอ่านจากผลสรุปของงานต้นฉบับ ไม่ได้ตรวจกับตารางในเปเปอร์ และมีงานวิทยานิพนธ์ชิ้นเดียวที่ทดสอบซ้ำแล้วได้อันดับ length ต่างไป จึงใช้ลำดับนี้เป็นค่าเริ่มต้น ไม่ใช่กฎตายตัว</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>เลือกชนิดข้อมูลของสี แล้วดูว่า palette เปลี่ยนตามหน้าที่อย่างไร ปรับจำนวนหมวดเพื่อดูว่าเมื่อไหร่ที่สีเริ่มแยกยาก ตัวอักษรและค่ามีกำกับที่แท่งทุกแท่ง จึงไม่พึ่งสีอย่างเดียว</p>
+    <div class="ctl">
+      <label>ชนิดข้อมูล
+        <select id="kind">
+          <option value="cat">หมวดหมู่ (categorical)</option>
+          <option value="seq">ลำดับ น้อย → มาก (sequential)</option>
+          <option value="div">บวก/ลบจากเป้า (diverging)</option>
+        </select>
+      </label>
+      <label>จำนวนแท่ง <input id="n" type="number" min="3" max="10" value="5"></label>
+      <label><span><input id="lab" type="checkbox" checked> label ที่ตัวข้อมูล</span></label>
+    </div>
+    <div class="chart">
+      <svg id="svg" viewBox="0 0 560 280" role="img" aria-labelledby="st sd">
+        <title id="st">กราฟแท่งตัวอย่าง</title>
+        <desc id="sd">กราฟแท่งแนวนอน ค่าที่แสดงกำกับที่ปลายแท่งทุกแท่ง</desc>
+      </svg>
+      <p class="lg" id="lg" aria-hidden="true"></p>
+      <p class="read" id="out" role="status"></p>
+    </div>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <figure style="margin:0">
+        <svg viewBox="0 0 300 150" role="img" aria-label="กราฟเส้น ผู้ใช้รายสัปดาห์ เว็บเพิ่มจาก 1,200 เป็น 2,100 แอปเพิ่มจาก 800 เป็น 900" style="width:100%;height:auto">
+          <line x1="20" y1="130" x2="230" y2="130" stroke="#8f8676"/>
+          <polyline points="20,95 75,85 130,60 185,45 230,30" fill="none" stroke="#0b5cad" stroke-width="3"/>
+          <polyline points="20,112 75,111 130,108 185,106 230,104" fill="none" stroke="#6b6558" stroke-width="3" stroke-dasharray="6 4"/>
+          <circle cx="230" cy="30" r="4" fill="#0b5cad"/><circle cx="230" cy="104" r="4" fill="#6b6558"/>
+          <text x="238" y="34" font-size="12" fill="#1d1b16">เว็บ 2,100</text>
+          <text x="238" y="108" font-size="12" fill="#1d1b16">แอป 900</text>
+        </svg>
+        <figcaption class="small">ชื่อที่ปลายเส้น + เส้นประต่างจากเส้นทึบ ไม่ต้องมี legend</figcaption>
+      </figure>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <svg viewBox="0 0 300 150" aria-hidden="true" style="width:100%;height:auto">
+        <polyline points="20,95 75,85 130,60 185,45 230,30" fill="none" stroke="#e6c200" stroke-width="2"/>
+        <polyline points="20,112 75,111 130,108 185,106 230,104" fill="none" stroke="#7fd1c0" stroke-width="2"/>
+        <rect x="20" y="136" width="8" height="8" fill="#e6c200"/><text x="32" y="144" font-size="10" fill="#1d1b16">เว็บ</text>
+        <rect x="70" y="136" width="8" height="8" fill="#7fd1c0"/><text x="82" y="144" font-size="10" fill="#1d1b16">แอป</text>
+      </svg>
+      <p class="small">เส้นเหลือง/เขียวอ่อนบนพื้นอ่อนต่ำกว่า 3:1, ต้องมองกลับไปที่ legend ตัวเล็ก, ไม่มีตัวเลขและไม่มีตัวบอกว่าทำไมเส้นหนึ่งโตกว่า</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"pie ห้ามใช้เด็ดขาด".</strong> NN/g แนะให้เลี่ยงเมื่อ bar ตอบได้ ไม่ใช่ห้ามสนิท และตัวอย่างใน Understanding 1.4.11 มี pie ที่ผ่านเมื่อมีป้ายและค่า ส่วน Big Data Institute (ไทย) ว่า pie ใช้ได้กับหมวดน้อยที่รวมกันได้ 100% ห้ามใช้กับค่าเฉลี่ย</li>
+    <li><strong>"ใช้ palette ที่ตาบอดสีปลอดภัยแล้วจบ".</strong> Okabe-Ito สีเหลืองบนขาว contrast แค่ราว 1.3:1 ปลอดภัยต่อการแยกสี ไม่ได้แปลว่าผ่าน 3:1 และยังต้องมี label หรือ marker</li>
+    <li><strong>rainbow เป็น sequential.</strong> ความสว่างขึ้นลงไม่เป็นลำดับ Tol จัดเป็นทางเลือกสุดท้าย</li>
+    <li><strong>"ไม่เกิน 3 สีต่อกราฟ".</strong> เป็นความเห็นในบล็อกไทยชิ้นหนึ่ง ไม่มีงานวิจัยรองรับ ใช้เป็นสัญญาณว่าสีน้อยชัดกว่า แล้วเกินหกสีให้คิดเรื่อง small multiples หรือเน้นแค่บางกลุ่ม</li>
+    <li><strong>แกน bar ไม่เริ่มที่ 0.</strong> bar อ่านด้วยความยาว ตัดแกนแล้วความยาวโกหก</li>
+    <li>ไม่พบงานวิจัยไทยเชิงประจักษ์เรื่องชนิดกราฟ แหล่งไทยที่ใช้เป็นบทความแนวปฏิบัติ</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>เขียนได้ใน 1 ประโยคว่ากราฟนี้ตอบคำถามอะไร และชื่อกราฟเป็นข้อสรุป มีหน่วยและช่วงเวลา</li>
+    <li>เทียบค่าด้วย position/length (bar, line, scatter) ก่อน; ไม่ใช้ pie/3D/stacked ถ้า bar ตอบได้; แกน bar เริ่มที่ 0</li>
+    <li>สีตรงชนิดข้อมูล: categorical = hue + lightness ต่าง, sequential = ไล่ lightness ทางเดียว, diverging มีจุดกลางจริง ไม่ใช้ rainbow</li>
+    <li>เน้นเรื่องด้วยสีเดียวบนพื้นเทา ไม่ใช้สีบอกขนาด</li>
+    <li>ชื่อ series อยู่ที่ปลายเส้น/ค่าอยู่ที่ปลายแท่ง; ป้ายชนกันให้ label เฉพาะต้น/ท้าย/สูงสุด/ต่ำสุด</li>
+    <li>ส่วนที่จำเป็นต่อความเข้าใจ contrast ≥ 3:1 (WCAG 1.4.11) ข้อความในกราฟ 4.5:1 วัดทั้งโหมดสว่างและมืด</li>
+    <li>ไม่สื่อด้วยสีอย่างเดียว: มี label, marker, dash หรือ pattern</li>
+    <li>มี alt สั้น (<code>role="img"</code> + ชื่อ) และคำอธิบายยาวที่ตรงกับกราฟ พร้อมตารางข้อมูลหรือปุ่ม "ดูเป็นตาราง"</li>
+    <li>tooltip เกิดตอน focus ด้วย อยู่จนกว่าปิด และทุกจุดที่กดได้ใช้คีย์บอร์ดได้</li>
+    <li>ทดสอบด้วย Emulate vision deficiencies + grayscale และไล่ Chartability shortlist 14 ข้อ</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://math.pku.edu.cn/teachers/xirb/Courses/biostatistics/Biostatistics2016/GraphicalPerception_Jasa1984.pdf">Graphical Perception</a> — Cleveland &amp; McGill, JASA 79, 1984 (ต้นฉบับ)</li>
+    <li><a href="https://vis.stanford.edu/files/2010-MTurk-CHI.pdf">Crowdsourcing Graphical Perception</a> — Heer &amp; Bostock, CHI 2010</li>
+    <li><a href="https://www.nngroup.com/articles/choosing-chart-types/">Choosing Chart Types: Consider Context</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.w3.org/WAI/tutorials/images/complex/">Complex Images</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Understanding 1.4.11 Non-text Contrast</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">Understanding 1.4.1 Use of Color</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html">Understanding 1.1.1 Non-text Content</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.datawrapper.de/blog/which-color-scale-to-use-in-data-vis/">Which color scale to use in data vis</a> — Datawrapper</li>
+    <li><a href="https://data.europa.eu/apps/data-visualisation-guide/labels-and-marks">Data Visualisation Guide: Labels and marks</a> — Publications Office of the EU</li>
+    <li><a href="https://chartability.fizz.studio/">Chartability</a> — Elavsky, Bennett &amp; Moritz</li>
+    <li><a href="https://www.cs.rpi.edu/~cutler/classes/visualization/S18/papers/colorbrewer.pdf">ColorBrewer.org: An Online Tool for Selecting Colour Schemes for Maps</a> — Harrower &amp; Brewer, 2003</li>
+    <li><a href="https://personal.sron.nl/~pault/">Colour Schemes</a> — Paul Tol, SRON</li>
+    <li><a href="https://bdi.or.th/big-data-101/picking-chart-for-data-visualization/">เลือกแผนภาพอย่างไรสำหรับการทำ Data Visualization</a> — Big Data Institute (ไทย)</li>
+    <li><a href="https://oncblog.navy.mi.th/ep4-data-driven-graph/">ศิลปะการเลือกกราฟ</a> — กองทัพเรือ (ไทย, บล็อก)</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var P={
+    cat:['#0072B2','#D55E00','#009E73','#CC79A7','#56B4E9','#E69F00','#8f8676','#1d1b16','#b03f17','#2f6b3a'],
+    seq:['#e3ecf5','#c3d6ea','#9dbcdc','#74a0cb','#4f84b8','#336a9f','#1f5283','#133c64','#0a2a49','#061c33'],
+    div:['#a3241c','#c4574d','#dd8b82','#efc0b9','#f4ebe6','#c3d4e6','#8fb0d2','#5a8bbd','#2d65a0','#0f4378']
+  };
+  var N={cat:'หมวดหมู่ ใช้ hue ต่างกัน ไม่มีลำดับ',seq:'ไล่ lightness ทางเดียว มืด = มาก',div:'จุดกลางสว่าง = ค่าเป้า สองฝั่งต่าง hue'};
+  var kind=document.getElementById('kind'),n=document.getElementById('n'),lab=document.getElementById('lab'),
+      svg=document.getElementById('svg'),out=document.getElementById('out'),lg=document.getElementById('lg');
+  var NS='http://www.w3.org/2000/svg';
+  function el(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+  function draw(){
+    var k=kind.value,c=Math.max(3,Math.min(10,parseInt(n.value,10)||5));
+    while(svg.childNodes.length>2)svg.removeChild(svg.lastChild);
+    var h=240/c,vals=[],i;
+    for(i=0;i<c;i++){
+      vals.push(k==='div'?Math.round((i/(c-1)-.5)*160):Math.round(20+80*(c-i)/c));
+    }
+    var zero=k==='div'?330:150,sc=k==='div'?1.4:2.6;
+    svg.appendChild(el('line',{x1:zero,y1:10,x2:zero,y2:250,class:'ax'}));
+    for(i=0;i<c;i++){
+      var col=k==='cat'?P.cat[i]:P[k][Math.round(i*(9/(c-1)))];
+      var v=vals[i],w=Math.abs(v)*sc,x=v<0?zero-w:zero;
+      svg.appendChild(el('text',{x:k==='div'?4:8,y:10+i*h+h/2+4},'รายการ '+(i+1)));
+      svg.appendChild(el('rect',{x:x,y:12+i*h,width:w,height:Math.max(2,h-8),fill:col,stroke:'#1d1b16','stroke-width':'1'}));
+      if(lab.checked)svg.appendChild(el('text',{x:v<0?x-6:x+w+6,y:10+i*h+h/2+4,'text-anchor':v<0?'end':'start'},String(v)));
+    }
+    lg.textContent='';
+    out.textContent='ชนิด: '+N[k]+' | '+c+' แท่ง | '+(c>6&&k==='cat'?'เกิน ~6 หมวด สีเริ่มแยกยาก ลอง small multiples หรือเน้นแค่บางกลุ่ม':'จำนวนหมวดยังพอแยกได้')+(lab.checked?'':' | ปิด label: ต้องพึ่งสีอย่างเดียว ผิด WCAG 1.4.1');
+  }
+  [kind,n,lab].forEach(function(e){e.addEventListener('input',draw);e.addEventListener('change',draw)});
+  draw();
+})();
+</script>
+</body>
+</html>

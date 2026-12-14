@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-shadow-elevation-depth.html",
+    "track": "uxui",
+    "slug": "shadow-elevation-depth",
+    "title": "Shadow, elevation และ depth",
+    "category": "visual",
+    "night": "2026-12-13",
+    "summary": "เงาคือสัญญาณบอกชั้นที่ลอยจริง: ระบบ elevation 4-5 ระดับ light source เดียว เงาซ้อนหลายชั้นโปร่งใสต่ำ dark mode ใช้พื้นชั้นบนสว่างขึ้น และต้องมี border สำรองใน forced-colors"
+  },
+  {
     "file": "lessons/2026-12-13-visual-rhythm-alignment.html",
     "track": "uxui",
     "slug": "visual-rhythm-alignment",

@@ -48,10 +48,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - อย่าให้ผู้ใช้ต้องจำข้อมูลข้ามหน้า (recognition rather than recall)
 
 ## 5. ลำดับความสำคัญทางสายตา: `references/visual-hierarchy.md`
-- 1 หน้ามีจุดเด่นหลัก 1 จุด สร้างด้วยขนาด, น้ำหนักตัวอักษร, contrast และตำแหน่ง ไม่ใช่ใส่สีทุกอย่าง
-- ทำ **squint test:** หรี่ตามองแล้วต้องเห็นลำดับ หัวข้อ → action หลัก → เนื้อหา
-- ลดความเด่นของข้อความรองด้วยสีที่จางลง (แต่ยังผ่าน contrast) ไม่ใช่ลดขนาดจนอ่านไม่ออก
-- ใช้ขนาด ~3 ระดับ และให้หลายสัญญาณ (ขนาด+contrast+whitespace) ชี้จุดเด่นเดียวกัน อย่าเน้นหลายจุดพร้อมกัน; สื่อความสำคัญด้วยสีอย่างเดียวไม่ได้
+- 1 หน้ามีจุดเด่นหลัก 1 จุด สร้างด้วยขนาด, น้ำหนักตัวอักษร, contrast และตำแหน่ง ไม่ใช่ใส่สีทุกอย่าง | ทำ **squint test:** หรี่ตามองแล้วต้องเห็นลำดับ หัวข้อ → action หลัก → เนื้อหา
+- ลดความเด่นของข้อความรองด้วยสีที่จางลง (แต่ยังผ่าน contrast) ไม่ใช่ลดขนาดจนอ่านไม่ออก | ใช้ขนาด ~3 ระดับ และให้หลายสัญญาณ (ขนาด+contrast+whitespace) ชี้จุดเด่นเดียวกัน อย่าเน้นหลายจุดพร้อมกัน; สื่อความสำคัญด้วยสีอย่างเดียวไม่ได้
 - หน้าเนื้อหาให้มี heading ที่บอกข้อมูล, bullet, bold คำสำคัญ (คนสแกนแบบ F เมื่อไม่มีสัญญาณนำสายตา) อย่าวางของตามรูป F/Z โดยอ้างว่ามีงานวิจัย (Z ไม่มี eye-tracking ยืนยัน)
 
 ## 6. สีและ contrast: `references/color-theory-ui.md`, `references/contrast-wcag.md`
@@ -62,10 +60,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - **ตาบอดสี** (`references/color-blindness.md`): ชาย ~4–8% หญิง ~0.5% สับสนแดง/เขียว/น้ำตาล/ส้มที่ lightness ใกล้กัน; สถานะใช้ **รูปทรงต่างกัน + ข้อความ + สี**, กราฟใช้ direct label/marker/dash, categorical ใช้ Okabe-Ito หรือ Tol (ไม่ผสม/ไม่ interpolate) แล้วเช็ก contrast แยก (เหลือง/ส้ม/ฟ้าบนขาวตก 3:1), ก่อนส่งทดสอบด้วย DevTools Rendering > Emulate vision deficiencies + grayscale
 - ใช้สี accent **สีเดียว**กับ action หลัก, neutral ควรมี tint อ่อนๆ ของสีหลัก (OKLCH chroma ~0.003–0.02, hue เดียวกันทั้งระบบ) และสัดส่วนประมาณ 60-30-10 (heuristic ไม่ใช่กฎวัดได้)
 - semantic colors (success/warning/error/info) ต้องสม่ำเสมอทั้งระบบ hue ตายตัวไม่ตามแบรนด์ ไม่ใช้ตกแต่ง และต้องมี icon/ข้อความคู่เสมอ (WCAG 1.4.1)
-- สร้างสเกล 50–900 ด้วย OKLCH: ตรึง L ต่อขั้น (50≈0.97 … 900≈0.30) ลด chroma ที่ปลายสว่าง/มืด แล้ว**ตรวจ ratio จริงทุกคู่** (L ไม่ใช่ตัววัด WCAG); HSL ใช้ `l` เท่ากันไม่ได้แปลว่าสว่างเท่ากัน
-- ข้อความเหลือง/warning บนขาวผ่าน 4.5:1 ยาก ให้ใช้พื้นอ่อน + ตัวอักษรเข้ม
-- **Dark mode** (`references/dark-mode.md`): ออกแบบแยก ไม่ invert; พื้นเทาเข้ม (เช่น #121212) ไม่ใช้ #000/#fff สนิทกับข้อความ; elevation = พื้นชั้นบนสว่างขึ้น (3–4 ชั้น) ไม่พึ่งเงา; accent ใช้โทนสว่างและอิ่มน้อยลง และสลับสีตัวอักษรบนปุ่มเป็นสีเข้ม; ข้อความหลัก ~87%/รอง ~60% ของขาว แล้ว**วัดซ้ำทุกคู่ในโหมดมืด** (ชั้นสว่างสุด, ขอบ input ≥ 3:1); map token ตามบทบาท (`--surface`, `--text`) สองชุด + `color-scheme: light dark`; ตามค่าระบบและให้ผู้ใช้สลับได้
-- ลักษณะที่ทำให้ดูเป็นงาน AI template ห้ามใช้: gradient ม่วง-น้ำเงิน, ข้อความ gradient, glow, glassmorphism ทุกจุด (ดู unslop)
+- สร้างสเกล 50–900 ด้วย OKLCH: ตรึง L ต่อขั้น (50≈0.97 … 900≈0.30) ลด chroma ที่ปลายสว่าง/มืด แล้ว**ตรวจ ratio จริงทุกคู่** (L ไม่ใช่ตัววัด WCAG); HSL ใช้ `l` เท่ากันไม่ได้แปลว่าสว่างเท่ากัน | ข้อความเหลือง/warning บนขาวผ่าน 4.5:1 ยาก ให้ใช้พื้นอ่อน + ตัวอักษรเข้ม
+- **Dark mode** (`references/dark-mode.md`): ออกแบบแยก ไม่ invert; พื้นเทาเข้ม (เช่น #121212) ไม่ใช้ #000/#fff สนิทกับข้อความ; elevation = พื้นชั้นบนสว่างขึ้น (3–4 ชั้น) ไม่พึ่งเงา; accent ใช้โทนสว่างและอิ่มน้อยลง และสลับสีตัวอักษรบนปุ่มเป็นสีเข้ม; ข้อความหลัก ~87%/รอง ~60% ของขาว แล้ว**วัดซ้ำทุกคู่ในโหมดมืด** (ชั้นสว่างสุด, ขอบ input ≥ 3:1); map token ตามบทบาท (`--surface`, `--text`) สองชุด + `color-scheme: light dark`; ตามค่าระบบและให้ผู้ใช้สลับได้ | ลักษณะที่ทำให้ดูเป็นงาน AI template ห้ามใช้: gradient ม่วง-น้ำเงิน, ข้อความ gradient, glow, glassmorphism ทุกจุด (ดู unslop)
 
 ## 7. Typography: `references/typography-basics.md`, `references/thai-typography.md`
 - body text บนจอขนาด **16px ขึ้นไป** ความยาวบรรทัด (measure) ประมาณ **45–75 ตัวอักษร**
@@ -267,8 +263,12 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - card = 1 แนวคิด, กดได้ทั้งใบ (1 ลิงก์หลัก), action รองแยกด้วย divider/เป็นปุ่มของตัวเอง, สัญญาณว่ากดได้ (ขอบ/พื้น/เงา); ของสำคัญไว้บน-ซ้าย (LTR) | ใช้ heading ชัด + bullet + ย่อหน้าสั้นให้สแกนแบบ layer-cake; F-pattern คือผลของหน้าที่ไม่มี heading/bullet ไม่ใช่เป้าหมาย; "Z-pattern" ไม่พบงานวิจัยรองรับ; เนื้อความ `max-width: ~65–75ch` (WCAG 1.4.8 ≤ 80 ตัวอักษร) line-height ≥ 1.5 และทนต่อ text spacing (1.4.12)
 
 ## 36. Alignment, rhythm และ whitespace: `references/visual-rhythm-alignment.md` (ระยะ `spacing-grid.md`, Gestalt `gestalt-principles.md`, ไทย `thai-typography.md`)
-- ของที่เกี่ยวกันชิดเส้นร่วมเส้นเดียว (เส้นซ้ายหลัก 1-2 เส้น/หน้า) ตัวเลขชิดขวา ไม่กึ่งกลางย่อหน้ายาว; heading ชิดเนื้อหาที่นำมากกว่าย่อหน้าก่อนหน้า; ระยะตั้งชื่อตามบทบาท (ในกลุ่ม < ระหว่างกลุ่ม < section) จาก scale เดียว ใช้ `lh` เป็นหน่วยจังหวะได้
-- optical alignment: play/สามเหลี่ยมเลื่อนเข้าหาศูนย์ถ่วง วงกลมขยายเล็กน้อย icon จัดตาม cap/x-height ปรับด้วยตา+blur test ไม่ใช่สูตร; `text-box-trim` เพิ่งเป็น Baseline ต้องมี fallback, `line-height-step`/`block-step` ยังเป็นร่าง ห้ามใช้ production; ไม่มีเลข whitespace "ที่เหมาะ" และไม่บังคับ baseline grid ทุกพิกเซล
+- ของที่เกี่ยวกันชิดเส้นร่วมเส้นเดียว (เส้นซ้ายหลัก 1-2 เส้น/หน้า) ตัวเลขชิดขวา ไม่กึ่งกลางย่อหน้ายาว; heading ชิดเนื้อหาที่นำมากกว่าย่อหน้าก่อนหน้า; ระยะตั้งชื่อตามบทบาท (ในกลุ่ม < ระหว่างกลุ่ม < section) จาก scale เดียว ใช้ `lh` เป็นหน่วยจังหวะได้ | optical alignment: play/สามเหลี่ยมเลื่อนเข้าหาศูนย์ถ่วง วงกลมขยายเล็กน้อย icon จัดตาม cap/x-height ปรับด้วยตา+blur test ไม่ใช่สูตร; `text-box-trim` เพิ่งเป็น Baseline ต้องมี fallback, `line-height-step`/`block-step` ยังเป็นร่าง ห้ามใช้ production; ไม่มีเลข whitespace "ที่เหมาะ" และไม่บังคับ baseline grid ทุกพิกเซล
+
+## 37. Shadow, elevation และ depth: `references/shadow-elevation-depth.md` (dark `dark-mode.md`, token `design-tokens-systems.md`, modal `modals-dialogs-sheets.md`)
+- เงา = บอกชั้นที่ลอยจริง (dropdown, modal, sticky, drag) ไม่ใช่ของตกแต่ง; ของที่นอนบนพื้นใช้เส้นขอบ/สีพื้นแทน ไม่ใส่เงาทุก card | ทำเป็น token 4–5 ระดับตามบทบาท (`--elev-1..3`) ไม่เขียนเงาเฉพาะจุด; สูงขึ้น = offset/blur มากขึ้น opacity ต่ำลง; hover ยกได้ 1 ระดับเฉพาะของที่กดได้
+- เงาสมจริง: light source เดียว (offset x:y คงที่ เช่น 1:2), ซ้อน 2–5 ชั้น opacity ~5–10% ต่อชั้น แทนเงาดำเดี่ยวเข้ม, สีเงา hue เดียวกับพื้น (ดำโปร่งทำพื้นหม่น), เงาดูเป็นขอบดำ = opacity สูง/blur แคบ; อย่าแอนิเมตเงาซ้อนหลายชั้นตรงๆ
+- dark mode ชั้นบนสว่างกว่าแทนเงา | `forced-colors` บังคับ `box-shadow: none` ต้องมี border/outline สำรอง; ห้ามใช้เงาเป็นขอบ input/ปุ่มที่จำเป็น (WCAG 1.4.11 ต้อง 3:1), focus ring ใช้ outline ไม่ใช้ shadow; NN/g ยืนยันว่า signifier กดได้ช่วยจริง แต่ไม่แยกผลของเงาเดี่ยว
 
 ## 37. จิตวิทยาสีและวัฒนธรรม: `references/color-psychology-culture.md` (สี `color-theory-ui.md`, ตาบอดสี `color-blindness.md`) — สีสื่อความหมายคู่ข้อความ/icon เสมอ (WCAG 1.4.1); ห้ามอ้างว่า "แดงทำให้สอบแย่" (meta-analysis ≈ 0 หลังแก้ bias) หรือ "แดงเพิ่มยอดขาย" (ขึ้นกับความลึกส่วนลด) ต้อง A/B; สีประจำวันไทยเป็นธรรมเนียม ไม่ใช่สี status; สี sale แยกจาก error ด้วยข้อความ/รูปทรง
 
@@ -290,6 +290,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] first-run: ทำ action แรกได้โดยไม่ต้องสมัคร/tutorial, flow นำ (ถ้ามี) ข้ามได้, empty state มีสถานะ + คำสอน + ปุ่มหลัก 1 อัน, permission ขอตามบริบท | search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
 - [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด) | modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน; gesture มีปุ่มคู่ + เผื่อ safe area
 - [ ] landing: hero ผ่าน 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริง, ภาพ hero ไม่ lazy, LCP ≤ 2.5 วิ; notification: error ไม่อยู่แค่ใน toast, toast หายเองมีข้อมูลซ้ำ/ขยายเวลาได้, ประกาศผ่าน `role="status"`, push ปิดได้ | card/list/layout: เลือก list/table เมื่อเปรียบเทียบ-ค้นหา, card เมื่อเนื้อหาไม่เหมือนกัน, card กดได้ทั้งใบ, บรรทัดเนื้อความ ≤ ~75ch, ไม่ออกแบบตามเดา F/Z
+- [ ] เงา: ใช้เฉพาะของที่ลอยจริงจาก token 4–5 ระดับ light source เดียว ไม่พึ่งเงาอย่างเดียวใน dark mode/forced-colors (หมวด 37)
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## 23. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`

@@ -606,10 +606,12 @@
       "title": "Shadow, elevation และ depth",
       "category": "visual",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ระบบ elevation, เงาสมจริง, depth ใน dark mode, ไม่ใช้เงาเป็นของตกแต่ง",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:38Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-shadow-elevation-depth.html"
+      ]
     },
     {
       "slug": "color-palette-building",

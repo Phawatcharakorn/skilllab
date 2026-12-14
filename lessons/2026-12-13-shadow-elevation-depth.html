@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow, elevation และ depth · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:end;margin-bottom:var(--s4)}
+.ctl label{display:grid;gap:var(--s1);font-size:.9rem}
+.ctl input[type=range]{width:12rem}
+.ctl .chk{display:flex;gap:var(--s2);align-items:center;min-height:44px}
+.stage{--sh:220 40% 20%;--bg:#e7ecf5;--surf:#e7ecf5;--ink-s:#1d1b16;background:var(--bg);color:var(--ink-s);border-radius:var(--radius);padding:var(--s6) var(--s5);display:flex;gap:var(--s6);flex-wrap:wrap;justify-content:center}
+.stage.dark{--bg:#121212;--ink-s:#ececec}
+.tile{width:150px;min-height:96px;border-radius:8px;padding:var(--s3);font-size:.875rem;background:var(--surf-t,#e7ecf5)}
+.tile b{display:block}
+.stage.dark .tile.l1{background:#1e1e1e}
+.stage.dark .tile.l2{background:#242424}
+.stage.dark .tile.l3{background:#2c2c2c}
+.stage:not(.dark) .tile{background:#f7f9fd}
+.read{font-family:var(--mono);font-size:.8rem;color:var(--ink-2);margin-top:var(--s3);overflow-wrap:anywhere}
+.mini{background:#e7ecf5;border-radius:6px;padding:var(--s4);display:grid;gap:var(--s3)}
+.mini .c{background:#f7f9fd;border-radius:8px;padding:var(--s3);font-size:.875rem}
+.mini .c.sh1{box-shadow:0 1px 1px hsl(220 40% 20%/.08),0 2px 2px hsl(220 40% 20%/.08)}
+.mini .c.sh2{box-shadow:3px 2px 6px #000}
+.mini .c.sh3{box-shadow:-4px 6px 10px hsl(220 40% 20%/.25)}
+.mini .c.bd{border:1px solid #b9c3d6}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Visual · คืนวันที่ 2026-12-13</p>
+  <h1>Shadow, elevation และ depth</h1>
+  <p class="lede">เงาใน UI ไม่ได้มีไว้ให้ดูสวย มันบอกว่า "ชิ้นนี้ลอยอยู่เหนือชิ้นนั้น" เท่านั้น ถ้าเงาไม่ได้บอกชั้นจริง มันก็แค่เสียงรบกวน บทนี้ดูว่าจะทำเงาให้ดูจริง จัดเป็นระบบ และทำให้ยังได้ผลใน dark mode ได้อย่างไร</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. เงาคือสัญญาณของชั้น.</strong> ยิ่งของลอยสูง เงายิ่งไกล (offset มาก) นุ่ม (blur มาก) และจาง (opacity ต่ำ) Josh Comeau และ Allan Deutsch เขียนตรงกันเรื่องนี้ แต่ต้องรู้ว่ามันเป็น<em>หลักปฏิบัติของนักออกแบบ</em> ไม่ใช่ผลทดลอง</p>
+  <p><strong>2. แสงเดียว.</strong> ทุกเงาในหน้าต้องทอดไปทางเดียวกัน วิธีง่ายที่สุดคือล็อกอัตราส่วน offset เช่น x:y = 1:2 (<code>2px 4px</code>, <code>4px 8px</code>) ทุกระดับ</p>
+  <p><strong>3. เงาจริงมีหลายชั้น.</strong> มีส่วนที่ชิดคม (contact) กับส่วนที่กระจายนุ่ม (ambient) Tailwind <code>shadow-md</code> ก็เป็นสองเงาซ้อนกัน แทนที่จะใช้เงาดำเดี่ยวเข้มๆ ให้ซ้อน 2–5 ชั้น แต่ละชั้น opacity ต่ำ (Comeau ใช้ 0.075 ต่อชั้น)</p>
+  <p><strong>4. สีเงาเอาจากพื้น.</strong> ดำโปร่งบนพื้นสีทำให้พื้นหม่น ลองใช้ hue เดียวกับพื้นแล้วลด lightness แต่อย่าเข้มหรืออิ่มเกิน ไม่งั้นกลายเป็น glow</p>
+  <div class="formula">เงาระดับ n: offset = 2ⁿ px (y) / blur = y / opacity ต่อชั้น ≈ 0.05–0.1 / จำนวนชั้นเพิ่มตามระดับ</div>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>สมองอ่านเงาเป็นข้อมูลความลึกอยู่แล้ว เงาใต้ของที่ลอยจึงบอกชั้นได้โดยไม่ต้องมีป้ายอธิบาย นอกจากนี้ NN/g (Kate Moran, 2017) ทดลอง eyetracking กับผู้ใช้ 71 คน พบว่าหน้าที่องค์ประกอบกดได้มี signifier อ่อน (flat ไม่มีเส้นใต้ เงา หรือไล่เฉด) ใช้เวลานานกว่าราว 22% และมี fixation มากกว่าราว 25% แต่ชุดที่ "แรง" รวมสัญญาณหลายอย่าง การทดลองไม่ได้แยกว่าเงาอย่างเดียวช่วยเท่าไร และ 3 จาก 9 คู่หน้า (เนื้อหาน้อย layout ปกติ contrast สูง) ไม่ต่างกัน</p>
+  <p>ใน dark mode เงาดำมองไม่เห็นบนพื้นมืด Apple ใช้ชุดสีพื้น base (ถอยหลัง) กับ elevated (สว่างกว่า เด้งขึ้น) ส่วน Material เดิมใช้ overlay สีขาวตาม elevation แล้วเปลี่ยนมาเป็น tonal surface ใน Material 3 หลักเดียวกันคือ ชั้นสูงกว่า = สว่างกว่า</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <div class="ctl">
+      <label>ระดับความสูง: <output id="lvOut">2</output>
+        <input id="lv" type="range" min="0" max="4" step="1" value="2" aria-label="ระดับความสูง 0 ถึง 4"></label>
+      <label class="chk"><input id="lay" type="checkbox" checked> ซ้อนหลายชั้น (layered)</label>
+      <label class="chk"><input id="drk" type="checkbox"> Dark mode</label>
+    </div>
+    <div class="stage" id="stage">
+      <div class="tile l1" id="t1"><b>การ์ด</b>ระดับที่คุณเลือก</div>
+      <div class="tile l2" id="t2"><b>Dropdown</b>สูงกว่าอีก 1 ระดับ</div>
+      <div class="tile l3" id="t3"><b>Modal</b>สูงกว่าอีก 2 ระดับ</div>
+    </div>
+    <p class="read" id="css" aria-live="polite"></p>
+    <p class="small muted">ลองลาก slider ดูว่า offset, blur และ opacity เปลี่ยนตามกฎอย่างไร ลองปิด "ซ้อนหลายชั้น" แล้วเทียบความนุ่ม และเปิด Dark mode เพื่อดูว่าเงาแทบหายไป ชั้นที่สูงกว่าต้องสว่างกว่าแทน (ระดับที่เลือกเป็นระดับของการ์ด ดรอปดาวน์และ modal ถูกยกเพิ่ม 1 และ 2 ระดับ)</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mini">
+        <div class="c bd">การ์ดบนพื้น: ขอบบาง ไม่มีเงา</div>
+        <div class="c sh1">ของที่ยกเล็กน้อย: เงาซ้อนจางๆ</div>
+      </div>
+      <p class="small">ของที่นอนบนพื้นใช้ขอบ ส่วนที่ลอยจริงถึงมีเงา ทิศแสงเดียวกันทุกชิ้น</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mini">
+        <div class="c sh2">เงาดำเดี่ยวเข้ม แสงมาจากขวา</div>
+        <div class="c sh3">เงาอีกใบทอดไปซ้าย ทิศแสงไม่ตรงกัน</div>
+      </div>
+      <p class="small">เงาทุกใบ ทิศแสงสลับไปมา เงาเข้มจนเห็นเป็นกรอบดำ ผู้ใช้แยกไม่ออกว่าอะไรอยู่สูงกว่า</p></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"เงาทำให้ดูพรีเมียม"</strong> เงาทุกใบทำให้ไม่มีลำดับ ของที่ควรเด่นก็ไม่เด่น และเงา+blur ซ้อนทุกจุดเป็นลักษณะ AI template</li>
+    <li><strong>"flat ผิด ต้องมี 3D"</strong> NN/g บอกว่า flat ใช้ได้ถ้า component ยังดูว่ากดได้ด้วยวิธีอื่น เช่น สี ขอบ เส้นใต้</li>
+    <li><strong>เงาเป็นขอบ input/ปุ่ม</strong> ไม่ควร WCAG 1.4.11 ต้องการ contrast 3:1 สำหรับสิ่งที่ใช้ระบุ component และเงานุ่มๆ แทบไม่ผ่าน</li>
+    <li><strong>forced-colors / High Contrast</strong> บังคับ <code>box-shadow</code> เป็น <code>none</code> (MDN) ของที่แยกด้วยเงาอย่างเดียวจะหายขอบ ต้องมี border หรือ outline สำรอง</li>
+    <li><strong>แอนิเมตเงา</strong> เงาซ้อนหลายชั้นหนักบนเครื่องเก่า และถ้าจำนวนชั้นไม่เท่ากัน เบราว์เซอร์เติมชั้น transparent ท้ายรายการ ทางที่ปลอดภัยกว่าคือ fade opacity ของ pseudo-element</li>
+    <li><strong>ตัวเลข Material</strong> (0/1/3/6/8/12 dp, overlay 5–16%) ผู้เขียนได้จากแหล่งรอง เพราะเปิด spec ตรงไม่สำเร็จ ก่อนอ้างเป็นข้อกำหนดให้ตรวจที่ m3.material.io</li>
+    <li>ยังไม่พบแหล่งภาษาไทยเฉพาะเรื่องนี้ที่เชื่อถือได้</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>เงามาจาก token 4–5 ระดับตามบทบาท (card, dropdown, modal) ไม่มีค่าเงาเขียนเฉพาะจุด</li>
+    <li>เงาเฉพาะของที่ลอยหรือยกจริง ของที่นอนบนพื้นใช้ขอบหรือสีพื้น</li>
+    <li>offset x:y คงอัตราส่วนเดียวทั้งหน้า (แสงเดียว)</li>
+    <li>เงาซ้อน 2–5 ชั้น opacity ต่อชั้นต่ำ สีเงามี hue เดียวกับพื้น ไม่ดูเป็นขอบดำหรือ glow</li>
+    <li>dark mode: ชั้นสูงกว่าสว่างกว่า (3–4 ชั้น) และข้อความบนชั้นสว่างสุดยังผ่าน 4.5:1</li>
+    <li>ขอบที่ใช้ระบุ component ≥ 3:1 และมี border/outline สำรองใน <code>forced-colors: active</code></li>
+    <li>focus ring ใช้ outline ไม่ใช้ box-shadow</li>
+    <li>hover ยกได้ 1 ระดับเฉพาะของที่กดได้ ไม่แอนิเมตเงาหลายชั้นตรงๆ</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.joshwcomeau.com/css/designing-shadows/">Designing Beautiful Shadows in CSS</a> — Josh W. Comeau, 2021</li>
+    <li><a href="https://allandeutsch.com/notes/ui-shadows">Great UI shadows imitate real shadows</a> — Allan Deutsch</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow">box-shadow</a> — MDN Web Docs (Mozilla)</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors">forced-colors</a> — MDN Web Docs (Mozilla)</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Understanding SC 1.4.11 Non-text Contrast</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/">Flat UI Elements Attract Less Attention and Cause Uncertainty</a> — Kate Moran, Nielsen Norman Group, 2017</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/dark-mode">Dark Mode</a> — Apple Human Interface Guidelines (อ่านผ่านตัวสรุป)</li>
+    <li><a href="https://github.com/material-components/material-components-android/blob/master/docs/theming/Dark.md">Dark theme (elevation overlays)</a> — Material Components Android, Google</li>
+    <li><a href="https://tailwindcss.com/docs/box-shadow">Box Shadow</a> — Tailwind CSS docs</li>
+    <li><a href="https://m3.material.io/styles/elevation/overview">Elevation</a> — Material Design 3 (เปิดตรงไม่สำเร็จ ใช้แหล่งรอง)</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var lv=document.getElementById('lv'),lay=document.getElementById('lay'),drk=document.getElementById('drk');
+  var out=document.getElementById('lvOut'),css=document.getElementById('css'),stage=document.getElementById('stage');
+  var tiles=[document.getElementById('t1'),document.getElementById('t2'),document.getElementById('t3')];
+  function shadow(n,layered){
+    if(n<=0) return 'none';
+    var y=Math.pow(2,n-1), op=layered?(0.13/(n+1)+0.04):(0.1+0.04*n);
+    var steps=layered?Math.min(n+1,5):1, parts=[];
+    if(layered){ for(var i=0;i<steps;i++){var v=Math.pow(2,i); parts.push('0 '+v+'px '+v+'px hsl(220 40% 20% / '+op.toFixed(3)+')');} }
+    else { parts.push('0 '+y+'px '+y+'px hsl(220 40% 20% / '+op.toFixed(2)+')'); }
+    return parts.join(', ');
+  }
+  function upd(){
+    var n=+lv.value, dark=drk.checked, layered=lay.checked;
+    out.textContent=n;
+    stage.classList.toggle('dark',dark);
+    var s=[];
+    tiles.forEach(function(t,i){
+      var level=Math.min(n+i,4);
+      var sh=shadow(level,layered);
+      t.style.boxShadow = dark ? (i===2?sh:'none') : sh;
+      if(i===0) s.push(t.style.boxShadow);
+    });
+    css.textContent='box-shadow (การ์ด, ระดับ '+n+'): '+s[0]+(dark?'  /* dark: ชั้นสูงกว่าสว่างกว่า เงาแทบไม่ช่วย */':'');
+  }
+  [lv,lay,drk].forEach(function(e){e.addEventListener('input',upd);e.addEventListener('change',upd);});
+  upd();
+})();
+</script>
+</body>
+</html>

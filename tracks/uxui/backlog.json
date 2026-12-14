@@ -672,10 +672,12 @@
       "title": "หน้า Settings และ preferences",
       "category": "patterns",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "จัดกลุ่ม, toggle vs checkbox, save ทันที vs ปุ่ม save, ค่า default",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T06:35:08Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-settings-preferences.html"
+      ]
     },
     {
       "slug": "charts-data-viz-ux",

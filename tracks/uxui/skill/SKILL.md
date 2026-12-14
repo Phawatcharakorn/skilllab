@@ -272,29 +272,29 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 ## 38. จิตวิทยาสีและวัฒนธรรม: `references/color-psychology-culture.md` (สี `color-theory-ui.md`, ตาบอดสี `color-blindness.md`) — สีสื่อความหมายคู่ข้อความ/icon เสมอ (WCAG 1.4.1); ห้ามอ้างว่า "แดงทำให้สอบแย่" (meta-analysis ≈ 0 หลังแก้ bias) หรือ "แดงเพิ่มยอดขาย" (ขึ้นกับความลึกส่วนลด) ต้อง A/B; สีประจำวันไทยเป็นธรรมเนียม ไม่ใช่สี status; สี sale แยกจาก error ด้วยข้อความ/รูปทรง
 ## 39. Tesler และ Postel: `references/teslers-law-postel.md` (ฟอร์ม `form-design.md`, error `validation-errors.md`) — ย้ายภาระจากผู้ใช้ไประบบ (default/autocomplete/auto-detect) แต่ไม่ซ่อนข้อมูลสำคัญ; รับ input กว้าง (เบอร์/เลขบัตรมีขีด เว้นวรรค +66 ได้) แล้ว normalize เก็บ E.164 แสดงรูปเดียว ยืนยันค่าที่ตีความ เดาเจตนาไม่ได้ให้ถาม และ server ตรวจซ้ำเสมอ ไม่ใช่ "รับทุกอย่าง" (RFC 9413)
 
+## 41. Settings และ preferences: `references/settings-preferences.md` (ฟอร์ม `form-design.md`, component `ui-component-vocabulary.md`, dark pattern `dark-patterns-ethics.md`, ARIA `screen-readers-aria.md`)
+- ใส่ใน settings เฉพาะสิ่งที่เปลี่ยนไม่บ่อย ของที่ใช้บ่อยหรือเฉพาะ task อยู่ใกล้ feature นั้น; มีให้น้อย จัดกลุ่มตามงานผู้ใช้ (Android: ≥15 รายการ → subscreen + search) ไม่ทำซ้ำค่าระบบ; แสดงค่าปัจจุบันในรายการ; ใช้คำว่า "การตั้งค่า" คำเดียว
+- ถาม "ผลเกิดเมื่อไหร่": **toggle = มีผลทันที ไม่มีปุ่ม Save**, ต้องกด Save/Next = checkbox, หลายตัวเลือกเลือก 1 = radio ≤~5, ห้ามปน toggle กับช่องที่ต้อง submit; autosave เฉพาะ toggle/segmented มี inline `role="status"` + rollback เมื่อพลาด; label อธิบายตอน "เปิด" ห้ามเปลี่ยนตามสถานะ `role="switch"` + Space
+- default = ค่าที่คนส่วนใหญ่เลือก เป็นกลาง เสี่ยงต่ำ (ผู้ใช้ไม่ค่อยเปลี่ยน แต่ห้ามอ้าง % ที่ไม่มีแหล่ง); consent/marketing ห้าม pre-check (GDPR Recital 32); มีทางรีเซ็ต/ย้อนค่า
+
 ## Final pass (ตรวจก่อนส่งงาน)
-- [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
-- [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
+- [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน | เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
 - [ ] contrast ผ่าน (ข้อความ 4.5:1, UI 3:1) และไม่มีจุดไหนสื่อด้วยสีอย่างเดียว, ทดสอบ vision deficiency emulation แล้ว (ถ้ามี dark mode: ตรวจทั้งสองโหมด)
 - [ ] spacing มาจาก scale เดียวกัน และระยะในกลุ่ม < ระยะระหว่างกลุ่ม และเส้นซ้าย/ชิดขอบของที่เกี่ยวกันตรงกัน (หมวด 36)
 - [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
 - [ ] ครบทุก state: empty, loading, error, focus-visible; โหลด: ไม่มี layout shift, ภาพ LCP ไม่ lazy (หมวด 32)
-- [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
+- [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้ | settings: toggle=ผลทันที/checkbox=ต้อง Save ไม่ปนในฟอร์มเดียว, default เป็นกลาง, consent ไม่ติ๊กไว้ก่อน (หมวด 41)
 - [ ] a11y: ใช้คีย์บอร์ดได้ทั้งหน้า เห็น focus ไม่ถูกบัง เป้ากด ≥ 24px, alt/ชื่อ control ครบ, `prefers-reduced-motion` ใช้งานได้; ไล่ screen reader แล้ว: landmark ครบ, control มีชื่อ+role+state, status ถูกประกาศ
 - [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท | ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก | navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่
-- [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
 - [ ] ของที่เน้นมี 1 จุดต่อกลุ่ม ต่างด้วยหลายสัญญาณ ไม่ใช่สีอย่างเดียว และไม่เหมือนโฆษณา; ภาพทุกภาพมีหน้าที่ มี width/height หรือ aspect-ratio, ครอปไม่ตัดจุดสนใจ และผ่านทดสอบ generic
-- [ ] ไม่มี deceptive pattern: ตัวเลือกยินยอม/ปฏิเสธเท่ากัน ไม่ติ๊กไว้ก่อน ถอน/ยกเลิกง่ายเท่าสมัคร ราคาไม่ซ่อน
+- [ ] ไม่มี deceptive pattern: ตัวเลือกยินยอม/ปฏิเสธเท่ากัน ไม่ติ๊กไว้ก่อน ถอน/ยกเลิกง่ายเท่าสมัคร ราคาไม่ซ่อน | ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
 - [ ] usability test: task ไม่มีคำใบ้, มี pilot, ปัญหามี severity จากหลายคน, SUS ไม่ถูกอ่านเป็น % | การตัดสินใจจาก research: ตรงกับคำถาม (say vs do), test ทำซ้ำหลังแก้, ไม่อ้าง "5 คน = 85%" เป็นการรับประกัน
 - [ ] ค่าสี/spacing/radius มาจาก token ตามบทบาท ไม่ hard-code และคู่ token ผ่าน contrast ทุกธีม | icon: ชุดเดียว ขนาด/stroke สม่ำเสมอ, มี label เห็นตลอด (หรือเป็น icon สากลที่มีชื่อ), contrast 3:1, ปุ่ม icon มี aria-label, ไม่ใช้ emoji แทน icon
 - [ ] first-run: ทำ action แรกได้โดยไม่ต้องสมัคร/tutorial, flow นำ (ถ้ามี) ข้ามได้, empty state มีสถานะ + คำสอน + ปุ่มหลัก 1 อัน, permission ขอตามบริบท | search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
 - [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด) | modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน; gesture มีปุ่มคู่ + เผื่อ safe area
-- [ ] landing: hero ผ่าน 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริง, ภาพ hero ไม่ lazy, LCP ≤ 2.5 วิ; notification: error ไม่อยู่แค่ใน toast, toast หายเองมีข้อมูลซ้ำ/ขยายเวลาได้, ประกาศผ่าน `role="status"`, push ปิดได้ | card/list/layout: เลือก list/table เมื่อเปรียบเทียบ-ค้นหา, card เมื่อเนื้อหาไม่เหมือนกัน, card กดได้ทั้งใบ, บรรทัดเนื้อความ ≤ ~75ch, ไม่ออกแบบตามเดา F/Z
-- [ ] เงา: ใช้เฉพาะของที่ลอยจริงจาก token 4–5 ระดับ light source เดียว ไม่พึ่งเงาอย่างเดียวใน dark mode/forced-colors (หมวด 37)
+- [ ] landing: hero ผ่าน 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริง, ภาพ hero ไม่ lazy, LCP ≤ 2.5 วิ; notification: error ไม่อยู่แค่ใน toast, toast หายเองมีข้อมูลซ้ำ/ขยายเวลาได้, ประกาศผ่าน `role="status"`, push ปิดได้ | card/list/layout: เลือก list/table เมื่อเปรียบเทียบ-ค้นหา, card เมื่อเนื้อหาไม่เหมือนกัน, card กดได้ทั้งใบ, บรรทัดเนื้อความ ≤ ~75ch, ไม่ออกแบบตามเดา F/Z | เงา: ใช้เฉพาะของที่ลอยจริงจาก token 4–5 ระดับ light source เดียว ไม่พึ่งเงาอย่างเดียวใน dark mode/forced-colors (หมวด 37)
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## 40. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`
 - progress bar/step ต้อง**ตรงความจริง** บอก "ขั้นที่ x จาก y" เป็นข้อความ ใช้ `<progress>` + label; ห้ามเติมเร็วแล้วค้าง, ถอยหลัง, ค้างที่ 100% ถ้าวัดไม่ได้ใช้ indeterminate | checklist onboarding 3-7 ข้อ (แนวปฏิบัติ) แต่ละข้อมีปุ่มพาไปทำ, ข้าม/ซ่อน/กลับมาดูได้ ไม่บล็อกงานหลัก; ซ่อนเมื่อครบ | ให้ความคืบหน้าเริ่มต้น (endowed progress) ได้เฉพาะที่ **เสร็จจริง** ห้ามแต่งแถบ | ห้ามอ้างว่า Zeigarnik "พิสูจน์ว่าจำงานค้างได้ดีกว่า" (meta-analysis 2025 ไม่พบ) ใช้ Ovsiankina: บันทึก draft + ปุ่ม "ทำต่อ"; ห้าม nag, แถบปลอม, เป้าที่ไม่มีวันครบ (dark pattern ดูหมวด 21)
-
-## References
-ดัชนีโน้ตทั้งหมดอยู่ที่ `references/INDEX.md` (agent กลางคืนอัปเดตไฟล์นี้)
+**References:** ดัชนีโน้ตทั้งหมดอยู่ที่ `references/INDEX.md` (agent กลางคืนอัปเดตไฟล์นี้)

@@ -9,6 +9,15 @@
     "summary": "สร้าง palette ด้วยสเกล OKLCH ตรึง L ร่วมทุก hue, semantic bg/text/solid, token 3 ชั้น และตาราง contrast ทั้งชุด"
   },
   {
+    "file": "lessons/2026-12-13-settings-preferences.html",
+    "track": "uxui",
+    "slug": "settings-preferences",
+    "title": "หน้า Settings และ preferences",
+    "category": "patterns",
+    "night": "2026-12-13",
+    "summary": "Settings เก็บเฉพาะค่าที่เปลี่ยนไม่บ่อย; toggle = มีผลทันที, checkbox = ต้อง Save; default เป็นกลางและ consent ห้าม pre-check"
+  },
+  {
     "file": "lessons/2026-12-13-shadow-elevation-depth.html",
     "track": "uxui",
     "slug": "shadow-elevation-depth",

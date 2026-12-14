@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้า Settings และ preferences · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.set{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.set .r{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:56px;padding:var(--s2) var(--s4)}
+.set .r+.r{border-top:1px solid var(--line)}
+.set .t b{display:block}.set .t span{color:var(--ink-3);font-size:.875rem}
+.sw{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;border-radius:14px;border:2px solid var(--line-strong);background:var(--paper-2);position:relative;cursor:pointer;margin:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ink-2);transition:transform .15s}
+.sw:checked{background:var(--accent);border-color:var(--accent)}
+.sw:checked::after{transform:translateX(20px);background:#fff}
+.sw:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cb{flex:none;width:24px;height:24px;margin:0;accent-color:var(--accent)}
+.sg{display:grid;gap:var(--s3);margin:var(--s3) 0}
+.st{min-height:1.6em;color:var(--ink-2);font-size:.9rem}
+.tag{font-family:var(--mono);font-size:.8rem;color:var(--ink-3)}
+.lab2{font-weight:600;margin:0 0 var(--s2)}
+.opts{display:flex;gap:var(--s2);flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.sw::after{transition:none}}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · ฟอร์มและ component · คืนวันที่ 2026-12-13</p>
+  <h1>หน้า Settings และ preferences</h1>
+  <p class="lede">หน้า settings คือที่ที่ผู้ใช้ตั้งค่าครั้งเดียวแล้วไม่ค่อยกลับมาแก้ ปัญหาจึงอยู่ที่สี่เรื่อง: ใส่อะไรลงไป จัดกลุ่มยังไง ใช้ toggle หรือ checkbox และบันทึกทันทีหรือรอกดปุ่ม ที่เหลือคือ default ซึ่งเป็นตัวชี้ขาดว่าผู้ใช้ส่วนใหญ่จะได้ประสบการณ์แบบไหน</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. ใส่เฉพาะของที่เปลี่ยนไม่บ่อย.</strong> Apple บอกว่าคนต้องหยุดสิ่งที่ทำอยู่เพื่อเปิด settings ส่วน Android บอกว่าอย่าเอา action ที่ใช้บ่อยมาใส่ ให้วางไว้ใกล้ feature เช่น ตั้งค่า caption อยู่ที่ video player ตัวเลือกที่กระทบแค่ task นั้น (filter, เรียงลำดับ) ก็อยู่ในหน้า task นั้น</p>
+  <p><strong>2. มีให้น้อย จัดกลุ่มตามงานของผู้ใช้.</strong> Apple เตือนว่า settings เยอะทำให้แอปดูเข้าถึงยากและหาตัวที่ต้องการไม่เจอ Android แนะนำให้ถ้ามีตั้งแต่ <strong>15 รายการ</strong> ขึ้นไปให้แยกเป็น subscreen และเพิ่ม search เมื่อโครงลึก (เลข 15 มาจากคู่มือ Android เพียงแหล่งเดียว ไม่ใช่ผลวิจัย) อย่าทำสำเนาของค่าระดับระบบ เช่น dark mode หรือ accessibility</p>
+  <p><strong>3. ถามคำถามเดียวเพื่อเลือก control: "ผลเกิดเมื่อไหร่".</strong> มีผลทันที ใช้ toggle ถ้าต้องกด Save หรือ Next ก่อน ใช้ checkbox</p>
+  <p><strong>4. Default คือการตัดสินใจออกแบบ.</strong> NN/g ให้วางแผนว่าผู้ใช้จะไม่เปลี่ยน default ดังนั้นต้องเป็นค่าที่คนส่วนใหญ่เลือก เป็นกลาง เสี่ยงต่ำ ไม่ดูดแบต ไม่รบกวนโดยไม่จำเป็น (Android)</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ผู้ใช้เรียนรู้จากสวิตช์จริง: พลิกแล้วไฟติดเลย Microsoft อธิบายว่าถ้าใช้ checkbox กับ "เปิดไฟครัว" คนจะสงสัยว่าไฟเปิดอยู่แล้วหรือต้องติ๊กเพื่อเปิด ส่วน toggle ที่ต้องกด Save ทำให้เข้าใจผิดว่าเปลี่ยนไปแล้ว NN/g จึงห้ามวาง toggle ปนกับช่องฟอร์มที่ต้อง submit</p>
+  <p>เรื่อง default มีงานต้นฉบับคือ Johnson และ Goldstein (Science, 2003) ที่เทียบนโยบายบริจาคอวัยวะ: ในการทดลอง กลุ่มที่มี default ตอบรับราว 79-82% เทียบกับราว 42% เมื่อไม่มี default (ตัวเลขนี้ผมอ่านจากแหล่งรอง ยังไม่ได้เปิด paper) ต้องระวังว่านี่เป็นเรื่องการบริจาค ไม่ใช่ UI settings ใช้ได้แค่ยืนยันว่า default ชี้นำการตัดสินใจ</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p class="lab2">A. สองแบบของการบันทึก</p>
+    <div class="sg" id="A">
+      <div class="set">
+        <div class="r"><div class="t"><b id="l1">การแจ้งเตือนทางอีเมล</b><span>มีผลทันที ไม่มีปุ่ม Save</span></div>
+          <input type="checkbox" role="switch" class="sw" id="s1" aria-labelledby="l1"></div>
+        <div class="r"><div class="t"><b id="l2">สรุปรายสัปดาห์</b><span>มีผลทันที</span></div>
+          <input type="checkbox" role="switch" class="sw" id="s2" aria-labelledby="l2" checked></div>
+      </div>
+      <p class="st" id="st1" role="status"></p>
+      <div class="set">
+        <div class="r"><label class="t" for="c1"><b>ส่งข่าวสารโปรโมชัน</b><span>มีผลเมื่อกด "บันทึก"</span></label>
+          <input type="checkbox" class="cb" id="c1"></div>
+        <div class="r"><label class="t" for="c2"><b>แบ่งปันข้อมูลการใช้งาน</b><span>มีผลเมื่อกด "บันทึก"</span></label>
+          <input type="checkbox" class="cb" id="c2"></div>
+        <div class="r"><button class="btn primary" id="save" type="button">บันทึก</button><span class="st" id="st2" role="status"></span></div>
+      </div>
+    </div>
+    <p>สังเกตว่าสองกลุ่มไม่ปนกัน กลุ่มบนเปลี่ยนทันที กลุ่มล่างรอปุ่ม ลองกด Tab และ Space ได้ทั้งสองกลุ่ม</p>
+
+    <p class="lab2">B. Default ที่ผู้ใช้ไม่เคยแตะ</p>
+    <p>สมมติผู้ใช้ 100 คนไม่แก้อะไรเลย เลือกว่า default ของ "แชร์ข้อมูลการใช้งาน" เป็นอะไร แล้วดูว่าทุกคนได้ค่านั้นหมด:</p>
+    <div class="opts">
+      <button class="btn ghost" type="button" data-d="off" aria-pressed="true">default = ปิด</button>
+      <button class="btn ghost" type="button" data-d="on" aria-pressed="false">default = เปิด</button>
+    </div>
+    <p class="st" id="st3" role="status"></p>
+  </div>
+  <script>
+  (function(){
+    var s1=document.getElementById('s1'),s2=document.getElementById('s2'),st1=document.getElementById('st1');
+    function sw(el,name){el.addEventListener('change',function(){
+      st1.textContent=name+': '+(el.checked?'เปิด':'ปิด')+' (บันทึกแล้ว)';
+    });}
+    sw(s1,'การแจ้งเตือนอีเมล');sw(s2,'สรุปรายสัปดาห์');
+    var st2=document.getElementById('st2'),c1=document.getElementById('c1'),c2=document.getElementById('c2'),dirty=false;
+    function d(){dirty=true;st2.textContent='มีการแก้ที่ยังไม่บันทึก';}
+    c1.addEventListener('change',d);c2.addEventListener('change',d);
+    document.getElementById('save').addEventListener('click',function(){
+      dirty=false;st2.textContent='บันทึกแล้ว';
+    });
+    var st3=document.getElementById('st3'),bs=document.querySelectorAll('[data-d]');
+    function pick(v){
+      for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',String(bs[i].dataset.d===v));
+      st3.textContent=v==='on'
+        ?'100 คนจากทุกคนถูกแชร์ข้อมูลโดยไม่ได้ตัดสินใจเอง: ถ้าเป็นข้อมูลส่วนบุคคลหรือ consent ห้ามตั้งแบบนี้ (GDPR Recital 32: ช่องติ๊กไว้ล่วงหน้าไม่ใช่ consent)'
+        :'100 คนจาก 100 ไม่ถูกแชร์ข้อมูลถ้าไม่ได้เลือกเอง: เป็นค่าที่เสี่ยงต่ำ ผู้ใช้ที่ต้องการเปิดเองได้';
+    }
+    for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){pick(this.dataset.d);});
+    pick('off');
+  })();
+  </script>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="set">
+        <div class="r"><div class="t"><b>โหมดมืด</b><span>เปิดอยู่</span></div><input type="checkbox" role="switch" class="sw" checked aria-label="โหมดมืด"></div>
+        <div class="r"><div class="t"><b>การแจ้งเตือน</b><span>เฉพาะเรื่องสำคัญ</span></div><input type="checkbox" role="switch" class="sw" aria-label="การแจ้งเตือน"></div>
+      </div>
+      <p class="small muted" style="margin-top:var(--s3)">label เป็นนามสั้นๆ บอกสถานะใต้ชื่อ ไม่มีปุ่ม Save</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="set">
+        <div class="r"><div class="t"><b>ไม่ต้องแจ้งเตือนฉัน</b><span>ปิดอยู่</span></div><input type="checkbox" role="switch" class="sw" aria-label="ไม่ต้องแจ้งเตือนฉัน"></div>
+        <div class="r"><div class="t"><b>ส่งข่าวสารให้ฉัน</b><span>(ติ๊กไว้ให้แล้ว)</span></div><input type="checkbox" role="switch" class="sw" checked aria-label="ส่งข่าวสารให้ฉัน"></div>
+        <div class="r"><button class="btn" type="button">บันทึก</button></div>
+      </div>
+      <p class="small muted" style="margin-top:var(--s3)">label ปฏิเสธซ้อน "ปิด = แจ้งเตือน?" switch ปนปุ่ม Save ไม่รู้ว่ามีผลเมื่อไหร่ และ consent ติ๊กไว้ก่อน</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"toggle ทันสมัยกว่า checkbox"</strong> ไม่จริง ต้องดู timing ก่อน Apple บน macOS ยังบอกว่าโดยทั่วไปอย่าเปลี่ยน checkbox ที่มีอยู่เป็น switch และแนะ checkbox สำหรับ hierarchy ของ settings ขณะที่ Android ชอบ switch ให้ตามแพลตฟอร์มที่ทำ</li>
+    <li><strong>Autosave ไม่เหมาะกับทุก control</strong> GitHub Primer ใช้กับ toggle และ segmented control แต่ text input, checkbox group และ multi-select ใช้ปุ่ม Save และอย่าปนสองแบบในฟอร์มเดียว</li>
+    <li><strong>ปุ่ม Save ควร disable จนกว่าจะมีการแก้หรือไม่:</strong> แหล่งขัดกัน Primer ให้ enable เสมอ ส่วนบทความ/ระบบอื่นแนะ disable ตัดสินใจตามระบบของโปรเจกต์</li>
+    <li><strong>Toast อย่างเดียวไม่พอ</strong> ใช้ข้อความ inline ที่ประกาศด้วย <code>role="status"</code> และถ้าบันทึกพลาด ให้คืนค่าเดิมและบอกสาเหตุ</li>
+    <li><strong>ตัวเลข "ผู้ใช้ X% ไม่เปลี่ยน default"</strong> ที่เห็นตามบทความ ผมหาแหล่งต้นฉบับไม่เจอ อย่าอ้าง</li>
+    <li><strong>PDPA:</strong> ไม่พบข้อความที่พูดเรื่องช่องติ๊กล่วงหน้าตรงๆ พบแต่หลักว่าความยินยอมต้องชัดแจ้ง (Deloitte Thailand) ส่วน GDPR Recital 32 ห้ามชัดเจน ให้ปรึกษาฝ่ายกฎหมายก่อนตัดสินใจ ห้ามอ้างมาตราเอง</li>
+    <li>ผมไม่ได้ตรวจ spec ขนาด switch ของ Material 3 (หน้าเว็บโหลดไม่ได้เนื้อหา) และไม่พบแหล่งภาษาไทยปฐมภูมิเรื่องนี้</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>settings มีเฉพาะของที่เปลี่ยนไม่บ่อย ของใช้บ่อยอยู่ใกล้ feature</li>
+    <li>มี ≥ 15 รายการ → แยกเป็นกลุ่ม/subscreen ที่ชื่อตรงกับ label ที่เปิดมัน และมี search ถ้าโครงลึก</li>
+    <li>toggle = มีผลทันที ไม่มีปุ่ม Save; ต้องกด Save → checkbox; ไม่ปนในฟอร์มเดียว</li>
+    <li>label สั้น เป็นนาม ไม่ปฏิเสธซ้อน และไม่เปลี่ยนตามสถานะ</li>
+    <li>สถานะ on/off ไม่พึ่งสีอย่างเดียว และ control กดได้ ≥ 24 px (แนะนำ 44 px)</li>
+    <li><code>role="switch"</code> ใช้ Space สลับได้ กลุ่มมี <code>fieldset/legend</code></li>
+    <li>autosave มี inline status ที่ประกาศได้ และ rollback เมื่อพลาด</li>
+    <li>default เป็นค่าที่คนส่วนใหญ่เลือกและเสี่ยงต่ำ; consent ไม่ติ๊กไว้ก่อน</li>
+    <li>ไม่ซ้ำค่าระดับระบบ และมีทางรีเซ็ตเมื่อมี setting จำนวนมาก</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/toggle-switch-guidelines/">Toggle Switch: Definition</a> — Nielsen Norman Group</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/toggles">Toggles</a> — Apple Human Interface Guidelines</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/settings">Settings</a> — Apple Human Interface Guidelines, 2024</li>
+    <li><a href="https://developer.android.com/design/ui/mobile/guides/patterns/settings">Settings pattern</a> — Android Developers (Google)</li>
+    <li><a href="https://learn.microsoft.com/en-us/windows/apps/design/controls/toggles">Guidelines for toggle switch controls</a> — Microsoft Learn</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/switch/">Switch pattern</a> — W3C WAI-ARIA Authoring Practices Guide</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Understanding SC 2.5.8 Target Size (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://primer.style/ui-patterns/saving">Saving</a> — GitHub Primer</li>
+    <li><a href="https://www.nngroup.com/videos/the-danger-of-defaults/">The Danger of Defaults</a> — Nielsen Norman Group (อ่านเฉพาะ summary)</li>
+    <li><a href="https://journalofethics.ama-assn.org/article/does-how-we-ask-organs-determine-whether-people-decide-donate/2005-09">Does how we ask for organs determine whether people decide to donate?</a> — AMA Journal of Ethics, 2005 (สรุป Johnson &amp; Goldstein, Science, 2003)</li>
+    <li><a href="https://gdpr-info.eu/recitals/no-32/">GDPR Recital 32: Conditions for consent</a> — gdpr-info.eu</li>
+    <li><a href="https://www2.deloitte.com/content/dam/Deloitte/th/Documents/tax/th-pdpa-alert-nov2022.pdf">Thailand PDPA alert</a> — Deloitte Thailand, 2022</li>
+  </ol>
+</article>
+</body>
+</html>

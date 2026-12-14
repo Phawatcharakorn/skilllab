@@ -85,7 +85,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ทุกหน้ามี **empty state** (บอกว่าทำไมว่าง และปุ่มทำต่อ), **error state** (บอกว่าผิดอะไรและแก้อย่างไร) และ **loading state**
 - focus-visible ต้องเห็นชัด ring ≥ 3:1 กับพื้น ห้าม `outline:none` โดยไม่ทดแทน (WCAG 2.4.7/1.4.11) hover เป็นส่วนเสริม ห้ามเป็นสัญญาณเดียว disabled ต้องมีเหตุผลบอก
 - ห้ามแสดง empty ก่อนโหลดเสร็จ แยก empty 3 แบบ: ยังไม่มีข้อมูล (ปุ่มสร้างอันแรก), ค้นหา/กรองไม่พบ (ปุ่มล้างตัวกรอง), ล้างครบ (ยืนยันสั้นๆ) error ฝั่งระบบต้องมี "ลองใหม่" และเก็บ input เดิม success แบบ passive ใกล้จุดที่กด (`role="status"`) ไม่ใช้ toast กับ error
-- ตอบรับ input ภายใน ~100ms (pressed/disabled/optimistic) ให้ดูทันที ตั้งเป้าให้ผู้ใช้กับระบบไม่รอกันที่ < ~400ms (Doherty เป็นแนวทาง ไม่ใช่ค่าตายตัว) INP ดี ≤ 200ms (การเลือก indicator/optimistic/CWV: หมวด 32)
+- ตอบรับ input ภายใน ~100ms (pressed/disabled/optimistic) ให้ดูทันที ตั้งเป้าให้ผู้ใช้กับระบบไม่รอกันที่ < ~400ms (Doherty เป็นแนวทาง ไม่ใช่ค่าตายตัว) INP ดี ≤ 200ms (การเลือก indicator/optimistic/CWV: หมวด 33)
 - action ที่ย้อนกลับไม่ได้ต้องให้ยืนยัน หรือดีกว่านั้นคือให้ **undo** ได้
 - **Microinteraction/motion** (`references/microinteractions-motion.md`): ก่อนทำ animation ระบุ trigger → rules → feedback → loop/mode และตอบได้ว่ามันช่วยผู้ใช้อย่างไร ถ้าตอบไม่ได้ให้ตัด | ระยะเวลา: toggle/hover/press ~100–150ms, dropdown/tooltip 150–200ms, modal/sheet 200–300ms, ไม่เกิน 400ms (NN/g: 100–500ms, 500 รู้สึกลาก) ของที่เกิดบ่อยให้สั้นกว่า ออกเร็วกว่าเข้า ไม่ใช้ค่าเดียวทั้งระบบ
 - easing: ease-out ตอนเข้า/ตอบ input, ease-in ตอนออก ห้าม `linear` ยกเว้น progress/loop; animate เฉพาะ `transform`/`opacity` ห้าม `transition: all`
@@ -123,7 +123,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - voice คงที่ tone ตามบริบท (จริงจังตอนเงิน/ความปลอดภัย อุ่นตอนสำเร็จ) ไม่สลับ "ฉัน/คุณ" เลี่ยง "เรา" ใน error เลือกระดับสุภาพ (ลงท้ายค่ะ/ครับ หรือไม่ใช้) แล้วคงที่ทั้งแอป
 - ไม่ใช้ emoji เป็นป้ายหรือ icon
 
-## 13. ตรวจงานด้วย Nielsen's 10 heuristics: `references/nielsen-10-heuristics.md`, `references/design-critique-checklist.md` และรีวิวงานดีไซน์ `design-critique-checklist.md`
+## 13. ตรวจงานด้วย Nielsen's 10 heuristics: `references/nielsen-10-heuristics.md`, `references/design-critique-checklist.md`
 - ก่อนส่งงานหรือรีวิวหน้าเดิม ไล่ 10 ข้อกับ flow หลัก: status, ภาษาผู้ใช้, undo/ทางออก, consistency, ป้องกัน error, recognition, shortcut, minimalism, error ที่บอกวิธีแก้, help
 - จดผลเป็น `ข้อที่ฝ่าฝืน / ที่ไหน / severity 0–4 / ข้อเสนอแก้` เรียงงานแก้ตาม severity (4 ต้องแก้ก่อนปล่อย)
 - เป็น rules of thumb ไม่ใช่ pass/fail: ฝ่าฝืนโดยมีเหตุผลได้ (เช่น hamburger บนมือถือ) แต่ต้องบอกเหตุผล ไม่แทน usability test | รีวิวจริงใช้ผู้ตรวจ 3–5 คนแยกกัน อย่าอ้าง "5 คนหาได้ 85%" กับ HE (เป็นของ test user)
@@ -220,7 +220,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - สั่ง/เขียนด้วยชื่อมาตรฐาน + พฤติกรรม (modal หรือไม่, หายเองไหม) ใส่ aka เมื่อชื่อกำกวม (toast=snackbar, drawer=sheet)
 - tooltip = ข้อความสั้น hover+focus ไม่มีปุ่มข้างใน ห้ามใส่ข้อมูลจำเป็น; popover = คลิกเปิด มี action ได้; toast = ยืนยันแล้วหายเอง ห้ามใช้กับ error; alert = ข้อความคงอยู่ไม่ขัดงาน ไม่ย้าย focus; modal = บังคับตัดสินใจ ไม่ใช้ใน checkout
 - select = เลือกค่า (น้อยกว่า ~5 ใช้ radio); combobox = ต้องพิมพ์กรอง; dropdown menu = รายการ action ไม่ใช่ค่า | radio = เลือก 1 ในฟอร์ม; segmented control = สลับโหมดทันที; tabs = สลับ panel เนื้อหา | checkbox = รอ submit/เลือกหลายอัน; switch = มีผลทันที
-- โหลด: ดูหมวด 32; flow หลายขั้น = stepper
+- โหลด: ดูหมวด 33; flow หลายขั้น = stepper
 - chip = กดได้ (filter/input); badge = ป้ายอ่านอย่างเดียว | sidebar = นำทางถาวร; drawer = แผงชั่วคราว; modal = บังคับตอบ | date picker = วันใกล้/ช่วงวัน; วันไกล พิมพ์ได้เสมอ | link = ไปที่อื่น (`<a>`); button = ทำ action (`<button>`)
 - carousel: ≤ 5 frame, ไม่ auto-forward บนมือถือ, ข้อมูลสำคัญต้องมีที่อื่นด้วย (NN/g)
 
@@ -284,8 +284,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] contrast ผ่าน (ข้อความ 4.5:1, UI 3:1) และไม่มีจุดไหนสื่อด้วยสีอย่างเดียว, ทดสอบ vision deficiency emulation แล้ว (ถ้ามี dark mode: ตรวจทั้งสองโหมด)
 - [ ] spacing มาจาก scale เดียวกัน และระยะในกลุ่ม < ระยะระหว่างกลุ่ม และเส้นซ้าย/ชิดขอบของที่เกี่ยวกันตรงกัน (หมวด 36)
 - [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
-- [ ] ครบทุก state: empty, loading, error, focus-visible; โหลด: ไม่มี layout shift, ภาพ LCP ไม่ lazy (หมวด 32)
-- [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้ | settings: toggle=ผลทันที/checkbox=ต้อง Save ไม่ปนในฟอร์มเดียว, default เป็นกลาง, consent ไม่ติ๊กไว้ก่อน (หมวด 41)
+- [ ] ครบทุก state: empty, loading, error, focus-visible; โหลด: ไม่มี layout shift, ภาพ LCP ไม่ lazy (หมวด 33)
+- [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้ | settings: toggle=ผลทันที/checkbox=ต้อง Save ไม่ปนในฟอร์มเดียว, default เป็นกลาง, consent ไม่ติ๊กไว้ก่อน (หมวด 44)
 - [ ] a11y: ใช้คีย์บอร์ดได้ทั้งหน้า เห็น focus ไม่ถูกบัง เป้ากด ≥ 24px, alt/ชื่อ control ครบ, `prefers-reduced-motion` ใช้งานได้; ไล่ screen reader แล้ว: landmark ครบ, control มีชื่อ+role+state, status ถูกประกาศ
 - [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท | ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก | navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่
 - [ ] ของที่เน้นมี 1 จุดต่อกลุ่ม ต่างด้วยหลายสัญญาณ ไม่ใช่สีอย่างเดียว และไม่เหมือนโฆษณา; ภาพทุกภาพมีหน้าที่ มี width/height หรือ aspect-ratio, ครอปไม่ตัดจุดสนใจ และผ่านทดสอบ generic

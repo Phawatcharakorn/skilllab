@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วัดผล UX: metrics และ analytics · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:var(--s4);margin-bottom:var(--s4)}
+.ctl label{display:grid;gap:var(--s1);font-size:.9rem}
+.ctl input{width:8rem}
+.read{font-family:var(--mono);font-size:.9rem;color:var(--ink-2)}
+.cibar{height:14px;background:var(--line);border-radius:3px;position:relative;margin:var(--s3) 0}
+.cibar i{position:absolute;top:0;bottom:0;background:var(--ink);opacity:.35;border-radius:3px}
+.cibar b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink)}
+.fun{display:grid;gap:var(--s2);margin-top:var(--s3)}
+.fun div{display:grid;grid-template-columns:7rem 1fr 11rem;gap:var(--s3);align-items:center;font-size:.9rem}
+.fun .t{height:18px;background:var(--line);border-radius:3px}
+.fun .t i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.fun .big{font-weight:700}
+table.m{border-collapse:collapse;width:100%;font-size:.9rem}
+table.m th,table.m td{border:1px solid var(--line);padding:var(--s2) var(--s3);text-align:left;vertical-align:top}
+@media(max-width:560px){.fun div{grid-template-columns:5rem 1fr}.fun div span:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Research · คืนวันที่ 2026-12-13</p>
+  <h1>วัดผล UX: metrics และ analytics</h1>
+  <p class="lede">ตัวเลขช่วยให้เราเลิกเถียงด้วยความรู้สึก แต่ตัวเลขที่เลือกผิดหรืออ่านผิดก็พาเราไปผิดทางได้เหมือนกัน บทนี้ดูว่าจะเลือกตัวชี้วัดอย่างไร อ่านค่า task success, เวลา, SUS, funnel และผล A/B test อย่างไรไม่ให้หลงตัวเอง</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. เริ่มจากเป้าหมาย ไม่ใช่จากตัวเลขที่นับง่าย.</strong> กรอบ HEART ของ Google มี 5 มิติ: Happiness, Engagement, Adoption, Retention, Task success และทุกมิติแตกเป็น 3 ชั้น Goal (อยากให้เกิดอะไร) → Signal (พฤติกรรมที่บอกว่าเกิดแล้ว) → Metric (ตัวเลขที่วัด signal นั้น) ไม่ต้องใช้ครบทุกมิติ เลือกเฉพาะที่เกี่ยวกับ feature ที่กำลังทำ</p>
+  <p><strong>2. Metric บอก "อะไร" ไม่บอก "ทำไม".</strong> Funnel บอกว่าคนหลุดที่ขั้น 3 แต่ไม่บอกว่าเพราะปุ่มหาไม่เจอหรือราคาตกใจ A/B test บอกว่า B ชนะ แต่ไม่บอกเหตุผล ต้องจับคู่กับการดูคนใช้จริง (NN/g เรียกว่า triangulation)</p>
+  <p><strong>3. ชนิดข้อมูลกำหนดวิธีรายงาน.</strong></p>
+  <ul>
+    <li><strong>Task success</strong> เป็นได้/ไม่ได้ ถ้ามี "สำเร็จแต่ติดปัญหา" ให้แยกเป็นระดับและรายงานแต่ละระดับ ห้ามให้คะแนน 1-2-3 แล้วเฉลี่ย เพราะเป็นลำดับ ไม่ใช่ตัวเลขที่ระยะห่างเท่ากัน</li>
+    <li><strong>เวลา</strong> เบ้ขวา (มีคนช้ามากๆ ไม่กี่คน) ตัวอย่างน้อยกว่า 25 คนใช้ geometric mean ตัวอย่างมากกว่านั้นใช้ median และไม่ทิ้งเวลาของคนที่ทำไม่สำเร็จ</li>
+    <li><strong>SUS</strong> คะแนน 0–100 ค่าเฉลี่ยราว 68 ไม่ใช่เปอร์เซ็นต์ และไม่ใช่เกณฑ์ผ่าน</li>
+    <li><strong>Funnel</strong> คือ conversion ระหว่างขั้นติดกัน ดูขั้นที่หลุดมากที่สุดก่อน</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Rodden, Hutchinson และ Fu ที่ Google เสนอ HEART ในงาน CHI 2010 เพราะตัวชี้วัดเดิมแบบ PULSE (page views, uptime, latency, ผู้ใช้ 7 วัน, รายได้) เป็นตัวชี้วัดทางอ้อม ตีความได้หลายทาง เช่น page views เพิ่มอาจแปลว่าคนชอบ หรือแปลว่าคนหลงอยู่ในหน้าที่สับสนก็ได้ การบังคับให้เขียน Goal → Signal → Metric ทำให้ทุกตัวเลขมีเหตุผลรองรับ และทีมตกลงกันได้ก่อนวัดว่า "ดี" คืออะไร</p>
+  <p>ฝั่ง A/B test Kohavi และคณะ (หนังสือ Trustworthy Online Controlled Experiments) ย้ำว่าผลที่น่าเชื่อถือต้องมีการตรวจสุขภาพของการทดลองก่อน เช่น Sample Ratio Mismatch คือออกแบบให้แบ่ง 50/50 แต่ผู้ใช้จริงแบ่งไม่ตรง แปลว่ามีอะไรผิดในระบบ ผลที่อ่านได้จึงเชื่อไม่ได้</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p><strong>1) Success rate กับช่วงความเชื่อมั่น 95%</strong> (Adjusted Wald ตามที่ NN/g แนะนำ) ลองเปลี่ยนจำนวนคน แล้วดูว่าช่วงแคบลงช้ากว่าที่คิด</p>
+    <div class="ctl">
+      <label>ทำสำเร็จ (คน)<input id="sx" type="number" min="0" value="4"></label>
+      <label>ผู้ทดสอบทั้งหมด (คน)<input id="sn" type="number" min="1" value="5"></label>
+    </div>
+    <div class="cibar" aria-hidden="true"><i id="sci"></i><b id="spt"></b></div>
+    <p class="read" id="sout" role="status" aria-live="polite"></p>
+    <p style="color:var(--ink-2);font-size:.9rem">ลองใส่ 20 จาก 100 จะได้ราว 13%–29% ตรงกับตัวอย่างใน NN/g ส่วน 4 จาก 5 ได้ช่วงกว้างมาก นั่นคือเหตุผลที่ test เล็กๆ ควรรายงานเป็น "4 จาก 5 คน" และใช้หา insight ไม่ใช่ชูตัวเลข</p>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:var(--s5) 0">
+
+    <p><strong>2) Funnel drop-off</strong> ใส่จำนวนผู้ใช้ในแต่ละขั้น แล้วดูว่าขั้นไหนหลุดมากที่สุด</p>
+    <div class="ctl">
+      <label>ดูสินค้า<input class="fv" type="number" min="0" value="1000"></label>
+      <label>ใส่ตะกร้า<input class="fv" type="number" min="0" value="400"></label>
+      <label>กรอกที่อยู่<input class="fv" type="number" min="0" value="300"></label>
+      <label>ชำระเงิน<input class="fv" type="number" min="0" value="120"></label>
+    </div>
+    <div class="fun" id="fun" role="status" aria-live="polite"></div>
+    <p style="color:var(--ink-2);font-size:.9rem">ดูอัตราระหว่าง "ขั้นติดกัน" เทียบกับขั้นแรกอย่างเดียวจะมองไม่เห็นว่ารอยรั่วอยู่ตรงไหน แล้วค่อยไปดูคนใช้จริงว่าทำไมหลุด</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <table class="m">
+        <tr><th>Goal</th><td>ผู้ใช้ใหม่สมัครเสร็จโดยไม่ติด</td></tr>
+        <tr><th>Signal</th><td>ส่งฟอร์มสำเร็จ ไม่เจอ error ซ้ำ</td></tr>
+        <tr><th>Metric</th><td>% สมัครสำเร็จ, error ต่อฟิลด์, เวลาของคนที่สำเร็จ, guardrail: % ยืนยันอีเมลภายใน 24 ชม.</td></tr>
+        <tr><th>รายงาน</th><td>"สำเร็จ 4 จาก 5 คน (1 คนติดที่ช่องรหัสผ่าน)"</td></tr>
+      </table>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <table class="m">
+        <tr><th>Goal</th><td>(ไม่มี) "อยากได้ตัวเลขสวยๆ"</td></tr>
+        <tr><th>Metric</th><td>page views, เวลาอยู่ในหน้า</td></tr>
+        <tr><th>A/B</th><td>เปลี่ยน 5 อย่างพร้อมกัน ดูผลทุกเช้า เจอ p&lt;0.05 วันที่ 3 แล้วหยุด</td></tr>
+        <tr><th>รายงาน</th><td>"Task success เฉลี่ย 2.4/3" "ใช้ง่าย 68%"</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>Engagement สูงไม่ได้แปลว่าดี</strong> เวลาในหน้านานอาจแปลว่าหลงทาง ต้องนิยามก่อนว่า "ดี" คือแบบไหน</li>
+    <li><strong>SUS ไม่ใช่เปอร์เซ็นต์</strong> และไม่บอกว่าต้องแก้อะไร ใช้เทียบรุ่นก่อนหรือคู่แข่ง และตัวอย่างน้อยกว่า ~20 คนอย่าชูตัวเลข (รายละเอียดดู <code>usability-testing</code>)</li>
+    <li><strong>ไม่มีเวลา "ดี" สากล</strong> ต้องเทียบกับรุ่นก่อน คู่แข่ง หรือเป้าที่ตั้งเอง และถ้าให้ผู้ใช้ think-aloud เวลาจะเพี้ยน</li>
+    <li><strong>Retention ใช้ไม่ได้กับเครื่องมือที่ต้องใช้เพราะงาน</strong> คนไม่มีทางเลือกจะกลับมาอยู่แล้ว (NN/g CASTLE)</li>
+    <li><strong>A/B test ไม่ใช่ปุ่มวิเศษ:</strong> NN/g บอกว่าราว 1 ใน 7 test เท่านั้นที่ชนะ และน้อยกว่านั้นถ้าไม่มี hypothesis จากข้อมูล ต้องมี traffic พอ (ตัวอย่างของ NN/g: baseline 3%, ตรวจจับการเปลี่ยน 20%, 95% ต้องราว 13,000 คน ตัวเลขนี้เป็นแค่ตัวอย่าง ไม่ใช่ขั้นต่ำสากล) หน้าที่คนน้อยให้ใช้ usability test แทน</li>
+    <li><strong>อย่าดูแล้วหยุดเมื่อชนะ (peeking)</strong> ทำให้เจอ "ผลบวกลวง" มากขึ้น ให้ตั้งขนาดตัวอย่างและระยะเวลาก่อน (อย่างน้อย 1–2 สัปดาห์) และรัน A/A test ตรวจเครื่องมือ</li>
+    <li><strong>ใช้ guardrail metric:</strong> ปุ่มที่เพิ่ม conversion ด้วยการหลอก อาจทำให้ retention หรือความไว้ใจลดลง ดู <code>dark-patterns-ethics</code></li>
+    <li><strong>ข้อมูลพฤติกรรมคือข้อมูลส่วนบุคคล:</strong> เก็บเท่าที่จำเป็นและขอความยินยอมตาม PDPA</li>
+    <li>แหล่งบางส่วน (MeasuringU, Kohavi) อ้างผ่านสรุปการค้นหา ตัวเลขเช่น "68" ควรตรวจกับต้นฉบับก่อนใช้ในรายงานจริง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ทุก metric มี Goal และ Signal เขียนไว้ และตอบได้ว่า "ถ้าเลขนี้เปลี่ยน เราจะทำอะไรต่างไป"</li>
+    <li>Task success ที่มี partial รายงานแยกระดับ ไม่เฉลี่ยเป็นเลข และมี 95% CI เมื่อมีตัวอย่างพอ; test เล็กรายงานเป็น "x จาก n คน"</li>
+    <li>เวลา task: ใช้ geometric mean (&lt;25 คน) หรือ median ไม่ทิ้งเวลาของคนที่ไม่สำเร็จ</li>
+    <li>SUS ไม่ถูกอ่านเป็น % และใช้คู่กับ success และ quote</li>
+    <li>Funnel: event ถูกตรวจแล้ว ดูอัตราระหว่างขั้นติดกัน เลือก open/closed ให้ตรงกับทางเข้า</li>
+    <li>A/B: มี hypothesis, เปลี่ยนอย่างเดียว, ตั้งขนาดตัวอย่างและระยะเวลาก่อน, ไม่ peek, มี guardrail, ตรวจ SRM และเคยรัน A/A</li>
+    <li>ผลเชิงปริมาณมีงานเชิงคุณภาพอธิบาย "ทำไม" ก่อนสรุปว่าจะแก้อะไร</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/">Measuring the User Experience on a Large Scale</a> — Rodden, Hutchinson, Fu, CHI 2010 (Google Research)</li>
+    <li><a href="https://kerryrodden.com/heart/">The HEART framework for UX metrics</a> — Kerry Rodden</li>
+    <li><a href="https://www.nngroup.com/articles/success-rate-the-simplest-usability-metric/">Success Rate: The Simplest Usability Metric</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/ab-testing/">A/B Testing 101</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/castle-framework/">CASTLE Framework for Workplace Applications UX</a> — Nielsen Norman Group</li>
+    <li><a href="https://measuringu.com/task-times/">10 Things To Know About Task Times</a> และ <a href="https://measuringu.com/interpret-sus-score/">5 Ways to Interpret a SUS Score</a> — MeasuringU (Sauro)</li>
+    <li><a href="https://support.google.com/analytics/answer/9327974">[GA4] Funnel exploration</a> — Google Analytics Help</li>
+    <li><a href="https://www.cambridge.org/core/books/abs/trustworthy-online-controlled-experiments/sample-ratio-mismatch-and-other-trustrelated-guardrail-metrics/8DBB0F59AC7729D7BC6B94690DB9CCD5">Trustworthy Online Controlled Experiments, Sample Ratio Mismatch</a> — Kohavi, Tang, Xu, 2020</li>
+    <li><a href="https://en.wikipedia.org/wiki/System_usability_scale">System usability scale</a> — Wikipedia (Brooke 1996)</li>
+    <li><a href="https://www.designil.com/ux-kpis/">UX KPIs ปูพื้นฐานการวัดผลด้าน UX</a> — Designil (แหล่งไทย)</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var pc=function(v){return (v*100).toFixed(1)+'%'};
+  function aw(x,n){var z=1.96,nn=n+z*z,p=(x+z*z/2)/nn,m=z*Math.sqrt(p*(1-p)/nn);return [Math.max(0,p-m),Math.min(1,p+m)]}
+  var sx=document.getElementById('sx'),sn=document.getElementById('sn');
+  function s(){
+    var n=Math.max(1,parseInt(sn.value)||1),x=Math.min(n,Math.max(0,parseInt(sx.value)||0));
+    var r=aw(x,n);
+    document.getElementById('sout').textContent='สำเร็จ '+x+' จาก '+n+' = '+pc(x/n)+' | 95% CI '+pc(r[0])+' – '+pc(r[1]);
+    var i=document.getElementById('sci');i.style.left=r[0]*100+'%';i.style.width=(r[1]-r[0])*100+'%';
+    document.getElementById('spt').style.left='calc('+(x/n*100)+'% - 1px)';
+  }
+  sx.oninput=sn.oninput=s;s();
+  var fv=document.querySelectorAll('.fv'),names=['ดูสินค้า','ใส่ตะกร้า','กรอกที่อยู่','ชำระเงิน'];
+  function f(){
+    var v=[].map.call(fv,function(e){return Math.max(0,parseInt(e.value)||0)});
+    var worst=-1,wd=-1,rows=[];
+    for(var i=1;i<v.length;i++){var d=v[i-1]?1-v[i]/v[i-1]:0;if(d>wd){wd=d;worst=i}}
+    var h='';
+    v.forEach(function(n,i){
+      var w=v[0]?Math.min(100,n/v[0]*100):0;
+      var st=i?(v[i-1]?'ต่อจากขั้นก่อน '+pc(n/v[i-1]):'-'):'ขั้นแรก';
+      h+='<div'+(i===worst?' class="big"':'')+'><span>'+names[i]+'</span><span class="t"><i style="width:'+w+'%"></i></span><span>'+n+' | '+st+(i===worst?' (หลุดมากสุด)':'')+'</span></div>';
+    });
+    document.getElementById('fun').innerHTML=h;
+  }
+  [].forEach.call(fv,function(e){e.oninput=f});f();
+})();
+</script>
+</body>
+</html>

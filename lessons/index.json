@@ -9,6 +9,15 @@
     "summary": "Checkout: ค่าส่งเห็นก่อน, guest เด่น, ไม่กรอกซ้ำ, ความไว้ใจช่องบัตร และ PromptPay QR บริบทไทย"
   },
   {
+    "file": "lessons/2026-12-13-ux-metrics-analytics.html",
+    "track": "uxui",
+    "slug": "ux-metrics-analytics",
+    "title": "วัดผล UX: metrics และ analytics",
+    "category": "research",
+    "night": "2026-12-13",
+    "summary": "เลือก metric ด้วย HEART/Goals-Signals-Metrics แล้วอ่าน task success, เวลา, SUS, funnel และ A/B test ให้ถูกวิธี"
+  },
+  {
     "file": "lessons/2026-12-13-touch-gestures-haptics.html",
     "track": "uxui",
     "slug": "touch-gestures-haptics",

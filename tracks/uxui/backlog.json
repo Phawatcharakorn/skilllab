@@ -714,10 +714,12 @@
       "title": "วัดผล UX: metrics และ analytics",
       "category": "research",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "SUS, task success, time on task, HEART framework, funnel, A/B test เบื้องต้น",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T06:35:08Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-ux-metrics-analytics.html"
+      ]
     },
     {
       "slug": "inclusive-design-older-users",

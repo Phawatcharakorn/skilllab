@@ -7,15 +7,15 @@
     "end": "02:00"
   },
   "blackout": {
-    "start": "08:00",
+    "start": "14:50",
     "end": "22:00",
-    "note": "owner rule 2026-12-14: never run here, even forced; change only when owner says so in chat"
+    "note": "TEMP one-off 2026-12-14 13:3x: owner asked in chat to finish the remaining 10 topics now; restore start 08:00 + max_units_per_run 8 when done"
   },
   "budget_percent": 50,
   "model": "sonnet",
-  "max_units_per_run": 8,
+  "max_units_per_run": 5,
   "default_percent_per_unit": 3.7,
-  "force_until": "2026-12-14T00:55:00Z",
+  "force_until": "2026-12-14T07:30:00Z",
   "tracks": {
     "uxui": {
       "enabled": true,

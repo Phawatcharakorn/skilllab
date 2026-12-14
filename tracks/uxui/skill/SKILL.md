@@ -17,11 +17,9 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 
 ## 1. เป้ากดและแรงที่ใช้ (Fitts's Law): `references/fitts-law.md`
 - เป้ากดบนจอสัมผัสต้องมีขนาด **อย่างน้อย 44×44 px** (Apple) หรือ 48×48 dp (Material) ขั้นต่ำของ WCAG 2.5.8 คือ 24×24 px ให้ขยายพื้นที่กดด้วย padding แทนการขยาย icon
-- action หลักต้อง**ใหญ่และอยู่ใกล้**จุดที่สายตาหรือนิ้วอยู่ บนมือถือให้วางในโซนที่นิ้วโป้งเอื้อมถึง (ครึ่งล่างของจอ)
-- ปุ่มอันตราย (ลบ, ยกเลิกคำสั่งซื้อ) ต้อง**ไม่อยู่ติด**ปุ่มที่กดบ่อย ให้เว้นระยะหรือแยกกลุ่ม
-- ขอบจอและมุมจอบน desktop (เมาส์) เป็นเป้าที่ "กว้างไม่จำกัด" เหมาะกับเมนูที่ใช้บ่อย แต่**บนจอสัมผัสไม่ได้ผลแบบนี้** อย่าอาศัยขอบจอ
-- เว้นระยะระหว่างเป้ากด ≥ 8 px (Material/web.dev) เป้าที่เล็กกว่า 24px จะผ่าน WCAG 2.5.8 ได้ก็ต่อเมื่อวงกลม 24px กลางเป้าไม่ชนเป้าอื่น ใช้ `@media (any-pointer: coarse)` ขยายเป้าให้อุปกรณ์สัมผัส
-- ทั้งแถวของ list หรือ card ที่คลิกได้ ต้องกดได้ทั้งแถว ไม่ใช่แค่ตัวหนังสือ
+- action หลักต้อง**ใหญ่และอยู่ใกล้**จุดที่สายตาหรือนิ้วอยู่ บนมือถือคนใช้มือเดียวบ่อย (Hoober 49%) อย่าวาง action หลักไว้มุมบนสุดที่เดียว แต่**อย่าอ้างโซนเขียว "ครึ่งล่าง" เป็นกฎ** (ผู้เขียนถอนแผนภาพแล้ว) และกลางจอแตะง่ายกว่าขอบ/มุม ดู `references/touch-gestures-haptics.md`
+- ปุ่มอันตราย (ลบ, ยกเลิกคำสั่งซื้อ) ต้อง**ไม่อยู่ติด**ปุ่มที่กดบ่อย ให้เว้นระยะหรือแยกกลุ่ม ขอบจอ/มุมจอเป็นเป้า "กว้างไม่จำกัด" เฉพาะเมาส์ **จอสัมผัสไม่ได้ผล** อย่าอาศัยขอบ
+- เว้นระยะระหว่างเป้ากด ≥ 8 px (Material/web.dev) เป้าที่เล็กกว่า 24px จะผ่าน WCAG 2.5.8 ได้ก็ต่อเมื่อวงกลม 24px กลางเป้าไม่ชนเป้าอื่น ใช้ `@media (any-pointer: coarse)` ขยายเป้าให้อุปกรณ์สัมผัส ทั้งแถวของ list/card ที่คลิกได้ต้องกดได้ทั้งแถว
 
 ## 2. จำนวนตัวเลือก (Hick's Law): `references/hicks-law.md`
 - ยิ่งมีตัวเลือกให้ตัดสินใจมาก ยิ่งใช้เวลานาน ให้ลดตัวเลือกที่เห็นพร้อมกัน ด้วย **progressive disclosure**, ค่า default ที่ดี และการจัดกลุ่ม
@@ -246,8 +244,10 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ประกาศด้วย region `role="status"` ที่อยู่ใน DOM ตั้งแต่โหลดและไม่ย้าย focus; `role="alert"` เฉพาะ error ด่วน (ใช้กับเรื่องไม่สำคัญ = failure 4.1.3)
 - push: ขอสิทธิ์หลังผู้ใช้เห็นคุณค่า + บอกว่าจะส่งอะไร, รวมกลุ่มเมื่อมีหลายอัน, ส่งเฉพาะที่เกี่ยวข้อง, ตั้งค่า/ปิดได้ในแอป
 
-## 32. Mobile gesture และ safe area: `references/mobile-patterns-gestures.md` (sheet `modals-dialogs-sheets.md`, เป้ากด `fitts-law.md`)
+## 32. Mobile gesture และ safe area: `references/mobile-patterns-gestures.md`, `references/touch-gestures-haptics.md` (sheet `modals-dialogs-sheets.md`, เป้ากด `fitts-law.md`)
 - ทุก swipe/drag/pinch ต้องมีปุ่ม/วิธี single-pointer ที่เห็นได้ (WCAG 2.5.1/2.5.7); destructive ต้อง undo; ไม่แย่งปัดจากขอบจอ (ชน back); safe area: `viewport-fit=cover` + `max(ระยะปกติ, env(safe-area-inset-*))`; sheet: `overscroll-behavior: contain`, grabber + ปัดลงปิด (HIG)
+- Pointer Cancellation (2.5.2 A): ห้ามทำ action ตอน `pointerdown` ทำตอน up/click และยกเลิกได้; เขย่า/เอียงต้องมีปุ่มและปิดได้ (2.5.4); เป้า 24px = AA, 44px = AAA/HIG (ไม่ใช่ AA); NN/g แนะนำ ≥ 1 cm จริง
+- Haptic: เสริมเท่านั้น (ปิดได้, ไม่เป็นช่องทางเดียว), สั้นเป็นเหตุการณ์แยก, ความหมายตรง pattern (success/error/selection), ตรงกับภาพ; เว็บ `navigator.vibrate` ไม่มีบน iOS Safari ต้องเรียกจาก user activation
 
 ## 33. Loading, skeleton และ perceived performance: `references/loading-skeleton-perceived-performance.md` (เวลา/feedback `doherty-threshold-feedback.md`, state `states-feedback.md`)
 - เลือกตามเวลารอ: < 1s ไม่ต้องมี; ~2–10s skeleton (ทั้งหน้า ตรงโครงจริง ไม่ใช่แค่ header/footer) หรือ spinner + ข้อความ (module เดียว); ≥ 10s/upload progress bar + ประมาณเวลา + ยกเลิก; ห้าม "Loading…" ลอยๆ; skeleton ไม่ใช่กับ process และไม่แทนการ optimize จริง; shimmer เคารพ `prefers-reduced-motion`

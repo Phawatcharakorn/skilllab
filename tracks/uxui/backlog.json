@@ -644,10 +644,12 @@
       "title": "Touch target, gesture และ haptics ขั้นสูง",
       "category": "interaction",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "thumb zone จากงานวิจัยจริง, gesture ต้องมีทางเลือก (WCAG 2.5.1), haptic feedback",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T06:34:30Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-touch-gestures-haptics.html"
+      ]
     },
     {
       "slug": "checkout-payment-ux",

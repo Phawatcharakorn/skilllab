@@ -269,9 +269,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - เงาสมจริง: light source เดียว (offset x:y คงที่ เช่น 1:2), ซ้อน 2–5 ชั้น opacity ~5–10% ต่อชั้น แทนเงาดำเดี่ยวเข้ม, สีเงา hue เดียวกับพื้น (ดำโปร่งทำพื้นหม่น), เงาดูเป็นขอบดำ = opacity สูง/blur แคบ; อย่าแอนิเมตเงาซ้อนหลายชั้นตรงๆ
 - dark mode ชั้นบนสว่างกว่าแทนเงา | `forced-colors` บังคับ `box-shadow: none` ต้องมี border/outline สำรอง; ห้ามใช้เงาเป็นขอบ input/ปุ่มที่จำเป็น (WCAG 1.4.11 ต้อง 3:1), focus ring ใช้ outline ไม่ใช้ shadow; NN/g ยืนยันว่า signifier กดได้ช่วยจริง แต่ไม่แยกผลของเงาเดี่ยว
 
-## 37. จิตวิทยาสีและวัฒนธรรม: `references/color-psychology-culture.md` (สี `color-theory-ui.md`, ตาบอดสี `color-blindness.md`) — สีสื่อความหมายคู่ข้อความ/icon เสมอ (WCAG 1.4.1); ห้ามอ้างว่า "แดงทำให้สอบแย่" (meta-analysis ≈ 0 หลังแก้ bias) หรือ "แดงเพิ่มยอดขาย" (ขึ้นกับความลึกส่วนลด) ต้อง A/B; สีประจำวันไทยเป็นธรรมเนียม ไม่ใช่สี status; สี sale แยกจาก error ด้วยข้อความ/รูปทรง
-
-## 38. Tesler และ Postel: `references/teslers-law-postel.md` (ฟอร์ม `form-design.md`, error `validation-errors.md`) — ย้ายภาระจากผู้ใช้ไประบบ (default/autocomplete/auto-detect) แต่ไม่ซ่อนข้อมูลสำคัญ; รับ input กว้าง (เบอร์/เลขบัตรมีขีด เว้นวรรค +66 ได้) แล้ว normalize เก็บ E.164 แสดงรูปเดียว ยืนยันค่าที่ตีความ เดาเจตนาไม่ได้ให้ถาม และ server ตรวจซ้ำเสมอ ไม่ใช่ "รับทุกอย่าง" (RFC 9413)
+## 38. จิตวิทยาสีและวัฒนธรรม: `references/color-psychology-culture.md` (สี `color-theory-ui.md`, ตาบอดสี `color-blindness.md`) — สีสื่อความหมายคู่ข้อความ/icon เสมอ (WCAG 1.4.1); ห้ามอ้างว่า "แดงทำให้สอบแย่" (meta-analysis ≈ 0 หลังแก้ bias) หรือ "แดงเพิ่มยอดขาย" (ขึ้นกับความลึกส่วนลด) ต้อง A/B; สีประจำวันไทยเป็นธรรมเนียม ไม่ใช่สี status; สี sale แยกจาก error ด้วยข้อความ/รูปทรง
+## 39. Tesler และ Postel: `references/teslers-law-postel.md` (ฟอร์ม `form-design.md`, error `validation-errors.md`) — ย้ายภาระจากผู้ใช้ไประบบ (default/autocomplete/auto-detect) แต่ไม่ซ่อนข้อมูลสำคัญ; รับ input กว้าง (เบอร์/เลขบัตรมีขีด เว้นวรรค +66 ได้) แล้ว normalize เก็บ E.164 แสดงรูปเดียว ยืนยันค่าที่ตีความ เดาเจตนาไม่ได้ให้ถาม และ server ตรวจซ้ำเสมอ ไม่ใช่ "รับทุกอย่าง" (RFC 9413)
 
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
@@ -294,7 +293,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] เงา: ใช้เฉพาะของที่ลอยจริงจาก token 4–5 ระดับ light source เดียว ไม่พึ่งเงาอย่างเดียวใน dark mode/forced-colors (หมวด 37)
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
-## 39. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`
+## 40. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`
 - progress bar/step ต้อง**ตรงความจริง** บอก "ขั้นที่ x จาก y" เป็นข้อความ ใช้ `<progress>` + label; ห้ามเติมเร็วแล้วค้าง, ถอยหลัง, ค้างที่ 100% ถ้าวัดไม่ได้ใช้ indeterminate | checklist onboarding 3-7 ข้อ (แนวปฏิบัติ) แต่ละข้อมีปุ่มพาไปทำ, ข้าม/ซ่อน/กลับมาดูได้ ไม่บล็อกงานหลัก; ซ่อนเมื่อครบ | ให้ความคืบหน้าเริ่มต้น (endowed progress) ได้เฉพาะที่ **เสร็จจริง** ห้ามแต่งแถบ | ห้ามอ้างว่า Zeigarnik "พิสูจน์ว่าจำงานค้างได้ดีกว่า" (meta-analysis 2025 ไม่พบ) ใช้ Ovsiankina: บันทึก draft + ปุ่ม "ทำต่อ"; ห้าม nag, แถบปลอม, เป้าที่ไม่มีวันครบ (dark pattern ดูหมวด 21)
 
 ## References

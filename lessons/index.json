@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-cards-lists-content-layout.html",
+    "track": "uxui",
+    "slug": "cards-lists-content-layout",
+    "title": "Card, list และการจัดวางเนื้อหา",
+    "category": "layout",
+    "night": "2026-12-13",
+    "summary": "เลือก card/list/table ตามงานเปรียบเทียบหรือเรียกดู จัดเนื้อความให้สแกนแบบ layer-cake และคุมความยาวบรรทัด 50–75 ตัวอักษร ไม่ออกแบบตาม F/Z"
+  },
+  {
     "file": "lessons/2026-12-13-loading-skeleton-perceived-performance.html",
     "track": "uxui",
     "slug": "loading-skeleton-perceived-performance",

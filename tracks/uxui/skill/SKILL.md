@@ -265,6 +265,11 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 
 ## 34. บริบทผู้ใช้ไทย: `references/thai-ux-context.md` (ฟอร์ม `form-design.md`, ตัวอักษร `thai-typography.md`) — ปุ่ม LINE Login ใช้ template ทางการ #06C755; เก็บ ISO/E.164 แสดง พ.ศ.(ค.ศ.+543)/เบอร์ไทย; เลขบัตร 13 หลัก `inputmode=numeric` ตรวจ checksum ไม่ใช่ `type=number`; เดาที่อยู่จากรหัสไปรษณีย์ไม่ได้ ใช้ตาราง; QR จ่ายเงินมีเวลาหมดอายุ+สถานะ+ปุ่มเปิดแอปธนาคาร
 
+## 35. Card, list และการจัดวางเนื้อหา: `references/cards-lists-content-layout.md` (ตาราง `data-tables-dashboards.md`, type `typography-basics.md`, ไทย `thai-typography.md`)
+- เลือกตามงาน: เปรียบเทียบ/ค้นหา/สแกนค่าเดียวกัน → list หรือ table; เรียกดู + เนื้อหาต่างชนิด/ต่างปริมาณ → card; รายการเหมือนกัน (ภาพ/สินค้า) → grid ธรรมดา ไม่ห่อ card ทีละใบ (NN/g)
+- card = 1 แนวคิด, กดได้ทั้งใบ (1 ลิงก์หลัก), action รองแยกด้วย divider/เป็นปุ่มของตัวเอง, สัญญาณว่ากดได้ (ขอบ/พื้น/เงา); ของสำคัญไว้บน-ซ้าย (LTR)
+- ใช้ heading ชัด + bullet + ย่อหน้าสั้นให้สแกนแบบ layer-cake; F-pattern คือผลของหน้าที่ไม่มี heading/bullet ไม่ใช่เป้าหมาย; "Z-pattern" ไม่พบงานวิจัยรองรับ; เนื้อความ `max-width: ~65–75ch` (WCAG 1.4.8 ≤ 80 ตัวอักษร) line-height ≥ 1.5 และทนต่อ text spacing (1.4.12)
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -278,18 +283,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก
 - [ ] navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่
 - [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
-- [ ] ของที่เน้นมี 1 จุดต่อกลุ่ม ต่างด้วยหลายสัญญาณ ไม่ใช่สีอย่างเดียว และไม่เหมือนโฆษณา
-- [ ] ภาพทุกภาพมีหน้าที่ มี width/height หรือ aspect-ratio, ครอปไม่ตัดจุดสนใจ และผ่านทดสอบ generic
+- [ ] ของที่เน้นมี 1 จุดต่อกลุ่ม ต่างด้วยหลายสัญญาณ ไม่ใช่สีอย่างเดียว และไม่เหมือนโฆษณา; ภาพทุกภาพมีหน้าที่ มี width/height หรือ aspect-ratio, ครอปไม่ตัดจุดสนใจ และผ่านทดสอบ generic
 - [ ] ไม่มี deceptive pattern: ตัวเลือกยินยอม/ปฏิเสธเท่ากัน ไม่ติ๊กไว้ก่อน ถอน/ยกเลิกง่ายเท่าสมัคร ราคาไม่ซ่อน
-- [ ] usability test: task ไม่มีคำใบ้, มี pilot, ปัญหามี severity จากหลายคน, SUS ไม่ถูกอ่านเป็น %
-- [ ] การตัดสินใจจาก research: ตรงกับคำถาม (say vs do), test ทำซ้ำหลังแก้, ไม่อ้าง "5 คน = 85%" เป็นการรับประกัน
-- [ ] ค่าสี/spacing/radius มาจาก token ตามบทบาท ไม่ hard-code และคู่ token ผ่าน contrast ทุกธีม
-- [ ] icon: ชุดเดียว ขนาด/stroke สม่ำเสมอ, มี label เห็นตลอด (หรือเป็น icon สากลที่มีชื่อ), contrast 3:1, ปุ่ม icon มี aria-label, ไม่ใช้ emoji แทน icon
-- [ ] first-run: ทำ action แรกได้โดยไม่ต้องสมัคร/tutorial, flow นำ (ถ้ามี) ข้ามได้, empty state มีสถานะ + คำสอน + ปุ่มหลัก 1 อัน, permission ขอตามบริบท
-- [ ] search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
-- [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด)
-- [ ] modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน; gesture มีปุ่มคู่ + เผื่อ safe area
-- [ ] landing: hero ผ่าน 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริง, ภาพ hero ไม่ lazy, LCP ≤ 2.5 วิ; notification: error ไม่อยู่แค่ใน toast, toast หายเองมีข้อมูลซ้ำ/ขยายเวลาได้, ประกาศผ่าน `role="status"`, push ปิดได้
+- [ ] usability test: task ไม่มีคำใบ้, มี pilot, ปัญหามี severity จากหลายคน, SUS ไม่ถูกอ่านเป็น % | การตัดสินใจจาก research: ตรงกับคำถาม (say vs do), test ทำซ้ำหลังแก้, ไม่อ้าง "5 คน = 85%" เป็นการรับประกัน
+- [ ] ค่าสี/spacing/radius มาจาก token ตามบทบาท ไม่ hard-code และคู่ token ผ่าน contrast ทุกธีม | icon: ชุดเดียว ขนาด/stroke สม่ำเสมอ, มี label เห็นตลอด (หรือเป็น icon สากลที่มีชื่อ), contrast 3:1, ปุ่ม icon มี aria-label, ไม่ใช้ emoji แทน icon
+- [ ] first-run: ทำ action แรกได้โดยไม่ต้องสมัคร/tutorial, flow นำ (ถ้ามี) ข้ามได้, empty state มีสถานะ + คำสอน + ปุ่มหลัก 1 อัน, permission ขอตามบริบท | search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
+- [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด) | modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน; gesture มีปุ่มคู่ + เผื่อ safe area
+- [ ] landing: hero ผ่าน 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริง, ภาพ hero ไม่ lazy, LCP ≤ 2.5 วิ; notification: error ไม่อยู่แค่ใน toast, toast หายเองมีข้อมูลซ้ำ/ขยายเวลาได้, ประกาศผ่าน `role="status"`, push ปิดได้ | card/list/layout: เลือก list/table เมื่อเปรียบเทียบ-ค้นหา, card เมื่อเนื้อหาไม่เหมือนกัน, card กดได้ทั้งใบ, บรรทัดเนื้อความ ≤ ~75ch, ไม่ออกแบบตามเดา F/Z
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## 23. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`

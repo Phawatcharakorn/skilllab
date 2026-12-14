@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card, list และการจัดวางเนื้อหา · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.items{display:grid;gap:10px}
+.items.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
+.it{border:1px solid currentColor;border-radius:8px;padding:12px;position:relative}
+.items.list{gap:0}.items.list .it{border-width:0 0 1px;border-radius:0;display:grid;grid-template-columns:1fr auto auto;gap:12px;padding:8px 4px}
+.it h4{margin:0 0 4px}.it p{margin:0}
+.it a::after{content:"";position:absolute;inset:0}
+.measure{border-left:3px solid currentColor;padding-left:12px}
+.cnt{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Card, list และการจัดวางเนื้อหา · คืนวันที่ 2026-12-13</p>
+  <h1>Card, list และการจัดวางเนื้อหา</h1>
+  <p class="lede">Card, list และ table เป็นแค่ภาชนะใส่ข้อมูล คำถามจริงคือผู้ใช้กำลัง "เปรียบเทียบ" หรือ "เรียกดู" และเนื้อความในนั้นสแกนง่ายพอไหม บทนี้สรุปวิธีเลือกภาชนะ จัดความยาวบรรทัด และเลิกออกแบบตามรูปตัว F หรือ Z</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>เลือกตามงานของผู้ใช้</strong> (NN/g): card เหมาะกับการเรียกดู (browse) ของที่ต่างชนิดหรือต่างปริมาณ เช่น dashboard หรือหน้ารวมข่าว ส่วน list/table เหมาะกับการค้นหาและเปรียบเทียบ เพราะตำแหน่งของข้อมูลเหมือนกันทุกแถว ตาไล่ลงมาดูค่าเดียวกันได้เลย</p>
+  <p>Card สแกนยากกว่า เพราะตำแหน่งข้อมูลในแต่ละใบไม่คงที่ และกินพื้นที่มาก ถ้าของเหมือนกันหมด (สินค้า, รูปถ่าย) ใช้ grid ธรรมดาหรือ list ดีกว่า อย่าห่อ card ทีละชิ้น</p>
+  <p><strong>การสแกน:</strong> NN/g แยก 4 แบบ คือ F-pattern, spotted, layer-cake และ commitment F-pattern เกิด "เมื่อไม่มี subheading และ bullet" แปลว่าเป็นอาการของหน้าที่จัดไม่ดี ไม่ใช่แบบให้เลียนแบบ ส่วน layer-cake (จ้อง heading แล้วอ่านเฉพาะส่วนที่ต้องการ) NN/g ถือว่าได้ผลที่สุด</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>รายงาน F-pattern มาจาก eyetracking 232 คนของ NN/g (รายงานปี 2006) คนไม่อ่านทีละคำ แต่กวาดต้นบรรทัดและส่วนบนของหน้า ถ้าต้นบรรทัดของ heading, bullet และย่อหน้ามีคำที่เป็นข้อมูล ผู้อ่านก็ได้สาระแม้กวาดเร็ว</p>
+  <p>เรื่องความยาวบรรทัด Baymard สรุปว่า 50–75 ตัวอักษรรวมช่องว่างกำลังดี ยาวเกินไปหาบรรทัดถัดไปยาก สั้นเกินไปตาต้องกระโดดบ่อยจนจังหวะอ่านสะดุด ทดสอบพบว่าบรรทัดที่ยาวเกิน 100 ตัวอักษรทำให้ผู้ใช้ล้า ส่วน WCAG 1.4.8 (ระดับ AAA) กำหนดเพดาน 80 ตัวอักษร (CJK 40)</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p><strong>1) ภาชนะเดียวกัน สองรูปแบบ</strong> ลองหาว่าสินค้าไหนราคาต่ำสุดในแต่ละแบบ</p>
+    <div class="ctl" role="group" aria-label="เลือกรูปแบบ">
+      <button type="button" id="bCards" aria-pressed="true">Card</button>
+      <button type="button" id="bList" aria-pressed="false">List</button>
+    </div>
+    <div class="items cards" id="items"></div>
+
+    <p style="margin-top:20px"><strong>2) ความยาวบรรทัด</strong> เลื่อนแล้วดูจำนวนตัวอักษรจริงต่อบรรทัด (ประมาณ)</p>
+    <div class="ctl">
+      <label for="w">ความกว้าง <span class="cnt" id="wv">70</span>ch</label>
+      <input type="range" id="w" min="20" max="130" value="70">
+      <span id="verdict" role="status"></span>
+    </div>
+    <div class="measure" id="txt" style="line-height:1.6">
+      Card หนึ่งใบควรพูดเรื่องเดียว และทั้งใบควรกดได้ด้วยลิงก์หลักเพียงอันเดียว ส่วน action รองอย่างบันทึกหรือแชร์ให้แยกเป็นปุ่มของตัวเอง เพื่อไม่ให้ลิงก์ซ้อนกันและผู้ใช้ screen reader ไม่ต้องฟังซ้ำ ข้อความในย่อหน้าควรสั้น กระชับ และขึ้นต้นด้วยคำที่มีข้อมูล เพื่อให้คนที่กวาดตาผ่านจับสาระได้ทัน
+    </div>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="items list" style="max-width:100%">
+        <div class="it"><span>หูฟัง A</span><span>฿890</span><span>4.5</span></div>
+        <div class="it"><span>หูฟัง B</span><span>฿1,290</span><span>4.7</span></div>
+        <div class="it"><span>หูฟัง C</span><span>฿650</span><span>4.1</span></div>
+      </div>
+      <p>ของเหมือนกัน ต้องเปรียบเทียบ ใช้แถวที่คอลัมน์ตรงกัน</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="items"><div class="it"><h4>หูฟัง A</h4><p>รีวิว 4.5 ... ราคาอยู่ล่างสุด</p></div><div class="it"><h4>หูฟัง B</h4><p>ราคาพิเศษ ฿1,290 รีวิว 4.7</p></div></div>
+      <p>ราคาย้ายตำแหน่งในแต่ละใบ ตาต้องวนหา และห่อ card ให้ของที่ต้องเทียบกัน</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"ออกแบบตาม F-pattern"</strong> เข้าใจผิดบริบท NN/g บอกว่ามันคือผลของหน้าที่ไม่มี heading/bullet และพลาดข้อมูล เป้าหมายคือ layer-cake</li>
+    <li><strong>"Z-pattern"</strong> ในรอบค้นคว้านี้ไม่พบงานวิจัยรองรับจากแหล่งที่ตรวจ ถือเป็นความเชื่อในวงการ ไม่ใช่กฎ</li>
+    <li>50–75 ตัวอักษรเป็นแนวปฏิบัติ ไม่ใช่ spec ภาษาไทยไม่ได้ถูกกล่าวถึงในแหล่งเหล่านี้ ต้องทดสอบกับฟอนต์จริง (ไม่พบแหล่งไทยเฉพาะเรื่องนี้)</li>
+    <li>WCAG 1.4.8 (AAA) กับ 1.4.12 (AA) ต่างกัน: 1.4.12 ไม่ได้ให้คุณตั้งค่า แต่เนื้อหาต้องไม่พังเมื่อผู้ใช้ตั้ง line-height 1.5, paragraph 2 เท่า, letter 0.12, word 0.16 ของ font size ดังนั้นอย่าล็อก height ของ card</li>
+    <li>ความหนาแน่น (density) ไม่มีมาตรฐานตัวเลขกลาง ตัวเลขแถว 40/48/56 px เป็นแค่ตัวอย่าง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ถามก่อนว่าผู้ใช้เปรียบเทียบ/ค้นหา (list, table) หรือเรียกดู (card)</li>
+    <li>card หนึ่งใบหนึ่งแนวคิด ลำดับข้างในเหมือนกันทุกใบ</li>
+    <li>กดได้ทั้งใบด้วยลิงก์เดียว action รองเป็นปุ่มแยก ไม่ซ้อนใน <code>&lt;a&gt;</code></li>
+    <li>เนื้อความ <code>max-width</code> ราว 65–75ch (ไม่เกิน 80) และ line-height ≥ 1.5</li>
+    <li>heading และ bullet ขึ้นต้นด้วยคำที่มีข้อมูล</li>
+    <li>card ไม่ล็อกความสูงหรือตัดข้อความเมื่อผู้ใช้เพิ่ม text spacing</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/">F-Shaped Pattern of Reading on the Web</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/">Text Scanning Patterns: Eyetracking Evidence</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/layer-cake-pattern-scanning/">Layer-Cake Pattern for Scanning</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/cards-component/">Cards: UI-Component Definition</a> — Nielsen Norman Group</li>
+    <li><a href="https://baymard.com/blog/line-length-readability">Readability: The Optimal Line Length</a> — Baymard Institute</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html">Understanding SC 1.4.8 Visual Presentation</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html">Understanding SC 1.4.12 Text Spacing</a> — W3C</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length">CSS length (หน่วย ch)</a> — MDN</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var data=[["หูฟัง A",890,4.5],["หูฟัง B",1290,4.7],["หูฟัง C",650,4.1],["หูฟัง D",990,4.3],["หูฟัง E",1490,4.8]];
+  var box=document.getElementById('items'),bc=document.getElementById('bCards'),bl=document.getElementById('bList');
+  function render(mode){
+    box.className='items '+mode;box.textContent='';
+    data.forEach(function(d,i){
+      var el=document.createElement('div');el.className='it';
+      var price='฿'+d[1].toLocaleString('en-US');
+      if(mode==='cards'){
+        var h=document.createElement('h4'),a=document.createElement('a');a.href='#';a.textContent=d[0];
+        a.addEventListener('click',function(e){e.preventDefault()});h.appendChild(a);
+        var p=document.createElement('p');p.textContent=(i%2?'รีวิว '+d[2]+' ดาว · ราคา '+price:'ราคา '+price+' · รีวิว '+d[2]+' ดาว');
+        el.appendChild(h);el.appendChild(p);
+      }else{
+        [d[0],price,d[2]+' ดาว'].forEach(function(t){var s=document.createElement('span');s.textContent=t;el.appendChild(s)});
+      }
+      box.appendChild(el);
+    });
+    bc.setAttribute('aria-pressed',mode==='cards');bl.setAttribute('aria-pressed',mode==='list');
+  }
+  bc.onclick=function(){render('cards')};bl.onclick=function(){render('list')};render('cards');
+  var w=document.getElementById('w'),t=document.getElementById('txt'),v=document.getElementById('verdict'),wv=document.getElementById('wv');
+  function upd(){
+    var n=+w.value;t.style.maxWidth=n+'ch';wv.textContent=n;
+    v.textContent=n<45?'สั้นไป ตาต้องกระโดดบ่อย':n<=75?'อยู่ในช่วง 50–75 (Baymard)':n<=80?'ยังไม่เกิน 80 (WCAG AAA) แต่ยาวแล้ว':'เกิน 80 ตัวอักษร';
+  }
+  w.oninput=upd;upd();
+})();
+</script>
+</body>
+</html>

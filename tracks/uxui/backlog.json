@@ -578,10 +578,12 @@
       "title": "Card, list และการจัดวางเนื้อหา",
       "category": "layout",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "card vs list vs table, scanning pattern F/Z, ความยาวบรรทัด, density",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:38Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-cards-lists-content-layout.html"
+      ]
     },
     {
       "slug": "visual-rhythm-alignment",

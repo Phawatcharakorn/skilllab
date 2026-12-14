@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch target, gesture และ haptics ขั้นสูง · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .tt-pad { position: relative; height: 200px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow: hidden; touch-action: manipulation; }
+  .tt-pad button.tgt { position: absolute; padding: 0; border: 1px solid var(--ink); background: var(--accent); border-radius: 50%; cursor: pointer; }
+  .tt-pad button.tgt:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .demo button.act { font: inherit; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); cursor: pointer; }
+  .demo button.act:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .demo button.act[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+  .demo .btn-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s2) 0; align-items: center; }
+  .tt-out { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: var(--s3); margin-top: var(--s2); }
+  .tt-out table { border-collapse: collapse; width: 100%; font-size: .95em; }
+  .tt-out td, .tt-out th { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+  .rng { width: 100%; max-width: 360px; }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); }
+  .mock .row2 { display: flex; gap: var(--s2); margin-top: var(--s2); flex-wrap: wrap; align-items: center; }
+  .mock .ic { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); background: var(--card); border-radius: var(--radius); font-size: .8em; }
+  .mock .ic.s { width: 20px; height: 20px; }
+  .mock .ic.l { width: 44px; height: 44px; }
+  .mock .ic.gap0 { margin-right: -1px; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Patterns และ Mobile · คืนวันที่ 2026-12-13</p>
+  <h1>Touch target, gesture และ haptics ขั้นสูง</h1>
+  <p class="lede">นิ้วไม่ใช่เคอร์เซอร์: ปลายนิ้วกว้างราว 1.6-2 cm และบังสิ่งที่กำลังแตะ ดังนั้นปุ่มต้องใหญ่ตามนิ้ว ไม่ใช่ตามไอคอน เรื่องที่สองคือ gesture ซึ่งมองไม่เห็น จึงต้องมีปุ่มสำรองเสมอ และเรื่องที่สามคือ haptic ที่ดีควรเป็นของเสริมเบาๆ ที่ปิดได้ ไม่ใช่ช่องทางเดียวที่บอกผู้ใช้</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. ขนาดเป้า:</strong> NN/g แนะนำเป้ากด ≥ <strong>1 cm x 1 cm</strong> ตามขนาดจริงบนจอ ไม่ใช่จำนวน px เพราะแต่ละเครื่องมี density ต่างกัน ฝั่งมาตรฐานใช้หน่วยเสมือน: WCAG 2.5.8 (AA) ต้อง ≥ <strong>24x24 CSS px</strong>, WCAG 2.5.5 (AAA) และ Apple ใช้ <strong>44</strong>, Material/Android ใช้ <strong>48dp</strong> เว้นระยะ ≥ 8dp</p>
+  <div class="formula">เป้ากดจริง = ไอคอน (เช่น 24) + padding จนรวม 44-48</div>
+  <p>ขยายพื้นที่กดด้วย padding ไม่ต้องขยายไอคอน ผ่านข้อยกเว้นของ 24px ได้ก็ต่อเมื่อวงกลม 24px กลางเป้าไม่ชนเป้าอื่น มีปุ่มอื่นทำหน้าที่เดียวกัน หรือเป็นลิงก์ในประโยค</p>
+  <p><strong>2. Gesture:</strong> WCAG 2.5.1 (A) ท่าทางหลายนิ้วหรือต้องลากตามเส้นทาง (pinch, flick) ต้องมีวิธีใช้นิ้วเดียวแตะ และ 2.5.7 (AA) ทุกอย่างที่ลากต้องมีทางเลือกแบบไม่ลาก เช่น แตะที่ track ของ slider หรือปุ่มขึ้น/ลง ส่วน 2.5.2 บอกว่าอย่าทำ action ตอนกดลง (down-event) ให้ทำตอนปล่อย เพื่อให้ลากนิ้วออกแล้วยกเลิกได้</p>
+  <p><strong>3. Haptics:</strong> Apple HIG และ Android ตรงกันว่าต้องสั้น สอดคล้องกับภาพ ใช้ตามความหมายมาตรฐาน และผู้ใช้ปิดได้</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p><strong>นิ้วใหญ่กว่าที่คิด:</strong> NN/g อ้างงาน Parhi, Karlson และ Bederson (2006) เรื่องการใช้นิ้วโป้งมือเดียวบนจอเล็ก และ MIT Touch Lab ที่วัดว่าปลายนิ้วกว้าง 1.6-2 cm และพื้นที่สัมผัสของนิ้วโป้งเฉลี่ยราว 2.5 cm ตามกฎของ Fitts เป้าเล็กกดช้าลงและพลาดบ่อยขึ้น</p>
+  <p><strong>คนถือมือถือหลายแบบ:</strong> Hoober (UXmatters, 2013) สังเกตคน 1,333 คนในที่สาธารณะ 780 คนแตะจอ: ถือมือเดียว 49%, ประคองด้วยมือหนึ่งและแตะอีกมือ 36%, สองมือ 15% ใช้นิ้วโป้งขวา 67% ซ้าย 33% แต่คนเปลี่ยนท่าบ่อย บางครั้งทุกไม่กี่วินาที และข้อมูลไม่มีรุ่นเครื่องหรือประชากร</p>
+  <p><strong>Thumb zone เป็น myth ครึ่งหนึ่ง:</strong> แผนภาพเขียว/เหลือง/แดงที่ใครๆ ใช้ Hoober เองบอกว่าเป็นค่าประมาณจากภาพของเพื่อนร่วมงานกลุ่มเล็ก และในคอมเมนต์ปี 2017 ขอให้ "เพิกเฉย" แผนภาพนั้น (ข้อนี้อ่านจากคอมเมนต์ในหน้าเดียวกัน) Smashing (2016) ยังเขียนแนวโซนนิ้วโป้งอยู่ ซึ่งนับเป็นแหล่งรอง สิ่งที่ยืนยันได้คือ "คนใช้มือเดียวบ่อย" ไม่ใช่ "ครึ่งล่างของจอดีที่สุด"</p>
+  <p><strong>Haptic ถูกสร้างจากฮาร์ดแวร์จริง:</strong> Android ระบุว่าคลิกที่ดีควรสั้น 10-20 ms เพราะตัวขับยังสั่นค้างอีก 20-50 ms ถ้าสั่นยาวจะรู้สึก "buzzy" และ Android แนะว่าถ้าได้แค่ buzzy หรือไม่มี haptic ให้เลือกไม่มี</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p><strong>ทดลอง 1: ขนาดเป้า</strong> เป้าวงกลมจะโผล่ในตำแหน่งสุ่ม กดให้โดน 10 ครั้งต่อขนาด (กดพลาดบนพื้นที่ว่างจะนับเป็น miss) เลือกขนาดแล้วกดเริ่ม ใช้คีย์บอร์ดได้ด้วย (Tab ไปที่เป้าแล้วกด Enter) ผลของคุณเป็นตัวอย่างให้รู้สึก ไม่ใช่การทดลองควบคุมตัวแปร และจะต่างกันตามเมาส์/นิ้ว</p>
+    <div class="btn-row" role="group" aria-label="ขนาดเป้า">
+      <button class="act" type="button" data-size="16" aria-pressed="false">16 px</button>
+      <button class="act" type="button" data-size="24" aria-pressed="false">24 px</button>
+      <button class="act" type="button" data-size="44" aria-pressed="true">44 px</button>
+      <button class="act" type="button" data-size="64" aria-pressed="false">64 px</button>
+      <button class="act" type="button" id="ttStart">เริ่ม</button>
+    </div>
+    <div class="tt-pad" id="ttPad" aria-label="พื้นที่ทดลอง"></div>
+    <div class="tt-out" id="ttOut" aria-live="polite">เลือกขนาดแล้วกด "เริ่ม"</div>
+
+    <p style="margin-top:var(--s4)"><strong>ทดลอง 2: ลากไม่ได้ก็ต้องมีทางอื่น</strong> slider นี้ลากได้ แตะ track ได้ และมีปุ่ม −/+ ซึ่งตรงกับ 2.5.7 ลองใช้แต่ละวิธี</p>
+    <div class="btn-row">
+      <button class="act" type="button" id="dn" aria-label="ลดเสียง">−</button>
+      <input class="rng" type="range" id="vol" min="0" max="10" value="4" aria-label="ระดับเสียง">
+      <button class="act" type="button" id="up" aria-label="เพิ่มเสียง">+</button>
+      <output id="volOut" for="vol">4</output>
+    </div>
+
+    <p style="margin-top:var(--s4)"><strong>ทดลอง 3: haptic ที่ปิดได้</strong> บน Android/Chrome ปุ่มนี้สั่น 10 ms ส่วน iOS Safari ไม่มี <code>navigator.vibrate</code> ผลคือไม่มีอะไรเกิดขึ้น แต่ UI ต้องบอกสถานะด้วยข้อความเสมอ</p>
+    <div class="btn-row">
+      <button class="act" type="button" id="hapTap">แตะเพื่อทดสอบ</button>
+      <button class="act" type="button" id="hapToggle" aria-pressed="true">Haptics: เปิด</button>
+    </div>
+    <p id="hapOut" role="status" class="small muted">ยังไม่ได้ทดสอบ</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock"><strong>ปุ่มไอคอน 44 px เว้นห่าง</strong>
+        <div class="row2"><span class="ic l" aria-hidden="true">แก้</span><span class="ic l" aria-hidden="true">แชร์</span><span class="ic l" aria-hidden="true">ลบ</span></div>
+        <p class="small">ไอคอนเล็กได้ แต่พื้นที่กดถึง 44 px และเว้นระยะ ปุ่มลบไม่ติดปุ่มอื่นมากเกินไป</p>
+      </div>
+      <div class="mock" style="margin-top:var(--s2)"><strong>รูปภาพ 3/8</strong>
+        <div class="row2"><span class="ic l" aria-hidden="true">&lt;</span><span class="ic l" aria-hidden="true">&gt;</span></div>
+        <p class="small">ปัดซ้าย-ขวาได้ และมีปุ่มก่อนหน้า/ถัดไป (2.5.1)</p>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock"><strong>ไอคอน 20 px ชิดกัน</strong>
+        <div class="row2" style="gap:0"><span class="ic s gap0" aria-hidden="true">แก้</span><span class="ic s gap0" aria-hidden="true">แชร์</span><span class="ic s" aria-hidden="true">ลบ</span></div>
+        <p class="small">ปุ่มลบอยู่ติดปุ่มที่กดบ่อย เป้าเล็กกว่า 24 px และไม่มีระยะห่าง ไม่เข้าข้อยกเว้น spacing</p>
+      </div>
+      <div class="mock" style="margin-top:var(--s2)"><strong>รูปภาพ 3/8</strong>
+        <p class="small">เปลี่ยนรูปได้เฉพาะปัดสองนิ้ว และแจ้ง error ด้วยการสั่นอย่างเดียว ไม่มีปุ่ม ไม่มีข้อความ</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>44 px ไม่ใช่เกณฑ์ผ่าน AA ของ WCAG (AA คือ 24 px; 44 คือ AAA และคำแนะนำของ Apple) อย่าบอกลูกค้าว่า "WCAG กำหนด 44"</li>
+    <li>"ครึ่งล่างของจอคือโซนเขียว" ไม่ควรถูกอ้างเป็นกฎ ผู้เขียนต้นฉบับถอนแผนภาพแล้ว ข้ออ้างว่ากลางจอแตะเร็วและแม่นกว่าขอบมาจากคอมเมนต์และบทความรอง ผมไม่ได้ยืนยันกับงานต้นทาง ใช้เป็นแค่ข้อควรระวังไม่พึ่งขอบจอ</li>
+    <li>ข้อมูล grip มาจากการสังเกตในที่สาธารณะ ไม่ใช่สัดส่วนผู้ใช้ทุกคน และผู้ใช้ไทยที่ใช้มือถือราคาประหยัดจอเล็กอาจต่างออกไป (ไม่พบแหล่งภาษาไทยที่วัดตรงในรอบนี้ ต้องทดสอบกับผู้ใช้จริง)</li>
+    <li>Web haptics: <code>navigator.vibrate</code> ไม่รองรับใน Safari/iOS Firefox ถอนออกใน v129 ต้องมี user activation และหน้าต้อง visible ส่วน iOS 18 มี haptic ให้กับ <code>&lt;input type=checkbox switch&gt;</code> (Safari 18 release notes) ซึ่งเป็นพฤติกรรมของ control ไม่ใช่ API สำหรับสั่ง haptic</li>
+    <li>Haptic มากไปทำให้ชาและน่ารำคาญ และผู้ใช้จะปิดทั้งหมด</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ปุ่มหลักบนมือถือ ≥ 44x44 px (iOS) / 48x48dp (Android) เป้าอื่น ≥ 24x24 px ผ่านข้อยกเว้นที่ชัดเจนเท่านั้น</li>
+    <li>เว้นระยะระหว่างเป้า ≥ 8 px และไม่วางปุ่มตรงข้ามกัน (ลบ/แก้ไข) ติดกัน</li>
+    <li>ทุก swipe/pinch/drag/shake มีปุ่มหรือเมนูที่เห็นได้เป็นทางเลือก (2.5.1, 2.5.7, 2.5.4)</li>
+    <li>action ทำตอน click/pointerup ไม่ใช่ pointerdown และยกเลิกได้ (2.5.2)</li>
+    <li>haptic สั้น ตรงความหมาย ตรงกับภาพ ปิดได้ และไม่ใช่ช่องทางเดียวบอกสถานะ</li>
+    <li>ตรวจ feature detection ก่อนเรียก <code>navigator.vibrate</code> และเรียกจาก user gesture เท่านั้น</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html">Understanding SC 2.5.1 Pointer Gestures</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Understanding SC 2.5.8 Target Size (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html">Understanding SC 2.5.7 Dragging Movements</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html">Understanding SC 2.5.2 Pointer Cancellation</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html">Understanding SC 2.5.4 Motion Actuation</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php">How Do Users Really Hold Mobile Devices?</a> — Steven Hoober, UXmatters, 2013</li>
+    <li><a href="https://www.nngroup.com/articles/touch-target-size/">Touch Target Size</a> — Nielsen Norman Group</li>
+    <li><a href="https://support.google.com/accessibility/android/answer/7101858">Touch target size</a> — Android Accessibility Help, Google</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/playing-haptics">Playing haptics</a> — Apple Human Interface Guidelines</li>
+    <li><a href="https://developer.android.com/develop/ui/views/haptics/haptics-principles">Haptics design principles</a> — Android Developers</li>
+    <li><a href="https://w3c.github.io/vibration/">Vibration API</a> — W3C</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API">Vibration API</a> — MDN</li>
+    <li><a href="https://developer.apple.com/documentation/safari-release-notes/safari-18-release-notes">Safari 18 Release Notes</a> — Apple, 2024</li>
+    <li><a href="https://www.smashingmagazine.com/2016/09/the-thumb-zone-designing-for-mobile-users">The Thumb Zone: Designing For Mobile Users</a> — Smashing Magazine, 2016</li>
+  </ol>
+</article>
+<script>
+(function () {
+  // ทดลอง 1
+  var pad = document.getElementById('ttPad'), out = document.getElementById('ttOut');
+  var sizeBtns = document.querySelectorAll('[data-size]'), size = 44;
+  var N = 10, hits = 0, misses = 0, t0 = 0, running = false, times = [], results = [];
+  sizeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      size = +b.dataset.size;
+      sizeBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+  function place() {
+    pad.innerHTML = '';
+    var w = pad.clientWidth, h = pad.clientHeight;
+    var t = document.createElement('button');
+    t.type = 'button'; t.className = 'tgt'; t.setAttribute('aria-label', 'เป้า');
+    t.style.width = t.style.height = size + 'px';
+    t.style.left = Math.random() * (w - size) + 'px';
+    t.style.top = Math.random() * (h - size) + 'px';
+    t.addEventListener('click', function (e) { e.stopPropagation(); hit(); });
+    pad.appendChild(t);
+    t0 = performance.now();
+  }
+  function hit() {
+    if (!running) return;
+    times.push(performance.now() - t0); hits++;
+    if (hits >= N) finish(); else place();
+  }
+  pad.addEventListener('click', function () { if (running) misses++; });
+  function finish() {
+    running = false; pad.innerHTML = '';
+    var avg = times.reduce(function (a, b) { return a + b; }, 0) / times.length;
+    results.push({ s: size, ms: Math.round(avg), m: misses });
+    var rows = results.map(function (r) {
+      return '<tr><td>' + r.s + ' px</td><td>' + r.ms + ' ms</td><td>' + r.m + ' / ' + (N + r.m) + '</td></tr>';
+    }).join('');
+    out.innerHTML = '<table><tr><th>ขนาด</th><th>เวลาเฉลี่ย</th><th>กดพลาด</th></tr>' + rows + '</table>';
+  }
+  document.getElementById('ttStart').addEventListener('click', function () {
+    hits = 0; misses = 0; times = []; running = true;
+    out.textContent = 'กำลังทดลอง ' + size + ' px...';
+    place();
+  });
+
+  // ทดลอง 2
+  var vol = document.getElementById('vol'), vo = document.getElementById('volOut');
+  function sync() { vo.textContent = vol.value; }
+  vol.addEventListener('input', sync);
+  document.getElementById('dn').addEventListener('click', function () { vol.stepDown(); sync(); });
+  document.getElementById('up').addEventListener('click', function () { vol.stepUp(); sync(); });
+
+  // ทดลอง 3
+  var on = true, ho = document.getElementById('hapOut'), tg = document.getElementById('hapToggle');
+  tg.addEventListener('click', function () {
+    on = !on; tg.setAttribute('aria-pressed', on ? 'true' : 'false');
+    tg.textContent = 'Haptics: ' + (on ? 'เปิด' : 'ปิด');
+  });
+  document.getElementById('hapTap').addEventListener('click', function () {
+    if (!on) { ho.textContent = 'ปิด haptics อยู่ ไม่สั่น (ข้อความยังบอกผลเหมือนเดิม)'; return; }
+    if ('vibrate' in navigator) { navigator.vibrate(10); ho.textContent = 'เรียก navigator.vibrate(10) แล้ว (ถ้าเครื่องมีมอเตอร์จะสั่น)'; }
+    else { ho.textContent = 'เบราว์เซอร์นี้ไม่มี navigator.vibrate จึงไม่สั่น และต้องไม่ทำให้ฟังก์ชันพัง'; }
+  });
+})();
+</script>
+</body>
+</html>

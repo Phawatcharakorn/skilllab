@@ -11,7 +11,7 @@
     "end": "22:00",
     "note": "owner rule 2026-12-14: never run here, even forced; change only when owner says so in chat"
   },
-  "budget_percent": 50,
+  "budget_percent": 100,
   "model": "sonnet",
   "max_units_per_run": 8,
   "default_percent_per_unit": 3.7,

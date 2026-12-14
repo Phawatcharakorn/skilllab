@@ -623,7 +623,7 @@
       "status": "in-progress",
       "hint": "OKLCH/HSL ramp, tint/shade, semantic colors, ทดสอบ contrast ทั้งชุด",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:06:11Z"
+      "claimed_at": "2026-12-14T06:34:30Z"
     },
     {
       "slug": "type-scale-fluid",
@@ -633,31 +633,37 @@
       "status": "in-progress",
       "hint": "modular scale, clamp(), responsive type, ตัวเลขในตาราง, variable fonts",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:06:11Z"
+      "claimed_at": "2026-12-14T06:34:30Z"
     },
     {
       "slug": "touch-gestures-haptics",
       "title": "Touch target, gesture และ haptics ขั้นสูง",
       "category": "interaction",
       "priority": 3,
-      "status": "todo",
-      "hint": "thumb zone จากงานวิจัยจริง, gesture ต้องมีทางเลือก (WCAG 2.5.1), haptic feedback"
+      "status": "in-progress",
+      "hint": "thumb zone จากงานวิจัยจริง, gesture ต้องมีทางเลือก (WCAG 2.5.1), haptic feedback",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-14T06:34:30Z"
     },
     {
       "slug": "checkout-payment-ux",
       "title": "Checkout และ payment UX",
       "category": "patterns",
       "priority": 3,
-      "status": "todo",
-      "hint": "Baymard findings, guest checkout, ค่าส่งที่เห็นก่อน, PromptPay/QR บริบทไทย, trust signals"
+      "status": "in-progress",
+      "hint": "Baymard findings, guest checkout, ค่าส่งที่เห็นก่อน, PromptPay/QR บริบทไทย, trust signals",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-14T06:34:30Z"
     },
     {
       "slug": "auth-login-signup",
       "title": "Login, sign-up และ authentication UX",
       "category": "forms",
       "priority": 3,
-      "status": "todo",
-      "hint": "passkeys, magic link, OTP (autocomplete=one-time-code), password rules, WCAG 3.3.8"
+      "status": "in-progress",
+      "hint": "passkeys, magic link, OTP (autocomplete=one-time-code), password rules, WCAG 3.3.8",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-14T06:34:30Z"
     },
     {
       "slug": "settings-preferences",

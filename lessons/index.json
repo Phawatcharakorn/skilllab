@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-color-palette-building.html",
+    "track": "uxui",
+    "slug": "color-palette-building",
+    "title": "สร้าง palette และ color tokens",
+    "category": "color",
+    "night": "2026-12-13",
+    "summary": "สร้าง palette ด้วยสเกล OKLCH ตรึง L ร่วมทุก hue, semantic bg/text/solid, token 3 ชั้น และตาราง contrast ทั้งชุด"
+  },
+  {
     "file": "lessons/2026-12-13-shadow-elevation-depth.html",
     "track": "uxui",
     "slug": "shadow-elevation-depth",

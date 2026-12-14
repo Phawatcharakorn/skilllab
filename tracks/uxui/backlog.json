@@ -620,10 +620,12 @@
       "title": "สร้าง palette และ color tokens",
       "category": "color",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "OKLCH/HSL ramp, tint/shade, semantic colors, ทดสอบ contrast ทั้งชุด",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T06:34:30Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-color-palette-building.html"
+      ]
     },
     {
       "slug": "type-scale-fluid",

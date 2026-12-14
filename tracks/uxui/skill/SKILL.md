@@ -270,6 +270,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ของที่เกี่ยวกันชิดเส้นร่วมเส้นเดียว (เส้นซ้ายหลัก 1-2 เส้น/หน้า) ตัวเลขชิดขวา ไม่กึ่งกลางย่อหน้ายาว; heading ชิดเนื้อหาที่นำมากกว่าย่อหน้าก่อนหน้า; ระยะตั้งชื่อตามบทบาท (ในกลุ่ม < ระหว่างกลุ่ม < section) จาก scale เดียว ใช้ `lh` เป็นหน่วยจังหวะได้
 - optical alignment: play/สามเหลี่ยมเลื่อนเข้าหาศูนย์ถ่วง วงกลมขยายเล็กน้อย icon จัดตาม cap/x-height ปรับด้วยตา+blur test ไม่ใช่สูตร; `text-box-trim` เพิ่งเป็น Baseline ต้องมี fallback, `line-height-step`/`block-step` ยังเป็นร่าง ห้ามใช้ production; ไม่มีเลข whitespace "ที่เหมาะ" และไม่บังคับ baseline grid ทุกพิกเซล
 
+## 36. จิตวิทยาสีและวัฒนธรรม: `references/color-psychology-culture.md` (สี `color-theory-ui.md`, ตาบอดสี `color-blindness.md`) — สีสื่อความหมายคู่ข้อความ/icon เสมอ (WCAG 1.4.1); ห้ามอ้างว่า "แดงทำให้สอบแย่" (meta-analysis ≈ 0 หลังแก้ bias) หรือ "แดงเพิ่มยอดขาย" (ขึ้นกับความลึกส่วนลด) ต้อง A/B; สีประจำวันไทยเป็นธรรมเนียม ไม่ใช่สี status; สี sale แยกจาก error ด้วยข้อความ/รูปทรง
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -279,9 +281,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ครบทุก state: empty, loading, error, focus-visible; โหลด: ไม่มี layout shift, ภาพ LCP ไม่ lazy (หมวด 32)
 - [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
 - [ ] a11y: ใช้คีย์บอร์ดได้ทั้งหน้า เห็น focus ไม่ถูกบัง เป้ากด ≥ 24px, alt/ชื่อ control ครบ, `prefers-reduced-motion` ใช้งานได้; ไล่ screen reader แล้ว: landmark ครบ, control มีชื่อ+role+state, status ถูกประกาศ
-- [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท
-- [ ] ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก
-- [ ] navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่
+- [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท | ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก | navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่
 - [ ] ไล่ Nielsen 10 heuristics กับ flow หลักแล้วไม่มีปัญหา severity ≥ 3
 - [ ] ของที่เน้นมี 1 จุดต่อกลุ่ม ต่างด้วยหลายสัญญาณ ไม่ใช่สีอย่างเดียว และไม่เหมือนโฆษณา; ภาพทุกภาพมีหน้าที่ มี width/height หรือ aspect-ratio, ครอปไม่ตัดจุดสนใจ และผ่านทดสอบ generic
 - [ ] ไม่มี deceptive pattern: ตัวเลือกยินยอม/ปฏิเสธเท่ากัน ไม่ติ๊กไว้ก่อน ถอน/ยกเลิกง่ายเท่าสมัคร ราคาไม่ซ่อน

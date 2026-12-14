@@ -140,10 +140,12 @@
       "title": "จิตวิทยาสีและวัฒนธรรม",
       "category": "color",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "แยกสิ่งที่มีงานวิจัยรองรับออกจากความเชื่อ, ความหมายสีในบริบทไทย (สีประจำวัน, แดง=ราคา/ลด)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:03Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-color-psychology-culture.html"
+      ]
     },
     {
       "slug": "dark-mode",

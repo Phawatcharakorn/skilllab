@@ -9,6 +9,15 @@
     "summary": "Whitespace จัดกลุ่ม, เส้น alignment ร่วม, vertical rhythm ด้วย lh และ optical alignment พร้อมข้อจำกัดของ text-box-trim และ line-height-step"
   },
   {
+    "file": "lessons/2026-12-13-color-psychology-culture.html",
+    "track": "uxui",
+    "slug": "color-psychology-culture",
+    "title": "จิตวิทยาสีและวัฒนธรรม",
+    "category": "color",
+    "night": "2026-12-13",
+    "summary": "แยกหลักฐานจิตวิทยาสี (meta-analysis แดง≈0, ส่วนลดลึก/ตื้น) ออกจากความเชื่อ และสีในบริบทไทย (สีประจำวัน ไว้ทุกข์ แดง=ราคา)"
+  },
+  {
     "file": "lessons/2026-12-13-cards-lists-content-layout.html",
     "track": "uxui",
     "slug": "cards-lists-content-layout",

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จิตวิทยาสีและวัฒนธรรม · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.days { display: grid; gap: var(--s2); margin: var(--s4) 0; }
+.day { display: grid; grid-template-columns: 7rem 1fr 6rem; gap: var(--s3); align-items: center; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); }
+.chip { height: 2.25rem; border-radius: var(--radius); border: 1px solid var(--line-strong); display: flex; align-items: center; padding: 0 var(--s3); font-weight: 600; }
+.verdict { font-family: var(--mono); font-size: .875rem; }
+.ok-t { color: var(--ok); } .no-t { color: var(--bad); }
+.tag { display: inline-block; padding: var(--s1) var(--s3); border-radius: var(--radius); font-weight: 700; border: 2px solid currentColor; }
+.range-row { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; margin-bottom: var(--s3); }
+@media (max-width: 560px) { .day { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · สีและวัฒนธรรม · คืนวันที่ 2026-12-13</p>
+  <h1>จิตวิทยาสีและวัฒนธรรม</h1>
+  <p class="lede">เรามักได้ยินว่า "แดงเร่งให้ซื้อ" หรือ "น้ำเงินน่าเชื่อถือ" แต่พอไล่ดูงานวิจัยจริง บางข้อยืนไม่อยู่ บางข้อขึ้นกับบริบท บทเรียนนี้แยกให้เห็นว่าอะไรมีหลักฐาน อะไรเป็นแค่ความเชื่อ และสีในบริบทไทยทำงานอย่างไร</p>
+
+  <h2>หลักการ: แบ่งเป็น 3 ชั้นหลักฐาน</h2>
+  <ul>
+    <li><strong>มีงานรองรับพอสมควร:</strong> คนทั่วโลกมีแบบแผนการจับคู่สีกับอารมณ์ร่วมกันค่อนข้างมาก (Jonauskaite et al. 2020: 4,598 คน 30 ชาติ ความคล้ายเฉลี่ย r = .88) แต่ "ชาติ" ทำนายผลได้เพิ่ม และชาติที่ภาษาหรือพรมแดนใกล้กันจะคล้ายกันกว่า</li>
+    <li><strong>มีงานวิจัยแต่ไม่นิ่ง:</strong> แดงทำให้คะแนนสอบตก, แดงช่วยงานละเอียด/น้ำเงินช่วยงานสร้างสรรค์</li>
+    <li><strong>ความเชื่อ/ธรรมเนียม:</strong> สีประจำวัน, สีมงคล, "สีนี้น่าเชื่อถือ" ใช้ได้ถ้าผู้ใช้กลุ่มนั้นรู้จักจริง แต่ไม่ใช่ผลวัดว่าได้ผลกับพฤติกรรม</li>
+  </ul>
+
+  <h2>ทำไมถึงต้องระวัง</h2>
+  <p>Elliot และคณะ (2007) รายงานว่าเห็นสีแดงก่อนสอบทำให้คะแนนแย่ลง แต่ meta-analysis ของ Gnambs (2020) รวม 22 งาน 38 กลุ่ม พบผลเฉลี่ย Δ = −0.13 ก่อนแก้ publication bias และเหลือ ≈ 0 หลังแก้ งานแรกๆ ขนาดผลใหญ่กว่างานหลังๆ ซึ่งเป็นลายเซ็นของ bias งานของ Mehta &amp; Zhu (2009) ที่ว่าแดงช่วยงานละเอียด น้ำเงินช่วยงานสร้างสรรค์ ก็มี replicate ไม่สำเร็จ และงานหลังบอกว่าผลขึ้นกับความยากของงาน</p>
+  <p>เรื่องราคา Puccinelli et al. (2013) พบว่าผู้ชายมองว่าประหยัดกว่าเมื่อราคาเป็นแดงเทียบกับดำ แต่ผลลดลงเมื่อใส่ใจงานสูง ส่วน Kim &amp; Jang (2022) พบว่าแดงได้เปรียบเมื่อลดลึก (30–40%) แต่เสียเปรียบเมื่อลดตื้น (3–5%) ตัวอย่างเป็นนักศึกษา/MTurk 123–185 คนและใช้สินค้าเดียว จึงเป็นสัญญาณ ไม่ใช่กฎ</p>
+
+  <h2>สีในบริบทไทย</h2>
+  <ul>
+    <li><strong>สีประจำวัน:</strong> อาทิตย์ แดง · จันทร์ เหลือง/ครีม · อังคาร ชมพู · พุธ เขียว · พฤหัสฯ ส้ม · ศุกร์ ฟ้า · เสาร์ ม่วง เป็นธรรมเนียมที่เชื่อมกับดาวพระเคราะห์และสีประจำพระชนมวาร ไม่ใช่ประกาศทางการ และตำราบางสายใช้ชุดสีต่างกัน</li>
+    <li><strong>สีไว้ทุกข์:</strong> ชุดดำเป็นธรรมเนียมที่รับจากตะวันตกในหมู่ชนชั้นสูงสมัยรัชกาลที่ 5 แล้วแพร่สู่คนเมือง ก่อนหน้านั้นนิยมขาวหรือไม่ตายตัว</li>
+    <li><strong>แดง = ราคา/ลดราคา:</strong> เป็น convention ที่เห็นทั่วไปในร้านค้า ไม่พบแหล่งไทยที่วัดว่าได้ผลจริง อย่าเขียนว่า "คนไทยชอบแดง"</li>
+  </ul>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p><strong>1) สีประจำวันผ่าน contrast ไหม</strong> เลือกสีตัวอักษรบนพื้นขาว ดูอัตราส่วนจริง (เกณฑ์ข้อความปกติ 4.5:1) ปรับความเข้มด้วยแถบด้านล่าง</p>
+    <div class="range-row">
+      <label for="dark">ความเข้ม (ผสมดำ)</label>
+      <input type="range" id="dark" min="0" max="70" value="0">
+      <output id="darkOut" for="dark">0%</output>
+    </div>
+    <div class="days" id="days" aria-live="polite"></div>
+
+    <hr>
+    <p><strong>2) ป้ายลดราคาแดง vs เทา ที่ส่วนลดต่างกัน</strong> ตัวเลข/ข้อความต้องสื่อได้เองก่อนสี</p>
+    <div class="range-row">
+      <label for="disc">ส่วนลด</label>
+      <input type="range" id="disc" min="3" max="50" value="30">
+      <output id="discOut" for="disc">30%</output>
+    </div>
+    <p>
+      <span class="tag" style="color:#b3261e" id="tagRed"></span>
+      <span class="tag" style="color:#4f4a40" id="tagGray"></span>
+    </p>
+    <p class="small muted" id="discNote"></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <p><span class="tag" style="color:#b3261e">ลด 30%</span> <s class="muted">฿1,200</s> <strong>฿840</strong></p>
+      <p class="small">มีข้อความ ตัวเลข และราคาเดิมขีดฆ่า สีช่วยเสริม</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <p><span style="color:#d9a0a0;font-weight:700">฿840</span></p>
+      <p class="small">ใช้สีแดงอ่อนบอกลดราคาอย่างเดียว contrast ต่ำ ไม่มีข้อความ ตาบอดสีหรือหน้าจอแสงจ้าอ่านไม่ออก</p></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>อย่าอ้างว่าแดงทำให้สอบแย่ลงเพื่อเลี่ยงสีแดงในคะแนน/แบบทดสอบ หลักฐานรวมใกล้ศูนย์</li>
+    <li>สีแดงที่ใช้เป็น error ในแอปอาจชนกับสีลดราคา ใช้ข้อความและรูปทรงแยกบทบาท</li>
+    <li>แหล่งไทยที่ใช้เป็นนิตยสารวัฒนธรรม/สื่อ ไม่ใช่งานวัดผลพฤติกรรม</li>
+    <li>ตารางสีกับความหมายใน blog ส่วนมากไม่มีที่มา ใช้กับตลาดจริงหลังทดสอบ</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>สีที่สื่อสถานะมีข้อความหรือ icon คู่ (WCAG 1.4.1)</li>
+    <li>ไม่ใช้ผลวิจัยที่ replicate ไม่ได้เป็นเหตุผลเลือก hue</li>
+    <li>สี sale แยกจากสี error ด้วยข้อความ/รูปทรง และไม่ใช้แดงดันดีลที่ลดน้อย</li>
+    <li>สีประจำวันเป็นธีม/เนื้อหาเสริม ผู้ใช้เปลี่ยนได้ และตัวอักษรผ่าน 4.5:1</li>
+    <li>ตลาดใหม่: ทดสอบการเข้าใจสีกับผู้ใช้จริง ไม่ยกตารางความหมายสีมาใช้ตรงๆ</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7704521/">Limited evidence for the effect of red color on cognitive performance: A meta-analysis</a> — Gnambs, 2020</li>
+    <li><a href="https://eprints.whiterose.ac.uk/id/eprint/169496/">Universal patterns in color-emotion associations</a> — Jonauskaite et al., 2020</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/19197022/">Blue or red? Effect of color on cognitive task performances</a> — Mehta &amp; Zhu, Science 2009</li>
+    <li><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.1019163/full">Disadvantages of red: color congruence in comparative price advertising</a> — Kim &amp; Jang, 2022</li>
+    <li><a href="https://researchportal.bath.ac.uk/en/publications/are-men-seduced-by-red-the-effect-of-red-versus-black-prices-on-p/">Are men seduced by red?</a> — Puccinelli et al., 2013</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">Understanding SC 1.4.1 Use of Color</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://en.wikipedia.org/wiki/Colors_of_the_day_in_Thailand">Colors of the day in Thailand</a> — Wikipedia</li>
+    <li><a href="https://www.silpa-mag.com/old-photos-tell-the-historical-story/article_15133">สีไว้ทุกข์ในสมัยรัชกาลที่ 5 ไม่ได้มีแค่ขาวกับดำ</a> — ศิลปวัฒนธรรม</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var days = [["อาทิตย์", "#ff0000"], ["จันทร์", "#ffd400"], ["อังคาร", "#ff69b4"], ["พุธ", "#2ecc40"], ["พฤหัสฯ", "#ff8c00"], ["ศุกร์", "#4aa8ff"], ["เสาร์", "#8a2be2"]];
+  function lin(c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lum(r, g, b) { return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b); }
+  function parse(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  var box = document.getElementById("days"), slider = document.getElementById("dark"), out = document.getElementById("darkOut");
+  function render() {
+    var k = slider.value / 100; out.textContent = slider.value + "%"; box.innerHTML = "";
+    days.forEach(function (d) {
+      var rgb = parse(d[1]).map(function (v) { return Math.round(v * (1 - k)); });
+      var ratio = (1.05) / (lum(rgb[0], rgb[1], rgb[2]) + 0.05);
+      var pass = ratio >= 4.5, css = "rgb(" + rgb.join(",") + ")";
+      var row = document.createElement("div"); row.className = "day";
+      var n = document.createElement("span"); n.textContent = d[0];
+      var c = document.createElement("span"); c.className = "chip"; c.style.color = css; c.style.background = "#fff"; c.textContent = "ข้อความสีวัน" + d[0];
+      var v = document.createElement("span"); v.className = "verdict " + (pass ? "ok-t" : "no-t");
+      v.textContent = ratio.toFixed(2) + ":1 " + (pass ? "ผ่าน" : "ไม่ผ่าน");
+      row.appendChild(n); row.appendChild(c); row.appendChild(v); box.appendChild(row);
+    });
+  }
+  slider.addEventListener("input", render); render();
+  var disc = document.getElementById("disc");
+  function tags() {
+    var v = disc.value;
+    document.getElementById("discOut").textContent = v + "%";
+    document.getElementById("tagRed").textContent = "ลด " + v + "% (แดง)";
+    document.getElementById("tagGray").textContent = "ลด " + v + "% (เทา)";
+    document.getElementById("discNote").textContent = v >= 25 ?
+      "ลดลึก: งานของ Kim & Jang พบว่าแดงช่วยให้ดีลน่าสนใจขึ้น (กลุ่มตัวอย่างเล็ก)" :
+      "ลดตื้น: งานเดียวกันพบว่าแดงทำให้ดีลดูน่าสนใจน้อยลง ให้ข้อความและราคาทำหน้าที่ก่อน";
+  }
+  disc.addEventListener("input", tags); tags();
+})();
+</script>
+</body>
+</html>

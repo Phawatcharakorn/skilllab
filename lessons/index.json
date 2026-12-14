@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-notifications-toasts.html",
+    "track": "uxui",
+    "slug": "notifications-toasts",
+    "title": "Notification, toast และ banner",
+    "category": "interaction",
+    "night": "2026-12-13",
+    "summary": "เลือก toast/inline/banner/modal ตามความด่วน, toast หายเองได้เมื่อมีข้อมูลที่อื่น (WCAG 2.2.1), role=status ไม่ย้าย focus, Undo ต้องนานกว่า, push ขอสิทธิ์เมื่อพร้อมและปิดได้ในแอป"
+  },
+  {
     "file": "lessons/2026-12-13-modals-dialogs-sheets.html",
     "track": "uxui",
     "slug": "modals-dialogs-sheets",

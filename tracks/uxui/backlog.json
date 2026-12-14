@@ -550,10 +550,12 @@
       "title": "Notification, toast และ banner",
       "category": "interaction",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ระดับความสำคัญ, เวลาแสดง (WCAG 2.2.1), role=status, undo ใน toast, push notification ไม่รบกวน",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:38Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-notifications-toasts.html"
+      ]
     },
     {
       "slug": "loading-skeleton-perceived-performance",

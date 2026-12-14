@@ -247,13 +247,18 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - initial focus: ย้อนกลับไม่ได้ → โฟกัส Cancel; เนื้อหายาว → โฟกัสหัวข้อ; Cancel ซ้าย / primary เดียวขวา ป้ายเป็นกริยา (ไม่ใช่ OK ลอยๆ)
 - sheet มือถือ: มีปุ่ม X + รองรับ Back, ไม่ใช้แทนหน้า, ห้ามอ้างว่า "เอื้อมง่าย" เป็นเหตุผล (NN/g: ส่วนใหญ่ไม่จริง)
 
-
 ## 30. Landing page และ Marketing page: `references/landing-pages.md` (ปุ่ม `buttons-ctas.md`, ภาพ `imagery-illustration.md`, dark pattern `dark-patterns-ethics.md`)
 - hero ต้องตอบ 3 ข้อโดยไม่เลื่อน: คืออะไร / ทำไมเลือก / ทำอะไรต่อ (headline = สิ่งที่ทำ+ผลลัพธ์, ไม่ใช่ "ยินดีต้อนรับ"/คำคม); CTA หลัก 1 ปุ่ม ป้ายเป็นกริยา; ทดสอบด้วยคนที่ไม่รู้จักแบรนด์ 5 วินาที (เป็นวิธีทดสอบ ไม่ใช่ผลวิจัย; ตัวเลขที่มีต้นทางคือ 10 วิ, Nielsen 2011)
 - ภาพ hero = ผลิตภัณฑ์/screenshot จริง, ไม่ `loading="lazy"` ที่ภาพ LCP, ใส่ width/height, LCP ≤ 2.5 วิ (web.dev)
 - section ละประเด็นเดียว หัวข้อขึ้นต้นด้วยคำที่มีข้อมูล; ลำดับตั้งต้น hero → proof → ประโยชน์/วิธีทำงาน → proof เต็ม → ราคา → FAQ → CTA (แนวปฏิบัติ ไม่ใช่กฎ)
 - social proof ต้องจริง เจาะจง ตรวจสอบได้ (ชื่อ+ผลลัพธ์ หรือลิงก์แพลตฟอร์มภายนอก) วางใกล้จุดตัดสินใจ; ห้าม placeholder/รีวิวปลอม/ตัวเลขแต่ง ไม่มีของจริงให้ตัด section ทิ้ง
 - ตรวจ AI template: gradient ม่วง→น้ำเงินเป็นค่าเริ่มต้น, ฟอนต์เดียวทั้งหน้า, การ์ด 3 ใบเท่ากัน, ทุก section จัดกลางเหมือนกัน, headline คลุมเครือ; แก้ด้วย token ของแบรนด์ + ให้ 1 ชิ้นเด่น + เนื้อหาจริง
+
+## 31. Notification, toast และ banner: `references/notifications-toasts.md` (status `states-feedback.md`, ARIA `screen-readers-aria.md`, modal `modals-dialogs-sheets.md`)
+- เลือกตามความเร่งด่วน: ผลเบาๆ → `role="status"`/toast; error → inline/banner คงอยู่จนแก้ (ห้าม toast เป็นที่เดียว); ต้องตัดสินใจ → modal; banner ทีละอัน ปิดได้ ไม่ sticky
+- toast หายเองได้เมื่อผู้ใช้รู้ข้อมูลเดียวกันทางอื่น (WCAG 2.2.1); ไม่งั้นต้องปิดเอง/ขยายเวลาได้ ไม่มี spec กำหนดวินาที (Material 4–10 วิ ไม่ใช่เกณฑ์ WCAG) แบบมี Undo ให้นานกว่า, ≤ 3 บรรทัด, ทีละอัน, ใช้คีย์บอร์ดถึง
+- ประกาศด้วย region `role="status"` ที่อยู่ใน DOM ตั้งแต่โหลดและไม่ย้าย focus; `role="alert"` เฉพาะ error ด่วน (ใช้กับเรื่องไม่สำคัญ = failure 4.1.3)
+- push: ขอสิทธิ์หลังผู้ใช้เห็นคุณค่า + บอกว่าจะส่งอะไร, รวมกลุ่มเมื่อมีหลายอัน, ส่งเฉพาะที่เกี่ยวข้อง, ตั้งค่า/ปิดได้ในแอป
 
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
@@ -281,6 +286,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด)
 - [ ] modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน
 - [ ] landing page: hero ผ่านทดสอบ 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริงและเจาะจง, ภาพ hero ไม่ lazy และ LCP ≤ 2.5 วิ
+- [ ] notification: error ไม่อยู่แค่ใน toast, toast ที่หายเองมีข้อมูลซ้ำที่อื่น/ขยายเวลาได้, ประกาศผ่าน `role="status"` โดยไม่ย้าย focus, push ปิดได้ในแอป
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References
@@ -288,7 +294,6 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 
 ## 23. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`
 - progress bar/step ต้อง**ตรงความจริง** บอก "ขั้นที่ x จาก y" เป็นข้อความ ใช้ `<progress>` + label; ห้ามเติมเร็วแล้วค้าง, ถอยหลัง, ค้างที่ 100% ถ้าวัดไม่ได้ใช้ indeterminate
-- รอ > ~1 วิ ใส่ตัวบอก: 2-10 วิ spinner, ≥ 10 วิ percent-done + ปุ่มหยุด (NN/g)
 - checklist onboarding 3-7 ข้อ (แนวปฏิบัติ) แต่ละข้อมีปุ่มพาไปทำ, ข้าม/ซ่อน/กลับมาดูได้ ไม่บล็อกงานหลัก; ซ่อนเมื่อครบ
 - ให้ความคืบหน้าเริ่มต้น (endowed progress) ได้เฉพาะที่ **เสร็จจริง** ห้ามแต่งแถบ
 - ห้ามอ้างว่า Zeigarnik "พิสูจน์ว่าจำงานค้างได้ดีกว่า" (meta-analysis 2025 ไม่พบ) ใช้ Ovsiankina: บันทึก draft + ปุ่ม "ทำต่อ"; ห้าม nag, แถบปลอม, เป้าที่ไม่มีวันครบ (dark pattern ดูหมวด 21)

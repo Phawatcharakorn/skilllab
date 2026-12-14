@@ -9,6 +9,15 @@
     "summary": "เป้ากด ≥1 cm จริง (24px = AA, 44px = AAA/HIG), gesture ต้องมีทางเลือก single-pointer (WCAG 2.5.1/2.5.7/2.5.2/2.5.4), thumb zone เป็นแค่แนวคิดที่ผู้เขียนถอนแผนภาพ, haptic ต้องเสริม สั้น ปิดได้ และ navigator.vibrate ไม่มีบน iOS"
   },
   {
+    "file": "lessons/2026-12-13-cognitive-biases-ux.html",
+    "track": "uxui",
+    "slug": "cognitive-biases-ux",
+    "title": "Cognitive bias ที่ใช้ใน UX (อย่างมีจริยธรรม)",
+    "category": "laws",
+    "night": "2026-12-13",
+    "summary": "Anchoring/default/framing/social proof/choice overload ใช้ได้เมื่อข้อมูลจริง โปร่งใส ย้อนกลับง่าย และผู้ใช้ได้ประโยชน์ด้วย; ผล choice overload (6 vs 24) ถูก meta-analysis ท้าทาย จึงต้อง A/B"
+  },
+  {
     "file": "lessons/2026-12-13-type-scale-fluid.html",
     "track": "uxui",
     "slug": "type-scale-fluid",

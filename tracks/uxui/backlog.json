@@ -700,10 +700,12 @@
       "title": "Cognitive bias ที่ใช้ใน UX (อย่างมีจริยธรรม)",
       "category": "laws",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "anchoring, default effect, framing, social proof, choice overload ต่างจาก dark pattern อย่างไร",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T06:35:08Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-cognitive-biases-ux.html"
+      ]
     },
     {
       "slug": "ux-metrics-analytics",

@@ -52,3 +52,6 @@
 {"ts": "2026-12-14T06:37:34+00:00", "night": "2026-12-13", "track": "uxui", "slug": "color-palette-building", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-color-palette-building.html", "sources": 10, "model": "sonnet"}
 {"ts": "2026-12-14T06:40:54+00:00", "night": "2026-12-13", "track": "uxui", "slug": "type-scale-fluid", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-type-scale-fluid.html", "sources": 10, "model": "sonnet"}
 {"ts": "2026-12-14T06:44:31+00:00", "night": "2026-12-13", "track": "uxui", "slug": "touch-gestures-haptics", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-touch-gestures-haptics.html", "sources": 14, "model": "sonnet"}
+{"ts": "2026-12-14T06:38:33+00:00", "night": "2026-12-13", "track": "uxui", "slug": "settings-preferences", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-settings-preferences.html", "sources": 12, "model": "sonnet"}
+{"ts": "2026-12-14T06:42:32+00:00", "night": "2026-12-13", "track": "uxui", "slug": "charts-data-viz-ux", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-charts-data-viz-ux.html", "sources": 14, "model": "sonnet"}
+{"ts": "2026-12-14T06:45:18+00:00", "night": "2026-12-13", "track": "uxui", "slug": "cognitive-biases-ux", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-cognitive-biases-ux.html", "sources": 13, "model": "sonnet"}

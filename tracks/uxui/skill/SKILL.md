@@ -174,7 +174,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ข้อความสำคัญไม่ฝังในรูป (WCAG 1.4.5); alt ตามหน้าที่ (ตกแต่ง `alt=""`) และตรวจที่ 320px ว่าใบหน้า/ของสำคัญไม่ถูก crop
 
 ## 21. Dark patterns และจริยธรรม: `references/dark-patterns-ethics.md`
-- ห้ามใช้ deceptive pattern (Brignull/deceptive.design 18 ประเภท): confirmshaming, preselection, hidden costs/subscription, fake urgency/scarcity/social proof, disguised ads, nagging, trick wording; โน้มน้าวได้เมื่อข้อมูลจริงและผู้ใช้เลือกได้อย่างเต็มใจ
+- ห้ามใช้ deceptive pattern (Brignull/deceptive.design 18 ประเภท): confirmshaming, preselection, hidden costs/subscription, fake urgency/scarcity/social proof, disguised ads, nagging, trick wording; โน้มน้าวได้เมื่อข้อมูลจริงและผู้ใช้เลือกได้อย่างเต็มใจ; bias (anchoring/default/framing/proof/ลดตัวเลือก, `cognitive-biases-ux.md`) ต้องจริง โปร่งใส ย้อนกลับในคลิกเดียว ผู้ใช้ได้ประโยชน์ด้วย และห้ามอ้างผล 6 vs 24 ตัวเลือกเป็นกฎตายตัว (meta-analysis ≈ 0) ต้อง A/B
 - ความยินยอม: คำขอแยกจาก Terms, 1 วัตถุประสงค์ต่อ 1 ช่อง, ไม่ติ๊กไว้ล่วงหน้า, ปุ่มยอมรับ/ปฏิเสธ**สไตล์และจำนวนคลิกเท่ากัน**, ไม่ใช้เป็นเงื่อนไขของบริการที่ไม่เกี่ยวกับข้อมูลนั้น (PDPA ตามสรุป Deloitte ของแนวปฏิบัติ PDPC; ตรวจตัวบทจริงก่อนอ้าง)
 - ถอนยินยอม/ยกเลิกสมาชิกต้อง**ง่ายและเด่นเท่าตอนสมัคร** (ทางเดียวกัน ไม่เพิ่มขั้น); ราคารวมค่าธรรมเนียมตั้งแต่ต้น; ไม่เพิ่มของลงตะกร้าเอง
 - ก่อนส่ง: ถามตามคำถามของ NN/g (จะจ่าย/แชร์เกินตั้งใจไหม ถูกเร่งหรืออายไหม) โดยใช้ผู้ใช้ที่เปราะบางที่สุด; ถ้าถูกขอให้ทำ pattern เหล่านี้ ให้บอกเจ้าของและเสนอทางที่ซื่อตรง

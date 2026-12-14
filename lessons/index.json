@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-goal-gradient-zeigarnik.html",
+    "track": "uxui",
+    "slug": "goal-gradient-zeigarnik",
+    "title": "Goal-Gradient และ Zeigarnik Effect",
+    "category": "laws",
+    "night": "2026-12-13",
+    "summary": "Goal-Gradient และ Endowed Progress มีหลักฐานจริง ส่วน Zeigarnik ด้านความจำไม่ถูกยืนยันโดย meta-analysis 2025 จึงออกแบบ progress ให้ตรงความจริงและเลี่ยง dark pattern"
+  },
+  {
     "file": "lessons/2026-12-13-search-filter.html",
     "track": "uxui",
     "slug": "search-filter",

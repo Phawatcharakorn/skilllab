@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal-Gradient และ Zeigarnik Effect · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); background: var(--card); }
+  .ctl { display: flex; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s3); align-items: center; }
+  .ctl label { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
+  .btn { font: inherit; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mock progress { width: 100%; height: 10px; accent-color: var(--accent); }
+  .mock .cap { display: flex; justify-content: space-between; font-size: .9375rem; color: var(--ink-2); margin: 0 0 var(--s2); }
+  .cl { list-style: none; margin: var(--s3) 0; padding: 0; }
+  .cl li { display: flex; gap: var(--s3); align-items: center; padding: var(--s2) 0; border-bottom: 1px solid var(--line); min-height: 44px; }
+  .cl .done { color: var(--ink-2); text-decoration: line-through; }
+  .status { font-size: .9375rem; color: var(--ink-2); min-height: 1.7em; margin: var(--s3) 0 0; }
+  .stamps { display: flex; gap: 6px; flex-wrap: wrap; margin: var(--s3) 0; }
+  .stamps span { width: 28px; height: 28px; border: 1.5px solid var(--line-strong); border-radius: 50%; display: inline-block; }
+  .stamps span.on { background: var(--accent); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · กฎและหลักจิตวิทยา · คืนวันที่ 2026-12-13</p>
+  <h1>Goal-Gradient และ Zeigarnik Effect</h1>
+  <p class="lede">เวลาเห็นว่าใกล้ถึงเส้นชัย เราจะเร่งขึ้นเอง และเวลางานค้างอยู่ เราอยากกลับไปทำให้จบ progress bar กับ checklist ใช้แรงนี้ได้ แต่แรงเดียวกันก็ใช้หลอกได้ง่ายมาก บทนี้แยกว่าอะไรมีงานวิจัยรองรับ อะไรเป็น myth และเส้นไหนที่ไม่ควรข้าม</p>
+
+  <h2>หลักการ</h2>
+  <p><b>Goal-Gradient:</b> ยิ่งเหลือระยะถึงเป้าน้อย ยิ่งพยายามมากขึ้น ต้นทางคือการทดลองหนูวิ่งทางตรงในยุค 1930s ที่หนูวิ่งเร็วขึ้นเมื่อใกล้กล่องอาหาร</p>
+  <p><b>Endowed Progress:</b> ถ้าให้ความคืบหน้าเริ่มต้นแก่คน (ที่มีเหตุผลรองรับ) เขาจะพยายามต่อมากกว่า แม้งานที่เหลือเท่าเดิม</p>
+  <p><b>Zeigarnik / Ovsiankina:</b> Zeigarnik (ทศวรรษ 1920) รายงานว่าคนจำงานที่ถูกขัดจังหวะได้ดีกว่างานที่เสร็จ ส่วน Ovsiankina พบว่าคนมีแนวโน้มกลับไปทำงานที่ค้างต่อ สองอย่างนี้มักถูกเหมารวมเป็นอันเดียวกัน แต่หลักฐานปัจจุบันไม่เท่ากัน (ดูข้อควรระวัง)</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p><b>Kivetz, Urminsky และ Zheng (2006)</b> ศึกษาบัตรสะสมแต้มกาแฟของร้านในมหาวิทยาลัย: ซื้อครบ 10 แก้วได้ฟรี 1 แก้ว พบว่าเวลาระหว่างการซื้อสั้นลงราว 20% จากแสตมป์แรกถึงสุดท้าย บัตรที่แค่นับยอดโดยไม่มีรางวัลไม่ทำให้คนเร่ง และหลังรับรางวัลคนชะลอลงแล้วเร่งใหม่ในรอบถัดไป</p>
+  <p>อีกการทดลองให้บัตร 12 ช่องที่แถมแสตมป์ 2 ดวง (ต้องซื้อ 10 ครั้งเท่ากับบัตร 10 ช่อง) กลุ่มแถมเสร็จเร็วกว่า: เฉลี่ย 12.7 วัน เทียบ 15.6 วัน (ตามสรุปของ Chicago Booth Review) แหล่งอื่นรายงาน median ที่ 10 เทียบ 15 วัน ตัวเลขไม่ตรงกันแต่ทิศทางเหมือนกัน จึงควรจำแค่ทิศทางว่า "การรู้สึกว่าเริ่มไปแล้ว" ช่วยได้</p>
+  <p><b>Nunes และ Drèze (2006)</b> ทดลองที่ร้านล้างรถ แจกบัตร 300 ใบ: 8 ช่อง กับ 10 ช่องที่ปั๊มให้แล้ว 2 ช่อง ซึ่งต้องล้าง 8 ครั้งเท่ากัน กลุ่มที่ถูกปั๊มให้ก่อนมีแนวโน้มทำจนครบมากกว่า (เราอ่านจากแหล่งรอง ตัวเลข 82% ที่ลอยในบล็อกตรวจไม่ได้ จึงไม่อ้าง)</p>
+  <p>ในงานจริง ผลนี้เกิดกับ <b>บัตรที่มีรางวัลจริง</b> ไม่ได้แปลว่า progress bar ทุกชิ้นเพิ่ม conversion ต้องทดสอบกับ flow ของคุณ</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3 style="margin-top:0">1. แถบความคืบหน้า: ตรงความจริง vs หลอก</h3>
+    <p>กด "ทำขั้นต่อไป" เพื่อเดินทีละขั้น (4 ขั้น) สลับโหมดดูว่าแถบสื่อสารเรื่องจริงหรือไม่ และใช้คีย์บอร์ดได้ (Tab แล้ว Enter)</p>
+    <div class="ctl" role="radiogroup" aria-label="โหมดแถบความคืบหน้า">
+      <label><input type="radio" name="mode" value="honest" checked> ตรงความจริง</label>
+      <label><input type="radio" name="mode" value="fake"> หลอก (เริ่มสูง ขยับเร็วแล้วค้าง)</label>
+    </div>
+    <div class="mock">
+      <p class="cap"><span id="stepTxt">ขั้นที่ 1 จาก 4</span><span id="pctTxt"></span></p>
+      <progress id="bar" max="100" value="25" aria-label="ความคืบหน้าการตั้งค่า"></progress>
+      <div class="ctl" style="margin-top:var(--s3)">
+        <button type="button" class="btn primary" id="next">ทำขั้นต่อไป</button>
+        <button type="button" class="btn" id="reset">เริ่มใหม่</button>
+      </div>
+    </div>
+    <p class="status" id="st1" role="status"></p>
+
+    <h3>2. บัตรสะสม: แถมแสตมป์ที่มีเหตุผล</h3>
+    <p>ทั้งสองบัตรต้องซื้ออีก 8 ครั้งเท่ากัน แต่บัตรขวาเริ่มจากแสตมป์ "สมัครสมาชิก" 2 ดวงที่ได้จริง ลองเปรียบว่ารู้สึกอยากไปต่อแค่ไหน</p>
+    <div class="ctl">
+      <div><p class="small" style="margin:0">บัตร A: 8 ช่อง</p><div class="stamps" id="cardA" aria-hidden="true"></div></div>
+      <div><p class="small" style="margin:0">บัตร B: 10 ช่อง (แถม 2)</p><div class="stamps" id="cardB" aria-hidden="true"></div></div>
+    </div>
+    <button type="button" class="btn" id="buy">ซื้อ 1 ครั้ง</button>
+    <p class="status" id="st2" role="status"></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p class="cap" style="margin-bottom:var(--s2)"><b>ตั้งค่าร้านของคุณ</b><span>2 จาก 4 เสร็จแล้ว</span></p>
+        <progress max="4" value="2" aria-label="2 จาก 4 ขั้นเสร็จแล้ว"></progress>
+        <ul class="cl">
+          <li class="done">สร้างบัญชี (เสร็จ)</li>
+          <li class="done">เพิ่มชื่อร้าน (เสร็จ)</li>
+          <li>เพิ่มสินค้าชิ้นแรก <button type="button" class="btn" style="margin-left:auto">ไปเพิ่ม</button></li>
+          <li>ตั้งค่าการชำระเงิน <button type="button" class="btn" style="margin-left:auto">ไปตั้ง</button></li>
+        </ul>
+        <button type="button" class="btn">ซ่อนรายการนี้</button>
+      </div>
+      <p class="small">ขั้นที่ติ๊กไว้เสร็จจริง ทุกข้อมีปุ่มไปทำ ซ่อนได้</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p class="cap" style="margin-bottom:var(--s2)"><b>โปรไฟล์ของคุณ</b><span>80%</span></p>
+        <progress max="100" value="80" aria-label="โปรไฟล์ 80%"></progress>
+        <p style="margin:var(--s3) 0 0">เหลืออีกนิดเดียว! กรอกเบอร์โทรและที่อยู่เพื่อให้ถึง 100%</p>
+        <p class="small" style="margin:var(--s2) 0 0">(ไม่มีปุ่มปิด และให้คะแนนเต็มไม่ได้ถ้าไม่ให้ข้อมูลส่วนตัว)</p>
+      </div>
+      <p class="small">เริ่มที่ 80% โดยไม่มีเหตุผล บังคับกรอกข้อมูลเกินจำเป็น ปิดไม่ได้</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <p><b>myth: "Zeigarnik effect พิสูจน์แล้วว่าคนจำงานค้างได้ดีกว่า"</b> meta-analysis ปี 2025 (Ghibellini &amp; Meier, Humanities &amp; Social Sciences Communications) รายงานว่าไม่พบข้อได้เปรียบด้านความจำของงานที่ยังไม่เสร็จ แต่พบแนวโน้มกลับไปทำงานต่อ (Ovsiankina) Laws of UX และ NN/g ยังสอนตามนิยามเดิม ดังนั้นในงานของคุณให้ใช้เหตุผลว่า "คนอยากกลับไปทำให้จบ" ไม่ใช่ "คนจำงานค้างได้ดีกว่า" และออกแบบเป็นการช่วยให้ทำต่อได้ง่าย (บันทึก draft, ปุ่ม "ทำต่อ")</p>
+  <p><b>progress ต้องไม่โกหก:</b> NN/g เตือนว่าแถบที่เร็วแล้วค้างปลายทางทำให้หงุดหงิดและลบประโยชน์ของการมีแถบ ถ้าวัดความคืบหน้าไม่ได้ ใช้ spinner แทนเลขที่แต่งขึ้น</p>
+  <p><b>เส้นแบ่งเรื่อง dark pattern:</b> แถบปลอม, checklist ที่ปิดไม่ได้, การเตือนซ้ำๆ (nagging) และ "โปรไฟล์ 80% ตลอดไป" จัดเป็น deceptive pattern ตามที่ deceptive.design และ Mathur et al. (2019) จัดไว้ (ดูบท Dark patterns) ตรวจด้วย 3 คำถาม: ตัวเลขจริงไหม ปิด/ข้าม/ย้อนได้ไหม และถ้าผู้ใช้รู้กลไกแล้วจะยังโอเคไหม</p>
+  <p>หมายเหตุ: ข้อกล่าวหาเรื่อง progress bar ของ LinkedIn ที่เห็นในบทความและฟอรัมเป็นความเห็นของผู้ใช้ ไม่ใช่ผลวิจัย เราไม่ยืนยัน และเรายังไม่พบแหล่งภาษาไทยของเรื่องนี้ ส่วนตัวเลขขนาดตัวอย่างของงาน Kivetz ตรวจไม่ได้เพราะเปิดตัว PDF ไม่ได้</p>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>แถบ/step บอกเป็นข้อความ "ขั้นที่ x จาก y" และใช้ <code>&lt;progress&gt;</code> พร้อม label</li>
+    <li>ค่าบนแถบตรงงานจริง ไม่เร็วแล้วค้าง ไม่ถอยหลัง ไม่ค้างที่ 100%</li>
+    <li>รอ &gt; ~1 วินาที มีตัวบอก: 2-10 วินาที spinner, ≥ 10 วินาที percent-done และปุ่มหยุด</li>
+    <li>checklist onboarding 3-7 ข้อ (แนวปฏิบัติ) ทุกข้อมีปุ่มพาไปทำ และข้าม/ซ่อนได้</li>
+    <li>ความคืบหน้าเริ่มต้นต้องเสร็จจริง ไม่แต่งแถบ</li>
+    <li>บันทึก draft อัตโนมัติและมีปุ่ม "ทำต่อ" ตรงจุดที่ค้าง</li>
+    <li>ไม่มีเป้าที่ไม่มีวันครบ ไม่มี nagging ซ้ำ</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal">The Goal-Gradient Hypothesis Resurrected</a> — Kivetz, Urminsky, Zheng, Journal of Marketing Research, 2006 (แหล่งปฐมภูมิ อ่านผ่านหน้าสรุป)</li>
+    <li><a href="https://www.chicagobooth.edu/review/going-goal">Going for the Goal</a> — Chicago Booth Review</li>
+    <li><a href="https://ideas.repec.org/a/oup/jconrs/v32y2006i4p504-512.html">The Endowed Progress Effect</a> — Nunes &amp; Drèze, Journal of Consumer Research, 2006 (แหล่งปฐมภูมิ อ่านเฉพาะรายการบรรณานุกรม)</li>
+    <li>Interruption, recall and resumption: a meta-analysis of the Zeigarnik and Ovsiankina effects — Ghibellini &amp; Meier, Humanities &amp; Social Sciences Communications, 2025 (DOI 10.1057/s41599-025-05000-w)</li>
+    <li><a href="https://www.nngroup.com/articles/progress-indicators/">Progress Indicators Make a Slow System Less Insufferable</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/videos/zeigarnik-effect/">How to Use the Zeigarnik Effect in UX</a> — Feifei Liu, Nielsen Norman Group, 2024</li>
+    <li><a href="https://lawsofux.com/zeigarnik-effect/">Zeigarnik Effect</a> — Laws of UX</li>
+    <li><a href="https://news.vt.edu/content/news_vt_edu/en/articles/2011/08/082311-research-goalvisualization.html">Easy-to-visualize goal powerful motivator</a> — Virginia Tech News, 2011 (สรุปงาน Cheema &amp; Bagchi)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var bar = document.getElementById('bar'), stepTxt = document.getElementById('stepTxt'),
+      pctTxt = document.getElementById('pctTxt'), st1 = document.getElementById('st1'), step = 1;
+  var fake = [60, 90, 95, 97];
+  function mode() { return document.querySelector('input[name=mode]:checked').value; }
+  function render() {
+    var honest = mode() === 'honest';
+    var v = honest ? step * 25 : fake[step - 1];
+    bar.value = v;
+    stepTxt.textContent = honest ? 'ขั้นที่ ' + step + ' จาก 4' : 'เกือบเสร็จแล้ว!';
+    pctTxt.textContent = v + '%';
+    if (step === 4 && !honest) st1.textContent = 'ขั้นสุดท้ายแล้ว แต่แถบอยู่ที่ 97% ผู้ใช้ไม่รู้ว่าเหลืออีกกี่ขั้น และเริ่มต้นที่ 60% โดยไม่มีงานที่เสร็จจริง';
+    else if (step === 4) st1.textContent = 'ขั้นสุดท้าย แถบสอดคล้องกับงานจริง ผู้ใช้รู้ว่าใกล้จบแล้วและรู้ว่าอะไรเหลือ';
+    else st1.textContent = honest ? 'ทุกขั้นมีน้ำหนักเท่ากันและตรงกับที่ผู้ใช้ทำจริง' : 'ขยับเร็วช่วงแรกแล้วช้าลง ผู้ใช้จะรู้สึกว่าถูกหลอก (NN/g เตือนเรื่องความเร็วที่เปลี่ยนกลางทาง)';
+  }
+  document.getElementById('next').addEventListener('click', function () { if (step < 4) step++; render(); });
+  document.getElementById('reset').addEventListener('click', function () { step = 1; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=mode]'), function (r) { r.addEventListener('change', render); });
+  render();
+
+  var a = 0, b = 2, cardA = document.getElementById('cardA'), cardB = document.getElementById('cardB'), st2 = document.getElementById('st2');
+  function draw(el, n, total) {
+    el.innerHTML = '';
+    for (var i = 0; i < total; i++) { var s = document.createElement('span'); if (i < n) s.className = 'on'; el.appendChild(s); }
+  }
+  function card() {
+    draw(cardA, a, 8); draw(cardB, b, 10);
+    st2.textContent = 'ซื้อแล้ว ' + a + ' ครั้ง: บัตร A เหลือ ' + (8 - a) + ' บัตร B เหลือ ' + (10 - b) + ' (เท่ากัน) แต่บัตร B ถึง ' + Math.round(b / 10 * 100) + '% ส่วนบัตร A ' + Math.round(a / 8 * 100) + '%';
+  }
+  document.getElementById('buy').addEventListener('click', function () { if (a < 8) { a++; b++; } card(); });
+  card();
+})();
+</script>
+</body>
+</html>

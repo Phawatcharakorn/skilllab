@@ -258,3 +258,11 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 
 ## References
 ดัชนีโน้ตทั้งหมดอยู่ที่ `references/INDEX.md` (agent กลางคืนอัปเดตไฟล์นี้)
+
+## 23. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`
+- progress bar/step ต้อง**ตรงความจริง** บอก "ขั้นที่ x จาก y" เป็นข้อความ ใช้ `<progress>` + label; ห้ามเติมเร็วแล้วค้าง, ถอยหลัง, ค้างที่ 100% ถ้าวัดไม่ได้ใช้ indeterminate
+- รอ > ~1 วิ ใส่ตัวบอก: 2-10 วิ spinner, ≥ 10 วิ percent-done + ปุ่มหยุด (NN/g)
+- checklist onboarding 3-7 ข้อ (แนวปฏิบัติ) แต่ละข้อมีปุ่มพาไปทำ, ข้าม/ซ่อน/กลับมาดูได้ ไม่บล็อกงานหลัก; ซ่อนเมื่อครบ
+- ให้ความคืบหน้าเริ่มต้น (endowed progress) ได้เฉพาะที่ **เสร็จจริง** ห้ามแต่งแถบ
+- ห้ามอ้างว่า Zeigarnik "พิสูจน์ว่าจำงานค้างได้ดีกว่า" (meta-analysis 2025 ไม่พบ) ใช้ Ovsiankina: บันทึก draft + ปุ่ม "ทำต่อ"; ห้าม nag, แถบปลอม, เป้าที่ไม่มีวันครบ (dark pattern ดูหมวด 21)
+

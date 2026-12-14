@@ -352,10 +352,12 @@
       "title": "Goal-Gradient และ Zeigarnik Effect",
       "category": "laws",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "progress bar, checklist onboarding, ข้อควรระวังเรื่อง dark pattern",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:38Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-goal-gradient-zeigarnik.html"
+      ]
     },
     {
       "slug": "dark-patterns-ethics",

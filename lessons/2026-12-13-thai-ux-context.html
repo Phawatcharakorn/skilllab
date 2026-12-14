@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บริบทผู้ใช้ไทย · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.demo label{display:block;margin:.6rem 0 .2rem;font-weight:600}
+.demo input{font:inherit;padding:.5rem .6rem;min-height:44px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;width:100%;max-width:22rem}
+.demo .out{margin-top:.4rem;min-height:1.5em}
+.mock{border:1px solid currentColor;border-radius:8px;padding:.75rem;margin:.4rem 0}
+.line-btn{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 1rem;background:#06C755;color:#fff;border:0;border-radius:6px;font:inherit;font-weight:600}
+.qr{width:96px;height:96px;border:8px solid #fff;outline:1px solid currentColor;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:700}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · บริบทผู้ใช้ไทย · คืนวันที่ 2026-12-13</p>
+  <h1>บริบทผู้ใช้ไทย</h1>
+  <p class="lede">คนไทยจ่ายเงินด้วย QR, ล็อกอินด้วย LINE, เขียนปีเป็น พ.ศ. และพิมพ์เบอร์/เลขบัตรหลายแบบ ถ้าฟอร์มบังคับให้พิมพ์ตามระบบ คนจะติดและเลิกกรอก หลักง่ายๆ คือ รับสิ่งที่คนพิมพ์จริง แล้วให้ระบบแปลงและจัดรูปแบบเอง</p>
+
+  <h2>หลักการ</h2>
+  <p>แยกสองชั้น: <strong>ค่าที่เก็บ</strong> เป็นมาตรฐาน (ISO ค.ศ., E.164, เลขล้วน) และ <strong>ค่าที่แสดง</strong> เป็นแบบที่คนไทยอ่านคุ้น (13 ธันวาคม 2569, 081-234-5678, 1-2345-67890-12-3)</p>
+  <div class="formula">พ.ศ. = ค.ศ. + 543 &nbsp;|&nbsp; +66 = เบอร์ที่ตัด 0 ตัวหน้าออก</div>
+  <ul>
+    <li><strong>LINE Login:</strong> LINE มีผู้ใช้ราว 56 ล้านคนต่อเดือนในไทย (ตัวเลขจาก DataReportal ผ่านสื่อ เป็นบริบท ไม่ใช่ spec) เอกสาร LINE ใช้ OpenID Connect (v2.1) แนะนำ PKCE และให้ใช้ปุ่มตาม template ทางการสี #06C755</li>
+    <li><strong>Thai QR Payment:</strong> ธนาคารแห่งประเทศไทยสร้างมาตรฐานบน EMVCo QR และประกาศใช้ร่วมกับ card network ปี 2017 ผู้ใช้จึงคุ้นกับการสแกนจากแอปธนาคาร</li>
+    <li><strong>วันที่:</strong> ราชการเขียน D/M/YYYY ปี พ.ศ. เช่น 30/1/2567 หรือเต็มว่า "1 มิถุนายน พ.ศ. 2568"</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>เป็นเรื่อง Jakob's Law และ error prevention: ผู้ใช้เอาความคาดหวังจากแอปธนาคารและ LINE มาใช้กับแอปของคุณ ถ้ารูปแบบต่างจากที่คุ้นก็ต้องคิดเพิ่ม หมายเหตุ: ข้อนี้เป็นแนวปฏิบัติที่สรุปจากหลายแหล่ง ไม่มีงานวิจัยเดี่ยวที่วัดเฉพาะผู้ใช้ไทยในทุกข้อ</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>พิมพ์เลขบัตร เบอร์ และปี พ.ศ. แบบที่คนพิมพ์จริง ระบบจะ normalize ให้ ใช้คีย์บอร์ดได้ทั้งหมด</p>
+    <label for="nid">เลขบัตรประชาชน (ใส่ขีดหรือเว้นวรรคได้)</label>
+    <input id="nid" inputmode="numeric" autocomplete="off" aria-describedby="nidOut" placeholder="เช่น 1101700230732">
+    <div class="out" id="nidOut" aria-live="polite"></div>
+    <label for="tel">เบอร์มือถือ</label>
+    <input id="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="telOut" placeholder="081-234-5678 หรือ +66 81 234 5678">
+    <div class="out" id="telOut" aria-live="polite"></div>
+    <label for="yr">ปี (พ.ศ. หรือ ค.ศ.)</label>
+    <input id="yr" inputmode="numeric" aria-describedby="yrOut" placeholder="2569 หรือ 2026">
+    <div class="out" id="yrOut" aria-live="polite"></div>
+    <p class="small muted">เลข 1101700230732 เป็นตัวอย่างทดสอบ checksum เท่านั้น ผ่าน checksum ไม่ได้แปลว่าเป็นเลขจริงของใคร</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock"><button class="line-btn" type="button">Log in with LINE</button>
+        <p class="small">ขอเฉพาะโปรไฟล์ที่ใช้ และบอกก่อนว่าจะได้ข้อมูลอะไร</p></div>
+      <div class="mock"><div class="qr" role="img" aria-label="กล่องแทน QR (ภาพประกอบ ไม่ใช่ QR จริง)">QR</div>
+        <p><strong>ยอด 250.00 บาท</strong> · หมดอายุใน 09:42 · สถานะ: รอชำระ</p>
+        <p class="small"><span class="btn">เปิดแอปธนาคาร</span> <span class="btn">บันทึก QR</span></p></div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock"><p>วันเกิด (ค.ศ. YYYY-MM-DD เท่านั้น)</p><p>เบอร์ (ต้องพิมพ์ 0XX-XXX-XXXX ตรงเป๊ะ)</p>
+        <p>เลขบัตร <em>type=number</em> (ตัดเลข 0 และมี spinner)</p></div>
+      <div class="mock"><p>QR ไม่มีเวลา ไม่มีสถานะ ต้องกด "ฉันจ่ายแล้ว" เอง และสแกนจากเครื่องเดียวกันไม่ได้</p></div>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>รหัสไปรษณีย์ 5 หลักเดาตำบล/อำเภอไม่ได้เสมอ แหล่งยังอธิบายหลักที่ 3–5 ไม่ตรงกัน ใช้ตารางข้อมูลเปิดจริง กรุงเทพใช้ "แขวง/เขต"</li>
+    <li>เบอร์บ้านและมือถือความยาวต่างกัน (NSN 8–9 หลัก) อย่า validate แค่ 10 หลัก</li>
+    <li>ไม่พบเอกสารทางการของกรมการปกครองและ กสทช. ในรอบค้นคว้านี้ checksum บัตรและความยาวเบอร์อ้างจากไลบรารี/Wikipedia ควรยืนยันกับผู้ให้บริการก่อนใช้จริง</li>
+    <li>เลขบัตรเป็นข้อมูลอ่อนไหว ขอเมื่อจำเป็นจริง ซ่อนบางหลักเมื่อแสดง</li>
+    <li>ผลของ <code>Intl.DateTimeFormat('th-TH')</code> ที่ได้ปี พ.ศ. เป็นค่าเริ่มต้น มาจากแหล่งรอง MDN ไม่ได้ระบุ ให้ทดสอบใน runtime ของคุณ</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ปุ่ม LINE Login ใช้ template ทางการ สี #06C755 ไม่ดัดแปลงไอคอน และมีทางเลือกอื่น</li>
+    <li>เก็บ ISO/E.164 แสดง พ.ศ. และเบอร์แบบไทย ระบุชัดว่าช่องปีเป็น พ.ศ. หรือ ค.ศ.</li>
+    <li>เบอร์/เลขบัตรใช้ <code>inputmode</code> ไม่ใช้ <code>type=number</code> รับขีดและเว้นวรรค</li>
+    <li>เลขบัตรตรวจ 13 หลัก + checksum พร้อมข้อความบอกวิธีแก้</li>
+    <li>ที่อยู่เติมจากตารางรหัสไปรษณีย์จริง รองรับแขวง/เขต</li>
+    <li>QR จ่ายเงินมียอด เวลาหมดอายุ สถานะข้อความ และปุ่มเปิดแอปธนาคาร</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://developers.line.biz/en/docs/line-login/integrate-line-login/">Integrating LINE Login with your web app</a> — LINE Developers</li>
+    <li><a href="https://developers.line.biz/en/docs/line-login/login-button/">LINE Login button</a> — LINE Developers</li>
+    <li><a href="https://developers.line.biz/en/docs/line-login/development-guidelines/">LINE Login development guidelines</a> — LINE Developers</li>
+    <li><a href="https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2562/EngPDF/25620084.pdf">Policy guideline (Thai QR)</a> — ธนาคารแห่งประเทศไทย, 2562</li>
+    <li><a href="https://www.bot.or.th/content/dam/bot/documents/en/news-and-media/news-pdf/2017/n4160e.pdf">Press release 41/2017</a> — ธนาคารแห่งประเทศไทย, 2017</li>
+    <li><a href="https://en.wikipedia.org/wiki/Date_and_time_notation_in_Thailand">Date and time notation in Thailand</a> — Wikipedia</li>
+    <li><a href="https://sources.debian.org/src/python-stdnum/2.2-1/stdnum/th/pin.py">python-stdnum th/pin.py</a> — ตรวจเลขบัตร</li>
+    <li><a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Thailand">Telephone numbers in Thailand</a> — Wikipedia</li>
+    <li><a href="https://en.wikipedia.org/wiki/Thai_addressing_system">Thai addressing system</a> — Wikipedia · <a href="https://data.go.th/en/dataset/zipcode">data.go.th zipcode</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat">Intl.DateTimeFormat</a> — MDN</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  $('nid').addEventListener('input',function(){
+    var s=this.value.replace(/[\s-]/g,''),o=$('nidOut');
+    if(!s){o.textContent='';return}
+    if(!/^\d+$/.test(s)){o.textContent='ใส่ได้เฉพาะตัวเลข ขีด และเว้นวรรค';return}
+    if(s.length!==13){o.textContent='เลขบัตรต้องมี 13 หลัก (ตอนนี้ '+s.length+')';return}
+    if(s[0]==='0'||s[0]==='9'){o.textContent='หลักแรกต้องไม่ใช่ 0 หรือ 9';return}
+    var t=0;for(var i=0;i<12;i++)t+=+s[i]*(13-i);
+    var ok=((11-t%11)%10)===+s[12];
+    o.textContent=ok?'ผ่าน checksum: '+[s[0],s.slice(1,5),s.slice(5,10),s.slice(10,12),s[12]].join('-'):'หลักตรวจสอบ (ตัวสุดท้าย) ไม่ตรง ลองเช็กตัวเลขอีกครั้ง';
+  });
+  $('tel').addEventListener('input',function(){
+    var d=this.value.replace(/\D/g,''),o=$('telOut');
+    if(!d){o.textContent='';return}
+    d=d.replace(/^(66|0)/,'');
+    o.textContent=d.length===9?'เก็บเป็น +66'+d+' · แสดงเป็น 0'+d.slice(0,2)+'-'+d.slice(2,5)+'-'+d.slice(5):'ยังไม่ครบ: มือถือไทยมี 9 หลักหลังตัด 0 (ตอนนี้ '+d.length+')';
+  });
+  $('yr').addEventListener('input',function(){
+    var y=+this.value.replace(/\D/g,''),o=$('yrOut');
+    if(!y){o.textContent='';return}
+    if(y>=2400)o.textContent='พ.ศ. '+y+' = ค.ศ. '+(y-543)+' (เก็บ '+(y-543)+')';
+    else if(y>=1800)o.textContent='ค.ศ. '+y+' = พ.ศ. '+(y+543);
+    else o.textContent='ปีนี้ไม่ชัดเจน: พิมพ์ 4 หลัก และเลือกว่า พ.ศ. หรือ ค.ศ.';
+  });
+})();
+</script>
+</body>
+</html>

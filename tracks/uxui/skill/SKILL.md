@@ -263,6 +263,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - Core Web Vitals (p75 field): LCP ≤ 2.5s (แย่ > 4s) ภาพ LCP ห้าม `loading="lazy"` ใส่ `fetchpriority="high"` 1-2 ภาพ; INP ≤ 200ms (แย่ > 500ms); CLS ≤ 0.1 (แย่ > 0.25)
 - กัน CLS: ภาพ/วิดีโอใส่ `width`/`height` หรือ `aspect-ratio`; skeleton/slot โฆษณาจองขนาดเท่าของจริง (`min-height`); ไม่แทรกแบนเนอร์เหนือเนื้อหาที่อ่านอยู่; animate ด้วย `transform`; ฟอนต์ใช้ fallback ใกล้เคียง + `size-adjust`
 
+## 34. บริบทผู้ใช้ไทย: `references/thai-ux-context.md` (ฟอร์ม `form-design.md`, ตัวอักษร `thai-typography.md`) — ปุ่ม LINE Login ใช้ template ทางการ #06C755; เก็บ ISO/E.164 แสดง พ.ศ.(ค.ศ.+543)/เบอร์ไทย; เลขบัตร 13 หลัก `inputmode=numeric` ตรวจ checksum ไม่ใช่ `type=number`; เดาที่อยู่จากรหัสไปรษณีย์ไม่ได้ ใช้ตาราง; QR จ่ายเงินมีเวลาหมดอายุ+สถานะ+ปุ่มเปิดแอปธนาคาร
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -271,8 +273,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
 - [ ] ครบทุก state: empty, loading, error, focus-visible; โหลด: ไม่มี layout shift, ภาพ LCP ไม่ lazy (หมวด 32)
 - [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
-- [ ] ใช้คีย์บอร์ดได้ทั้งหน้า เห็น focus ไม่ถูกบัง เป้ากด ≥ 24px, alt/ชื่อ control ครบ และ `prefers-reduced-motion` ใช้งานได้
-- [ ] ไล่ด้วย screen reader แล้ว: landmark ครบ, ทุก control มีชื่อ+role+state, status ถูกประกาศ
+- [ ] a11y: ใช้คีย์บอร์ดได้ทั้งหน้า เห็น focus ไม่ถูกบัง เป้ากด ≥ 24px, alt/ชื่อ control ครบ, `prefers-reduced-motion` ใช้งานได้; ไล่ screen reader แล้ว: landmark ครบ, control มีชื่อ+role+state, status ถูกประกาศ
 - [ ] ตารางตัวเลข: ชิดขวา + tabular-nums, sort/filter ใช้คีย์บอร์ดได้, KPI มีบริบท
 - [ ] ปุ่ม: primary มี 1 ตัว ป้ายเป็นกริยา ลำดับยืนยัน/ยกเลิกคงที่ destructive ไม่เป็น primary และ disabled มีเหตุผลบอก
 - [ ] navigation: ทางหลักเห็นตลอด, label เฉพาะเจาะจง, รู้ตำแหน่งปัจจุบัน, เมนูเรียงคงที่
@@ -288,8 +289,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
 - [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด)
 - [ ] modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน; gesture มีปุ่มคู่ + เผื่อ safe area
-- [ ] landing page: hero ผ่านทดสอบ 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริงและเจาะจง, ภาพ hero ไม่ lazy และ LCP ≤ 2.5 วิ
-- [ ] notification: error ไม่อยู่แค่ใน toast, toast ที่หายเองมีข้อมูลซ้ำที่อื่น/ขยายเวลาได้, ประกาศผ่าน `role="status"` โดยไม่ย้าย focus, push ปิดได้ในแอป
+- [ ] landing: hero ผ่าน 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริง, ภาพ hero ไม่ lazy, LCP ≤ 2.5 วิ; notification: error ไม่อยู่แค่ใน toast, toast หายเองมีข้อมูลซ้ำ/ขยายเวลาได้, ประกาศผ่าน `role="status"`, push ปิดได้
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## 23. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`

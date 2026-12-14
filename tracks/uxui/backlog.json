@@ -520,10 +520,12 @@
       "title": "บริบทผู้ใช้ไทย",
       "category": "thai",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "LINE login, PromptPay/QR, วันที่ พ.ศ./ค.ศ., รูปแบบเบอร์โทร/ที่อยู่/เลขบัตร, ความคาดหวังต่อแอปไทย",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:03Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-thai-ux-context.html"
+      ]
     },
     {
       "slug": "design-critique-checklist",

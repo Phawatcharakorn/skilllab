@@ -9,6 +9,15 @@
     "summary": "เลือก indicator ตามเวลารอ กัน layout shift และใช้ Core Web Vitals (LCP/INP/CLS) มุม UX โดยรู้ขอบเขตหลักฐานของ skeleton"
   },
   {
+    "file": "lessons/2026-12-13-thai-ux-context.html",
+    "track": "uxui",
+    "slug": "thai-ux-context",
+    "title": "บริบทผู้ใช้ไทย",
+    "category": "thai",
+    "night": "2026-12-13",
+    "summary": "รับรูปแบบที่คนไทยพิมพ์จริงแล้ว normalize: LINE Login, Thai QR, พ.ศ.=ค.ศ.+543, เลขบัตร 13 หลัก+checksum, เบอร์ +66, ที่อยู่/รหัสไปรษณีย์ที่เดาไม่ได้"
+  },
+  {
     "file": "lessons/2026-12-13-notifications-toasts.html",
     "track": "uxui",
     "slug": "notifications-toasts",

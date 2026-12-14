@@ -36,3 +36,4 @@
 {"ts": "2026-12-13T21:56:15+00:00", "night": "2026-12-13", "track": "uxui", "slug": "onboarding-empty-first-run", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-onboarding-empty-first-run.html", "sources": 8, "model": "sonnet"}
 {"ts": "2026-12-13T22:07:53+00:00", "night": "2026-12-13", "track": "uxui", "slug": "search-filter", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-search-filter.html", "sources": 8, "model": "sonnet"}
 {"ts": "2026-12-14T05:03:36+00:00", "night": "2026-12-13", "track": "uxui", "slug": "goal-gradient-zeigarnik", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-goal-gradient-zeigarnik.html", "sources": 8, "model": "sonnet"}
+{"ts": "2026-12-14T05:03:44+00:00", "night": "2026-12-13", "track": "uxui", "slug": "ui-component-vocabulary", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-ui-component-vocabulary.html", "sources": 16, "model": "sonnet"}

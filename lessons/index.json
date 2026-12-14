@@ -9,6 +9,15 @@
     "summary": "Goal-Gradient และ Endowed Progress มีหลักฐานจริง ส่วน Zeigarnik ด้านความจำไม่ถูกยืนยันโดย meta-analysis 2025 จึงออกแบบ progress ให้ตรงความจริงและเลี่ยง dark pattern"
   },
   {
+    "file": "lessons/2026-12-13-ui-component-vocabulary.html",
+    "track": "uxui",
+    "slug": "ui-component-vocabulary",
+    "title": "ชื่อ UI component 60 ชิ้น (คำศัพท์ไว้สั่ง AI และเลือกใช้ให้ถูก)",
+    "category": "systems",
+    "night": "2026-12-13",
+    "summary": "Glossary 60 UI component พร้อม aka/ARIA และกฎเลือกคู่ที่สับสน (tooltip/popover/toast/alert/modal ฯลฯ) ยืนยันกับ component.gallery, APG, NN/g"
+  },
+  {
     "file": "lessons/2026-12-13-search-filter.html",
     "track": "uxui",
     "slug": "search-filter",

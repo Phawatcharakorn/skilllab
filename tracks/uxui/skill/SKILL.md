@@ -231,6 +231,15 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - no-results: บอก query, ชี้ตัวกรองที่ทำให้ว่าง, เสนอทางต่อ (ล้างตัวกรอง/แก้สะกด/คำใกล้เคียง) ห้ามขึ้นก่อนโหลดเสร็จ
 - ค้นไทย: ไม่มีช่องว่างระหว่างคำ ต้องตัดคำ (ICU/newmm/`Intl.Segmenter`) + normalize + synonym ทับศัพท์ และเก็บ query ที่ได้ 0 ผลมาปรับ
 
+## 28. เลือก component ให้ถูก: `references/ui-component-vocabulary.md` (glossary 60 ชิ้นเต็มอยู่ใน reference)
+- สั่ง/เขียนด้วยชื่อมาตรฐาน + พฤติกรรม (modal หรือไม่, หายเองไหม) ใส่ aka เมื่อชื่อกำกวม (toast=snackbar, drawer=sheet)
+- tooltip = ข้อความสั้น hover+focus ไม่มีปุ่มข้างใน ห้ามใส่ข้อมูลจำเป็น; popover = คลิกเปิด มี action ได้; toast = ยืนยันแล้วหายเอง ห้ามใช้กับ error; alert = ข้อความคงอยู่ไม่ขัดงาน ไม่ย้าย focus; modal = บังคับตัดสินใจ ไม่ใช้ใน checkout
+- select = เลือกค่า (น้อยกว่า ~5 ใช้ radio); combobox = ต้องพิมพ์กรอง; dropdown menu = รายการ action ไม่ใช่ค่า
+- radio = เลือก 1 ในฟอร์ม; segmented control = สลับโหมดทันที; tabs = สลับ panel เนื้อหา | checkbox = รอ submit/เลือกหลายอัน; switch = มีผลทันที
+- โหลด: < 1 วิ ไม่ต้องมี; 2–10 วิ spinner (ส่วนเดียว) หรือ skeleton (ทั้งหน้า); ≥ 10 วิ/อัปโหลด progress bar %; flow หลายขั้น = stepper
+- chip = กดได้ (filter/input); badge = ป้ายอ่านอย่างเดียว | sidebar = นำทางถาวร; drawer = แผงชั่วคราว; modal = บังคับตอบ | date picker = วันใกล้/ช่วงวัน; วันไกล พิมพ์ได้เสมอ | link = ไปที่อื่น (`<a>`); button = ทำ action (`<button>`)
+- carousel: ≤ 5 frame, ไม่ auto-forward บนมือถือ, ข้อมูลสำคัญต้องมีที่อื่นด้วย (NN/g)
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -254,6 +263,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] icon: ชุดเดียว ขนาด/stroke สม่ำเสมอ, มี label เห็นตลอด (หรือเป็น icon สากลที่มีชื่อ), contrast 3:1, ปุ่ม icon มี aria-label, ไม่ใช้ emoji แทน icon
 - [ ] first-run: ทำ action แรกได้โดยไม่ต้องสมัคร/tutorial, flow นำ (ถ้ามี) ข้ามได้, empty state มีสถานะ + คำสอน + ปุ่มหลัก 1 อัน, permission ขอตามบริบท
 - [ ] search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
+- [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด)
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

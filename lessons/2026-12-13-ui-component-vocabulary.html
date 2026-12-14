@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ชื่อ UI component 60 ชิ้น · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .mk { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: var(--s3); margin: var(--s2) 0 var(--s4); font-size: .9375rem; }
+  .mk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--s3); margin: var(--s3) 0 var(--s5); }
+  .mk-grid > div { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: var(--s3); }
+  .mk-grid h3 { margin: 0 0 var(--s2); font-size: 1rem; }
+  .mk-grid .nm { font-family: var(--mono); font-size: .8125rem; color: var(--ink-3); margin: var(--s2) 0 0; }
+  .mk-grid .stage { min-height: 84px; display: flex; flex-direction: column; justify-content: center; gap: var(--s2); align-items: flex-start; }
+  .tip { position: relative; display: inline-block; }
+  .tip .bubble { position: absolute; left: 0; bottom: calc(100% + 6px); background: var(--ink); color: var(--paper); padding: 2px 8px; border-radius: 4px; font-size: .8125rem; white-space: nowrap; }
+  .pop { border: 1px solid var(--line-strong); background: var(--card); border-radius: var(--radius); padding: var(--s2) var(--s3); }
+  .toast { background: var(--ink); color: var(--paper); padding: var(--s2) var(--s3); border-radius: var(--radius); display: flex; gap: var(--s3); align-items: center; }
+  .toast button { background: none; border: 0; color: #f4e2d8; text-decoration: underline; font: inherit; cursor: pointer; min-height: 32px; }
+  .alertbox { border-left: 4px solid var(--warn); background: #f6ebd0; padding: var(--s2) var(--s3); width: 100%; }
+  .modal-wrap { width: 100%; background: #d9d1c1; padding: var(--s3); border-radius: var(--radius); }
+  .modal { background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s3); }
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
+  .seg span { padding: 4px 12px; }
+  .seg span[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .tabsmk { display: flex; gap: var(--s3); border-bottom: 1px solid var(--line); width: 100%; }
+  .tabsmk span { padding: 4px 0; }
+  .tabsmk span.on { border-bottom: 3px solid var(--accent); font-weight: 600; }
+  .sw { width: 40px; height: 22px; border-radius: 11px; background: var(--ok); position: relative; display: inline-block; vertical-align: middle; }
+  .sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .badge { background: var(--accent); color: #fff; border-radius: 10px; padding: 0 8px; font-size: .8125rem; }
+  .chipx { border: 1px solid var(--line-strong); border-radius: 16px; padding: 2px 10px; font-size: .875rem; display: inline-block; }
+  .sk { background: var(--paper-2); border-radius: 4px; height: 12px; width: 100%; }
+  .spin { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: sp 1s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  .bar { height: 10px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 5px; width: 100%; }
+  .bar i { display: block; height: 100%; width: 60%; background: var(--accent); border-radius: 5px; }
+  .steps { display: flex; gap: var(--s2); font-size: .875rem; }
+  .steps span { border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 8px; }
+  .steps span.now { background: var(--ink); color: var(--paper); }
+  .fake-sel { border: 1px solid var(--line-strong); background: var(--card); padding: 4px 10px; border-radius: var(--radius); width: 100%; display: flex; justify-content: space-between; }
+  .opts { border: 1px solid var(--line-strong); background: var(--card); border-radius: var(--radius); width: 100%; }
+  .opts div { padding: 3px 10px; }
+  .opts div.hi { background: var(--accent-soft); }
+  table.cheat { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  table.cheat th, table.cheat td { border: 1px solid var(--line); padding: var(--s2) var(--s3); text-align: left; vertical-align: top; }
+  table.cheat th { background: var(--paper-2); }
+  .tbl-wrap { overflow-x: auto; }
+  #pick-out { min-height: 6.5em; }
+  fieldset.pick { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3) var(--s4); margin: 0 0 var(--s4); }
+  fieldset.pick label { display: block; padding: var(--s1) 0; min-height: 32px; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Systems · คืนวันที่ 2026-12-13</p>
+  <h1>ชื่อ UI component 60 ชิ้น</h1>
+  <p class="lede">เวลาสั่ง AI ว่า "ทำกล่องเด้งๆ ตรงนั้น" ได้ของที่ไม่ตรงใจ เพราะ "กล่องเด้ง" อาจเป็น tooltip, popover, modal หรือ toast ซึ่งทำงานต่างกันหมด บทเรียนนี้คือ cheat sheet ชื่อมาตรฐานที่ใช้สั่งงานและเลือกให้ถูก (ไอเดียรายการ 60 ชิ้นมาจากโพสต์ IG ของ breakfastz.dev เนื้อหาในนี้เขียนใหม่จากแหล่งที่ตรวจแล้ว)</p>
+
+  <h2>หลักการ</h2>
+  <p>ชื่อ component คือ "สัญญาพฤติกรรม" ไม่ใช่แค่หน้าตา ก่อนเลือกให้ถามสี่ข้อ: ขัดจังหวะผู้ใช้ไหม, ต้องตอบไหม, ข้อมูลหายเองได้ไหม, มีผลทันทีหรือรอ submit และเวลาสั่ง AI ให้ใส่พฤติกรรมต่อท้ายชื่อเสมอ เช่น "modal ที่ปิดด้วย Esc และคืน focus ให้ปุ่มที่เปิด"</p>
+  <p>ชื่อเรียกไม่ตรงกันทุกระบบ component.gallery รวม aka ไว้ เช่น Toast = Snackbar, Modal = Dialog/Popup, Drawer = Tray/Flyout/Sheet ถ้าสั่ง AI แล้วกำกวม ให้ใส่ชื่อรองในวงเล็บ</p>
+
+  <h2>ลองเอง: ฉันต้องการอะไร ควรใช้ตัวไหน</h2>
+  <div class="demo">
+    <fieldset class="pick">
+      <legend>เลือกสถานการณ์</legend>
+      <label><input type="radio" name="sc" value="a" checked> บอกว่า "บันทึกแล้ว" ให้หายเอง</label>
+      <label><input type="radio" name="sc" value="b"> ผู้ใช้กำลังจะลบข้อมูลที่กู้คืนไม่ได้</label>
+      <label><input type="radio" name="sc" value="c"> อธิบาย icon ที่ไม่มีข้อความ</label>
+      <label><input type="radio" name="sc" value="d"> เปิด/ปิดแจ้งเตือนทันที ไม่ต้องกดบันทึก</label>
+      <label><input type="radio" name="sc" value="e"> รอโหลดทั้งหน้า 3 วินาที</label>
+      <label><input type="radio" name="sc" value="f"> อัปโหลดไฟล์ใหญ่ 40 วินาที</label>
+      <label><input type="radio" name="sc" value="g"> เลือกวันเกิดผู้ใช้</label>
+    </fieldset>
+    <div id="pick-out" role="status" aria-live="polite"></div>
+  </div>
+
+  <h2>Mockup แยกตามกลุ่ม (ใช้เป็น cheat sheet)</h2>
+  <p class="muted small">ทุกภาพเป็น HTML จริง ตัวหนังสือสีเทาเล็กใต้ภาพคือชื่อที่ใช้สั่ง AI</p>
+
+  <h3>Overlay: 5 ตัวที่คนปนกันที่สุด</h3>
+  <div class="mk-grid">
+    <div><h3>Tooltip</h3><div class="stage"><span class="tip"><span class="bubble">ค้นหา</span><button class="btn" type="button" aria-label="ค้นหา">Q</button></span></div><p class="nm">tooltip · hover+focus · ไม่มีปุ่มข้างใน</p></div>
+    <div><h3>Popover</h3><div class="stage"><button class="btn" type="button">รายละเอียด</button><div class="pop">ส่งฟรีเมื่อซื้อครบ 500 <a href="#">ดูเงื่อนไข</a></div></div><p class="nm">popover · คลิกเปิด · มีลิงก์/ปุ่มได้</p></div>
+    <div><h3>Toast</h3><div class="stage"><div class="toast">บันทึกแล้ว <button type="button">ยกเลิก</button></div></div><p class="nm">toast (snackbar) · หายเอง · มี Undo</p></div>
+    <div><h3>Alert</h3><div class="stage"><div class="alertbox" role="note"><strong>บัตรใกล้หมดอายุ</strong> ตรวจสอบก่อนชำระเงิน</div></div><p class="nm">alert · คงอยู่ · ไม่ย้าย focus</p></div>
+    <div><h3>Modal</h3><div class="stage"><div class="modal-wrap"><div class="modal"><strong>ลบโปรเจกต์?</strong><br>กู้คืนไม่ได้<div class="row" style="margin-top:8px"><button class="btn ghost" type="button">ยกเลิก</button><button class="btn primary" type="button">ลบ</button></div></div></div></div><p class="nm">modal (dialog) · บล็อกหน้า · Esc ปิด · focus trap</p></div>
+  </div>
+
+  <h3>แถบบน / นำทาง</h3>
+  <div class="mk-grid">
+    <div><h3>Navbar + Icon button</h3><div class="stage"><div class="row"><strong>Shop</strong><a href="#">สินค้า</a><a href="#">โปรโมชัน</a><button class="btn" type="button" aria-label="ตะกร้า">ตะกร้า 2</button></div></div><p class="nm">navbar · icon button ต้องมี aria-label</p></div>
+    <div><h3>Tabs</h3><div class="stage"><div class="tabsmk"><span class="on">รายละเอียด</span><span>รีวิว</span><span>ส่งของ</span></div></div><p class="nm">tabs · สลับ panel · tablist/tabpanel</p></div>
+    <div><h3>Breadcrumbs</h3><div class="stage"><span class="small">หน้าแรก / รองเท้า / วิ่ง</span></div><p class="nm">breadcrumbs · เว็บลึกหลายระดับ</p></div>
+    <div><h3>Pagination</h3><div class="stage"><div class="steps"><span>1</span><span class="now">2</span><span>3</span><span>ถัดไป</span></div></div><p class="nm">pagination · aria-current="page"</p></div>
+    <div><h3>Mega menu</h3><div class="stage"><div class="small"><strong>ผู้ชาย</strong> | <strong>ผู้หญิง</strong> | <strong>เด็ก</strong><br>หลายคอลัมน์ จัดกลุ่มมีหัวข้อ</div></div><p class="nm">mega menu · เว็บใหญ่เท่านั้น · ไม่ใส่ search ข้างใน</p></div>
+  </div>
+
+  <h3>ฟอร์มเลือกค่า</h3>
+  <div class="mk-grid">
+    <div><h3>Radio</h3><div class="stage"><label><input type="radio" name="r1" checked> ส่งปกติ</label><label><input type="radio" name="r1"> ส่งด่วน</label></div><p class="nm">radio · เลือก 1 · เห็นครบ</p></div>
+    <div><h3>Segmented control</h3><div class="stage"><div class="seg" role="group" aria-label="มุมมอง"><span aria-pressed="true">กริด</span><span aria-pressed="false">รายการ</span></div></div><p class="nm">segmented control · สลับโหมดทันที 2–5 ตัว</p></div>
+    <div><h3>Checkbox</h3><div class="stage"><label><input type="checkbox"> รับข่าวสาร</label><label><input type="checkbox" checked> ยอมรับเงื่อนไข</label></div><p class="nm">checkbox · เลือกหลาย / รอ submit</p></div>
+    <div><h3>Switch</h3><div class="stage"><div><span class="sw" aria-hidden="true"></span> แจ้งเตือนการสั่งซื้อ</div></div><p class="nm">switch · มีผลทันที</p></div>
+    <div><h3>Chip vs Badge</h3><div class="stage"><div><span class="chipx">ไซส์ M ×</span> <span class="chipx">สีดำ ×</span></div><div>ตะกร้า <span class="badge">3</span></div></div><p class="nm">chip = กดได้/ลบได้ · badge = อ่านอย่างเดียว</p></div>
+    <div><h3>Quantity stepper</h3><div class="stage"><div class="row"><button class="btn" type="button" aria-label="ลด">-</button><input type="text" value="1" aria-label="จำนวน" style="width:56px"><button class="btn" type="button" aria-label="เพิ่ม">+</button></div></div><p class="nm">quantity stepper · spinbutton</p></div>
+  </div>
+
+  <h3>Select / Combobox / Dropdown menu</h3>
+  <div class="mk-grid">
+    <div><h3>Select</h3><div class="stage"><div class="fake-sel"><span>กรุงเทพฯ</span><span>v</span></div></div><p class="nm">select · เลือกค่าจากรายการ</p></div>
+    <div><h3>Combobox</h3><div class="stage"><div class="fake-sel"><span>เชีย|</span></div><div class="opts" role="presentation"><div class="hi">เชียงใหม่</div><div>เชียงราย</div></div></div><p class="nm">combobox · พิมพ์กรอง · aria-activedescendant</p></div>
+    <div><h3>Dropdown menu</h3><div class="stage"><button class="btn" type="button">จัดการ v</button><div class="opts"><div>แก้ไข</div><div>ทำซ้ำ</div><div>ลบ</div></div></div><p class="nm">dropdown menu (menu button) · รายการ action</p></div>
+  </div>
+
+  <h3>โหลดและความคืบหน้า</h3>
+  <div class="mk-grid">
+    <div><h3>Spinner</h3><div class="stage"><div class="spin" role="img" aria-label="กำลังโหลด"></div></div><p class="nm">spinner · 2–10 วิ · ส่วนเดียว</p></div>
+    <div><h3>Skeleton</h3><div class="stage"><div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:85%"></div></div><p class="nm">skeleton · โหลดทั้งหน้า</p></div>
+    <div><h3>Progress bar</h3><div class="stage"><div class="bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="อัปโหลด"><i></i></div><span class="small">อัปโหลด 3 จาก 5 ไฟล์</span></div><p class="nm">progress bar · งาน 10 วิขึ้นไป · มีตัวนับ</p></div>
+    <div><h3>Progress indicator (stepper)</h3><div class="stage"><div class="steps"><span>ที่อยู่</span><span class="now" aria-current="step">ชำระเงิน</span><span>ยืนยัน</span></div></div><p class="nm">progress indicator · flow หลายขั้น</p></div>
+  </div>
+
+  <h3>Date picker vs Date input</h3>
+  <div class="mk-grid">
+    <div><h3>Date input</h3><div class="stage"><div class="row"><input type="text" value="14" aria-label="วัน" style="width:56px"><input type="text" value="03" aria-label="เดือน" style="width:56px"><input type="text" value="2003" aria-label="ปี" style="width:80px"></div></div><p class="nm">date input · วันไกล/วันเกิด พิมพ์เร็ว</p></div>
+    <div><h3>Date picker</h3><div class="stage"><div class="steps"><span>จ</span><span>อ</span><span class="now">พ</span><span>พฤ</span></div><span class="small">ปฏิทินเลือกช่วงวัน</span></div><p class="nm">date picker · วันใกล้ปัจจุบัน/ช่วงวัน</p></div>
+  </div>
+
+  <h2>Cheat sheet ประโยคสั่ง AI</h2>
+  <div class="tbl-wrap">
+  <table class="cheat">
+    <caption class="small muted">รายชื่อเต็ม 60 ชิ้น พร้อม aka และ ARIA อยู่ใน references/ui-component-vocabulary.md</caption>
+    <thead><tr><th scope="col">หน้า</th><th scope="col">ชื่อที่ใช้สั่ง</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">overlay</th><td>tooltip, popover, modal, toast</td></tr>
+      <tr><th scope="row">แถบบน</th><td>navbar, icon button, mega menu</td></tr>
+      <tr><th scope="row">นำทาง/โปร</th><td>breadcrumbs, carousel, tabs, slider</td></tr>
+      <tr><th scope="row">การ์ด</th><td>card, badge, button</td></tr>
+      <tr><th scope="row">ท้ายหน้า / หน้าแรก</th><td>accordion, footer, hero, lightbox</td></tr>
+      <tr><th scope="row">หน้าสินค้า</th><td>rating, segmented control, radio button, checkbox, textarea, quantity stepper, video, chip, list, separator, link, back to top</td></tr>
+      <tr><th scope="row">จ่ายเงิน</th><td>progress indicator (stepper), alert, text input, error message, time picker, spinner</td></tr>
+      <tr><th scope="row">ค้นหา/โหลด</th><td>combobox, empty state, skeleton</td></tr>
+      <tr><th scope="row">หลังร้าน</th><td>sidebar, avatar, stat card, switch, progress bar, search input, data table, dropdown menu, pagination, command palette, select, date picker, tree view, date input, rich text editor, file upload, kanban board, chart, timeline</td></tr>
+      <tr><th scope="row">มือถือ</th><td>hamburger menu, drawer</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <p class="small">"หน้า checkout: progress indicator 3 ขั้น, text input พร้อม error message ใต้ช่อง, alert สรุป error บนสุดที่ไม่หายเอง, spinner ในปุ่มชำระเงิน"</p>
+      <div class="mk"><div class="alertbox">กรอกเลขบัตรให้ครบ 16 หลัก</div></div></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <p class="small">"ทำ popup แสดงข้อผิดพลาดบัตรเครดิต" (กำกวม ได้ toast ที่หายเองหรือ modal ที่บังหน้าชำระเงิน)</p>
+      <div class="mk"><div class="toast">เลขบัตรไม่ถูกต้อง</div></div></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>Carousel ไม่ได้ห้ามใช้ แต่ NN/g เตือนว่าผู้ใช้เลื่อนข้ามภาพใหญ่ บางคนเห็นแค่ frame แรก และ auto-forward ถูกมองเหมือนโฆษณา: ถ้าใช้ ไม่เกิน 5 frame ไม่ auto-forward บนมือถือ และข้อมูลสำคัญต้องมีที่อื่นด้วย</li>
+    <li>Tooltip ห้ามเก็บข้อมูลที่ต้องรู้เพื่อทำงานให้เสร็จ (เช่น เงื่อนไขรหัสผ่าน) เพราะหายได้ และต้องขึ้นตอนโฟกัสคีย์บอร์ดด้วย ไม่ใช่ hover อย่างเดียว</li>
+    <li>"Switch ผลทันที / checkbox รอ submit" เป็น convention ที่ใช้กันแพร่หลาย ส่วน ARIA APG บอกว่าสองตัวนี้ใช้แทนกันได้ทางเทคนิค ให้เลือกตามวิธีใช้คำและผลของมัน</li>
+    <li>ข้อมูลของ Material 3 และ Apple HIG ในรอบนี้ดึงหน้าเว็บไม่ได้ (โหลดด้วย JS) ข้อที่อ้างสองแหล่งนี้จึงเป็นความรู้ทั่วไป ควรเปิดหน้าจริงก่อนอ้างอิงทางการ</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>สั่ง AI ด้วยชื่อมาตรฐาน + พฤติกรรม (modal/non-modal, หายเองไหม, ผลทันทีไหม)</li>
+    <li>ข้อความสำคัญหรือ error ไม่อยู่ใน toast/tooltip ที่หายได้</li>
+    <li>modal มี focus trap, Esc ปิด, คืน focus และปุ่มปิดที่เห็น</li>
+    <li>รอ &lt; 1 วิ ไม่มี loader, 2–10 วิ spinner/skeleton, ≥ 10 วิ progress bar</li>
+    <li>link ไปที่อื่นใช้ &lt;a&gt; ทำ action ใช้ &lt;button&gt;</li>
+    <li>ลองถามซ้ำก่อนใช้ date picker: วันไกลให้พิมพ์ได้</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://component.gallery/components/">component.gallery: Components</a> — The Component Gallery</li>
+    <li><a href="https://www.nngroup.com/articles/designing-effective-carousels/">Designing Effective Carousels</a> — NN/g</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">ARIA Authoring Practices Guide: Patterns</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">APG Combobox</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/alert/">APG Alert</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/">APG Tooltip</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">APG Dialog (Modal)</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/switch/">APG Switch</a> — W3C WAI</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/">APG Tabs</a> — W3C WAI</li>
+    <li><a href="https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/">Checkboxes vs. Radio Buttons</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/skeleton-screens/">Skeleton Screens 101</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/modal-nonmodal-dialog/">Modal and Nonmodal Dialogs</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/tooltip-guidelines/">Tooltip Guidelines</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/progress-indicators/">Progress Indicators</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/date-input/">Date-Input Form Fields</a> — NN/g</li>
+    <li><a href="https://www.nngroup.com/articles/mega-menus-work-well/">Mega Menus Work Well</a> — NN/g</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var ans = {
+    a: ["toast (snackbar)", "ข้อความสั้นหายเอง ใส่ Undo ได้ อย่าใช้กับ error ที่ต้องแก้"],
+    b: ["modal (alert dialog)", "บังคับตัดสินใจก่อนเสียงานที่ย้อนไม่ได้ ปุ่ม Cancel เป็นค่าเริ่ม focus, Esc ปิด"],
+    c: ["tooltip", "ข้อความสั้นตอน hover และ focus ไม่ใส่ปุ่มข้างใน ถ้าทำได้ใช้ label ข้อความดีกว่า"],
+    d: ["switch", "setting ที่มีผลทันที role=switch ถ้าอยู่ในฟอร์มที่กดบันทึกทีหลังให้ใช้ checkbox"],
+    e: ["skeleton", "โหลดทั้งหน้าราว 2–10 วินาที ใช้โครงเทาแทนเนื้อหา (NN/g)"],
+    f: ["progress bar (percent-done)", "งานตั้งแต่ 10 วินาทีขึ้นไป แสดง % หรือจำนวนไฟล์ และให้หยุดได้"],
+    g: ["date input (พิมพ์ได้)", "วันไกลอย่างวันเกิดพิมพ์เร็วกว่าปฏิทิน และควรให้พิมพ์ได้เสมอ (NN/g)"]
+  };
+  var out = document.getElementById('pick-out');
+  function show(v){ out.innerHTML = '<p><strong>ใช้: ' + ans[v][0] + '</strong></p><p>' + ans[v][1] + '</p>'; }
+  var rs = document.querySelectorAll('input[name=sc]');
+  for (var i=0;i<rs.length;i++){ rs[i].addEventListener('change', function(e){ show(e.target.value); }); }
+  show('a');
+})();
+</script>
+</body>
+</html>

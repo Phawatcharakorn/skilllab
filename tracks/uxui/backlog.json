@@ -536,10 +536,12 @@
       "title": "Modal, dialog และ bottom sheet",
       "category": "interaction",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ใช้เมื่อไหร่/ไม่ควรใช้, focus trap, ปิดด้วย Esc/คลิกนอก, non-modal vs modal, sheet บนมือถือ",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:38Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-modals-dialogs-sheets.html"
+      ]
     },
     {
       "slug": "notifications-toasts",

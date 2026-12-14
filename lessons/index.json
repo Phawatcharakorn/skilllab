@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-modals-dialogs-sheets.html",
+    "track": "uxui",
+    "slug": "modals-dialogs-sheets",
+    "title": "Modal, dialog และ bottom sheet",
+    "category": "interaction",
+    "night": "2026-12-13",
+    "summary": "Modal ใช้เมื่อผู้ใช้ต้องตอบก่อนไปต่อเท่านั้น ใช้ dialog+showModal ได้ inert/Esc/focus ฟรี มีปุ่มปิดเสมอ และ bottom sheet ต้องไม่ซ้อนและมีปุ่ม X"
+  },
+  {
     "file": "lessons/2026-12-13-goal-gradient-zeigarnik.html",
     "track": "uxui",
     "slug": "goal-gradient-zeigarnik",

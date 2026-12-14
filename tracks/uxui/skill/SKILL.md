@@ -240,6 +240,13 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - chip = กดได้ (filter/input); badge = ป้ายอ่านอย่างเดียว | sidebar = นำทางถาวร; drawer = แผงชั่วคราว; modal = บังคับตอบ | date picker = วันใกล้/ช่วงวัน; วันไกล พิมพ์ได้เสมอ | link = ไปที่อื่น (`<a>`); button = ทำ action (`<button>`)
 - carousel: ≤ 5 frame, ไม่ auto-forward บนมือถือ, ข้อมูลสำคัญต้องมีที่อื่นด้วย (NN/g)
 
+## 29. Modal, dialog และ bottom sheet: `references/modals-dialogs-sheets.md` (a11y `screen-readers-aria.md`, ปุ่ม `buttons-ctas.md`, motion `microinteractions-motion.md`)
+- ใช้ modal เฉพาะเมื่อผู้ใช้ต้องตอบก่อนไปต่อ (เตือนย้อนไม่ได้, ขาดข้อมูลที่ flow ต้องใช้, ยืนยัน) error ที่แก้ inline ได้, เนื้อหายาว, checkout, ข้อมูลที่ต้องดูพื้นหลัง → inline / non-modal / หน้าใหม่; ห้ามซ้อน modal/sheet
+- web ใช้ `<dialog>` + `showModal()` (ได้ inert, Esc, focus เข้า/คืน) ไม่เปิดด้วย `open`; ทำเองต้องมี `role="dialog"`, `aria-labelledby` ชี้หัวข้อ, inert พื้นหลัง, Tab วนใน dialog, คืน focus ไปที่ปุ่มที่เปิด
+- ทุก dialog มี**ปุ่มปิดที่มองเห็น** ไม่พึ่ง Esc/คลิกนอกอย่างเดียว; dialog ที่มีฟอร์มค้างอยู่ไม่ปิดด้วยคลิกนอก (`closedby="closerequest"`) หรือถามก่อนทิ้ง
+- initial focus: ย้อนกลับไม่ได้ → โฟกัส Cancel; เนื้อหายาว → โฟกัสหัวข้อ; Cancel ซ้าย / primary เดียวขวา ป้ายเป็นกริยา (ไม่ใช่ OK ลอยๆ)
+- sheet มือถือ: มีปุ่ม X + รองรับ Back, ไม่ใช้แทนหน้า, ห้ามอ้างว่า "เอื้อมง่าย" เป็นเหตุผล (NN/g: ส่วนใหญ่ไม่จริง)
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -264,6 +271,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] first-run: ทำ action แรกได้โดยไม่ต้องสมัคร/tutorial, flow นำ (ถ้ามี) ข้ามได้, empty state มีสถานะ + คำสอน + ปุ่มหลัก 1 อัน, permission ขอตามบริบท
 - [ ] search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
 - [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด)
+- [ ] modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

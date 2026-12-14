@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal, dialog และ bottom sheet · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  dialog.d { max-width: min(30rem, calc(100vw - 2rem)); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); padding: var(--s4); }
+  dialog.d::backdrop { background: rgb(0 0 0 / .4); }
+  dialog.d h3 { margin-top: 0; }
+  dialog.d .acts { display: flex; gap: var(--s2); justify-content: flex-end; flex-wrap: wrap; margin-top: var(--s3); }
+  dialog.d .x { position: absolute; top: var(--s2); right: var(--s2); min-width: 44px; min-height: 44px; }
+  .opts { display: flex; gap: var(--s3); flex-wrap: wrap; margin: var(--s3) 0; }
+  .opts label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; }
+  .log { font-family: var(--mono); font-size: .9rem; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); min-height: 3.5em; }
+  .mock { font-size: .9375rem; }
+  .sheetm { border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: var(--paper); max-width: 280px; }
+  .sheetm .bg { padding: var(--s3); color: var(--ink-3); }
+  .sheetm .sh { background: var(--card); border-top: 1px solid var(--line-strong); padding: var(--s3); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Patterns · คืนวันที่ 2026-12-13</p>
+  <h1>Modal, dialog และ bottom sheet</h1>
+  <p class="lede">Modal คือกล่องที่ปิดหน้าหลักไว้จนกว่าผู้ใช้จะตอบ ใช้ถูกที่มันช่วยกันพลาด ใช้ผิดที่มันแค่ขัดจังหวะ บทนี้ตอบ 3 เรื่อง: เมื่อไหร่ควรใช้และไม่ควรใช้, ต้องทำอะไรให้คีย์บอร์ดและ screen reader ใช้ได้ (focus, Esc, inert), และ bottom sheet บนมือถือต่างจาก dialog อย่างไร</p>
+
+  <h2>หลักการ</h2>
+  <p><b>1. Modal กับ non-modal.</b> NN/g นิยาม modal ว่าปิดเนื้อหาหลักจนกว่าผู้ใช้จะตอบ ส่วน non-modal ให้ใช้หน้าหลักต่อได้ เช่น หน้าต่าง compose ของ Gmail</p>
+  <p><b>2. ใช้ modal เมื่อ</b> (NN/g, Carbon) เตือนสิ่งที่ย้อนกลับไม่ได้, ขาดข้อมูลที่ flow ซึ่งผู้ใช้เริ่มเองต้องใช้ต่อ, หรือยืนยันการตัดสินใจ</p>
+  <p><b>3. อย่าใช้ modal เมื่อ</b> เนื้อหาไม่จำเป็น (newsletter), flow เสี่ยงสูงอย่าง checkout, ผู้ใช้ต้องดูข้อมูลที่ถูกม่านบัง, error ที่แก้ใต้ช่องได้, เนื้อหายาว (Carbon: modal ไม่ใช่ทางเลือกแทนหน้า) และห้ามซ้อนกัน</p>
+  <p><b>4. ตัวแปรหลักคือ interaction cost.</b> Carbon บอกว่า modal พาผู้ใช้ออกจาก context เดิมและเพิ่มขั้นตอนปิด ถ้างานนั้นทำซ้ำบ่อย ให้ทำบนหน้าหลักเลย</p>
+  <p><b>5. Bottom sheet</b> คือ overlay ชิดล่างบนมือถือ (NN/g เรียกว่า progressive disclosure) มีทั้งแบบ modal (มี scrim) และ non-modal (แตะพื้นหลังต่อได้ เช่น แผนที่ที่ยังลากได้ขณะเปิดรายละเอียด)</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Modal บังคับความสนใจ จึงมีประโยชน์เมื่อความเสียหายจากการพลาดสูงกว่าต้นทุนการขัดจังหวะ NN/g ระบุต้นทุนไว้ชัด: ต้องกู้ context, เพิ่ม cognitive load, บังข้อมูลที่อาจต้องใช้ตอบ และถ้าใช้พร่ำเพรื่อ ผู้ใช้จะเรียนรู้ที่จะปิดทิ้งโดยไม่อ่าน</p>
+  <p>ส่วนเรื่องคีย์บอร์ด W3C APG กำหนดว่า เมื่อเปิด focus ต้องย้ายเข้า dialog, Tab วนอยู่ข้างใน (ตัวสุดท้ายวนกลับตัวแรก), Esc ปิด และเมื่อปิด focus กลับไปที่ตัวที่เปิด WCAG 2.1.2 ไม่ได้ห้ามการขังโฟกัสใน modal ตราบใดที่ออกได้ด้วยวิธีมาตรฐาน (ปุ่ม Cancel/OK หรือ Esc) ส่วน 2.4.11 บอกว่า modal ที่ย้าย focus เข้าตัวเองและบล็อกข้างนอก ผ่านข้อนี้</p>
+  <p>ข้อดีของ <code>&lt;dialog&gt;</code> ที่เปิดด้วย <code>showModal()</code> (MDN): พื้นหลังเป็น inert (คลิก/โฟกัส/ค้นหาในหน้าไม่ได้ และหายจาก accessibility tree) มี <code>::backdrop</code> และ Esc ปิดชั้นบนสุด ทั้งหมดนี้ต้องเขียนเองถ้าใช้ <code>div</code></p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>เลือกวิธีปิดแล้วเปิด dialog ลองกด Tab ค้างดูว่าโฟกัสวนอยู่ข้างใน, กด Esc, คลิกนอกกล่อง แล้วดูว่าปิดตอนไหน และโฟกัสกลับมาที่ปุ่มเปิดหรือไม่</p>
+    <div class="opts" role="radiogroup" aria-label="ค่า closedby">
+      <label><input type="radio" name="cb" value="closerequest" checked> closerequest (Esc/Back + ปุ่ม)</label>
+      <label><input type="radio" name="cb" value="any"> any (+ คลิกนอก)</label>
+      <label><input type="radio" name="cb" value="none"> none (ปุ่มเท่านั้น)</label>
+    </div>
+    <button type="button" class="btn" id="open">ลบโปรเจกต์ "ร้านกาแฟ"</button>
+    <p style="margin-top:var(--s3);margin-bottom:var(--s1)">บันทึกเหตุการณ์</p>
+    <div class="log" id="log" role="status" aria-live="polite">ยังไม่มีเหตุการณ์</div>
+
+    <dialog class="d" id="dlg" aria-labelledby="dlg-t">
+      <button type="button" class="btn ghost x" id="xbtn" aria-label="ปิด">ปิด</button>
+      <form method="dialog">
+        <h3 id="dlg-t">ลบโปรเจกต์ "ร้านกาแฟ"?</h3>
+        <p>ไฟล์ทั้งหมดจะถูกลบและกู้คืนไม่ได้ จึงให้โฟกัสเริ่มที่ปุ่ม "ยกเลิก" (ปุ่มที่ทำลายน้อยสุด ตาม APG)</p>
+        <div class="acts">
+          <button class="btn ghost" value="cancel" autofocus>ยกเลิก</button>
+          <button class="btn" value="delete">ลบโปรเจกต์</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p style="font-weight:600;margin:0 0 var(--s1)">ลบโปรเจกต์ "ร้านกาแฟ"?</p>
+        <p style="margin:0 0 var(--s2)">ไฟล์ทั้งหมดจะถูกลบและกู้คืนไม่ได้</p>
+        <button type="button" class="btn ghost">ยกเลิก</button>
+        <button type="button" class="btn">ลบโปรเจกต์</button>
+      </div>
+      <p class="small">ถามเฉพาะสิ่งที่ย้อนกลับไม่ได้ ป้ายปุ่มระบุผลลัพธ์ Cancel อยู่ซ้าย primary เดียวอยู่ขวา</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p style="font-weight:600;margin:0 0 var(--s1)">ได้รับข่าวสารพิเศษ!</p>
+        <p style="margin:0 0 var(--s2)">สมัครรับอีเมลวันนี้</p>
+        <button type="button" class="btn">OK</button>
+      </div>
+      <p class="small">modal กับเนื้อหาที่ไม่จำเป็น, ป้าย OK ไม่บอกผล และไม่มีทางปฏิเสธที่ชัด</p>
+    </div>
+  </div>
+  <div class="compare">
+    <div class="good"><p class="lab">Sheet ที่ดี</p>
+      <div class="sheetm" aria-hidden="true">
+        <div class="bg">รายการสินค้า (ยังเห็นอยู่)</div>
+        <div class="sh"><b>เรียงตาม</b> <button type="button" class="btn ghost" tabindex="-1" style="float:right">ปิด</button><p style="margin:var(--s2) 0 0">ราคาต่ำสุด · ใหม่สุด</p></div>
+      </div>
+      <p class="small">สั้น มีปุ่มปิดที่เห็น ไม่ซ้อนกัน</p>
+    </div>
+    <div class="bad"><p class="lab">Sheet ที่ไม่ควร</p>
+      <div class="sheetm" aria-hidden="true">
+        <div class="bg">เต็มจอ ไม่เห็นพื้นหลัง</div>
+        <div class="sh">ฟอร์มสมัครยาว 12 ช่อง และมี sheet อีกอันเปิดซ้อน ปิดได้แค่ปัดลง</div>
+      </div>
+      <p class="small">ฟอร์มยาวควรเป็นหน้า, ซ้อนแล้วงงว่าปิดชั้นเดียวหรือทั้งกอง</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>"focus trap ผิด WCAG"</b> ไม่จริง 2.1.2 ห้ามขังที่ออกไม่ได้ ถ้ามีปุ่มและ Esc ปิดได้ก็ผ่าน</li>
+    <li><b>"ใส่ aria-modal แล้วพื้นหลังถูกบล็อก"</b> ไม่จริง APG เตือนให้ใส่เมื่อโค้ดบล็อกพื้นหลังจริงเท่านั้น ใช้ <code>showModal()</code> หรือ <code>inert</code> ช่วย</li>
+    <li><b>"ต้องปิดด้วยคลิกนอกได้เสมอ"</b> ไม่ใช่ spec ค่าปกติของ <code>showModal()</code> คือ Esc ไม่ใช่คลิกนอก ถ้าฟอร์มมีข้อมูลค้าง ไม่ควรให้ปิดด้วยคลิกนอก (ข้อนี้เป็นดุลยพินิจของเรา)</li>
+    <li><b>"มี Esc แล้วไม่ต้องมีปุ่มปิด"</b> ผิด คนใช้ทัชสกรีนไม่มี Esc APG และ MDN ให้มีปุ่มที่มองเห็นเสมอ</li>
+    <li><b>"bottom sheet เอื้อมง่ายกว่า"</b> NN/g ว่าส่วนใหญ่ไม่จริง กลางจอเอื้อมง่ายที่สุด</li>
+    <li><b>ที่ยังไม่ได้ยืนยัน:</b> รอบนี้เปิดหน้า Material 3 และ Apple HIG โดยตรงไม่ได้ จึงไม่อ้างขนาด/detent/ท่าทางเฉพาะของสองระบบ และไม่พบแหล่งไทยเฉพาะเรื่องนี้</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ผู้ใช้ต้องตอบก่อนไปต่อจริง ไม่งั้นใช้ inline / non-modal / หน้าใหม่</li>
+    <li>เปิดด้วย <code>showModal()</code> ไม่ใช่ attribute <code>open</code></li>
+    <li>มีชื่อ (<code>aria-labelledby</code> ชี้หัวข้อที่เห็น) และปุ่มปิดที่มองเห็น เป้ากด ≥ 44 px</li>
+    <li>เปิดแล้ว focus เข้า dialog, Tab วนข้างใน, Esc ปิด, ปิดแล้ว focus กลับที่ปุ่มเปิด</li>
+    <li>การกระทำย้อนกลับไม่ได้: โฟกัส Cancel และป้ายปุ่มระบุสิ่งที่ลบ</li>
+    <li>ฟอร์มค้างอยู่: ไม่ปิดด้วยคลิกนอก หรือถามก่อนทิ้ง</li>
+    <li>มี scrim ที่เห็นว่าพื้นหลังใช้ไม่ได้ และมี <code>prefers-reduced-motion</code></li>
+    <li>sheet มือถือ: ปุ่ม X + รองรับ Back, ไม่ซ้อน, ไม่ใช้แทนหน้า</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">Dialog (Modal) Pattern</a> — W3C WAI, ARIA Authoring Practices Guide</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog">&lt;dialog&gt;: The Dialog element</a> — MDN Web Docs</li>
+    <li><a href="https://web.dev/learn/html/dialog">Learn HTML: Dialog</a> — web.dev (Google)</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert">inert global attribute</a> — MDN Web Docs</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html">Understanding SC 2.4.11 Focus Not Obscured (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html">Understanding SC 2.1.2 No Keyboard Trap</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.nngroup.com/articles/modal-nonmodal-dialog/">Modal vs. nonmodal dialogs</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/bottom-sheet/">Bottom sheets</a> — Nielsen Norman Group</li>
+    <li><a href="https://carbondesignsystem.com/patterns/dialog-pattern">Dialog pattern</a> — IBM Carbon Design System</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var dlg = document.getElementById("dlg"), openBtn = document.getElementById("open");
+  var log = document.getElementById("log"), xbtn = document.getElementById("xbtn");
+  var lines = [];
+  function add(t) { lines.push(t); log.textContent = lines.slice(-5).join("\n"); log.style.whiteSpace = "pre-wrap"; }
+  openBtn.addEventListener("click", function () {
+    var v = document.querySelector('input[name="cb"]:checked').value;
+    dlg.setAttribute("closedby", v);
+    dlg.showModal();
+    add("เปิด (showModal) closedby=" + v);
+  });
+  xbtn.addEventListener("click", function () { dlg.close("x"); });
+  dlg.addEventListener("cancel", function () { add("cancel: Esc หรือ Back"); });
+  dlg.addEventListener("close", function () {
+    add("ปิด returnValue=" + (dlg.returnValue || "(ว่าง)") + " | focus กลับที่ปุ่มเปิด: " + (document.activeElement === openBtn ? "ใช่" : "ไม่"));
+  });
+  // เผื่อเบราว์เซอร์ที่ยังไม่รองรับ closedby: จำลองการคลิกนอกกล่อง
+  dlg.addEventListener("click", function (e) {
+    if (e.target !== dlg || dlg.getAttribute("closedby") !== "any") return;
+    var r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { add("คลิกนอกกล่อง"); dlg.close("outside"); }
+  });
+})();
+</script>
+</body>
+</html>

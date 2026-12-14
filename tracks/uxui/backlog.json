@@ -564,10 +564,12 @@
       "title": "Loading, skeleton และ perceived performance",
       "category": "interaction",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "spinner vs skeleton vs progress, optimistic UI, Core Web Vitals (LCP/INP/CLS) มุม UX",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:38Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-loading-skeleton-perceived-performance.html"
+      ]
     },
     {
       "slug": "cards-lists-content-layout",

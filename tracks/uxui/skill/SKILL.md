@@ -94,12 +94,9 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ทุกหน้ามี **empty state** (บอกว่าทำไมว่าง และปุ่มทำต่อ), **error state** (บอกว่าผิดอะไรและแก้อย่างไร) และ **loading state**
 - focus-visible ต้องเห็นชัด ring ≥ 3:1 กับพื้น ห้าม `outline:none` โดยไม่ทดแทน (WCAG 2.4.7/1.4.11) hover เป็นส่วนเสริม ห้ามเป็นสัญญาณเดียว disabled ต้องมีเหตุผลบอก
 - ห้ามแสดง empty ก่อนโหลดเสร็จ แยก empty 3 แบบ: ยังไม่มีข้อมูล (ปุ่มสร้างอันแรก), ค้นหา/กรองไม่พบ (ปุ่มล้างตัวกรอง), ล้างครบ (ยืนยันสั้นๆ) error ฝั่งระบบต้องมี "ลองใหม่" และเก็บ input เดิม success แบบ passive ใกล้จุดที่กด (`role="status"`) ไม่ใช้ toast กับ error
-- ตอบรับ input ภายใน ~100ms (pressed/disabled/optimistic) ให้ดูทันที ตั้งเป้าให้ผู้ใช้กับระบบไม่รอกันที่ < ~400ms (Doherty เป็นแนวทาง ไม่ใช่ค่าตายตัว) INP ดี ≤ 200ms
-- เลือก indicator ตามเวลารอ: < 1s ไม่ต้องมี, ~2–10s ใช้ skeleton (ทั้งหน้า/รายการ) หรือ spinner + ข้อความ (ส่วนเดียว), ≥ 10s ใช้ progress bar แบบ determinate + ประมาณเวลา + ปุ่มยกเลิก ไม่แสดง "Loading…" ลอยๆ
-- optimistic UI ใช้เฉพาะ action ที่คาดผลได้และย้อนได้ ต้อง rollback + บอกสาเหตุ + ให้ลองใหม่ ห้ามใช้กับจ่ายเงินหรือลบถาวร แจ้งสถานะให้ screen reader ด้วย `role="status"` / `aria-busy` (WCAG 4.1.3)
+- ตอบรับ input ภายใน ~100ms (pressed/disabled/optimistic) ให้ดูทันที ตั้งเป้าให้ผู้ใช้กับระบบไม่รอกันที่ < ~400ms (Doherty เป็นแนวทาง ไม่ใช่ค่าตายตัว) INP ดี ≤ 200ms (การเลือก indicator/optimistic/CWV: หมวด 32)
 - action ที่ย้อนกลับไม่ได้ต้องให้ยืนยัน หรือดีกว่านั้นคือให้ **undo** ได้
-- **Microinteraction/motion** (`references/microinteractions-motion.md`): ก่อนทำ animation ระบุ trigger → rules → feedback → loop/mode และตอบได้ว่ามันช่วยผู้ใช้อย่างไร ถ้าตอบไม่ได้ให้ตัด
-- ระยะเวลา: toggle/hover/press ~100–150ms, dropdown/tooltip 150–200ms, modal/sheet 200–300ms, ไม่เกิน 400ms (NN/g: 100–500ms, 500 รู้สึกลาก) ของที่เกิดบ่อยให้สั้นกว่า ออกเร็วกว่าเข้า ไม่ใช้ค่าเดียวทั้งระบบ
+- **Microinteraction/motion** (`references/microinteractions-motion.md`): ก่อนทำ animation ระบุ trigger → rules → feedback → loop/mode และตอบได้ว่ามันช่วยผู้ใช้อย่างไร ถ้าตอบไม่ได้ให้ตัด | ระยะเวลา: toggle/hover/press ~100–150ms, dropdown/tooltip 150–200ms, modal/sheet 200–300ms, ไม่เกิน 400ms (NN/g: 100–500ms, 500 รู้สึกลาก) ของที่เกิดบ่อยให้สั้นกว่า ออกเร็วกว่าเข้า ไม่ใช้ค่าเดียวทั้งระบบ
 - easing: ease-out ตอนเข้า/ตอบ input, ease-in ตอนออก ห้าม `linear` ยกเว้น progress/loop; animate เฉพาะ `transform`/`opacity` ห้าม `transition: all`
 - ต้องมี `@media (prefers-reduced-motion: reduce)` ตัด parallax/slide/zoom/autoplay แต่**คง feedback** (fade/สี) ไม่ลบทั้งหมด; JS animation ต้องฟัง `matchMedia(...).change`; เคลื่อนไหวที่เริ่มเอง > 5 วินาทีต้องมี pause/stop (WCAG 2.2.2)
 
@@ -232,9 +229,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 ## 28. เลือก component ให้ถูก: `references/ui-component-vocabulary.md` (glossary 60 ชิ้นเต็มอยู่ใน reference)
 - สั่ง/เขียนด้วยชื่อมาตรฐาน + พฤติกรรม (modal หรือไม่, หายเองไหม) ใส่ aka เมื่อชื่อกำกวม (toast=snackbar, drawer=sheet)
 - tooltip = ข้อความสั้น hover+focus ไม่มีปุ่มข้างใน ห้ามใส่ข้อมูลจำเป็น; popover = คลิกเปิด มี action ได้; toast = ยืนยันแล้วหายเอง ห้ามใช้กับ error; alert = ข้อความคงอยู่ไม่ขัดงาน ไม่ย้าย focus; modal = บังคับตัดสินใจ ไม่ใช้ใน checkout
-- select = เลือกค่า (น้อยกว่า ~5 ใช้ radio); combobox = ต้องพิมพ์กรอง; dropdown menu = รายการ action ไม่ใช่ค่า
-- radio = เลือก 1 ในฟอร์ม; segmented control = สลับโหมดทันที; tabs = สลับ panel เนื้อหา | checkbox = รอ submit/เลือกหลายอัน; switch = มีผลทันที
-- โหลด: < 1 วิ ไม่ต้องมี; 2–10 วิ spinner (ส่วนเดียว) หรือ skeleton (ทั้งหน้า); ≥ 10 วิ/อัปโหลด progress bar %; flow หลายขั้น = stepper
+- select = เลือกค่า (น้อยกว่า ~5 ใช้ radio); combobox = ต้องพิมพ์กรอง; dropdown menu = รายการ action ไม่ใช่ค่า | radio = เลือก 1 ในฟอร์ม; segmented control = สลับโหมดทันที; tabs = สลับ panel เนื้อหา | checkbox = รอ submit/เลือกหลายอัน; switch = มีผลทันที
+- โหลด: ดูหมวด 32; flow หลายขั้น = stepper
 - chip = กดได้ (filter/input); badge = ป้ายอ่านอย่างเดียว | sidebar = นำทางถาวร; drawer = แผงชั่วคราว; modal = บังคับตอบ | date picker = วันใกล้/ช่วงวัน; วันไกล พิมพ์ได้เสมอ | link = ไปที่อื่น (`<a>`); button = ทำ action (`<button>`)
 - carousel: ≤ 5 frame, ไม่ auto-forward บนมือถือ, ข้อมูลสำคัญต้องมีที่อื่นด้วย (NN/g)
 
@@ -261,13 +257,19 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 ## 32. Mobile gesture และ safe area: `references/mobile-patterns-gestures.md` (sheet `modals-dialogs-sheets.md`, เป้ากด `fitts-law.md`)
 - ทุก swipe/drag/pinch ต้องมีปุ่ม/วิธี single-pointer ที่เห็นได้ (WCAG 2.5.1/2.5.7); destructive ต้อง undo; ไม่แย่งปัดจากขอบจอ (ชน back); safe area: `viewport-fit=cover` + `max(ระยะปกติ, env(safe-area-inset-*))`; sheet: `overscroll-behavior: contain`, grabber + ปัดลงปิด (HIG)
 
+## 33. Loading, skeleton และ perceived performance: `references/loading-skeleton-perceived-performance.md` (เวลา/feedback `doherty-threshold-feedback.md`, state `states-feedback.md`)
+- เลือกตามเวลารอ: < 1s ไม่ต้องมี; ~2–10s skeleton (ทั้งหน้า ตรงโครงจริง ไม่ใช่แค่ header/footer) หรือ spinner + ข้อความ (module เดียว); ≥ 10s/upload progress bar + ประมาณเวลา + ยกเลิก; ห้าม "Loading…" ลอยๆ; skeleton ไม่ใช่กับ process และไม่แทนการ optimize จริง; shimmer เคารพ `prefers-reduced-motion`
+- optimistic UI เฉพาะ action ที่คาดผลได้และย้อนได้ (like, ติ๊ก todo): rollback + บอกสาเหตุ + ลองใหม่ ห้ามกับจ่ายเงิน/ลบถาวร; แจ้ง SR ด้วย `role="status"`/`aria-busy` (WCAG 4.1.3)
+- Core Web Vitals (p75 field): LCP ≤ 2.5s (แย่ > 4s) ภาพ LCP ห้าม `loading="lazy"` ใส่ `fetchpriority="high"` 1-2 ภาพ; INP ≤ 200ms (แย่ > 500ms); CLS ≤ 0.1 (แย่ > 0.25)
+- กัน CLS: ภาพ/วิดีโอใส่ `width`/`height` หรือ `aspect-ratio`; skeleton/slot โฆษณาจองขนาดเท่าของจริง (`min-height`); ไม่แทรกแบนเนอร์เหนือเนื้อหาที่อ่านอยู่; animate ด้วย `transform`; ฟอนต์ใช้ fallback ใกล้เคียง + `size-adjust`
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
 - [ ] contrast ผ่าน (ข้อความ 4.5:1, UI 3:1) และไม่มีจุดไหนสื่อด้วยสีอย่างเดียว, ทดสอบ vision deficiency emulation แล้ว (ถ้ามี dark mode: ตรวจทั้งสองโหมด)
 - [ ] spacing มาจาก scale เดียวกัน และระยะในกลุ่ม < ระยะระหว่างกลุ่ม
 - [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
-- [ ] ครบทุก state: empty, loading, error, focus-visible
+- [ ] ครบทุก state: empty, loading, error, focus-visible; โหลด: ไม่มี layout shift, ภาพ LCP ไม่ lazy (หมวด 32)
 - [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
 - [ ] ใช้คีย์บอร์ดได้ทั้งหน้า เห็น focus ไม่ถูกบัง เป้ากด ≥ 24px, alt/ชื่อ control ครบ และ `prefers-reduced-motion` ใช้งานได้
 - [ ] ไล่ด้วย screen reader แล้ว: landmark ครบ, ทุก control มีชื่อ+role+state, status ถูกประกาศ
@@ -291,10 +293,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## 23. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`
-- progress bar/step ต้อง**ตรงความจริง** บอก "ขั้นที่ x จาก y" เป็นข้อความ ใช้ `<progress>` + label; ห้ามเติมเร็วแล้วค้าง, ถอยหลัง, ค้างที่ 100% ถ้าวัดไม่ได้ใช้ indeterminate
-- checklist onboarding 3-7 ข้อ (แนวปฏิบัติ) แต่ละข้อมีปุ่มพาไปทำ, ข้าม/ซ่อน/กลับมาดูได้ ไม่บล็อกงานหลัก; ซ่อนเมื่อครบ
-- ให้ความคืบหน้าเริ่มต้น (endowed progress) ได้เฉพาะที่ **เสร็จจริง** ห้ามแต่งแถบ
-- ห้ามอ้างว่า Zeigarnik "พิสูจน์ว่าจำงานค้างได้ดีกว่า" (meta-analysis 2025 ไม่พบ) ใช้ Ovsiankina: บันทึก draft + ปุ่ม "ทำต่อ"; ห้าม nag, แถบปลอม, เป้าที่ไม่มีวันครบ (dark pattern ดูหมวด 21)
+- progress bar/step ต้อง**ตรงความจริง** บอก "ขั้นที่ x จาก y" เป็นข้อความ ใช้ `<progress>` + label; ห้ามเติมเร็วแล้วค้าง, ถอยหลัง, ค้างที่ 100% ถ้าวัดไม่ได้ใช้ indeterminate | checklist onboarding 3-7 ข้อ (แนวปฏิบัติ) แต่ละข้อมีปุ่มพาไปทำ, ข้าม/ซ่อน/กลับมาดูได้ ไม่บล็อกงานหลัก; ซ่อนเมื่อครบ
+- ให้ความคืบหน้าเริ่มต้น (endowed progress) ได้เฉพาะที่ **เสร็จจริง** ห้ามแต่งแถบ | ห้ามอ้างว่า Zeigarnik "พิสูจน์ว่าจำงานค้างได้ดีกว่า" (meta-analysis 2025 ไม่พบ) ใช้ Ovsiankina: บันทึก draft + ปุ่ม "ทำต่อ"; ห้าม nag, แถบปลอม, เป้าที่ไม่มีวันครบ (dark pattern ดูหมวด 21)
 
 ## References
 ดัชนีโน้ตทั้งหมดอยู่ที่ `references/INDEX.md` (agent กลางคืนอัปเดตไฟล์นี้)

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading, skeleton และ perceived performance · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.pane{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:var(--s4);min-height:11rem}
+.ctl{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-bottom:var(--s4)}
+.ctl button,.ctl select{font:inherit;padding:10px 14px;min-height:44px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--card);color:var(--ink)}
+.ctl button.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sk{background:#e2dccd;border-radius:4px}
+.sk-img{aspect-ratio:16/9;width:100%;max-width:260px}
+.sk-line{height:1.2rem;margin-top:.6rem}
+.sk-line.s{width:60%}
+@media (prefers-reduced-motion:no-preference){.sk{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.55}}}
+.spin{width:28px;height:28px;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.spin{animation:rot .9s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}}
+.art img,.art .pic{display:block;width:100%;max-width:260px;aspect-ratio:16/9;background:var(--accent-soft);border-radius:4px}
+.timer{font-family:var(--mono);font-size:.9rem;color:var(--ink-2)}
+.shift{display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start}
+.shift .banner{background:var(--accent-soft);padding:var(--s3);border-radius:var(--radius);width:100%}
+.mini{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);background:var(--card)}
+.mini .btn{display:inline-block;padding:8px 14px;background:var(--accent);color:#fff;border-radius:var(--radius)}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · States และ feedback · คืนวันที่ 2026-12-13</p>
+  <h1>Loading, skeleton และ perceived performance</h1>
+  <p class="lede">เวลารอที่ผู้ใช้รู้สึกไม่ได้เท่ากับเวลาที่ stopwatch วัด การเลือกว่าจะโชว์ spinner, skeleton หรือ progress bar ให้ถูกจังหวะ ตอบรับทันที และไม่ให้หน้าขยับหนีนิ้ว ทำให้หน้าเดียวกันรู้สึกเร็วขึ้นมาก แต่มันไม่แทนการทำให้เร็วจริง</p>
+
+  <h2>หลักการ</h2>
+  <p>แยกเป็นสามชั้นเสมอ: (1) <strong>ตอบรับ input ทันที</strong> เช่น ปุ่มเปลี่ยนเป็น "กำลังบันทึก" (2) <strong>indicator ระหว่างรอเนื้อหา</strong> และ (3) <strong>layout ต้องนิ่ง</strong> ตอนเนื้อหามาถึง</p>
+  <p>NN/g แนะนำเลือก indicator ตามเวลารอ:</p>
+  <ul>
+    <li>น้อยกว่า 1 วินาที: ไม่ต้องมีอะไร (วาบเดียวทำให้รู้สึกกระตุก)</li>
+    <li>ราว 2–10 วินาที: skeleton ถ้าโหลดทั้งหน้า, spinner ถ้าโหลดแค่ module เดียว</li>
+    <li>10 วินาทีขึ้นไป หรือเป็น upload/export: progress bar พร้อมประมาณเวลา</li>
+  </ul>
+  <p>บนเว็บ Google วัดความรู้สึกเหล่านี้ด้วย Core Web Vitals ที่ percentile ที่ 75 ของผู้ใช้จริง:</p>
+  <div class="formula">LCP ≤ 2.5 s &nbsp;|&nbsp; INP ≤ 200 ms &nbsp;|&nbsp; CLS ≤ 0.1</div>
+  <p>LCP คือเห็นเนื้อหาหลักเร็วแค่ไหน, INP คือกดแล้วตอบเร็วแค่ไหน, CLS คือหน้ากระโดดหรือเปล่า (แย่คือ LCP &gt; 4 s, INP &gt; 500 ms, CLS &gt; 0.25)</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ผู้ใช้ที่เห็นความเคลื่อนไหวรู้ว่าระบบไม่ได้พัง NN/g รายงานว่าคนที่เห็น looped progress bar ยอมรอนานขึ้นราว 3 เท่าเทียบกับไม่มี indicator (การศึกษาของ University of Nebraska-Lincoln) งาน Harrison, Yeo และ Hudson (CHI 2010) ทดลองลายบน progress bar เคลื่อนถอยหลังและชะลอ ลดเวลาที่รู้สึกได้ราว 11% ตามบทคัดย่อ ตัวเลขนี้เป็นผลจากการทดลองหนึ่งชุด ใช้เป็นแนวโน้ม</p>
+  <p>ส่วน skeleton ที่ลดภาระคิดเพราะเห็นโครงหน้าล่วงหน้า เป็นเหตุผลเชิงออกแบบของ NN/g (อ้างงานเดียวของ Mejtoft และคณะ ปี 2018) ไม่ใช่ผลวิจัยที่พิสูจน์ว่าเร็วกว่า spinner เสมอ ข้อนี้ควรจำไว้ก่อนเอาไปอ้าง</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <h3>1. รอ 3 วินาที ดูว่ารู้สึกต่างกันไหม</h3>
+    <div class="ctl">
+      <label for="mode">รูปแบบ</label>
+      <select id="mode"><option value="blank">หน้าว่าง</option><option value="spin">Spinner</option><option value="skel" selected>Skeleton</option></select>
+      <button class="main" id="go" type="button">โหลดบทความ</button>
+      <span class="timer" id="tm">รอ 0.0 s</span>
+    </div>
+    <div class="pane art" id="pane1" aria-live="polite"><p class="muted">กดปุ่มเพื่อเริ่ม</p></div>
+
+    <h3>2. Layout shift: จองที่ vs ไม่จองที่</h3>
+    <div class="ctl">
+      <label for="res">ภาพที่โหลดทีหลัง</label>
+      <select id="res"><option value="no">ไม่จองที่</option><option value="yes" selected>จองด้วย aspect-ratio</option></select>
+      <button class="main" id="go2" type="button">โหลดภาพ</button>
+    </div>
+    <div class="pane shift" id="pane2"><p>หัวข้อบทความ</p><div id="slot"></div><div class="mini"><span class="btn">สั่งซื้อ</span></div></div>
+    <p class="small" id="r2" role="status">ลองกด "โหลดภาพ" แล้วดูปุ่ม "สั่งซื้อ" ว่าขยับไหม</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mini"><div class="sk sk-img"></div><div class="sk sk-line"></div><div class="sk sk-line s"></div></div>
+      <p class="small">skeleton ตามโครงจริง (ภาพ 16:9 + 2 บรรทัด) ขนาดเท่าของจริง สลับแล้วไม่ขยับ</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mini"><div class="sk sk-line" style="width:100%;height:2rem"></div><p class="muted" style="margin:.6rem 0 0">Loading…</p></div>
+      <p class="small">เหลือแค่แถบหัวกับ "Loading…" ลอยๆ ไม่บอกโครงหน้าและดูเหมือนพัง</p></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>skeleton ไม่ใช่ยาวิเศษ: ถ้ารอนานเกินช่วงที่เหมาะ ผู้ใช้ก็ยังเบื่อ แก้ที่ความเร็วจริงก่อน</li>
+    <li>skeleton ใช้กับการโหลดเนื้อหาเท่านั้น upload หรือแปลงไฟล์ใช้ progress bar</li>
+    <li>shimmer เคลื่อนไหวต่อเนื่องอาจรบกวนบางคน ต้องเคารพ <code>prefers-reduced-motion</code></li>
+    <li>ภาพ LCP ห้ามใส่ <code>loading="lazy"</code> เพราะทำให้เริ่มโหลดช้าลง ใส่ <code>fetchpriority="high"</code> ได้ 1–2 ภาพ</li>
+    <li>CLS ไม่นับ shift ที่เกิดภายใน 500 ms หลังผู้ใช้กด แต่ผู้ใช้ยังรู้สึกถ้าของกระโดด</li>
+    <li>optimistic UI ใช้เฉพาะสิ่งที่คาดผลได้และย้อนได้ (like, ติ๊ก todo) ห้ามกับจ่ายเงินหรือลบถาวร และต้อง rollback พร้อมบอกสาเหตุ</li>
+    <li>ผ่าน Core Web Vitals ไม่ได้แปลว่าผู้ใช้ทำงานสำเร็จ มันวัดความเร็วและความนิ่งเท่านั้น</li>
+    <li>ค้นแล้วไม่พบแหล่งภาษาไทยที่น่าเชื่อถือสำหรับหัวข้อนี้ หลักการเป็นสากล</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>กดแล้วเห็น state เปลี่ยนภายใน ~100 ms (pressed/disabled + label)</li>
+    <li>รอ &lt; 1 s ไม่มี indicator, ~2–10 s skeleton หรือ spinner + ข้อความ, ≥ 10 s progress bar + ประมาณเวลา + ยกเลิก</li>
+    <li>skeleton ตรงโครงและขนาดของจริง ไม่ใช่ header/footer อย่างเดียว</li>
+    <li>ภาพ/วิดีโอมี <code>width</code>/<code>height</code> หรือ <code>aspect-ratio</code>; โฆษณา/embed จองด้วย <code>min-height</code></li>
+    <li>ภาพ LCP ไม่ lazy; LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (p75 field)</li>
+    <li>progress ตรงความจริง ไม่ค้างที่ 99% ถ้าวัดไม่ได้ใช้ indeterminate</li>
+    <li>shimmer/spinner หยุดเมื่อ <code>prefers-reduced-motion: reduce</code>; ใช้ <code>aria-busy</code>/<code>role="status"</code> แจ้ง screen reader</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://web.dev/articles/lcp">Largest Contentful Paint (LCP)</a> — web.dev, Google</li>
+    <li><a href="https://web.dev/articles/cls">Cumulative Layout Shift (CLS)</a> — web.dev, Google</li>
+    <li><a href="https://web.dev/articles/optimize-cls">Optimize Cumulative Layout Shift</a> — web.dev, Google</li>
+    <li><a href="https://web.dev/articles/optimize-lcp">Optimize Largest Contentful Paint</a> — web.dev, Google</li>
+    <li><a href="https://web.dev/articles/inp">Interaction to Next Paint (INP)</a> — web.dev, Google</li>
+    <li><a href="https://www.nngroup.com/articles/skeleton-screens/">Skeleton Screens 101</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/progress-indicators/">Progress Indicators Make a Slow System Less Insufferable</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.chrisharrison.net/index.php/Research/ProgressBars2">Faster Progress Bars</a> — Harrison, Yeo, Hudson, CHI 2010</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var pane=document.getElementById('pane1'),tm=document.getElementById('tm'),timer=null,done=null;
+  var article='<div class="pic"></div><h3 style="margin-top:12px">บทความที่โหลดเสร็จแล้ว</h3><p>เนื้อหาจริงปรากฏแล้ว</p>';
+  document.getElementById('go').addEventListener('click',function(){
+    clearInterval(timer);clearTimeout(done);
+    var m=document.getElementById('mode').value,t0=Date.now();
+    pane.setAttribute('aria-busy','true');
+    pane.innerHTML=m==='blank'?'':m==='spin'?'<div class="spin" role="img" aria-label="กำลังโหลด"></div>':
+      '<div class="sk sk-img"></div><div class="sk sk-line" style="margin-top:12px"></div><div class="sk sk-line s"></div>';
+    timer=setInterval(function(){tm.textContent='รอ '+((Date.now()-t0)/1000).toFixed(1)+' s'},100);
+    done=setTimeout(function(){clearInterval(timer);tm.textContent='เสร็จที่ 3.0 s';pane.innerHTML=article;pane.removeAttribute('aria-busy')},3000);
+  });
+  var slot=document.getElementById('slot'),r2=document.getElementById('r2');
+  document.getElementById('go2').addEventListener('click',function(){
+    slot.innerHTML='';slot.style.cssText='';
+    var reserve=document.getElementById('res').value==='yes';
+    if(reserve){slot.style.cssText='width:100%;max-width:260px;aspect-ratio:16/9;background:var(--paper-2);border-radius:4px';}
+    r2.textContent='กำลังโหลดภาพ…';
+    setTimeout(function(){
+      var p=document.createElement('div');
+      p.style.cssText='width:100%;max-width:260px;aspect-ratio:16/9;background:var(--accent-soft);border-radius:4px';
+      slot.style.cssText='';slot.appendChild(p);
+      r2.textContent=reserve?'ปุ่ม "สั่งซื้อ" ไม่ขยับ เพราะจองที่ไว้ก่อน (CLS ≈ 0)':'ปุ่ม "สั่งซื้อ" ถูกดันลงมา นี่คือ layout shift';
+    },1200);
+  });
+})();
+</script>
+</body>
+</html>

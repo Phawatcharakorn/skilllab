@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-loading-skeleton-perceived-performance.html",
+    "track": "uxui",
+    "slug": "loading-skeleton-perceived-performance",
+    "title": "Loading, skeleton และ perceived performance",
+    "category": "interaction",
+    "night": "2026-12-13",
+    "summary": "เลือก indicator ตามเวลารอ กัน layout shift และใช้ Core Web Vitals (LCP/INP/CLS) มุม UX โดยรู้ขอบเขตหลักฐานของ skeleton"
+  },
+  {
     "file": "lessons/2026-12-13-notifications-toasts.html",
     "track": "uxui",
     "slug": "notifications-toasts",

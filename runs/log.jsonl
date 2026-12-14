@@ -41,3 +41,4 @@
 {"ts": "2026-12-14T05:07:20+00:00", "night": "2026-12-13", "track": "uxui", "slug": "landing-pages", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-landing-pages.html", "sources": 9, "model": "sonnet"}
 {"ts": "2026-12-14T05:09:12+00:00", "night": "2026-12-13", "track": "uxui", "slug": "notifications-toasts", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-notifications-toasts.html", "sources": 14, "model": "sonnet"}
 {"ts": "2026-12-14T05:10:21+00:00", "night": "2026-12-13", "track": "uxui", "slug": "mobile-patterns-gestures", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-mobile-patterns-gestures.html", "sources": 13, "model": "sonnet"}
+{"ts": "2026-12-14T05:12:12+00:00", "night": "2026-12-13", "track": "uxui", "slug": "loading-skeleton-perceived-performance", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-loading-skeleton-perceived-performance.html", "sources": 9, "model": "sonnet"}

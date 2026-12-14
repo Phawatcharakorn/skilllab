@@ -270,7 +270,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ของที่เกี่ยวกันชิดเส้นร่วมเส้นเดียว (เส้นซ้ายหลัก 1-2 เส้น/หน้า) ตัวเลขชิดขวา ไม่กึ่งกลางย่อหน้ายาว; heading ชิดเนื้อหาที่นำมากกว่าย่อหน้าก่อนหน้า; ระยะตั้งชื่อตามบทบาท (ในกลุ่ม < ระหว่างกลุ่ม < section) จาก scale เดียว ใช้ `lh` เป็นหน่วยจังหวะได้
 - optical alignment: play/สามเหลี่ยมเลื่อนเข้าหาศูนย์ถ่วง วงกลมขยายเล็กน้อย icon จัดตาม cap/x-height ปรับด้วยตา+blur test ไม่ใช่สูตร; `text-box-trim` เพิ่งเป็น Baseline ต้องมี fallback, `line-height-step`/`block-step` ยังเป็นร่าง ห้ามใช้ production; ไม่มีเลข whitespace "ที่เหมาะ" และไม่บังคับ baseline grid ทุกพิกเซล
 
-## 36. จิตวิทยาสีและวัฒนธรรม: `references/color-psychology-culture.md` (สี `color-theory-ui.md`, ตาบอดสี `color-blindness.md`) — สีสื่อความหมายคู่ข้อความ/icon เสมอ (WCAG 1.4.1); ห้ามอ้างว่า "แดงทำให้สอบแย่" (meta-analysis ≈ 0 หลังแก้ bias) หรือ "แดงเพิ่มยอดขาย" (ขึ้นกับความลึกส่วนลด) ต้อง A/B; สีประจำวันไทยเป็นธรรมเนียม ไม่ใช่สี status; สี sale แยกจาก error ด้วยข้อความ/รูปทรง
+## 37. จิตวิทยาสีและวัฒนธรรม: `references/color-psychology-culture.md` (สี `color-theory-ui.md`, ตาบอดสี `color-blindness.md`) — สีสื่อความหมายคู่ข้อความ/icon เสมอ (WCAG 1.4.1); ห้ามอ้างว่า "แดงทำให้สอบแย่" (meta-analysis ≈ 0 หลังแก้ bias) หรือ "แดงเพิ่มยอดขาย" (ขึ้นกับความลึกส่วนลด) ต้อง A/B; สีประจำวันไทยเป็นธรรมเนียม ไม่ใช่สี status; สี sale แยกจาก error ด้วยข้อความ/รูปทรง
 
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน

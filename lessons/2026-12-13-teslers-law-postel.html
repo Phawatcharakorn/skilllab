@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesler's Law และ Postel's Law · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .demo label { display: block; font-weight: 600; margin-bottom: var(--s2, 8px); }
+  .demo input[type=tel] { min-height: 44px; width: 100%; max-width: 360px; padding: 0 12px; font: inherit; }
+  .out { font-family: var(--mono); margin-top: 12px; }
+  .out b { font-weight: 700; }
+  .mock input { min-height: 40px; width: 100%; padding: 0 10px; font: inherit; box-sizing: border-box; }
+  .mock p { margin: 6px 0; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · กฎ UX · คืนวันที่ 2026-12-13</p>
+  <h1>Tesler's Law และ Postel's Law</h1>
+  <p class="lede">สองกฎนี้ตอบคำถามเดียวกัน: "งานยากๆ ใครควรเป็นคนทำ ผู้ใช้หรือระบบ" Tesler บอกว่าความซับซ้อนหายไปเองไม่ได้ ต้องมีใครแบก ส่วน Postel บอกให้ระบบรับ input ได้กว้างๆ แล้วส่งออกให้เป๊ะ แต่ "กว้าง" ไม่ได้แปลว่ารับทุกอย่าง</p>
+
+  <h2>หลักการ</h2>
+  <p><b>Tesler's Law</b> (Conservation of Complexity): ทุกระบบมีความซับซ้อนแกนกลางที่ตัดไม่ได้ ทำได้แค่ย้ายที่ ไปอยู่ฝั่งระบบหรือฝั่งผู้ใช้ Larry Tesler เสนอไว้ที่ Xerox PARC กลางทศวรรษ 1980 (อยู่ในบทสัมภาษณ์ใน <i>Designing for Interaction</i> ของ Dan Saffer) เหตุผลเชิงเศรษฐศาสตร์ที่ถูกอ้าง: ให้วิศวกรเสียเพิ่มหนึ่งสัปดาห์ ดีกว่าให้ผู้ใช้หลายล้านคนเสียคนละหนึ่งนาที</p>
+  <p><b>Postel's Law</b> (Robustness Principle): ใน RFC 761 (TCP, 1980) Jon Postel เขียนไว้ว่า "be conservative in what you do, be liberal in what you accept from others" ใน UI แปลได้ว่า ขาออกต้องสม่ำเสมอและเข้มงวด ขาเข้ารับได้หลายแบบเมื่อความหมายชัด</p>
+  <div class="formula">ภาระผู้ใช้ลดลง = ระบบรับกว้าง + normalize เอง + ส่งออกรูปเดียว</div>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Baymard Institute พบว่า 89% ของผู้ทดสอบ checkout พิมพ์ตัวเลขหลายรูปแบบ แม้หน้าจอจะแสดงตัวอย่างรูปแบบที่ต้องการแล้ว (ช่องโทรศัพท์บน desktop ก็ 89% เช่นกัน) แปลว่าการบังคับให้ผู้ใช้ "พิมพ์ให้ตรง" เป็นการโยนภาระให้คนหลายคน ขณะที่ฟังก์ชัน normalize เขียนครั้งเดียว นี่คือ Tesler ในทางปฏิบัติ แถมบนมือถือ keypad ของ iOS ยังพิมพ์วงเล็บกับขีดไม่ได้ด้วย ห้ามบังคับอักขระพวกนี้</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <label for="tel">เบอร์โทรศัพท์ (ลองพิมพ์หลายแบบ)</label>
+    <input id="tel" type="tel" autocomplete="off" inputmode="tel" aria-describedby="res" value="081-234-5678">
+    <p class="small muted">ลอง: 0812345678, (081) 234 5678, +66 81 234 5678, 0066812345678, 12345</p>
+    <p class="out" id="res" aria-live="polite"></p>
+  </div>
+  <script>
+    (function(){
+      var i=document.getElementById('tel'), o=document.getElementById('res');
+      function norm(raw){
+        var s=raw.replace(/[\s().-]/g,'');
+        if(s.indexOf('+66')===0) s='0'+s.slice(3);
+        else if(s.indexOf('0066')===0) s='0'+s.slice(4);
+        if(!/^0\d{8,9}$/.test(s)) return null;
+        return '+66'+s.slice(1);
+      }
+      function show(){
+        var r=norm(i.value);
+        o.textContent='';
+        var b=document.createElement('b');
+        if(r){ o.appendChild(document.createTextNode('เก็บเป็น (E.164): ')); b.textContent=r; o.appendChild(b); }
+        else { o.textContent = i.value ? 'ยังตีความไม่ได้: เบอร์ไทยต้องมี 9-10 หลักรวม 0 นำหน้า (หรือ +66) ลองตรวจตัวเลขอีกครั้ง' : ''; }
+      }
+      i.addEventListener('input',show); show();
+    })();
+  </script>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p><b>เบอร์โทรศัพท์</b></p>
+        <input type="tel" value="081 234 5678" aria-label="ตัวอย่างช่องที่รับได้">
+        <p class="small muted">พิมพ์แบบไหนก็ได้ ระบบจัดรูปให้ (+66 81 234 5678)</p>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p><b>เบอร์โทรศัพท์</b></p>
+        <input type="tel" value="081 234 5678" aria-label="ตัวอย่างช่องที่ปฏิเสธ">
+        <p class="small" style="color:var(--bad)">รูปแบบไม่ถูกต้อง ต้องเป็น 0XX-XXX-XXXX เท่านั้น</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><b>Postel ไม่ใช่ "รับทุกอย่าง"</b> RFC 9413 (Thomson และ Schinazi, IAB, 2023) ชี้ว่าการทนต่อ input ผิดสเปกนานๆ ทำให้ความผิดกลายเป็นมาตรฐานโดยพฤตินัย และเปิดช่องโหว่ได้ ในฟอร์มให้ยืดหยุ่นเฉพาะเมื่อความหมายชัดและแปลงได้ปลอดภัย เดาเจตนาไม่ได้ให้ถามผู้ใช้</li>
+    <li>ยืดหยุ่นหน้าจอ ไม่ได้แปลว่าข้ามการตรวจที่ server</li>
+    <li><b>Tesler ไม่ได้แปลว่าซ่อนทุกอย่าง</b> ซ่อนค่าธรรมเนียมหรือเงื่อนไขสำคัญเป็น dark pattern ไม่ใช่การลดภาระ ผู้เชี่ยวชาญยังต้องเข้าถึงตัวเลือกขั้นสูงได้ (progressive disclosure)</li>
+    <li>Bruce Tognazzini แย้งว่าพอทำให้ง่ายขึ้น ผู้ใช้มักไปทำงานที่ซับซ้อนขึ้นแทน ความซับซ้อนรวมจึงไม่ลดเสมอไป และ "ความซับซ้อนคงที่" เป็นข้อสังเกตเชิงออกแบบ ไม่ใช่กฎฟิสิกส์</li>
+    <li>ไม่พบแหล่งไทยต้นฉบับเฉพาะสองกฎนี้ บริบทไทยเรื่องเบอร์ +66 ดูบทบริบทผู้ใช้ไทย</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ช่องเบอร์/เลขบัตร/รหัสไปรษณีย์ไม่ error เพราะมี space, ขีด, จุด หรือ +66</li>
+    <li>ค่าที่เก็บและส่ง API เป็นรูปแบบเดียว (เช่น E.164) และแสดงกลับรูปเดียวทั้งระบบ</li>
+    <li>แสดงค่าที่ระบบตีความหลัง blur ให้ผู้ใช้แก้ได้</li>
+    <li>ไม่บังคับอักขระพิเศษ ใช้ <code>type="tel"</code> / <code>inputmode</code> และ autocomplete ให้ถูก</li>
+    <li>ถ้ารับไม่ได้ ข้อความ error บอกเกณฑ์จริงและวิธีแก้ ไม่ใช่แค่ "invalid"</li>
+    <li>server ตรวจและ sanitize ซ้ำเสมอ</li>
+    <li>ภาระที่ย้ายให้ระบบไม่ได้ซ่อนข้อมูลสำคัญหรือกันผู้ใช้ขั้นสูง</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://lawsofux.com/postels-law/">Postel's Law</a> — Jon Yablonski, Laws of UX</li>
+    <li><a href="https://lawsofux.com/teslers-law/">Tesler's Law</a> — Jon Yablonski, Laws of UX</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc761.txt">RFC 761 (TCP)</a> — Jon Postel, 1980</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc9413.html">RFC 9413 Maintaining Robust Protocols</a> — Thomson และ Schinazi, IAB, 2023</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc3966.html">RFC 3966 The tel URI</a> — 2004</li>
+    <li><a href="https://baymard.com/blog/input-fields">8 Recommendations for Creating Effective Input Fields</a> — Christian Holst, Baymard Institute, 2021 (อัปเดต 2025)</li>
+    <li><a href="https://web.dev/articles/sign-in-form-best-practices">Sign-in form best practices</a> — Sam Dutton, web.dev</li>
+    <li><a href="https://www.nngroup.com/videos/teslers-law/">Tesler's Law: Shift Complexity to Simplify UX</a> — Nielsen Norman Group</li>
+    <li><a href="https://en.wikipedia.org/wiki/Robustness_principle">Robustness principle</a> — Wikipedia (แหล่งรอง)</li>
+  </ol>
+</article>
+</body>
+</html>

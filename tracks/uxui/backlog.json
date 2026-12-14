@@ -344,10 +344,12 @@
       "title": "Tesler's Law และ Postel's Law",
       "category": "laws",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "conservation of complexity, รับ input ยืดหยุ่น ส่งออกเข้มงวด (เช่น รับเบอร์โทรหลายรูปแบบ)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:03Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-teslers-law-postel.html"
+      ]
     },
     {
       "slug": "goal-gradient-zeigarnik",

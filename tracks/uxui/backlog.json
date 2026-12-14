@@ -592,10 +592,12 @@
       "title": "Alignment, rhythm และ whitespace",
       "category": "visual",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "grid ที่มองเห็น, optical alignment, vertical rhythm, whitespace เป็นเครื่องมือจัดกลุ่ม",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:38Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-visual-rhythm-alignment.html"
+      ]
     },
     {
       "slug": "shadow-elevation-depth",

@@ -83,11 +83,8 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ประกาศ spacing เป็น token (`--s1..--s8`) ใช้ครึ่งขั้น 4 เฉพาะของเล็ก (chip, icon gap); ปุ่ม/input padding อยู่บน scale (เช่น 8×16 ไม่ใช่ 6×10); ไม่ต้องบังคับให้ทุกขนาดหาร 8 ลงตัว
 - คอลัมน์ใช้ CSS Grid + `gap` (ไม่ใช้ margin ซ้อน): `repeat(auto-fit, minmax(min(100%, 240px), 1fr))`; 12 คอลัมน์/gutter 24px เป็นค่าตั้งต้นของ Bootstrap ไม่ใช่กฎ; กล่องข้อความใช้ `min-height` ไม่ล็อก `height` (WCAG 1.4.12)
 - ออกแบบ mobile-first: base CSS = จอเล็ก แล้วเพิ่ม `min-width` ตั้ง breakpoint ตามจุดที่เนื้อหาเริ่มพัง (ลากหน้าต่างดู) ไม่ใช่ตามรุ่นมือถือ; ใส่ `<meta name="viewport" content="width=device-width, initial-scale=1">` และห้าม `user-scalable=no`/`maximum-scale`
-- ต้องไม่เลื่อนสองมิติที่ 320 CSS px / zoom 400% (WCAG 1.4.10) และข้อความขยายถึง 200% (1.4.4); ห้ามซ่อนเนื้อหาสำคัญบนจอเล็ก
-- component ที่ย้ายที่วางได้ (card, widget) ใช้ container query (`container-type: inline-size` + `@container`) ส่วน layout ระดับหน้าใช้ media query
-- fluid type `clamp()` ใช้กับหัวข้อใหญ่เท่านั้น ขอบและพจน์ในเป็น rem (ห้าม `vw` ล้วน) body ไม่ fluid และต้องทดสอบ zoom 200%
-- thumb zone: ห้ามอ้างแผนภาพโซนเป็นข้อเท็จจริง (Hoober เองขอให้เพิกเฉย) คนจับเครื่องเปลี่ยนบ่อย ให้เป้าใหญ่พอและไม่พึ่งมุมบนเพียงจุดเดียว
-- จัด alignment ให้ตรงกันทั้งหน้า ใช้แนวซ้ายร่วมกันน้อยเส้นที่สุด
+- ต้องไม่เลื่อนสองมิติที่ 320 CSS px / zoom 400% (WCAG 1.4.10) และข้อความขยายถึง 200% (1.4.4); ห้ามซ่อนเนื้อหาสำคัญบนจอเล็ก | component ที่ย้ายที่วางได้ (card, widget) ใช้ container query (`container-type: inline-size` + `@container`) ส่วน layout ระดับหน้าใช้ media query
+- fluid type `clamp()` ใช้กับหัวข้อใหญ่เท่านั้น ขอบและพจน์ในเป็น rem (ห้าม `vw` ล้วน) body ไม่ fluid และต้องทดสอบ zoom 200% | thumb zone: ห้ามอ้างแผนภาพโซนเป็นข้อเท็จจริง (Hoober เองขอให้เพิกเฉย) คนจับเครื่องเปลี่ยนบ่อย ให้เป้าใหญ่พอและไม่พึ่งมุมบนเพียงจุดเดียว
 
 ## 9. States และ feedback: `references/states-feedback.md`, `references/doherty-threshold-feedback.md`, `references/microinteractions-motion.md`
 - component ต้องครบทุก state: default, hover, **focus-visible**, active, disabled, loading
@@ -267,14 +264,17 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 
 ## 35. Card, list และการจัดวางเนื้อหา: `references/cards-lists-content-layout.md` (ตาราง `data-tables-dashboards.md`, type `typography-basics.md`, ไทย `thai-typography.md`)
 - เลือกตามงาน: เปรียบเทียบ/ค้นหา/สแกนค่าเดียวกัน → list หรือ table; เรียกดู + เนื้อหาต่างชนิด/ต่างปริมาณ → card; รายการเหมือนกัน (ภาพ/สินค้า) → grid ธรรมดา ไม่ห่อ card ทีละใบ (NN/g)
-- card = 1 แนวคิด, กดได้ทั้งใบ (1 ลิงก์หลัก), action รองแยกด้วย divider/เป็นปุ่มของตัวเอง, สัญญาณว่ากดได้ (ขอบ/พื้น/เงา); ของสำคัญไว้บน-ซ้าย (LTR)
-- ใช้ heading ชัด + bullet + ย่อหน้าสั้นให้สแกนแบบ layer-cake; F-pattern คือผลของหน้าที่ไม่มี heading/bullet ไม่ใช่เป้าหมาย; "Z-pattern" ไม่พบงานวิจัยรองรับ; เนื้อความ `max-width: ~65–75ch` (WCAG 1.4.8 ≤ 80 ตัวอักษร) line-height ≥ 1.5 และทนต่อ text spacing (1.4.12)
+- card = 1 แนวคิด, กดได้ทั้งใบ (1 ลิงก์หลัก), action รองแยกด้วย divider/เป็นปุ่มของตัวเอง, สัญญาณว่ากดได้ (ขอบ/พื้น/เงา); ของสำคัญไว้บน-ซ้าย (LTR) | ใช้ heading ชัด + bullet + ย่อหน้าสั้นให้สแกนแบบ layer-cake; F-pattern คือผลของหน้าที่ไม่มี heading/bullet ไม่ใช่เป้าหมาย; "Z-pattern" ไม่พบงานวิจัยรองรับ; เนื้อความ `max-width: ~65–75ch` (WCAG 1.4.8 ≤ 80 ตัวอักษร) line-height ≥ 1.5 และทนต่อ text spacing (1.4.12)
+
+## 36. Alignment, rhythm และ whitespace: `references/visual-rhythm-alignment.md` (ระยะ `spacing-grid.md`, Gestalt `gestalt-principles.md`, ไทย `thai-typography.md`)
+- ของที่เกี่ยวกันชิดเส้นร่วมเส้นเดียว (เส้นซ้ายหลัก 1-2 เส้น/หน้า) ตัวเลขชิดขวา ไม่กึ่งกลางย่อหน้ายาว; heading ชิดเนื้อหาที่นำมากกว่าย่อหน้าก่อนหน้า; ระยะตั้งชื่อตามบทบาท (ในกลุ่ม < ระหว่างกลุ่ม < section) จาก scale เดียว ใช้ `lh` เป็นหน่วยจังหวะได้
+- optical alignment: play/สามเหลี่ยมเลื่อนเข้าหาศูนย์ถ่วง วงกลมขยายเล็กน้อย icon จัดตาม cap/x-height ปรับด้วยตา+blur test ไม่ใช่สูตร; `text-box-trim` เพิ่งเป็น Baseline ต้องมี fallback, `line-height-step`/`block-step` ยังเป็นร่าง ห้ามใช้ production; ไม่มีเลข whitespace "ที่เหมาะ" และไม่บังคับ baseline grid ทุกพิกเซล
 
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
 - [ ] contrast ผ่าน (ข้อความ 4.5:1, UI 3:1) และไม่มีจุดไหนสื่อด้วยสีอย่างเดียว, ทดสอบ vision deficiency emulation แล้ว (ถ้ามี dark mode: ตรวจทั้งสองโหมด)
-- [ ] spacing มาจาก scale เดียวกัน และระยะในกลุ่ม < ระยะระหว่างกลุ่ม
+- [ ] spacing มาจาก scale เดียวกัน และระยะในกลุ่ม < ระยะระหว่างกลุ่ม และเส้นซ้าย/ชิดขอบของที่เกี่ยวกันตรงกัน (หมวด 36)
 - [ ] ข้อความไทยไม่มี letter-spacing, line-height ≥ 1.6 และวรรณยุกต์ไม่ชนกัน
 - [ ] ครบทุก state: empty, loading, error, focus-visible; โหลด: ไม่มี layout shift, ภาพ LCP ไม่ lazy (หมวด 32)
 - [ ] ฟอร์มมี label, placeholder เป็นคำสั่ง และ error บอกวิธีแก้
@@ -293,8 +293,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## 23. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`
-- progress bar/step ต้อง**ตรงความจริง** บอก "ขั้นที่ x จาก y" เป็นข้อความ ใช้ `<progress>` + label; ห้ามเติมเร็วแล้วค้าง, ถอยหลัง, ค้างที่ 100% ถ้าวัดไม่ได้ใช้ indeterminate | checklist onboarding 3-7 ข้อ (แนวปฏิบัติ) แต่ละข้อมีปุ่มพาไปทำ, ข้าม/ซ่อน/กลับมาดูได้ ไม่บล็อกงานหลัก; ซ่อนเมื่อครบ
-- ให้ความคืบหน้าเริ่มต้น (endowed progress) ได้เฉพาะที่ **เสร็จจริง** ห้ามแต่งแถบ | ห้ามอ้างว่า Zeigarnik "พิสูจน์ว่าจำงานค้างได้ดีกว่า" (meta-analysis 2025 ไม่พบ) ใช้ Ovsiankina: บันทึก draft + ปุ่ม "ทำต่อ"; ห้าม nag, แถบปลอม, เป้าที่ไม่มีวันครบ (dark pattern ดูหมวด 21)
+- progress bar/step ต้อง**ตรงความจริง** บอก "ขั้นที่ x จาก y" เป็นข้อความ ใช้ `<progress>` + label; ห้ามเติมเร็วแล้วค้าง, ถอยหลัง, ค้างที่ 100% ถ้าวัดไม่ได้ใช้ indeterminate | checklist onboarding 3-7 ข้อ (แนวปฏิบัติ) แต่ละข้อมีปุ่มพาไปทำ, ข้าม/ซ่อน/กลับมาดูได้ ไม่บล็อกงานหลัก; ซ่อนเมื่อครบ | ให้ความคืบหน้าเริ่มต้น (endowed progress) ได้เฉพาะที่ **เสร็จจริง** ห้ามแต่งแถบ | ห้ามอ้างว่า Zeigarnik "พิสูจน์ว่าจำงานค้างได้ดีกว่า" (meta-analysis 2025 ไม่พบ) ใช้ Ovsiankina: บันทึก draft + ปุ่ม "ทำต่อ"; ห้าม nag, แถบปลอม, เป้าที่ไม่มีวันครบ (dark pattern ดูหมวด 21)
 
 ## References
 ดัชนีโน้ตทั้งหมดอยู่ที่ `references/INDEX.md` (agent กลางคืนอัปเดตไฟล์นี้)

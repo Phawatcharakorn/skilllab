@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment, rhythm และ whitespace · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.pad{display:grid;gap:var(--s4)}
+.ctl{display:flex;flex-wrap:wrap;gap:var(--s4)}
+.ctl label{display:grid;gap:var(--s1);font-size:.9rem}
+.ctl input{width:12rem}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s5)}
+.grp{display:grid;gap:var(--g-in,4px)}
+.stage .grp+.grp{margin-top:var(--g-out,32px)}
+.grp b{display:block}
+.grp span{color:var(--ink-2)}
+.read{font-family:var(--mono);font-size:.85rem;color:var(--ink-2)}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+.mini h4{margin:0 0 var(--s2);font-size:1rem}
+.mini p{margin:0;color:var(--ink-2);font-size:.9rem}
+.mini.m1 h4{margin-top:var(--s6)}
+.mini.m1 p+h4{margin-top:var(--s6)}
+.play{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ink);margin-right:var(--s3)}
+.play i{width:0;height:0;border-left:18px solid var(--paper);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.play.opt i{transform:translateX(3px)}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Visual · คืนวันที่ 2026-12-13</p>
+  <h1>Alignment, rhythm และ whitespace</h1>
+  <p class="lede">ที่ว่างไม่ได้ว่างเปล่า มันบอกผู้ใช้ว่าอะไรเป็นพวกเดียวกัน เส้นที่ของต่างๆ ชิดอยู่บอกว่าหน้านี้มีระบบ และจังหวะระยะที่ซ้ำกันทำให้สายตาไหลไปได้ บทนี้ดูว่าทำสามอย่างนี้ให้ถูกโดยไม่ต้องเพิ่มเส้นหรือกล่องสักอัน</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. Whitespace จัดกลุ่ม.</strong> ของที่อยู่ใกล้กันถูกมองเป็นกลุ่มเดียว NN/g ยกตัวอย่างฟอร์มที่ label ชิดช่องของมัน ถ้าฟอร์มอัดแน่น ผู้ใช้แยกไม่ออกว่า label ไหนของช่องไหน ดังนั้นก่อนจะใส่เส้นหรือการ์ด ลองปรับระยะก่อน</p>
+  <p><strong>2. Alignment.</strong> ของที่ชิดเส้นเดียวกันดูเกี่ยวข้องกัน พยายามให้หน้าหนึ่งมีเส้นซ้ายหลักแค่ 1-2 เส้น ข้อนี้เป็นหลักปฏิบัติของนักออกแบบ ไม่ใช่ผลทดลองเฉพาะ</p>
+  <p><strong>3. Rhythm.</strong> ใช้ระยะจากชุดเดียว (เช่น 4, 8, 16, 24, 32, 48) และให้ line-height ของเนื้อความเป็นหน่วย ใน CSS ใช้หน่วย <code>lh</code> ได้ ไม่ต้องล็อกทุกอย่างกับ baseline grid เพราะผู้ใช้ปรับ text spacing ได้ (WCAG 1.4.12)</p>
+  <p><strong>4. Optical alignment.</strong> ตัวเลขตรงไม่ได้แปลว่าตาเห็นตรง สามเหลี่ยม play ที่จัดกลางตามกรอบจะดูเยื้องซ้าย ต้องเลื่อนเข้าหาจุดศูนย์ถ่วงนิดหน่อย</p>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ระบบการมองของเรามองหากลุ่มอัตโนมัติ นักจิตวิทยา Gestalt เรียกว่า law of proximity และ Laws of UX สรุปไว้ว่าของที่ใกล้กันถูกอ่านว่ามีหน้าที่หรือลักษณะร่วมกัน ส่วน NN/g เตือนด้านกลับว่า ของที่ไกลจุดที่ผู้ใช้มองอยู่มักถูกมองข้าม (เคส Skip link ของ Kayak) และกลุ่มที่อยู่ข้างกันบน desktop อาจห่างกันเมื่อคอลัมน์ซ้อนบนมือถือ (เคส Transport for London) เรื่อง optical alignment มาจากแนวปฏิบัติของนักออกแบบ icon และตัวอักษร ไม่ใช่งานวิจัยควบคุม จึงใช้เป็นจุดเริ่มแล้วตัดสินด้วยตา</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <div class="pad">
+      <p>เลื่อนสองแถบนี้ แล้วดูว่าจากสามบล็อกด้านล่าง "หัวข้อกับคำอธิบาย" ยังเป็นคู่กันอยู่ไหม</p>
+      <div class="ctl">
+        <label>ระยะในกลุ่ม <input id="gin" type="range" min="0" max="48" step="4" value="4"></label>
+        <label>ระยะระหว่างกลุ่ม <input id="gout" type="range" min="0" max="64" step="4" value="32"></label>
+      </div>
+      <p class="read" id="out" aria-live="polite"></p>
+      <div class="stage" id="stage">
+        <div class="grp"><b>ค่าส่ง</b><span>ฟรีเมื่อซื้อครบ 500 บาท</span></div>
+        <div class="grp"><b>การคืนสินค้า</b><span>คืนได้ภายใน 7 วัน</span></div>
+        <div class="grp"><b>การชำระเงิน</b><span>บัตร, โอน, เก็บเงินปลายทาง</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var a=document.getElementById('gin'),b=document.getElementById('gout'),s=document.getElementById('stage'),o=document.getElementById('out');
+    function u(){
+      s.style.setProperty('--g-in',a.value+'px');s.style.setProperty('--g-out',b.value+'px');
+      var r=+b.value/Math.max(+a.value,1),m;
+      if(+a.value>=+b.value)m='กลุ่มพร่า: ระยะในไม่น้อยกว่าระยะนอก แยกไม่ออกว่าหัวข้อไหนของคำอธิบายไหน';
+      else if(r<2)m='เริ่มเห็นกลุ่ม แต่ยังไม่ชัด';
+      else m='เห็นสามกลุ่มชัดโดยไม่ต้องมีเส้น';
+      o.textContent='ในกลุ่ม '+a.value+' px / ระหว่างกลุ่ม '+b.value+' px: '+m;
+    }
+    a.addEventListener('input',u);b.addEventListener('input',u);u();
+  })();
+  </script>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mini"><h4>ที่อยู่จัดส่ง</h4><p>กรอกที่อยู่ที่รับพัสดุได้</p>
+      <div style="margin-top:var(--s5)"><h4>วิธีชำระเงิน</h4><p>เลือกได้หนึ่งอย่าง</p></div></div>
+      <p style="margin-top:var(--s3)"><span class="play opt"><i></i></span>สามเหลี่ยมเลื่อนเข้าหาศูนย์ถ่วง</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mini m1"><h4 style="margin-top:var(--s5)">ที่อยู่จัดส่ง</h4><p style="margin-top:var(--s5)">กรอกที่อยู่ที่รับพัสดุได้</p>
+      <h4 style="margin-top:var(--s2)">วิธีชำระเงิน</h4><p style="margin-top:var(--s5)">เลือกได้หนึ่งอย่าง</p></div>
+      <p style="margin-top:var(--s3)"><span class="play"><i></i></span>จัดกลางตามกรอบ ดูเยื้องซ้าย</p>
+    </div>
+  </div>
+  <p>ฝั่งแย่: หัวข้อห่างจากคำอธิบายของตัวเองมากกว่าห่างจากหัวข้อถัดไป ผู้อ่านเลยอ่านคู่ผิด</p>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"ต้องล็อก baseline grid ทุกพิกเซล"</strong> ไม่จำเป็น ฟอนต์สำรอง, zoom และการ override line-height ทำให้จังหวะเป๊ะไม่รอด A List Apart เองก็บอกว่า modular scale เป็นเครื่องมือ ผู้เขียนปัดค่าตามสายตา</li>
+    <li><strong>"whitespace เยอะ = ดูแพง"</strong> ไม่มีตัวเลขที่เหมาะ ถ้ากลุ่มที่เกี่ยวกันหลุดจากกันคือผิด</li>
+    <li><strong>สัดส่วน 1.5-2 เท่า</strong> ของระยะนอกต่อระยะใน เป็น heuristic ของผู้เขียนคนเดียว ไม่มีงานวิจัยยืนยัน</li>
+    <li><strong>CSS ใหม่:</strong> <code>text-box-trim</code> (ตัดที่ว่างเหนือ cap height ใต้ baseline) เพิ่งเป็น Baseline 2026 ต้องมี fallback ส่วน <code>line-height-step</code> และ <code>block-step</code> ยังเป็นร่าง MDN ระบุว่ายังไม่มีเบราว์เซอร์รองรับ ห้ามใช้ใน production</li>
+    <li><strong>ภาษาไทย:</strong> มาตรฐาน W3C Thai Layout Requirements หัวข้อ baseline ยังว่าง จึงไม่มีเลขทางการ ใช้ line-height ≥ 1.6 ให้วรรณยุกต์ไม่ชน แล้วค่อยใช้เป็นหน่วยจังหวะ และทดสอบก่อนใช้ <code>text-box-trim</code> กับตัวไทย</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>เส้นซ้ายหลักของหน้า 1-2 เส้น และของที่เกี่ยวกันชิดเส้นเดียวกัน</li>
+    <li>ระยะในกลุ่ม &lt; ระหว่างกลุ่ม &lt; ระหว่าง section และเห็นกลุ่มได้โดยไม่ต้องมีเส้น</li>
+    <li>heading ใกล้เนื้อหาที่มันนำมากกว่าย่อหน้าก่อนหน้า</li>
+    <li>ระยะทั้งหมดมาจาก token ชุดเดียว ตั้งชื่อตามบทบาท</li>
+    <li>ตัวเลขในตารางชิดขวา ไม่กึ่งกลางย่อหน้ายาว</li>
+    <li>icon/สามเหลี่ยม/วงกลมผ่านการดูด้วยตาและ blur test</li>
+    <li>ตรวจกลุ่มอีกครั้งที่ breakpoint มือถือ</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/gestalt-proximity/">Proximity Principle in Visual Design</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.nngroup.com/articles/principles-visual-design/">Principles of Visual Design</a> — Nielsen Norman Group</li>
+    <li><a href="https://lawsofux.com/law-of-proximity/">Law of Proximity</a> — Laws of UX</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-box-trim">text-box-trim</a> — MDN</li>
+    <li><a href="https://www.w3.org/TR/css-inline-3/">CSS Inline Layout Module Level 3</a> — W3C Working Draft, 2024</li>
+    <li><a href="https://www.w3.org/TR/css-rhythm-1/">CSS Rhythmic Sizing Level 1</a> — W3C Working Draft, 2026</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/line-height-step">line-height-step</a> — MDN</li>
+    <li><a href="https://www.w3.org/TR/css-values-4/#lh-rlh">CSS Values and Units 4: lh, rlh</a> — W3C</li>
+    <li><a href="https://alistapart.com/article/more-meaningful-typography/">More Meaningful Typography</a> — A List Apart</li>
+    <li><a href="https://m3.material.io/foundations/layout/understanding-layout/spacing">Spacing</a> — Material Design 3</li>
+    <li><a href="https://blog.icons8.com/articles/why-great-designers-break-alignment-rules/">Why great designers break alignment rules</a> — Icons8 (แหล่งรอง)</li>
+    <li><a href="https://iconscout.com/blog/optical-effects-in-user-interfaces">Optical Effects in User Interfaces</a> — IconScout (แหล่งรอง)</li>
+    <li><a href="https://www.w3.org/TR/2024/DNOTE-thai-lreq-20240705/">Thai Layout Requirements</a> — W3C, 2024</li>
+  </ol>
+</article>
+</body>
+</html>

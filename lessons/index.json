@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-visual-rhythm-alignment.html",
+    "track": "uxui",
+    "slug": "visual-rhythm-alignment",
+    "title": "Alignment, rhythm และ whitespace",
+    "category": "visual",
+    "night": "2026-12-13",
+    "summary": "Whitespace จัดกลุ่ม, เส้น alignment ร่วม, vertical rhythm ด้วย lh และ optical alignment พร้อมข้อจำกัดของ text-box-trim และ line-height-step"
+  },
+  {
     "file": "lessons/2026-12-13-cards-lists-content-layout.html",
     "track": "uxui",
     "slug": "cards-lists-content-layout",

@@ -670,40 +670,50 @@
       "title": "หน้า Settings และ preferences",
       "category": "patterns",
       "priority": 3,
-      "status": "todo",
-      "hint": "จัดกลุ่ม, toggle vs checkbox, save ทันที vs ปุ่ม save, ค่า default"
+      "status": "in-progress",
+      "hint": "จัดกลุ่ม, toggle vs checkbox, save ทันที vs ปุ่ม save, ค่า default",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-14T06:35:08Z"
     },
     {
       "slug": "charts-data-viz-ux",
       "title": "กราฟและ data visualization สำหรับ UI",
       "category": "patterns",
       "priority": 3,
-      "status": "todo",
-      "hint": "เลือกชนิดกราฟ, สีสำหรับ category/sequential, label โดยตรงแทน legend, a11y ของกราฟ"
+      "status": "in-progress",
+      "hint": "เลือกชนิดกราฟ, สีสำหรับ category/sequential, label โดยตรงแทน legend, a11y ของกราฟ",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-14T06:35:08Z"
     },
     {
       "slug": "cognitive-biases-ux",
       "title": "Cognitive bias ที่ใช้ใน UX (อย่างมีจริยธรรม)",
       "category": "laws",
       "priority": 3,
-      "status": "todo",
-      "hint": "anchoring, default effect, framing, social proof, choice overload ต่างจาก dark pattern อย่างไร"
+      "status": "in-progress",
+      "hint": "anchoring, default effect, framing, social proof, choice overload ต่างจาก dark pattern อย่างไร",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-14T06:35:08Z"
     },
     {
       "slug": "ux-metrics-analytics",
       "title": "วัดผล UX: metrics และ analytics",
       "category": "research",
       "priority": 3,
-      "status": "todo",
-      "hint": "SUS, task success, time on task, HEART framework, funnel, A/B test เบื้องต้น"
+      "status": "in-progress",
+      "hint": "SUS, task success, time on task, HEART framework, funnel, A/B test เบื้องต้น",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-14T06:35:08Z"
     },
     {
       "slug": "inclusive-design-older-users",
       "title": "Inclusive design และผู้ใช้สูงอายุ",
       "category": "a11y",
       "priority": 3,
-      "status": "todo",
-      "hint": "ผู้สูงอายุไทย, cognitive a11y (COGA), ภาษาง่าย, ขนาดตัวอักษร/เป้ากด, low literacy"
+      "status": "in-progress",
+      "hint": "ผู้สูงอายุไทย, cognitive a11y (COGA), ภาษาง่าย, ขนาดตัวอักษร/เป้ากด, low literacy",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-14T06:35:08Z"
     },
     {
       "slug": "ui-component-vocabulary",

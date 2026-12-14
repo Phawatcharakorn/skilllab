@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login, sign-up และ authentication UX · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.au{max-width:30rem}
+.au label{display:block;margin:.5rem 0 .25rem;font-weight:600}
+.au input{width:100%;box-sizing:border-box;min-height:44px;padding:.5rem .75rem;font:inherit;border:1px solid #767676;border-radius:6px}
+.au .row{display:flex;gap:.5rem;align-items:stretch}
+.au .row button{min-height:44px;padding:0 .9rem}
+.au button{font:inherit;cursor:pointer}
+.au output,.au .note{display:block;margin:.4rem 0;font-size:.95em}
+.au .otpbox{display:flex;gap:.4rem}
+.au .otpbox input{width:2.6rem;text-align:center;padding:.5rem 0}
+.au .rule{display:flex;gap:.4rem}
+.au .rule b{min-width:3.5rem}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · patterns · คืนวันที่ 2026-12-13</p>
+  <h1>Login, sign-up และ authentication UX</h1>
+  <p class="lede">หน้า login คือด่านที่คนต้องผ่านทุกครั้ง ถ้าด่านนี้บังคับให้ "จำ พิมพ์ถอดรหัส หรือแก้ปริศนา" คนจำนวนหนึ่งจะผ่านไม่ได้เลย WCAG 3.3.8 จึงบอกว่าให้ปล่อยให้เครื่องช่วย: password manager, autofill, paste และ passkey</p>
+
+  <h2>หลักการ</h2>
+  <ul>
+    <li><strong>WCAG 3.3.8 (Level AA)</strong> ห้ามบังคับให้จำ แปลงรูป หรือพิมพ์ถอดรหัสเพื่อ login เว้นแต่มีทางเลือกที่ไม่ใช้ความจำ หรือมีกลไกช่วย เช่น password manager และ copy-paste ต้องผ่าน<em>ทุกขั้น</em> รวม MFA และการกู้บัญชี (W3C) ส่วนการสมัครสมาชิกครั้งแรกไม่อยู่ในขอบเขตนี้</li>
+    <li><strong>บล็อก paste หรือ autofill = ไม่ผ่าน</strong> ช่อง OTP ที่แยกทีละหลักแล้ว paste ทั้งชุดไม่ได้ก็ไม่ผ่านเช่นกัน</li>
+    <li><strong>รหัสผ่านที่ยาวชนะรหัสผ่านที่ซับซ้อน</strong> NIST SP 800-63B-4 กำหนดขั้นต่ำ 15 ตัวอักษร (ถ้าใช้รหัสผ่านอย่างเดียว), ต้องรับได้อย่างน้อย 64 ตัว, ห้ามบังคับตัวใหญ่/สัญลักษณ์ และห้ามบังคับเปลี่ยนรหัสตามรอบเวลา</li>
+    <li><strong>ให้ทางเลือกเสมอ</strong> FIDO Alliance ย้ำเรื่อง "freedom and choice" ผู้ใช้เลือกสมัครด้วยหรือไม่ด้วย passkey และเลือกวิธีตอนกู้บัญชีได้</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>การจำรหัสผ่านเฉพาะเว็บคือ cognitive function test ตามนิยามของ WCAG คนที่มีปัญหาด้านความจำ dyslexia หรือ dyscalculia เสียเปรียบมาก ส่วนคนทั่วไปก็ลืมรหัสบ่อย Baymard พบว่าการลืมรหัสแล้ว reset ทำให้ผู้ใช้บัญชีเดิมทิ้ง checkout เฉลี่ย 18.75% (ผู้ใช้สหรัฐฯ ร้านออนไลน์) และอีเมล reset ที่ช้าหรือเข้าสแปมเป็นปัญหาใหญ่ (บางคนรอเกิน 6 นาที)</p>
+  <p>passkey ตัดปัญหานี้ที่ต้นเหตุ ผู้ใช้ยืนยันด้วยลายนิ้วมือ ใบหน้า หรือรหัสเครื่อง ไม่มีอะไรให้จำหรือพิมพ์ และทน phishing ได้ (NIST: รหัสผ่านและ OTP ไม่ phishing-resistant แต่ WebAuthn เป็น) ตัวเลขจริงจาก Amedia (case study ของ Chrome): ผู้ใช้ใหม่ 48% สร้าง passkey และ sign-in เร็วขึ้น 82% แต่เป็นตัวเลขที่บริษัทรายงานเอง ไม่มี sample size และเป็นตลาดสแกนดิเนเวียที่ผูกกับ SMS ใช้เป็นแนวทาง ไม่ใช่ค่ามาตรฐาน (ในบทความเดียวกันยังเขียนว่าเร็วขึ้น "มากกว่า 5 เท่า" ซึ่งไม่ตรงกับ 82%)</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo au">
+    <p><strong>1) ตรวจรหัสผ่านตามกฎสองแบบ</strong> พิมพ์รหัสผ่านทดลอง (ไม่มีการส่งออกไปไหน) แล้วดูว่ากฎเก่ากับ NIST ตัดสินต่างกันอย่างไร</p>
+    <label for="pw">รหัสผ่านที่ต้องการทดลอง</label>
+    <div class="row">
+      <input id="pw" type="password" autocomplete="off" aria-describedby="pwhint pwout">
+      <button type="button" id="tg" aria-pressed="false">แสดงรหัสผ่าน</button>
+    </div>
+    <p class="note" id="pwhint">ลองเทียบ <code>Password1!</code> กับ <code>กาแฟร้อนหนึ่งแก้วตอนเช้า</code> หรือ <code>correct horse battery staple</code></p>
+    <div id="pwout" aria-live="polite">
+      <p class="rule"><b>กฎเก่า</b><span id="old">-</span></p>
+      <p class="rule"><b>NIST</b><span id="nist">-</span></p>
+    </div>
+
+    <p><strong>2) ช่อง OTP: แยกหลัก vs ช่องเดียว</strong> copy เลข <code>123456</code> แล้ว paste ลงทั้งสองแบบ</p>
+    <div class="otpbox" role="group" aria-label="ช่อง OTP แบบแยกหลัก (ตัวอย่างที่ไม่ดี)" id="split">
+      <input inputmode="numeric" maxlength="1" aria-label="หลักที่ 1">
+      <input inputmode="numeric" maxlength="1" aria-label="หลักที่ 2">
+      <input inputmode="numeric" maxlength="1" aria-label="หลักที่ 3">
+      <input inputmode="numeric" maxlength="1" aria-label="หลักที่ 4">
+      <input inputmode="numeric" maxlength="1" aria-label="หลักที่ 5">
+      <input inputmode="numeric" maxlength="1" aria-label="หลักที่ 6">
+    </div>
+    <p class="note" id="splitout">แบบแยกหลัก: paste ทั้งชุดแล้วได้เฉพาะหลักแรก</p>
+    <label for="one">ช่องเดียว (ตัวอย่างที่ดี)</label>
+    <input id="one" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+    <p class="note" id="oneout">ช่องเดียว: paste ได้ทั้งชุด และ SMS autofill ทำงานได้</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <form class="au" onsubmit="return false">
+        <label for="g1">อีเมลหรือเบอร์มือถือ</label>
+        <input id="g1" type="text" autocomplete="username webauthn">
+        <label for="g2">รหัสผ่าน</label>
+        <input id="g2" type="password" autocomplete="current-password">
+        <p class="note"><a href="#" onclick="return false">ลืมรหัสผ่าน</a> · หรือเลือก passkey จากรายการ autofill</p>
+        <button>เข้าสู่ระบบ</button>
+      </form>
+      <p class="note">label เหนือช่อง, autofill ทำงาน, ปุ่มบอกผลลัพธ์, มีทาง passkey, ลืมรหัสอยู่ใกล้ช่อง</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <form class="au" onsubmit="return false">
+        <input type="text" placeholder="Username" autocomplete="off">
+        <input type="password" placeholder="Password (ต้องมีตัวใหญ่ ตัวเลข สัญลักษณ์)" autocomplete="off" onpaste="return false">
+        <button>Submit</button>
+      </form>
+      <p class="note">placeholder แทน label, ปิด autocomplete, บล็อก paste, กฎซับซ้อนที่เห็นหลัง submit, ปุ่มไม่บอกผลลัพธ์</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>ตัวเลขขัดกัน:</strong> Baymard แนะขั้นต่ำ 6–8 ตัว (อิง NIST รุ่นเก่า) แต่ NIST Rev.4 ระบุ 15 ตัวสำหรับรหัสผ่านอย่างเดียว ให้ถือ NIST เป็นหลักถ้าบัญชีมีความเสี่ยง</li>
+    <li><strong>Level ของ 3.3.8:</strong> W3C เขียน AA แต่บางเว็บ (Deque, DAISY) เขียนว่า A ให้ยึด W3C</li>
+    <li><strong>myth: ต้องมีตัวใหญ่ ตัวเล็ก ตัวเลข สัญลักษณ์:</strong> NIST ห้ามบังคับ composition rule, Baymard รายงาน 82% ของเว็บ e-commerce มีกฎซับซ้อนเกินไป</li>
+    <li><strong>myth: เปลี่ยนรหัสทุก 90 วันปลอดภัยกว่า:</strong> NIST ไม่ให้บังคับ เปลี่ยนเมื่อมีหลักฐานว่ารั่วเท่านั้น</li>
+    <li><strong>SMS OTP ไม่ใช่ทางที่ปลอดภัยที่สุด:</strong> NIST จัดเป็น restricted ต้องมีทางเลือกอื่น และห้ามใช้อีเมลเป็น out-of-band authenticator</li>
+    <li><strong>passkey ไม่ได้แปลว่าตัดทางสำรอง:</strong> ต้องมีทางกู้บัญชีที่ไม่ใช่การจำหรือพิมพ์ถอดรหัส และ FIDO แนะให้ชวนสร้าง passkey ตอนสมัคร กู้บัญชี หรือตั้งค่า ไม่ใช่ระหว่างซื้อของ</li>
+    <li><strong>ไม่พบงานวิจัยอิสระด้าน login ของผู้ใช้ไทย:</strong> ผลค้นหาส่วนใหญ่เป็นหน้าขายบริการ SMS/passkey จึงไม่ใช้เป็นหลักฐาน ดู LINE Login และ OTP ทางเบอร์มือถือใน note ของ thai-ux-context และทดสอบกับผู้ใช้จริง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ช่อง login ใช้ <code>autocomplete</code> = <code>username</code> (+ <code>webauthn</code>) และ <code>current-password</code>; ช่องสมัครใช้ <code>new-password</code>; ไม่มี <code>autocomplete="off"</code> และไม่บล็อก paste</li>
+    <li>OTP เป็นช่องเดียว <code>inputmode="numeric"</code> + <code>autocomplete="one-time-code"</code> รับ paste ทั้งชุด มีปุ่มส่งซ้ำและบอกว่าส่งไปที่ไหน</li>
+    <li>แสดงกฎรหัสผ่านก่อนพิมพ์ (<code>aria-describedby</code>) ปฏิเสธรหัสที่รั่วพร้อมเหตุผลเจาะจง ไม่บังคับ composition หรือเปลี่ยนตามรอบ</li>
+    <li>มีปุ่มแสดงรหัสผ่าน (<code>type="button"</code>) และไม่ให้พิมพ์อีเมล/รหัสผ่านซ้ำสองรอบตอนสมัคร</li>
+    <li>มีวิธี login อย่างน้อยหนึ่งทางที่ไม่ต้องจำหรือถอดรหัส ทุกขั้นรวม recovery</li>
+    <li>ชวนสร้าง passkey ในจังหวะสมัคร/กู้บัญชี/ตั้งค่า อธิบายก่อนขึ้น OS dialog และมี fallback</li>
+    <li>ไม่บังคับ login ก่อนผู้ใช้เห็นคุณค่า; ปุ่ม/ช่อง ≥ 44×44 px</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html">Understanding SC 3.3.8 Accessible Authentication (Minimum)</a> — W3C WAI, WCAG 2.2</li>
+    <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B-4 Authentication and Authenticator Management</a> — NIST, 2025</li>
+    <li><a href="https://web.dev/articles/sign-in-form-best-practices">Sign-in form best practices</a> — web.dev, Google</li>
+    <li><a href="https://web.dev/articles/sign-up-form-best-practices">Sign-up form best practices</a> — web.dev, Google</li>
+    <li><a href="https://web.dev/articles/sms-otp-form">SMS OTP form best practices</a> — web.dev, Google</li>
+    <li><a href="https://web.dev/articles/passkey-form-autofill">Passkey form autofill</a> — web.dev, Google</li>
+    <li><a href="https://www.passkeycentral.org/design-guidelines/">Passkey design guidelines</a> — FIDO Alliance</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete">HTML attribute: autocomplete</a> — MDN</li>
+    <li><a href="https://baymard.com/research-articles/password-requirements-and-password-reset">Password requirements and password reset</a> — Baymard Institute</li>
+    <li><a href="https://developer.chrome.com/blog/amedia-passkey-webotp-case-study">Amedia passkey and WebOTP case study</a> — Chrome for Developers</li>
+    <li><a href="https://www.nngroup.com/articles/login-walls/">Login Walls Stop Users in Their Tracks</a> — Nielsen Norman Group, 2014</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var pw=document.getElementById('pw'),tg=document.getElementById('tg');
+  var old=document.getElementById('old'),nist=document.getElementById('nist');
+  var common=['password','password1','password1!','12345678','123456789','qwertyuiop','iloveyou','letmein123'];
+  function upd(){
+    var v=pw.value;
+    if(!v){old.textContent='-';nist.textContent='-';return;}
+    var ok=v.length>=8&&/[A-Z]/.test(v)&&/[a-z]/.test(v)&&/[0-9]/.test(v)&&/[^A-Za-z0-9]/.test(v);
+    old.textContent=ok?'ผ่าน (มีตัวใหญ่ เล็ก เลข สัญลักษณ์ ครบ)':'ไม่ผ่าน (ขาดตัวใหญ่/เล็ก/เลข/สัญลักษณ์ หรือสั้นกว่า 8)';
+    var n=Array.from(v).length;
+    if(common.indexOf(v.toLowerCase())>-1) nist.textContent='ไม่ผ่าน: อยู่ในรายการรหัสที่ใช้บ่อย เลือกรหัสอื่น';
+    else if(n<15) nist.textContent='ไม่ผ่าน: สั้นเกินไป ('+n+'/15 ตัว) ไม่ต้องเติมสัญลักษณ์ ยาวขึ้นก็พอ';
+    else nist.textContent='ผ่าน ('+n+' ตัว ไม่บังคับตัวใหญ่หรือสัญลักษณ์) ในระบบจริงยังต้องตรวจ blocklist ที่ server';
+  }
+  pw.addEventListener('input',upd);
+  tg.addEventListener('click',function(){
+    var show=pw.type==='password';
+    pw.type=show?'text':'password';
+    tg.setAttribute('aria-pressed',show);
+    tg.textContent=show?'ซ่อนรหัสผ่าน':'แสดงรหัสผ่าน';
+  });
+  var split=document.querySelectorAll('#split input');
+  split.forEach(function(el,i){
+    el.addEventListener('input',function(){if(el.value&&split[i+1])split[i+1].focus();});
+    el.addEventListener('paste',function(e){
+      var t=(e.clipboardData||window.clipboardData).getData('text');
+      var f=Array.from(split).filter(function(x){return x.value;}).length;
+      document.getElementById('splitout').textContent='แบบแยกหลัก: ได้รับ "'+t+'" แต่ช่องนี้รับได้ 1 ตัว (maxlength=1) จึงเหลือแค่ "'+t.charAt(0)+'" ผู้ใช้ต้องพิมพ์ต่อเอง (fail ตาม 3.3.8)';
+    });
+  });
+  var one=document.getElementById('one');
+  one.addEventListener('input',function(){
+    one.value=one.value.replace(/\D/g,'').slice(0,6);
+    document.getElementById('oneout').textContent=one.value.length===6?'ช่องเดียว: ได้ครบ 6 หลักแล้ว':'ช่องเดียว: paste ได้ทั้งชุด และ SMS autofill ทำงานได้';
+  });
+})();
+</script>
+</body>
+</html>

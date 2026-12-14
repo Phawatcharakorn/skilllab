@@ -728,10 +728,12 @@
       "title": "Inclusive design และผู้ใช้สูงอายุ",
       "category": "a11y",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "ผู้สูงอายุไทย, cognitive a11y (COGA), ภาษาง่าย, ขนาดตัวอักษร/เป้ากด, low literacy",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T06:35:08Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-inclusive-design-older-users.html"
+      ]
     },
     {
       "slug": "ui-component-vocabulary",

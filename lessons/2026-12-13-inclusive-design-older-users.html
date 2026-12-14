@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inclusive design และผู้ใช้สูงอายุ · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .id-ctl { display: flex; flex-wrap: wrap; gap: var(--s5); margin-bottom: var(--s4); }
+  .id-ctl label { display: block; font-weight: 600; }
+  .id-stage { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: var(--s4); }
+  .id-stage p { margin: 0 0 var(--s3); }
+  .id-btns { display: flex; flex-wrap: wrap; align-items: center; }
+  .id-btns button { font: inherit; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); cursor: pointer; }
+  .id-btns button.go { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .id-out { margin-top: var(--s3); font-variant-numeric: tabular-nums; }
+  .demo .tog { font: inherit; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); cursor: pointer; }
+  .demo .tog[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+  .mini { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); font-size: .9375rem; }
+  .mini .f { display: block; margin-bottom: var(--s2); }
+  .mini .f span { display: block; }
+  .mini .box { border: 1px solid var(--line-strong); background: var(--card); height: 32px; border-radius: 4px; padding: 4px 8px; color: var(--ink-3); }
+  .mini .err { color: var(--bad); font-weight: 600; margin: 0; }
+  .mini .tiny { color: #9a9488; font-size: .75rem; }
+  .mini .b { display: inline-block; border: 1px solid var(--ink); padding: 6px 14px; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 600; }
+  table.cmp { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  table.cmp th, table.cmp td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cmp td.n, table.cmp th.n { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Accessibility · คืนวันที่ 2026-12-13</p>
+  <h1>Inclusive design และผู้ใช้สูงอายุ</h1>
+  <p class="lede">ผู้ใช้สูงอายุไม่ได้ต้องการ UI พิเศษ เขาแค่เจอปัญหาเดียวกับเราหนักกว่า คือตัวเล็ก เป้าเล็ก ภาษายาก ฟอร์มจุกจิก และเวลาไม่พอ ถ้าแก้ห้าเรื่องนี้ได้ ทุกคนใช้ง่ายขึ้น รวมถึงคนที่มือสั่น แสงจ้า หรือกำลังรีบอยู่ด้วย</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>ออกแบบตามความสามารถ ไม่ใช่ตามอายุ</strong> อายุ 70 ที่ใช้ LINE คล่องมีเยอะ ส่วนคนอายุ 30 ที่นิ้วเจ็บหรือกำลังเครียดก็ใช้ UI ไม่ไหวเหมือนกัน W3C สรุปจากโครงการ WAI-AGE ว่า WCAG ครอบคลุมความต้องการของผู้สูงอายุได้เกือบหมดอยู่แล้ว ฐานจึงคือ WCAG 2.2 ระดับ AA</p>
+  <p>ส่วนที่ WCAG ไม่ได้ลงรายละเอียดเรื่อง "คิดเยอะ จำเยอะ" มี COGA (กลุ่มทำงาน W3C ด้านความบกพร่องทางการเรียนรู้และการรู้คิด) เสริมให้ เป็น Working Group Note ปี 2021 ไม่ใช่ข้อบังคับ แต่แจก pattern ไว้ใช้ 8 กลุ่ม:</p>
+  <ol>
+    <li>ให้รู้ว่าสิ่งนี้คืออะไรและใช้ยังไง</li>
+    <li>ให้หาสิ่งที่ต้องการเจอ</li>
+    <li>เนื้อหาชัดเจน (คำง่าย ประโยคสั้น ไม่ใช้สำนวน)</li>
+    <li>ไม่พลาดง่าย และแก้ไขได้</li>
+    <li>โฟกัสได้ (ไม่มีสิ่งรบกวน)</li>
+    <li>ไม่ต้องพึ่งความจำ</li>
+    <li>มีความช่วยเหลือและมีคนจริงให้ถาม</li>
+    <li>ปรับแต่งได้</li>
+  </ol>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>Jakob Nielsen (NN/g) ทดสอบผู้ใช้อายุ 65+ ปี 2002 (44 คน) และ 2013 (31 คน เทียบกับกลุ่ม 21–55 ปี) ผลปี 2013:</p>
+  <table class="cmp">
+    <thead><tr><th>ตัวชี้วัด</th><th class="n">65+</th><th class="n">21–55</th></tr></thead>
+    <tbody>
+      <tr><td>ทำ task สำเร็จ</td><td class="n">55.3%</td><td class="n">74.5%</td></tr>
+      <tr><td>เวลาต่อ task</td><td class="n">7:49 นาที</td><td class="n">5:28 นาที</td></tr>
+      <tr><td>error ต่อ task</td><td class="n">2.4</td><td class="n">1.1</td></tr>
+      <tr><td>ความพึงพอใจ (1–7)</td><td class="n">4.1</td><td class="n">4.6</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">ผู้สูงอายุดีขึ้นจากปี 2002 (success 52.5%) แต่ช่องว่างยังมีอยู่ ข้อควรจำ: เป็นการทดสอบผู้ใช้ตะวันตก ปี 2013 ใช้เป็นทิศทาง ไม่ใช่ค่าของผู้ใช้ไทยวันนี้</p>
+  <p>พฤติกรรมที่ NN/g สังเกตคือ ผู้สูงอายุทำไปทีละขั้นอย่างระวัง ไม่ค่อยลองของใหม่ ถอดใจเร็วกว่า และ <strong>โทษตัวเองเกือบทุกครั้งที่พลาด</strong> (ราว 90% เทียบกับ 58% ของคนอายุน้อย) ดังนั้น error ที่ไม่ชัดและ UI ที่เปลี่ยนบ่อยจึงทำร้ายมากกว่าที่เห็น NN/g ยังพบด้วยว่าผู้สูงอายุบางคนจดขั้นตอนไว้ ถ้า redesign ทำให้ขั้นตอนเปลี่ยน โน้ตนั้นก็ใช้ไม่ได้</p>
+  <p>บริบทไทย: ไทยรัฐ (ธ.ค. 2568) รายงานงานของ CMMU มหิดลว่า ผู้สูงอายุ 60+ ที่ใช้อินเทอร์เน็ตเพิ่มจาก 18.2% (2560) เป็น 69.3% (2567) เป็นแหล่งรอง ยังตรวจกับต้นฉบับไม่ได้ จึงถือเป็นทิศทางเท่านั้น แต่สรุปได้ว่าไม่ใช่ "เขาไม่ใช้เทคโนโลยี" ปัญหาอยู่ที่ UI ยุ่งยากและกลัวพลาด</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ปรับขนาดตัวอักษรกับขนาดปุ่มแล้วลองกดปุ่ม "ยืนยัน" ให้ถูก ตัวนับจะบอกว่ากดพลาดไปโดนปุ่ม "ยกเลิก" กี่ครั้ง (ใช้คีย์บอร์ดได้: Tab แล้ว Enter)</p>
+    <div class="id-ctl">
+      <div>
+        <label for="id-fs">ขนาดตัวอักษร: <output id="id-fs-o">14</output> px</label>
+        <input id="id-fs" type="range" min="12" max="24" value="14">
+      </div>
+      <div>
+        <label for="id-tg">สูงของปุ่ม: <output id="id-tg-o">24</output> px</label>
+        <input id="id-tg" type="range" min="20" max="64" value="24">
+      </div>
+      <div>
+        <label for="id-gp">ระยะห่างระหว่างปุ่ม: <output id="id-gp-o">0</output> px</label>
+        <input id="id-gp" type="range" min="0" max="24" value="0">
+      </div>
+    </div>
+    <div class="id-stage" id="id-stage">
+      <p id="id-q">โอนเงิน 1,500 บาทให้ "คุณสมศรี" ใช่หรือไม่</p>
+      <div class="id-btns" id="id-btns">
+        <button type="button" class="go" id="id-yes">ยืนยัน</button>
+        <button type="button" id="id-no">ยกเลิก</button>
+      </div>
+    </div>
+    <p class="id-out" role="status" id="id-out">กดพลาด 0 ครั้ง</p>
+    <p class="small muted">ลองตั้ง 14 px / 24 px / 0 แล้วเทียบกับ 18 px / 48 px / 12 px: อย่างหลังคือค่าที่ WCAG 2.5.8 (ขั้นต่ำ 24 px) บวกคำแนะนำ 44–48 px ชี้ไปทาง ปุ่มยืนยันกับปุ่มยกเลิกวางชิดกันเป็นกับดักกดพลาดที่มีผลทางการเงิน</p>
+    <p class="small muted">ในหน้านี้ปุ่มแต่ละอันรับการกดแค่ครั้งที่ตรงของมันเอง การนับ "กดพลาด" คือการกดปุ่ม "ยกเลิก" เมื่อตั้งใจกดยืนยัน ไม่ได้วัดตำแหน่งนิ้วจริง จึงเป็นภาพให้เห็นความเสี่ยง ไม่ใช่การทดลอง</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mini">
+        <span class="f"><span>เบอร์โทรศัพท์</span><span class="box">กรอกเบอร์ 10 หลัก เช่น 081-234-5678</span></span>
+        <p class="err">เบอร์ต้องมี 10 หลัก ตอนนี้มี 9 หลัก ตรวจตัวเลขอีกครั้ง</p>
+        <p style="margin:8px 0 0"><span class="b" style="padding:12px 20px">ถัดไป (ขั้นที่ 2 จาก 3)</span></p>
+        <p style="margin:8px 0 0">ต้องการความช่วยเหลือ โทร 02-000-0000</p>
+      </div>
+      <p class="small">label เห็นตลอด รับขีด/เว้นวรรค error บอกวิธีแก้ ปุ่มใหญ่ บอกขั้นตอน มีคนจริงให้โทร</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mini">
+        <span class="f"><span class="tiny">Tel.</span><span class="box">xxx-xxx-xxxx</span></span>
+        <p class="err" style="font-weight:400;font-size:.75rem;color:#c99">Invalid input</p>
+        <p style="margin:8px 0 0"><span class="b" style="padding:2px 6px;font-size:.75rem">Submit</span></p>
+      </div>
+      <p class="small">ตัวเล็ก สีจาง ศัพท์อังกฤษ error ไม่บอกอะไรเลย ปุ่มเล็ก ไม่รู้ว่าอยู่ขั้นไหน</p>
+    </div>
+  </div>
+
+  <h3>ภาษาง่าย: ลองสลับ</h3>
+  <div class="demo">
+    <button type="button" class="tog" id="id-tog" aria-pressed="false">แสดงฉบับภาษาง่าย</button>
+    <div class="id-stage" style="margin-top:var(--s3)">
+      <p id="id-txt">เพื่อให้การดำเนินการดังกล่าวเสร็จสมบูรณ์ ท่านจำเป็นต้องไม่ละเว้นการยืนยันตัวตนผ่านรหัสผ่านแบบใช้ครั้งเดียว (OTP) ซึ่งจะถูกจัดส่งไปยังหมายเลขโทรศัพท์ที่ได้ลงทะเบียนไว้ ภายในระยะเวลาที่กำหนด</p>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"ผู้สูงอายุไม่ใช้เทคโนโลยี"</strong> ข้อมูลทั้งไทยและต่างประเทศชี้ว่าใช้มากขึ้นเรื่อยๆ (NN/g 2019: 73% ของคนอเมริกัน 65+ ออนไลน์ อ้าง Pew) และกลุ่มนี้ไม่ใช่ก้อนเดียว 60–69 ต่างจาก 80+ มาก</li>
+    <li><strong>"ทำให้ใหญ่แล้วจบ"</strong> ขนาดช่วยสายตาและมือ แต่เรื่องความจำ ภาษา และ flow ที่ยุ่งยากต้องแก้ด้วยการลดขั้นและเขียนให้ง่าย</li>
+    <li><strong>อย่าทำเว็บแยก "สำหรับผู้สูงอายุ"</strong> NN/g 2019 พบเนื้อหาที่ถือว่าผู้สูงอายุเป็นกลุ่มพิเศษหาเจอยากและดูแคลน ให้ทำ default ที่ดีสำหรับทุกคน แล้วมีตัวปรับขนาดอักษรให้</li>
+    <li><strong>COGA ไม่ใช่มาตรฐานที่ conform ได้</strong> ข้อที่เป็น normative คือ WCAG อย่าบอกว่า "ผ่าน COGA"</li>
+    <li><strong>checklist ไม่แทนการทดสอบกับคนจริง</strong> ถ้าทำได้ ลองให้คนในครอบครัวที่สูงอายุทำ task หลักของแอปโดยไม่ช่วย</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ผ่าน WCAG 2.2 AA: contrast 4.5:1, ขยายอักษรได้ถึง 200%, ใช้คีย์บอร์ดได้</li>
+    <li>เป้ากด ≥ 44×44 px (ขั้นต่ำ AA คือ 24 px) และเว้นระยะระหว่างปุ่มอันตรายกับปุ่มปกติ</li>
+    <li>body ภาษาไทย ≥ 16 px (18–19 px ถ้ากลุ่มเป้าหมายคือผู้สูงอายุ) line-height ≥ 1.6 ใช้ rem</li>
+    <li>ประโยคสั้น หนึ่งความคิด ไม่มีคำปฏิเสธซ้อน ไม่มีศัพท์อังกฤษที่ไม่จำเป็น ขั้นตอนแยกเป็นข้อและบอก "ขั้นที่ x จาก y"</li>
+    <li>ฟอร์มรับหลายรูปแบบ (ขีด เว้นวรรค) ไม่ถามข้อมูลซ้ำ (3.3.7) error บอกวิธีแก้</li>
+    <li>login ไม่บังคับจำรหัสหรือแก้ปริศนา (3.3.8) ให้ paste/autofill ได้</li>
+    <li>มี timeout ต้องเตือนก่อนหมดและต่อเวลาได้ (2.2.1)</li>
+    <li>ช่องทางช่วยเหลืออยู่ที่เดิมทุกหน้า (3.2.6) และมีคนจริงให้ติดต่อ</li>
+    <li>ไม่มี popup เด้งแทรก ไม่มี UI ขยับเอง ตำแหน่งเมนูไม่เปลี่ยนระหว่างเวอร์ชัน</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/usability-seniors-improvements/">Usability for Senior Citizens: Improved, But Still Lacking</a> — Jakob Nielsen, NN/g, 2013</li>
+    <li><a href="https://www.nngroup.com/articles/usability-for-senior-citizens/">Usability for Senior Citizens (ผลรอบ 2018–19)</a> — NN/g, 2019</li>
+    <li><a href="https://www.w3.org/TR/coga-usable/">Making Content Usable for People with Cognitive and Learning Disabilities</a> — W3C COGA Task Force, Working Group Note 2021</li>
+    <li><a href="https://www.w3.org/WAI/older-users/developing/">Developing Websites for Older People</a> — W3C WAI, ทบทวน 2018</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">SC 2.5.8 Target Size (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html">SC 3.3.7 Redundant Entry</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html">SC 3.3.8 Accessible Authentication (Minimum)</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html">SC 2.2.1 Timing Adjustable</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html">SC 3.2.6 Consistent Help</a> — W3C</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html">SC 3.1.5 Reading Level (AAA)</a> — W3C</li>
+    <li><a href="https://www.nngroup.com/articles/plain-language-experts/">Plain Language Is for Everyone, Even Experts</a> — NN/g</li>
+    <li><a href="https://www.thairath.co.th/lifestyle/lifestyle45plus/2903927">รายงาน Silver Age Technology Adoption (CMMU มหิดล)</a> — ไทยรัฐ, 24 ธ.ค. 2568 (แหล่งรอง)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fs = $('id-fs'), tg = $('id-tg'), gp = $('id-gp'), miss = 0;
+  function apply() {
+    $('id-fs-o').textContent = fs.value;
+    $('id-tg-o').textContent = tg.value;
+    $('id-gp-o').textContent = gp.value;
+    $('id-q').style.fontSize = fs.value + 'px';
+    $('id-btns').style.gap = gp.value + 'px';
+    ['id-yes', 'id-no'].forEach(function (id) {
+      var b = $(id);
+      b.style.fontSize = fs.value + 'px';
+      b.style.minHeight = tg.value + 'px';
+      b.style.minWidth = tg.value + 'px';
+      b.style.padding = '0 ' + Math.round(tg.value / 3) + 'px';
+    });
+  }
+  [fs, tg, gp].forEach(function (el) { el.addEventListener('input', apply); });
+  $('id-no').addEventListener('click', function () {
+    miss++;
+    $('id-out').textContent = 'กดพลาด ' + miss + ' ครั้ง (ไปโดนปุ่ม "ยกเลิก")';
+  });
+  $('id-yes').addEventListener('click', function () {
+    $('id-out').textContent = 'ยืนยันแล้ว กดพลาดก่อนหน้า ' + miss + ' ครั้ง';
+  });
+  apply();
+  var on = false;
+  var hard = $('id-txt').textContent;
+  var easy = 'ใส่รหัส 6 หลักที่เราส่งไปทาง SMS ให้เบอร์ที่คุณลงทะเบียนไว้ รหัสใช้ได้ 5 นาที ถ้ารหัสหมดอายุ กด "ขอรหัสใหม่"';
+  $('id-tog').addEventListener('click', function () {
+    on = !on;
+    this.setAttribute('aria-pressed', on);
+    this.textContent = on ? 'แสดงฉบับเดิม' : 'แสดงฉบับภาษาง่าย';
+    $('id-txt').textContent = on ? easy : hard;
+  });
+})();
+</script>
+</body>
+</html>

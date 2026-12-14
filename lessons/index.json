@@ -9,6 +9,15 @@
     "summary": "Login/sign-up/authentication: WCAG 3.3.8 ห้ามบล็อก paste/autofill, รหัสผ่านตาม NIST 800-63B-4, passkey autofill, OTP ช่องเดียว"
   },
   {
+    "file": "lessons/2026-12-13-inclusive-design-older-users.html",
+    "track": "uxui",
+    "slug": "inclusive-design-older-users",
+    "title": "Inclusive design และผู้ใช้สูงอายุ",
+    "category": "a11y",
+    "night": "2026-12-13",
+    "summary": "ออกแบบตามความสามารถไม่ใช่อายุ: WCAG 2.2 เป็นฐาน, COGA 8 objectives, ภาษาง่าย, เป้ากด/ตัวอักษร, ฟอร์มไม่พึ่งความจำ พร้อมข้อมูลไทยและขอบเขตหลักฐาน"
+  },
+  {
     "file": "lessons/2026-12-13-checkout-payment-ux.html",
     "track": "uxui",
     "slug": "checkout-payment-ux",

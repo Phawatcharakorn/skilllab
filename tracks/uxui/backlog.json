@@ -668,10 +668,12 @@
       "title": "Login, sign-up และ authentication UX",
       "category": "forms",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "passkeys, magic link, OTP (autocomplete=one-time-code), password rules, WCAG 3.3.8",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T06:34:30Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-auth-login-signup.html"
+      ]
     },
     {
       "slug": "settings-preferences",

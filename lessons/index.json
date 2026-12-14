@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-auth-login-signup.html",
+    "track": "uxui",
+    "slug": "auth-login-signup",
+    "title": "Login, sign-up และ authentication UX",
+    "category": "forms",
+    "night": "2026-12-13",
+    "summary": "Login/sign-up/authentication: WCAG 3.3.8 ห้ามบล็อก paste/autofill, รหัสผ่านตาม NIST 800-63B-4, passkey autofill, OTP ช่องเดียว"
+  },
+  {
     "file": "lessons/2026-12-13-checkout-payment-ux.html",
     "track": "uxui",
     "slug": "checkout-payment-ux",

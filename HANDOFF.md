@@ -1,6 +1,14 @@
 # HANDOFF: SkillLab
 
-## สถานะ (2026-12-13)
+## สถานะล่าสุด (2026-12-14 08:00)
+- เรียนแล้ว **37 จาก 60 หัวข้อ** (backlog เดิม 44 + เพิ่มหัวข้อขั้นสูง priority 3 อีก 16 เมื่อ 2026-12-14) skill sync ลงเครื่องแล้ว (38 reference files) `SKILL.md` ยาว 260 จาก 300 บรรทัด
+- คืน 13 ธ.ค. 22:05–23:33 ได้ 10 หัวข้อ จากนั้นเจ้าของสั่ง "ใช้ให้หมดจนติด limit": 04:04–05:08 รันขนาน 2 รอบ (force_until) ได้อีก 27 หัวข้อ แล้วชน **5-hour limit ตอน 05:08**
+  → ค่าจริงประมาณ **3.7% ของรอบ 5 ชม. ต่อหัวข้อ (Sonnet)** ตั้งเป็น `default_percent_per_unit` แล้ว งบ 50% = 13 หัวข้อ/คืน
+- 15 หัวข้อค้าง `in-progress` จากรอบที่โดนตัด จะปล่อยคืนเองหลัง 3 ชม. (CLAIM_TTL) คืนนี้ 22:05 ทำต่อได้เลย
+- เพิ่มเมื่อ 2026-12-14: ระบบจองหัวข้อ (`plan_run.py --claim`, ทำได้ครั้งเดียวต่อ sandbox ผ่าน `.claimed.json`), `--check` ก่อนเริ่มหัวข้อถัดไป (หยุดก่อน blackout 20 นาที), งานนอกช่วงเวลานับเป็นของคืนก่อนหน้า, ตรวจ conflict marker ก่อน push
+- ระวัง: ถ้ารันขนานกัน อาจเกิด conflict ใน SKILL.md (เคยเกิด 1 ครั้งแล้วแก้มือแล้ว) และ SKILL.md ใกล้เพดาน 300 บรรทัด ต้องคอยดูว่า agent ย่อแล้วยังรักษาคุณภาพไหม
+
+## สถานะเริ่มต้น (2026-12-13)
 - repo public: https://github.com/Phawatcharakorn/skilllab · เว็บ: https://phawatcharakorn.github.io/skilllab/ (เปิดได้ ตรวจหน้าตาแล้ว)
 - เสร็จแล้ว:
   - planner (`scripts/plan_run.py`) + `finish_topic.py`
@@ -32,7 +40,7 @@
 - tools: Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Agent
 - prompt: รัน `python3 scripts/plan_run.py` ก่อน ถ้า go=false ให้ตอบ `skip: <reason>` แล้วหยุด ถ้า go=true ให้อ่าน ROUTINE.md แล้วทำตาม (ดูข้อความเต็มในประวัติแชท วันที่ 2026-12-13)
 
-## ยังไม่ได้ทดสอบ
-- cloud session push เข้า main ได้หรือไม่ (ถ้าไม่ได้จะใช้ branch `claude/*` แล้ว `merge-claude.yml` merge ให้)
-- Agent tool ที่ตั้ง model ใน cloud ใช้ได้จริงไหม (ถ้าไม่ได้ ROUTINE ให้ทำเองด้วย Sonnet)
-- ตัวเลข % ต่อหัวข้อเป็นค่าเดา (sonnet 5%, haiku ×0.4, opus ×2.5) รอข้อมูลจริง
+## ทดสอบแล้ว / ยังไม่ได้ทดสอบ
+- ✅ cloud session push เข้า main ได้ และ Agent tool ที่ตั้ง model ใช้ได้
+- ✅ % ต่อหัวข้อของ Sonnet วัดได้ประมาณ 3.7% (ดูด้านบน) ส่วน haiku/opus ยังเป็นค่าเดา (×0.4 / ×2.5)
+- ยังไม่ได้ทดสอบ: ปุ่ม "รันเลย" บนเว็บ (รอเจ้าของทำข้อ 3–4) และยอดใช้รายสัปดาห์ (ให้เจ้าของดูที่ claude.ai/settings/usage)

@@ -14,7 +14,7 @@
   "budget_percent": 50,
   "model": "sonnet",
   "max_units_per_run": 8,
-  "default_percent_per_unit": 5,
+  "default_percent_per_unit": 3.7,
   "force_until": "2026-12-14T00:55:00Z",
   "tracks": {
     "uxui": {

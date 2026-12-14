@@ -9,6 +9,15 @@
     "summary": "Modal ใช้เมื่อผู้ใช้ต้องตอบก่อนไปต่อเท่านั้น ใช้ dialog+showModal ได้ inert/Esc/focus ฟรี มีปุ่มปิดเสมอ และ bottom sheet ต้องไม่ซ้อนและมีปุ่ม X"
   },
   {
+    "file": "lessons/2026-12-13-landing-pages.html",
+    "track": "uxui",
+    "slug": "landing-pages",
+    "title": "Landing page และ Marketing page",
+    "category": "patterns",
+    "night": "2026-12-13",
+    "summary": "Hero ต้องตอบ คืออะไร/ทำไมเลือก/ทำอะไรต่อ ใน 10 วินาที (5 วินาทีไม่มีต้นทางวิจัย), social proof ต้องจริงและเจาะจง และตรวจ tell ของ AI template ด้วยเนื้อหาจริง"
+  },
+  {
     "file": "lessons/2026-12-13-goal-gradient-zeigarnik.html",
     "track": "uxui",
     "slug": "goal-gradient-zeigarnik",

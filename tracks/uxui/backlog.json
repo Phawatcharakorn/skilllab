@@ -484,10 +484,12 @@
       "title": "Landing page และ Marketing page",
       "category": "patterns",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "hero ที่บอกคุณค่าใน 5 วินาที, social proof, โครงสร้าง section, สิ่งที่ทำให้ดูเป็น AI template และวิธีหลีกเลี่ยง",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:03Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-landing-pages.html"
+      ]
     },
     {
       "slug": "mobile-patterns-gestures",

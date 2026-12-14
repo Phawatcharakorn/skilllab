@@ -247,6 +247,14 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - initial focus: ย้อนกลับไม่ได้ → โฟกัส Cancel; เนื้อหายาว → โฟกัสหัวข้อ; Cancel ซ้าย / primary เดียวขวา ป้ายเป็นกริยา (ไม่ใช่ OK ลอยๆ)
 - sheet มือถือ: มีปุ่ม X + รองรับ Back, ไม่ใช้แทนหน้า, ห้ามอ้างว่า "เอื้อมง่าย" เป็นเหตุผล (NN/g: ส่วนใหญ่ไม่จริง)
 
+
+## 30. Landing page และ Marketing page: `references/landing-pages.md` (ปุ่ม `buttons-ctas.md`, ภาพ `imagery-illustration.md`, dark pattern `dark-patterns-ethics.md`)
+- hero ต้องตอบ 3 ข้อโดยไม่เลื่อน: คืออะไร / ทำไมเลือก / ทำอะไรต่อ (headline = สิ่งที่ทำ+ผลลัพธ์, ไม่ใช่ "ยินดีต้อนรับ"/คำคม); CTA หลัก 1 ปุ่ม ป้ายเป็นกริยา; ทดสอบด้วยคนที่ไม่รู้จักแบรนด์ 5 วินาที (เป็นวิธีทดสอบ ไม่ใช่ผลวิจัย; ตัวเลขที่มีต้นทางคือ 10 วิ, Nielsen 2011)
+- ภาพ hero = ผลิตภัณฑ์/screenshot จริง, ไม่ `loading="lazy"` ที่ภาพ LCP, ใส่ width/height, LCP ≤ 2.5 วิ (web.dev)
+- section ละประเด็นเดียว หัวข้อขึ้นต้นด้วยคำที่มีข้อมูล; ลำดับตั้งต้น hero → proof → ประโยชน์/วิธีทำงาน → proof เต็ม → ราคา → FAQ → CTA (แนวปฏิบัติ ไม่ใช่กฎ)
+- social proof ต้องจริง เจาะจง ตรวจสอบได้ (ชื่อ+ผลลัพธ์ หรือลิงก์แพลตฟอร์มภายนอก) วางใกล้จุดตัดสินใจ; ห้าม placeholder/รีวิวปลอม/ตัวเลขแต่ง ไม่มีของจริงให้ตัด section ทิ้ง
+- ตรวจ AI template: gradient ม่วง→น้ำเงินเป็นค่าเริ่มต้น, ฟอนต์เดียวทั้งหน้า, การ์ด 3 ใบเท่ากัน, ทุก section จัดกลางเหมือนกัน, headline คลุมเครือ; แก้ด้วย token ของแบรนด์ + ให้ 1 ชิ้นเด่น + เนื้อหาจริง
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -272,6 +280,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
 - [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด)
 - [ ] modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน
+- [ ] landing page: hero ผ่านทดสอบ 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริงและเจาะจง, ภาพ hero ไม่ lazy และ LCP ≤ 2.5 วิ
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
 
 ## References

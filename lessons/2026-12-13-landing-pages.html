@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing page และ Marketing page · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; margin-bottom: var(--s3); }
+  .seg button { font: inherit; min-height: 44px; padding: 0 var(--s4); border: 0; background: var(--card); color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .go { font: inherit; font-weight: 600; min-height: 44px; padding: 0 var(--s5); border-radius: var(--radius); border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  .go:disabled { opacity: .6; cursor: not-allowed; }
+  .stage { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: var(--s5); margin: var(--s3) 0; min-height: 200px; }
+  .stage .hidden-msg { color: var(--ink-3); margin: 0; }
+  .hero-m h4 { font-size: 1.5rem; line-height: 1.35; margin: 0 0 var(--s2); }
+  .hero-m p { color: var(--ink-2); margin: 0 0 var(--s3); }
+  .hero-m .row { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+  .hero-m .b1 { min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--accent); background: var(--accent); color: #fff; font: inherit; font-weight: 600; }
+  .hero-m .b2 { min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font: inherit; }
+  .hero-m .proof { margin-top: var(--s4); font-size: .9375rem; color: var(--ink-3); }
+  .q fieldset { border: 0; padding: 0; margin: 0 0 var(--s3); }
+  .q legend { font-weight: 600; margin-bottom: var(--s1); }
+  .q label { display: block; min-height: 44px; padding: var(--s2) 0; }
+  .q .res { margin-top: var(--s3); padding: var(--s3) var(--s4); border-left: 3px solid var(--accent); background: var(--accent-soft); }
+  .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .cards3 div { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--card); font-size: .9375rem; }
+  .cards3 b { display: block; margin-bottom: var(--s1); }
+  .mix { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s3); }
+  .mix .big { border: 1px solid var(--ink); border-radius: var(--radius); padding: var(--s3); background: var(--card); }
+  .mix .side { border-left: 3px solid var(--line-strong); padding-left: var(--s3); font-size: .9375rem; color: var(--ink-2); }
+  .tbl { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  .tbl th, .tbl td { text-align: left; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+  @media (max-width: 560px) { .cards3, .mix { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Patterns · คืนวันที่ 2026-12-13</p>
+  <h1>Landing page และ Marketing page</h1>
+  <p class="lede">Landing page มีหน้าที่เดียว: ให้คนแปลกหน้าเข้าใจว่า "นี่คืออะไร ดีกับฉันยังไง แล้วฉันต้องทำอะไรต่อ" ก่อนที่เขาจะปิดแท็บ ส่วนที่เหลือของหน้าคือการพิสูจน์ด้วยของจริง ไม่ใช่การเติมการ์ดสามใบกับ gradient ให้ดูเป็นเว็บ startup</p>
+
+  <h2>หลักการ</h2>
+  <ul>
+    <li><strong>Hero ตอบ 3 ข้อ:</strong> คืออะไร, ทำไมต้องเลือก, กดอะไรต่อ NN/g (Wang, 2024) บอกให้มองหน้าแรกเป็น elevator pitch ใช้ภาษาลูกค้า ไม่ใช้ศัพท์ภายใน และอย่าเขียนแค่ "ยินดีต้อนรับ"</li>
+    <li><strong>เวลามีน้อย:</strong> Nielsen (2011) ผู้ใช้มักออกภายใน 10–20 วินาที และต้องสื่อคุณค่าให้ได้ใน 10 วินาทีถึงจะได้ความสนใจเป็นนาที</li>
+    <li><strong>Social proof ต้องจริงและเจาะจง</strong> คนดูพฤติกรรมคนอื่นมาประกอบการตัดสินใจ (Cardello, 2014) แต่ตัวเลขน้อยย้อนผลได้ และรีวิวจากเว็บภายนอกน่าเชื่อกว่า testimonial บนเว็บเรา (Harley, 2016)</li>
+    <li><strong>แต่ละ section มีประเด็นเดียว</strong> และหัวข้อต้องอ่านข้ามแล้วยังได้ใจความ</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>งาน eye-tracking ของ NN/g (Fessenden, 2018; 120 คน, มากกว่า 130,000 fixations) พบว่าคนใช้เวลา 57% เหนือ fold (ปี 2010 เคยเป็น 80%) และ 74% อยู่ในสองหน้าจอแรก แปลว่าส่วนบนสำคัญ แต่คนยังเลื่อนถ้ามีเหตุผลให้เลื่อน ส่วนเรื่องความน่าเชื่อถือ NN/g สรุป 4 ปัจจัย: คุณภาพงานดีไซน์, เปิดเผยข้อมูล (ราคา นโยบาย) ล่วงหน้า, เนื้อหาครบและทันสมัย, และมีการเชื่อมกับเว็บภายนอก</p>
+  <p><strong>เรื่อง "5 วินาที":</strong> ตัวเลขนี้ลอยอยู่ในบล็อกการตลาดเต็มไปหมด แต่ไม่มีต้นทางวิจัยที่เปิดตรวจได้ ตัวเลขที่มีต้นทางคือ 10 วินาทีของ Nielsen เราเลยใช้ "ทดสอบ 5 วินาที" เป็นวิธีทดสอบหน้าเท่านั้น ไม่ใช่กฎจากงานวิจัย</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>เลือกหน้า hero แบบใดแบบหนึ่ง กด "เริ่ม" จะเห็นหน้าแค่ 5 วินาทีแล้วหายไป จากนั้นตอบว่า "ที่นี่ขายอะไร" แล้วกดตรวจ ลองทั้งสองแบบแล้วเทียบกัน</p>
+    <div class="seg" role="group" aria-label="เลือกแบบ hero">
+      <button type="button" id="v-vague" aria-pressed="true">แบบคลุมเครือ</button>
+      <button type="button" id="v-clear" aria-pressed="false">แบบชัดเจน</button>
+    </div>
+    <div><button type="button" class="go" id="start">เริ่ม (เห็น 5 วินาที)</button> <span id="count" class="muted"></span></div>
+    <div class="stage" id="stage" aria-label="พื้นที่แสดง hero"><p class="hidden-msg">กด "เริ่ม" เพื่อดูหน้า</p></div>
+    <div class="q" id="q" hidden>
+      <fieldset>
+        <legend>ที่นี่ขายหรือทำอะไร</legend>
+        <label><input type="radio" name="a" value="acc"> ระบบบัญชีและใบกำกับภาษีสำหรับร้านออนไลน์</label>
+        <label><input type="radio" name="a" value="crm"> ระบบ CRM สำหรับทีมขาย</label>
+        <label><input type="radio" name="a" value="ai"> เครื่องมือ AI สำหรับสร้างคอนเทนต์</label>
+        <label><input type="radio" name="a" value="dk"> ไม่แน่ใจ</label>
+      </fieldset>
+      <button type="button" class="go" id="check">ตรวจคำตอบ</button>
+      <div class="res" id="res" role="status" hidden></div>
+    </div>
+    <p class="muted" style="margin-top:var(--s3)">ข้อความในตัวอย่างเป็นสมมติเพื่อสอน ไม่ใช่ผลิตภัณฑ์จริง</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="hero-m">
+        <h4>ออกใบกำกับภาษีเสร็จใน 2 คลิก</h4>
+        <p>ระบบบัญชีสำหรับร้านค้าออนไลน์ เชื่อมกับ Shopee และ Lazada อัตโนมัติ</p>
+        <div class="row"><span class="b1">ทดลองใช้ฟรี 14 วัน</span><span class="b2">ดูวิธีทำงาน</span></div>
+        <p class="proof">ร้านค้า 320 ร้านใช้งานอยู่ (ตัวเลขสมมติ ของจริงต้องตรวจสอบได้)</p>
+      </div>
+      <p class="small">headline บอกสิ่งที่ทำ, CTA เป็นกริยา+ผลลัพธ์ และมี secondary แค่หนึ่งอัน</p>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="hero-m">
+        <h4>ยกระดับธุรกิจของคุณสู่อนาคต</h4>
+        <p>โซลูชันครบวงจรที่ขับเคลื่อนด้วยนวัตกรรม</p>
+        <div class="row"><span class="b1">เริ่มต้นใช้งาน</span><span class="b1">ดูเพิ่มเติม</span></div>
+      </div>
+      <p class="small">อ่านจบก็ยังไม่รู้ว่าขายอะไร ปุ่มเด่นสองปุ่มแย่งกัน</p>
+    </div>
+  </div>
+
+  <h2>ทำไมหน้าถึงดูเป็น AI template</h2>
+  <p>ข้อนี้มาจากบล็อกและผู้เขียนที่สังเกตงานที่ AI สร้าง (เช่น Imoto บน DEV Community) เป็นความเห็น ไม่ใช่งานวิจัยวัดความถี่ และแต่ละคนก็อธิบายสาเหตุต่างกัน ใช้เป็น checklist ตรวจงานตัวเอง</p>
+  <table class="tbl">
+    <thead><tr><th>อาการ</th><th>แก้ยังไง</th></tr></thead>
+    <tbody>
+      <tr><td>gradient ม่วง→น้ำเงินเป็นค่าเริ่มต้น</td><td>เริ่มจากสี/token ของแบรนด์ ถ้าแบรนด์เป็นสีม่วงจริงก็ใช้ได้ แค่ไม่ใช่ค่าเริ่มต้น</td></tr>
+      <tr><td>ฟอนต์เดียวทั้งหน้า</td><td>แยกบทบาท heading กับ body และเลือกฟอนต์ไทยที่อ่านดี</td></tr>
+      <tr><td>การ์ด 3 ใบเท่ากัน</td><td>ให้ 1 ชิ้นเด่น เปลี่ยนจังหวะ หรือใช้ screenshot/ตัวอย่างจริงแทน</td></tr>
+      <tr><td>headline คลุมเครือ</td><td>เขียนเป็นสิ่งที่ทำ + ผลลัพธ์เจาะจง</td></tr>
+      <tr><td>testimonial/ตัวเลข placeholder</td><td>ใช้ของจริงที่ได้รับอนุญาต ไม่มีก็ตัด section ทิ้ง</td></tr>
+    </tbody>
+  </table>
+  <div class="compare" style="margin-top:var(--s4)">
+    <div class="bad"><p class="lab">การ์ดเท่ากันหมด</p>
+      <div class="cards3"><div><b>รวดเร็ว</b>ทำงานไวขึ้น</div><div><b>ปลอดภัย</b>ข้อมูลปลอดภัย</div><div><b>ยืดหยุ่น</b>ปรับได้ตามต้องการ</div></div>
+    </div>
+    <div class="good"><p class="lab">มีจุดเด่น 1 ชิ้น</p>
+      <div class="mix"><div class="big"><b>ใบกำกับภาษีออกอัตโนมัติ</b><br>ออเดอร์ใหม่จาก Shopee เข้ามา ระบบออกเอกสารให้ทันที</div><div class="side">เชื่อม Lazada<br><br>ส่งออกให้นักบัญชี</div></div>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>"ทุกอย่างต้องอยู่เหนือ fold":</strong> ไม่จริง 74% ของเวลาอยู่ใน 2 หน้าจอแรก และคนเลื่อนถ้าส่วนบนน่าสนใจ</li>
+    <li><strong>F-pattern ไม่ใช่กฎวางเลย์เอาต์:</strong> เป็นพฤติกรรมตอนข้อความไม่มีโครงนำสายตา แก้ที่หัวข้อและโครง ไม่ใช่การบังคับวางของมุมซ้ายบน</li>
+    <li><strong>ตัวเลข conversion ในบล็อก</strong> (เช่น "+300%") มักมาจากเคสของผู้ขายบริการเอง อย่านำไปอ้าง ให้ทดสอบกับหน้าตัวเอง</li>
+    <li><strong>รีวิวปลอมผิดกฎ:</strong> FTC ของสหรัฐ (final rule ประกาศ 14 ส.ค. 2024) ห้ามรีวิวหรือ testimonial ปลอม รวมที่ AI สร้างจากคนที่ไม่มีตัวตน และห้ามซื้อ followers ปลอม บังคับใช้ในสหรัฐ แต่เป็นเส้นจริยธรรมที่ควรถือเหมือนกัน</li>
+    <li><strong>Trust badge:</strong> งานของ Baymard วัดความรู้สึกปลอดภัยตอนชำระเงิน ไม่ใช่ผล conversion ของหน้า marketing จึงอย่าใช้เป็นข้ออ้างให้ใส่ badge ทุกที่ (เรายังไม่ได้เปิดอ่านต้นฉบับ)</li>
+    <li><strong>แหล่งไทย:</strong> บทความของเอเจนซี่ไทยส่วนใหญ่ขายบริการและเปิดอ่านเต็มไม่สำเร็จในรอบนี้ จึงไม่นับเป็นแหล่งยืนยัน</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>คนที่ไม่รู้จักแบรนด์ดู hero 5 วินาทีแล้วตอบได้ว่าขายอะไร เหมาะกับใคร และจะกดอะไร</li>
+    <li>CTA หลักมี 1 ปุ่ม ป้ายเป็นกริยา+ผลลัพธ์ ("ทดลองใช้ฟรี 14 วัน")</li>
+    <li>ภาพ hero เป็นผลิตภัณฑ์หรือ screenshot จริง มี width/height และไม่ใส่ lazy-load ที่ภาพ LCP</li>
+    <li>LCP ≤ 2.5 วินาทีที่ percentile 75 ทั้ง mobile และ desktop (web.dev)</li>
+    <li>แต่ละ section มีประเด็นเดียว หัวข้อขึ้นต้นด้วยคำที่มีข้อมูล</li>
+    <li>social proof เจาะจง ตรวจสอบได้ วางใกล้จุดตัดสินใจ ไม่มี placeholder หรือของปลอม</li>
+    <li>ไม่มี gradient ม่วงเป็นค่าเริ่มต้น ไม่มีการ์ดสามใบเท่ากันทั้งหน้า ไม่มีฟอนต์เดียวทั้งหน้า</li>
+    <li>ไม่มี popup/splash บังตอนเข้า และเคลื่อนไหวเกิน 5 วินาทีมีปุ่มหยุด</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/homepage-design-principles/">Homepage Design: 5 Fundamental Principles</a> — Wang, NN/g, 2024</li>
+    <li><a href="https://www.nngroup.com/articles/how-long-do-users-stay-on-web-pages/">How Long Do Users Stay on Web Pages?</a> — Nielsen, NN/g, 2011</li>
+    <li><a href="https://www.nngroup.com/articles/scrolling-and-attention/">Scrolling and Attention</a> — Fessenden, NN/g, 2018</li>
+    <li><a href="https://www.nngroup.com/articles/social-proof-ux/">Social Proof in the User Experience</a> — Cardello, NN/g, 2014</li>
+    <li><a href="https://www.nngroup.com/articles/trustworthy-design/">Trustworthiness in Web Design: 4 Credibility Factors</a> — Harley, NN/g, 2016</li>
+    <li><a href="https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/">F-Shaped Pattern of Reading on the Web</a> — Pernice, NN/g, 2017</li>
+    <li><a href="https://web.dev/articles/lcp">Largest Contentful Paint (LCP)</a> — Walton &amp; Pollard, web.dev, 2019 (อัปเดต 2025)</li>
+    <li><a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">FTC Announces Final Rule Banning Fake Reviews and Testimonials</a> — U.S. FTC, 2024</li>
+    <li><a href="https://dev.to/kenimo49/3-ui-slop-patterns-in-ai-ui-generators-purple-gradients-inter-fonts-uniform-cards-11l6">3 UI Slop Patterns in AI UI Generators</a> — Imoto, DEV Community (ความเห็นผู้เขียน)</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var H = {
+    vague: '<div class="hero-m"><h4>ยกระดับธุรกิจของคุณสู่อนาคต</h4><p>โซลูชันครบวงจรที่ขับเคลื่อนด้วยนวัตกรรม</p><div class="row"><span class="b1">เริ่มต้นใช้งาน</span><span class="b2">ดูเพิ่มเติม</span></div></div>',
+    clear: '<div class="hero-m"><h4>ออกใบกำกับภาษีเสร็จใน 2 คลิก</h4><p>ระบบบัญชีสำหรับร้านค้าออนไลน์ เชื่อมกับ Shopee และ Lazada อัตโนมัติ</p><div class="row"><span class="b1">ทดลองใช้ฟรี 14 วัน</span><span class="b2">ดูวิธีทำงาน</span></div></div>'
+  };
+  var cur = 'vague', timer = null;
+  var $ = function (id) { return document.getElementById(id); };
+  function pick(k) {
+    cur = k;
+    $('v-vague').setAttribute('aria-pressed', k === 'vague');
+    $('v-clear').setAttribute('aria-pressed', k === 'clear');
+  }
+  $('v-vague').onclick = function () { pick('vague'); };
+  $('v-clear').onclick = function () { pick('clear'); };
+  $('start').onclick = function () {
+    var left = 5, btn = $('start');
+    btn.disabled = true; $('q').hidden = true; $('res').hidden = true;
+    var radios = document.getElementsByName('a');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = false;
+    $('stage').innerHTML = H[cur];
+    $('count').textContent = 'เหลือ ' + left + ' วินาที';
+    clearInterval(timer);
+    timer = setInterval(function () {
+      left--;
+      if (left > 0) { $('count').textContent = 'เหลือ ' + left + ' วินาที'; return; }
+      clearInterval(timer);
+      $('stage').innerHTML = '<p class="hidden-msg">หมดเวลา หน้าถูกซ่อนแล้ว ตอบจากที่จำได้</p>';
+      $('count').textContent = '';
+      $('q').hidden = false; btn.disabled = false;
+      btn.textContent = 'ลองอีกครั้ง';
+    }, 1000);
+  };
+  $('check').onclick = function () {
+    var v = null, r = document.getElementsByName('a');
+    for (var i = 0; i < r.length; i++) if (r[i].checked) v = r[i].value;
+    var res = $('res'), msg;
+    if (!v) msg = 'เลือกคำตอบก่อน';
+    else if (v === 'acc') msg = cur === 'clear' ? 'ถูก หน้านี้บอกสิ่งที่ทำและกลุ่มลูกค้าในประโยคเดียว' : 'ถูก แต่ hero แบบคลุมเครือไม่ได้บอกเรื่องนี้เลย ถ้าเดาถูกคือเดา ลองเลือกแบบชัดเจนมาเทียบ';
+    else msg = cur === 'vague' ? 'ตอบไม่ตรงหรือไม่แน่ใจ ซึ่งคือผลที่ตั้งใจให้เกิดกับ hero แบบคลุมเครือ ข้อความแบบนี้ใช้กับสินค้าอะไรก็ได้' : 'hero นี้บอกว่าเป็นระบบบัญชีสำหรับร้านออนไลน์ ลองอ่านหัวข้อกับบรรทัดรองอีกครั้ง';
+    res.textContent = msg; res.hidden = false;
+  };
+})();
+</script>
+</body>
+</html>

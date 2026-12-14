@@ -52,7 +52,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ลดความเด่นของข้อความรองด้วยสีที่จางลง (แต่ยังผ่าน contrast) ไม่ใช่ลดขนาดจนอ่านไม่ออก | ใช้ขนาด ~3 ระดับ และให้หลายสัญญาณ (ขนาด+contrast+whitespace) ชี้จุดเด่นเดียวกัน อย่าเน้นหลายจุดพร้อมกัน; สื่อความสำคัญด้วยสีอย่างเดียวไม่ได้
 - หน้าเนื้อหาให้มี heading ที่บอกข้อมูล, bullet, bold คำสำคัญ (คนสแกนแบบ F เมื่อไม่มีสัญญาณนำสายตา) อย่าวางของตามรูป F/Z โดยอ้างว่ามีงานวิจัย (Z ไม่มี eye-tracking ยืนยัน)
 
-## 6. สีและ contrast: `references/color-theory-ui.md`, `references/contrast-wcag.md`
+## 6. สีและ contrast: `references/color-theory-ui.md`, `references/contrast-wcag.md`, `references/color-palette-building.md`
 - ข้อความปกติต้องมี contrast **≥ 4.5:1** ข้อความใหญ่ (≥ 24px หรือ ≥ 18.66px ตัวหนา) ต้อง **≥ 3:1** ขอบ input, icon และ focus ring ต้อง **≥ 3:1** กับพื้นหลัง
 - ratio **ไม่ปัดเศษ** (#777 บนขาว = 4.478 ไม่ผ่าน, #767676 ผ่าน) ข้อยกเว้นเฉพาะ disabled, ตกแต่งล้วน, logo; placeholder/hover/focus text ต้อง 4.5:1; ลด alpha ลด contrast; gradient/รูปพื้นหลังให้วัดจุดต่ำสุด; ใช้ WCAG 2.2 ตัดสินผ่าน/ไม่ผ่าน (APCA/Lc ยังไม่ใช่มาตรฐาน, WCAG 3 ยังไม่เลือก algorithm)
 - ลิงก์ในเนื้อความ: ขีดเส้นใต้ หรือต่างจากข้อความรอบ ≥ 3:1 และ ≥ 4.5:1 กับพื้น; ขอบ input ขอบ #ccc บนขาว (1.6:1) ไม่ผ่าน
@@ -60,7 +60,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - **ตาบอดสี** (`references/color-blindness.md`): ชาย ~4–8% หญิง ~0.5% สับสนแดง/เขียว/น้ำตาล/ส้มที่ lightness ใกล้กัน; สถานะใช้ **รูปทรงต่างกัน + ข้อความ + สี**, กราฟใช้ direct label/marker/dash, categorical ใช้ Okabe-Ito หรือ Tol (ไม่ผสม/ไม่ interpolate) แล้วเช็ก contrast แยก (เหลือง/ส้ม/ฟ้าบนขาวตก 3:1), ก่อนส่งทดสอบด้วย DevTools Rendering > Emulate vision deficiencies + grayscale
 - ใช้สี accent **สีเดียว**กับ action หลัก, neutral ควรมี tint อ่อนๆ ของสีหลัก (OKLCH chroma ~0.003–0.02, hue เดียวกันทั้งระบบ) และสัดส่วนประมาณ 60-30-10 (heuristic ไม่ใช่กฎวัดได้)
 - semantic colors (success/warning/error/info) ต้องสม่ำเสมอทั้งระบบ hue ตายตัวไม่ตามแบรนด์ ไม่ใช้ตกแต่ง และต้องมี icon/ข้อความคู่เสมอ (WCAG 1.4.1)
-- สร้างสเกล 50–900 ด้วย OKLCH: ตรึง L ต่อขั้น (50≈0.97 … 900≈0.30) ลด chroma ที่ปลายสว่าง/มืด แล้ว**ตรวจ ratio จริงทุกคู่** (L ไม่ใช่ตัววัด WCAG); HSL ใช้ `l` เท่ากันไม่ได้แปลว่าสว่างเท่ากัน | ข้อความเหลือง/warning บนขาวผ่าน 4.5:1 ยาก ให้ใช้พื้นอ่อน + ตัวอักษรเข้ม
+- สร้าง palette (`references/color-palette-building.md`): ตรึงตาราง L ร่วมทุก hue (50≈.97 … 600≈.54 … 900≈.30) ลด chroma ปลายสว่าง/มืด, เฉดชุดเดียวคงที่ ไม่ lighten/darken สด; ตัวอักษรขาวบน solid ใช้ L ≤ ~0.54 (ผ่าน 4.5 ใน 5 hue ที่คำนวณ), semantic = bg อ่อน + text เข้ม + solid; **ตรวจ ratio จริงเป็นตารางคู่ที่ใช้ทั้งชุด ทั้งสว่าง/มืด** (L ไม่ใช่ WCAG; ขอบ n300 บนขาว 1.69 ไม่ผ่าน) | HSL `l` เท่ากันไม่เท่ากันสว่าง | ข้อความเหลือง/warning บนขาวผ่านยาก ใช้พื้นอ่อน + ตัวเข้ม
 - **Dark mode** (`references/dark-mode.md`): ออกแบบแยก ไม่ invert; พื้นเทาเข้ม (เช่น #121212) ไม่ใช้ #000/#fff สนิทกับข้อความ; elevation = พื้นชั้นบนสว่างขึ้น (3–4 ชั้น) ไม่พึ่งเงา; accent ใช้โทนสว่างและอิ่มน้อยลง และสลับสีตัวอักษรบนปุ่มเป็นสีเข้ม; ข้อความหลัก ~87%/รอง ~60% ของขาว แล้ว**วัดซ้ำทุกคู่ในโหมดมืด** (ชั้นสว่างสุด, ขอบ input ≥ 3:1); map token ตามบทบาท (`--surface`, `--text`) สองชุด + `color-scheme: light dark`; ตามค่าระบบและให้ผู้ใช้สลับได้ | ลักษณะที่ทำให้ดูเป็นงาน AI template ห้ามใช้: gradient ม่วง-น้ำเงิน, ข้อความ gradient, glow, glassmorphism ทุกจุด (ดู unslop)
 
 ## 7. Typography: `references/typography-basics.md`, `references/thai-typography.md`

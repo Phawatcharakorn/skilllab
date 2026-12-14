@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สร้าง palette และ color tokens · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.ramp { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s2); margin: var(--s4) 0; }
+.sw { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: var(--s2) var(--s3); min-height: 84px; font-family: var(--mono); font-size: .8125rem; display: flex; flex-direction: column; justify-content: space-between; }
+.sw b { font-size: .9375rem; }
+.ctl { display: flex; gap: var(--s4); align-items: center; flex-wrap: wrap; margin-bottom: var(--s3); }
+.ctl input[type=range] { width: min(320px, 100%); }
+.out { font-family: var(--mono); }
+.tbl { width: 100%; border-collapse: collapse; font-size: .9375rem; margin: var(--s3) 0 var(--s4); }
+.tbl th, .tbl td { text-align: left; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); }
+.mock { padding: var(--s4); border-radius: var(--radius); border: 1px solid var(--line-strong); }
+.mock .b { display: inline-block; padding: var(--s2) var(--s4); border-radius: var(--radius); font-weight: 600; margin-top: var(--s2); }
+@media (max-width: 560px) { .ramp { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · สีและ contrast · คืนวันที่ 2026-12-13</p>
+  <h1>สร้าง palette และ color tokens</h1>
+  <p class="lede">การสร้าง palette ไม่ใช่การเลือกสีสวย แต่คือการทำ "ตารางเฉดสี" ที่ทุกขั้นมีหน้าที่และรู้ล่วงหน้าว่าคู่ไหนอ่านออก บทเรียนนี้สอนสร้างสเกลด้วย OKLCH ตรึง lightness แล้วทดสอบ contrast ทั้งชุด ไม่ใช่ตรวจแค่สีปุ่มสีเดียว</p>
+
+  <h2>หลักการ</h2>
+  <ul>
+    <li><strong>แต่ละขั้นมีหน้าที่:</strong> Radix แบ่ง 12 ขั้น: พื้นหลัง (1–2), พื้น component (3–5), เส้นขอบ (6–8), solid (9–10), ข้อความ (11–12) ส่วน Tailwind ใช้ 11 ขั้น 50–950 และ Refactoring UI ใช้ 9 ขั้น 100–900 ไม่มีจำนวนที่ถูกที่สุด</li>
+    <li><strong>ตรึงค่า L ร่วมกันทุก hue:</strong> ในสเกลของเรา 50≈0.97, 100≈0.93, 200≈0.87, 300≈0.79, 400≈0.70, 500≈0.62, 600≈0.54, 700≈0.46, 800≈0.38, 900≈0.30 แล้วลด chroma ปลายสว่าง/มืด</li>
+    <li><strong>ไม่สร้างเฉดสดด้วย lighten/darken:</strong> Refactoring UI เตือนว่าจะได้สีเกือบซ้ำเต็มไปหมด ให้ตั้งชุดเฉดคงที่ล่วงหน้า</li>
+    <li><strong>3 ชั้น token:</strong> primitive (<code>--blue-600</code>) → semantic (<code>--color-action</code>) → component ธีมมืดเปลี่ยนที่ชั้น semantic</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>HSL บอกว่า "lightness 50%" แต่ตามองเห็นไม่เท่ากัน เหลืองสว่างกว่าน้ำเงินมาก ผู้เขียนคำนวณ HSL l=50% เต็ม saturation เทียบกับตัวอักษรขาว: แดง 4.00, เหลือง 1.07, เขียว 1.37, น้ำเงิน 8.59 ต่างกันถึง 8 เท่า ส่วน OKLCH ถูกออกแบบให้ L ใกล้กับความสว่างที่ตามองเห็น (Björn Ottosson, 2020) ผู้เขียนคำนวณที่ L=0.54 กับ 5 hue ได้ contrast กับขาว 4.75–5.44 ผ่าน 4.5 ทุก hue แต่ยังไม่ใช่ "รับประกัน" เพราะ WCAG ใช้ relative luminance ไม่ใช่ L ของ OKLCH จึงต้องวัดจริงเสมอ</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p class="small muted">เลื่อน hue แล้วดู ramp 10 ขั้น พร้อม contrast ของ "ตัวอักษรขาว" บนแต่ละขั้น (คำนวณด้วยสูตร WCAG ในหน้านี้) สังเกตว่าขั้น 600 ผ่านทุก hue</p>
+    <div class="ctl">
+      <label for="hue">Hue (องศา)</label>
+      <input id="hue" type="range" min="0" max="360" value="255">
+      <span class="out" id="hv">255</span>
+    </div>
+    <div class="ramp" id="ramp" role="list"></div>
+    <p class="small" id="note" aria-live="polite"></p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock" style="background:#f5f9fe;color:#141b24">
+        <strong>ชำระเงิน</strong>
+        <p style="margin:0;color:#43484e">ยอดรวม 1,250 บาท</p>
+        <span class="b" style="background:#046cd1;color:#fff">ยืนยัน (5.16:1)</span>
+        <p class="small" style="margin:8px 0 0;background:#feeeeb;color:#a20711;padding:6px 8px;border-radius:4px">ข้อผิดพลาด: กรอกเบอร์โทรไม่ครบ (7.24:1)</p>
+      </div>
+      <p class="small">neutral มี tint, ข้อความตามขั้น, semantic = พื้นอ่อน + ตัวเข้ม + ข้อความ</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock" style="background:#fff;color:#9a9fa6">
+        <strong>ชำระเงิน</strong>
+        <p style="margin:0">ยอดรวม 1,250 บาท (2.66:1)</p>
+        <span class="b" style="background:#53a0ff;color:#fff;">ยืนยัน (2.68:1)</span>
+        <p class="small" style="margin:8px 0 0;border:1px solid #c2c8cf;padding:6px 8px;border-radius:4px">ช่องกรอกขอบ 1.69:1 มองแทบไม่เห็น</p>
+      </div>
+      <p class="small">เทาจางเกินไปทั้งข้อความและขอบ ปุ่มใช้ขั้น 400 ตัวอักษรขาว</p></div>
+  </div>
+
+  <h2>ทดสอบ contrast ทั้งชุด</h2>
+  <p>ทำตารางคู่ที่ใช้จริงแล้วตั้งเกณฑ์ตามชนิดคู่ ตัวอย่างที่ผู้เขียนคำนวณ (neutral/accent hue 255):</p>
+  <table class="tbl">
+    <thead><tr><th>คู่</th><th>ค่า</th><th>เกณฑ์</th><th>ผล</th></tr></thead>
+    <tbody>
+      <tr><td>text หลัก n900 บน n50</td><td>16.39</td><td>4.5</td><td>ผ่าน</td></tr>
+      <tr><td>text รอง n600 บน n50</td><td>6.19</td><td>4.5</td><td>ผ่าน</td></tr>
+      <tr><td>n500 เป็นข้อความบน n50</td><td>4.04</td><td>4.5</td><td>ไม่ผ่าน (ใช้เป็นขอบ/ไอคอนได้)</td></tr>
+      <tr><td>ขอบ n300 บนขาว</td><td>1.69</td><td>3.0</td><td>ไม่ผ่าน ใช้ n500 (4.27)</td></tr>
+      <tr><td>ตัวอักษรขาว บนปุ่ม accent-600</td><td>5.16</td><td>4.5</td><td>ผ่าน</td></tr>
+    </tbody>
+  </table>
+  <p>อย่าลืมวัดซ้ำในโหมดมืด และเขียนเป็น test ที่ fail เมื่อ ratio ต่ำกว่าเกณฑ์ (ไม่ปัดเศษ: 4.499 ไม่ผ่าน)</p>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>L เท่ากัน ≠ ผ่าน WCAG เท่ากัน:</strong> ที่ L=0.54 เขียว 4.75 แต่แดง 5.44 และ L=0.62 ตกที่ 3.4–3.9 ต้องวัดทุกคู่</li>
+    <li><strong>ขั้น 500 ไม่ใช่สีหลักเสมอไป:</strong> Radix ใช้ step 9 เป็น solid หลัก Tailwind ใช้ 500–600</li>
+    <li><strong>tone ต่างกัน 40/50/70 = 3/4.5/7:</strong> พบเฉพาะในเว็บ design system ของบุคคลที่สาม ไม่ใช่เอกสารของ Google ที่อ่านได้ ตรวจด้วย ratio จริงแทน</li>
+    <li><strong>เครื่องมือสร้างสีไม่ได้ทำให้ผ่านเอง:</strong> Adobe Leonardo ช่วยตั้งเป้า ratio แต่ non-text, state และโหมดมืดยังต้องตรวจ</li>
+    <li><strong>สีสถานะต้องมี icon/ข้อความคู่</strong> (WCAG 1.4.1) และเหลือง/อำพันเป็นข้อความบนขาวผ่านยาก ใช้พื้นอ่อน + ตัวเข้ม</li>
+    <li><strong>ไม่ได้ครอบคลุม:</strong> ความหมายของสีในวัฒนธรรมไทย ดูบทจิตวิทยาสีและวัฒนธรรม</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>มีตาราง L ร่วมและหน้าที่ต่อขั้น เขียนไว้ใน repo</li>
+    <li>neutral มี tint ที่ chroma ~0.005–0.02 ใน hue เดียวกับ accent</li>
+    <li>ตัวอักษรขาวบน solid ผ่าน ≥ 4.5:1 (ในสเกลนี้ใช้ขั้น 600 ลงไปเข้มกว่า)</li>
+    <li>ขอบ input/ไอคอน/focus ring ≥ 3:1 กับพื้นข้างเคียง</li>
+    <li>semantic ทั้ง 4 ชุดมี bg อ่อน + text เข้ม + solid และมี icon/ข้อความคู่</li>
+    <li>component อ่านเฉพาะ token ชั้น semantic ไม่อ่านสี primitive ตรงๆ</li>
+    <li>รันตาราง contrast ทั้งธีมสว่างและมืดทุกครั้งที่เปลี่ยนสี</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding SC 1.4.3 Contrast (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Understanding SC 1.4.11 Non-text Contrast</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch">oklch()</a> — MDN</li>
+    <li><a href="https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl">OKLCH in CSS: why we moved from RGB and HSL</a> — Evil Martians</li>
+    <li><a href="https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale">Understanding the scale</a> — Radix UI</li>
+    <li><a href="https://tailwindcss.com/docs/colors">Colors</a> — Tailwind CSS</li>
+    <li><a href="https://leonardocolor.io/">Leonardo</a> — Adobe</li>
+    <li><a href="https://www.refactoringui.com/previews/building-your-color-palette">Building your color palette</a> — Wathan &amp; Schoger, Refactoring UI</li>
+    <li><a href="https://developer.android.com/design/ui/mobile/guides/styles/color">Android color for mobile design</a> — Google, Material 3</li>
+    <li><a href="https://bottosson.github.io/posts/oklab/">A perceptual color space for image processing</a> — Björn Ottosson, 2020</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var Ls=[[50,.97,.15],[100,.93,.3],[200,.87,.5],[300,.79,.7],[400,.70,.9],[500,.62,1],[600,.54,1],[700,.46,.9],[800,.38,.75],[900,.30,.6]];
+  function lin(x){return x<=0.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-0.055;}
+  function rgb(L,C,h){var a=C*Math.cos(h*Math.PI/180),b=C*Math.sin(h*Math.PI/180);
+    var l=Math.pow(L+0.3963377774*a+0.2158037573*b,3),m=Math.pow(L-0.1055613458*a-0.0638541728*b,3),s=Math.pow(L-0.0894841775*a-1.2914855480*b,3);
+    return [4.0767416621*l-3.3077115913*m+0.2309699292*s,-1.2684380046*l+2.6097574011*m-0.3413193965*s,-0.0041960863*l-0.7034186147*m+1.7076147010*s];}
+  function inG(v){return v.every(function(x){return x>=-1e-4&&x<=1+1e-4;});}
+  function hex(L,C,h){var c=C;while(c>0&&!inG(rgb(L,c,h)))c-=0.002;var v=rgb(L,Math.max(c,0),h).map(function(x){return Math.min(1,Math.max(0,x));});
+    return v.map(function(x){return Math.round(lin(x)*255);});}
+  function lum(c){var f=c.map(function(x){x/=255;return x<=0.04045?x/12.92:Math.pow((x+0.055)/1.055,2.4);});return .2126*f[0]+.7152*f[1]+.0722*f[2];}
+  function h2(c){return '#'+c.map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('');}
+  var ramp=document.getElementById('ramp'),hue=document.getElementById('hue'),hv=document.getElementById('hv'),note=document.getElementById('note');
+  function draw(){
+    var h=+hue.value;hv.textContent=h;ramp.innerHTML='';var pass=[];
+    Ls.forEach(function(r){
+      var c=hex(r[1],0.19*r[2],h),lw=lum(c),ratio=1.05/(lw+0.05),d=document.createElement('div');
+      d.className='sw';d.setAttribute('role','listitem');d.style.background=h2(c);d.style.color='#fff';
+      var ok=ratio>=4.5;if(ratio<4.5&&ratio>=3)ok='large';
+      d.innerHTML='<b>'+r[0]+'</b><span>'+h2(c)+'</span><span>ขาว '+ratio.toFixed(2)+':1 '+(ok===true?'ผ่าน':ok==='large'?'เฉพาะตัวใหญ่/UI':'ไม่ผ่าน')+'</span>';
+      if(ratio<4.5){d.style.color='#141b24';var r2=(lw+0.05)/(0.0094+0.05);d.lastChild.textContent='เข้ม '+r2.toFixed(2)+':1 '+(r2>=4.5?'ผ่าน':r2>=3?'เฉพาะตัวใหญ่/UI':'ไม่ผ่าน');}
+      if(ratio>=4.5)pass.push(r[0]);ramp.appendChild(d);
+    });
+    note.textContent='ขั้นที่ใช้ตัวอักษรขาวผ่าน 4.5:1 ที่ hue นี้: '+(pass.length?pass.join(', '):'ไม่มี')+' (ขั้นอ่อนแสดงผลกับตัวอักษรเข้ม #141b24 แทน)';
+  }
+  hue.addEventListener('input',draw);draw();
+})();
+</script>
+</body>
+</html>

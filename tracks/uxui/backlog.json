@@ -143,7 +143,7 @@
       "status": "in-progress",
       "hint": "แยกสิ่งที่มีงานวิจัยรองรับออกจากความเชื่อ, ความหมายสีในบริบทไทย (สีประจำวัน, แดง=ราคา/ลด)",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:05:46Z"
+      "claimed_at": "2026-12-14T05:00:03Z"
     },
     {
       "slug": "dark-mode",
@@ -345,7 +345,7 @@
       "status": "in-progress",
       "hint": "conservation of complexity, รับ input ยืดหยุ่น ส่งออกเข้มงวด (เช่น รับเบอร์โทรหลายรูปแบบ)",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:05:46Z"
+      "claimed_at": "2026-12-14T05:00:03Z"
     },
     {
       "slug": "goal-gradient-zeigarnik",
@@ -485,7 +485,7 @@
       "status": "in-progress",
       "hint": "hero ที่บอกคุณค่าใน 5 วินาที, social proof, โครงสร้าง section, สิ่งที่ทำให้ดูเป็น AI template และวิธีหลีกเลี่ยง",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:05:46Z"
+      "claimed_at": "2026-12-14T05:00:03Z"
     },
     {
       "slug": "mobile-patterns-gestures",
@@ -495,7 +495,7 @@
       "status": "in-progress",
       "hint": "Apple HIG vs Material, bottom sheet, swipe ที่ต้องมีทางเลือก, safe area",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:05:46Z"
+      "claimed_at": "2026-12-14T05:00:03Z"
     },
     {
       "slug": "ux-writing",
@@ -517,7 +517,7 @@
       "status": "in-progress",
       "hint": "LINE login, PromptPay/QR, วันที่ พ.ศ./ค.ศ., รูปแบบเบอร์โทร/ที่อยู่/เลขบัตร, ความคาดหวังต่อแอปไทย",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:05:46Z"
+      "claimed_at": "2026-12-14T05:00:03Z"
     },
     {
       "slug": "design-critique-checklist",
@@ -527,7 +527,7 @@
       "status": "in-progress",
       "hint": "รีวิวตามเป้าหมายไม่ใช่รสนิยม, checklist ก่อนส่งงาน, ลำดับการแก้ (spacing → color → type → ...)",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:05:46Z"
+      "claimed_at": "2026-12-14T05:00:03Z"
     },
     {
       "slug": "modals-dialogs-sheets",
@@ -678,8 +678,10 @@
       "title": "ชื่อ UI component 60 ชิ้น (คำศัพท์ไว้สั่ง AI และเลือกใช้ให้ถูก)",
       "category": "systems",
       "priority": 1,
-      "status": "todo",
-      "hint": "ทำ glossary ชื่อมาตรฐานของ component: ชื่ออังกฤษ, ชื่อเรียก/ชื่อเล่นอื่น (aka), ความหมายไทยสั้นๆ, ใช้เมื่อไหร่ / ไม่ควรใช้เมื่อไหร่, ARIA role/pattern ถ้ามี ยืนยันชื่อและนิยามกับ component.gallery, NN/g, ARIA APG, Material, Apple HIG (ไอเดียจากโพสต์ IG breakfastz.dev 'ชื่อ UI 60 ชิ้นไว้สั่ง AI' ใส่เครดิตเป็นแรงบันดาลใจ ห้ามใช้รูปหรือคัดลอกข้อความจากโพสต์) รายการจัดตามหน้า: overlay = tooltip, popover, modal, toast | แถบบน = navbar, icon button, mega menu | นำทาง/โปร = breadcrumbs, carousel, tabs, slider | การ์ด = card, badge, button | ท้ายหน้า = accordion, footer | หน้าแรก = hero, lightbox | หน้าสินค้า = rating, segmented control, radio button, checkbox, textarea, quantity stepper, video, chip, list, separator, link, back to top | จ่ายเงิน = progress indicator (stepper), alert, text input, error message, time picker, spinner | ค้นหา/โหลด = combobox, empty state, skeleton | หลังร้าน = sidebar, avatar, stat card, switch, progress bar, search input, data table, dropdown menu, pagination, command palette, select, date picker, tree view, date input, rich text editor, file upload, kanban board, chart, timeline | มือถือ = hamburger menu, drawer เน้นคู่ที่คนสับสน: tooltip vs popover vs toast vs alert vs modal; select vs combobox vs dropdown menu; radio vs segmented control vs tabs; checkbox vs switch; spinner vs skeleton vs progress bar vs progress indicator; chip vs badge vs tag; drawer vs modal vs sidebar; date picker vs date input; link vs button; carousel (ข้อควรระวังจาก NN/g) SKILL.md: เพิ่มหมวดสั้นๆ แค่กฎเลือก component ที่ถูก (คู่ที่สับสน) ให้ glossary เต็มอยู่ใน reference; บทเรียน HTML ทำ mini mockup จริงของแต่ละกลุ่ม ให้เจ้าของใช้เป็น cheat sheet เวลาสั่ง AI"
+      "status": "in-progress",
+      "hint": "ทำ glossary ชื่อมาตรฐานของ component: ชื่ออังกฤษ, ชื่อเรียก/ชื่อเล่นอื่น (aka), ความหมายไทยสั้นๆ, ใช้เมื่อไหร่ / ไม่ควรใช้เมื่อไหร่, ARIA role/pattern ถ้ามี ยืนยันชื่อและนิยามกับ component.gallery, NN/g, ARIA APG, Material, Apple HIG (ไอเดียจากโพสต์ IG breakfastz.dev 'ชื่อ UI 60 ชิ้นไว้สั่ง AI' ใส่เครดิตเป็นแรงบันดาลใจ ห้ามใช้รูปหรือคัดลอกข้อความจากโพสต์) รายการจัดตามหน้า: overlay = tooltip, popover, modal, toast | แถบบน = navbar, icon button, mega menu | นำทาง/โปร = breadcrumbs, carousel, tabs, slider | การ์ด = card, badge, button | ท้ายหน้า = accordion, footer | หน้าแรก = hero, lightbox | หน้าสินค้า = rating, segmented control, radio button, checkbox, textarea, quantity stepper, video, chip, list, separator, link, back to top | จ่ายเงิน = progress indicator (stepper), alert, text input, error message, time picker, spinner | ค้นหา/โหลด = combobox, empty state, skeleton | หลังร้าน = sidebar, avatar, stat card, switch, progress bar, search input, data table, dropdown menu, pagination, command palette, select, date picker, tree view, date input, rich text editor, file upload, kanban board, chart, timeline | มือถือ = hamburger menu, drawer เน้นคู่ที่คนสับสน: tooltip vs popover vs toast vs alert vs modal; select vs combobox vs dropdown menu; radio vs segmented control vs tabs; checkbox vs switch; spinner vs skeleton vs progress bar vs progress indicator; chip vs badge vs tag; drawer vs modal vs sidebar; date picker vs date input; link vs button; carousel (ข้อควรระวังจาก NN/g) SKILL.md: เพิ่มหมวดสั้นๆ แค่กฎเลือก component ที่ถูก (คู่ที่สับสน) ให้ glossary เต็มอยู่ใน reference; บทเรียน HTML ทำ mini mockup จริงของแต่ละกลุ่ม ให้เจ้าของใช้เป็น cheat sheet เวลาสั่ง AI",
+      "prev_status": "todo",
+      "claimed_at": "2026-12-14T05:00:03Z"
     }
   ]
 }

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type scale และ fluid typography · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.ctl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); margin-bottom: var(--s4); }
+.ctl label { display: block; font-weight: 600; font-size: .9rem; }
+.ctl input[type=number] { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; }
+.vp { width: 100%; }
+.out { font-family: var(--mono); font-size: .875rem; background: var(--paper-2); padding: var(--s3); border-radius: var(--radius); overflow-x: auto; margin: var(--s3) 0; }
+.stage { border: 1px solid var(--line); background: #fff; margin: 0 auto; padding: var(--s3); overflow: hidden; max-width: 100%; }
+.stage h3 { margin: 0; line-height: 1.2; }
+.num-table { border-collapse: collapse; width: 100%; max-width: 360px; }
+.num-table td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.num-table.tab td { font-variant-numeric: tabular-nums; }
+.scale-row { display: flex; align-items: baseline; gap: var(--s3); border-bottom: 1px solid var(--line); padding: 2px 0; }
+.scale-row span:first-child { font-family: var(--mono); font-size: .8rem; color: var(--ink-3); min-width: 6.5em; }
+.mock-good h4, .mock-bad h4 { margin: 0 0 6px; }
+.mock-good h4 { font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); line-height: 1.25; }
+.mock-bad h4 { font-size: 5vw; line-height: 1.25; }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · Typography · คืนวันที่ 2026-12-13</p>
+  <h1>Type scale และ fluid typography</h1>
+  <p class="lede">Type scale คือชุดขนาดตัวอักษรที่คูณกันด้วยอัตราส่วนคงที่ เพื่อให้ลำดับชั้นของหัวข้อสม่ำเสมอ ส่วน fluid typography คือให้ขนาดค่อยๆ โตตามความกว้างจอด้วย <code>clamp()</code> แทนการกระโดดที่ breakpoint ข้อสำคัญคือต้องทำให้ผู้ใช้ซูมหรือขยายฟอนต์ได้ตามเดิม</p>
+
+  <h2>หลักการ</h2>
+  <p>ขนาดของแต่ละ step คือ base × ratio<sup>n</sup> ถ้าฐาน 16px และ ratio 1.25 จะได้ 16, 20, 25, 31.25, 39.1 … ไล่ลงได้ 12.8, 10.2 ทีมก็เรียกใช้ด้วยชื่อ step แทนการเดาขนาดทีละจุด:</p>
+  <div class="formula">size(n) = base × ratio^n</div>
+  <div style="margin:var(--s4) 0" aria-label="ตัวอย่าง scale ratio 1.25">
+    <div class="scale-row"><span>step 3 · 31.3</span><span style="font-size:31.25px;line-height:1.2">Heading</span></div>
+    <div class="scale-row"><span>step 2 · 25</span><span style="font-size:25px;line-height:1.2">Heading</span></div>
+    <div class="scale-row"><span>step 1 · 20</span><span style="font-size:20px;line-height:1.3">Subheading</span></div>
+    <div class="scale-row"><span>step 0 · 16</span><span>ข้อความหลัก (body)</span></div>
+    <div class="scale-row"><span>step -1 · 12.8</span><span style="font-size:12.8px">ข้อความรอง ต้องยังผ่าน contrast 4.5:1</span></div>
+  </div>
+  <p>ratio เล็ก (1.2) เหมาะ UI ที่แน่นด้วยข้อมูล ratio ใหญ่ (1.333 ขึ้นไป) เหมาะหน้าที่อยากให้หัวข้อเด่น ตารางเต็มของ 1.2/1.25/1.333 อยู่ใน <code>typography-basics.md</code></p>
+  <p>Fluid type คือการ interpolate เชิงเส้นระหว่าง 2 จุด เช่น “16px ที่จอ 320 → 32px ที่จอ 1440” นอกช่วงนี้ค่าจะถูกตรึงไว้ด้วย <code>clamp(min, preferred, max)</code> ซึ่งเทียบเท่า <code>max(MIN, min(VAL, MAX))</code> ตาม MDN สูตรหาค่า (ตรงกันทั้ง Utopia และ Smashing):</p>
+  <div class="formula">slope = (maxSize − minSize) / (maxWidth − minWidth)<br>intercept = minSize − minWidth × slope<br>font-size: clamp(minSize, intercept + slope × 100vw, maxSize)</div>
+  <p>ตัวอย่างจาก Utopia: 1rem ที่ 320px ถึง 2rem ที่ 1440px ได้ <code>clamp(1rem, 0.7143rem + 1.4286vw, 2rem)</code></p>
+  <p>Utopia ยังเสนอให้ใช้ ratio ต่างกันสองชุด (จอเล็ก 1.2 จอใหญ่ 1.333) แล้ว interpolate ทุก step ผลคือหัวข้อโตเร็วกว่า body เช่น step 2 ไล่จาก 24.5px เป็น 35.4px ขณะที่ body โตจาก 17 เป็น 20px</p>
+
+  <h2>ทำไมถึงต้องระวัง</h2>
+  <p>หน่วย <code>vw</code> ผูกกับความกว้างหน้าต่าง ไม่ขยายตามการซูมตัวอักษรของเบราว์เซอร์ web.dev ยกตัวอย่างว่า <code>calc(17px + 2.5vw)</code> ที่ viewport 2040px ซูม 500% แล้วขยายจริงแค่ราว 200% WCAG 1.4.4 (AA) ต้องการให้ขยายได้ถึง 200% โดยไม่เสียเนื้อหา และมีเกณฑ์ล้มเหลว F94 สำหรับการใช้หน่วย viewport กับตัวอักษรผิดวิธี</p>
+  <p>ทางออกคือเอาหน่วย <code>rem</code>/<code>em</code> มาเป็นขอบและเป็นฐาน ให้ส่วน <code>vw</code> เล็ก แล้วทดสอบซูม 200% จริง แหล่งที่ค้นมาให้กฎมือขัดกันเล็กน้อย web.dev (อ้าง Barvian) ว่า max ไม่ควรเกิน 2.5 เท่าของ min ส่วน MDN ว่า max ควรเป็นหน่วยสัมพัทธ์และไม่น้อยกว่า 2 เท่าของ min ทั้งสองมีเป้าเดียวกันคือซูมได้ 200% จึงควรถือผลทดสอบจริงเป็นตัวตัดสิน</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ตั้งช่วงขนาดและช่วงความกว้างจอ แล้วลากแถบ “ความกว้างจอจำลอง” ดูขนาดที่ได้ จากนั้นดูว่า <code>clamp()</code> ที่สร้างให้หน้าตาเป็นอย่างไร (เปลี่ยนค่าได้ด้วยคีย์บอร์ด)</p>
+    <div class="ctl">
+      <div><label for="miny">ขนาดต่ำสุด (px)</label><input id="miny" type="number" value="16" min="8" max="200"></div>
+      <div><label for="maxy">ขนาดสูงสุด (px)</label><input id="maxy" type="number" value="32" min="8" max="200"></div>
+      <div><label for="minx">จอแคบสุด (px)</label><input id="minx" type="number" value="320" min="200" max="3000"></div>
+      <div><label for="maxx">จอกว้างสุด (px)</label><input id="maxx" type="number" value="1440" min="300" max="4000"></div>
+    </div>
+    <label for="vp" style="font-weight:600">ความกว้างจอจำลอง: <output id="vpv">800</output> px</label>
+    <input id="vp" class="vp" type="range" min="280" max="1800" step="10" value="800">
+    <div class="out" id="css" aria-live="polite"></div>
+    <p id="res" aria-live="polite" style="font-weight:600"></p>
+    <div class="stage" id="stage"><h3 id="sample">ตัวอย่างหัวข้อที่ขยายตามจอ</h3></div>
+    <p class="small muted" id="warn" role="status"></p>
+  </div>
+
+  <div class="demo">
+    <p><strong>ตัวเลขในตาราง:</strong> เปิดและปิด <code>tabular-nums</code> แล้วดูหลักที่เรียงกัน (ต้องมี feature <code>tnum</code> ในฟอนต์จึงจะเห็นผล)</p>
+    <label><input type="checkbox" id="tn"> เปิด font-variant-numeric: tabular-nums</label>
+    <table class="num-table" id="nt" style="margin-top:var(--s3)">
+      <tbody>
+        <tr><td>1,111.11</td></tr><tr><td>8,080.08</td></tr><tr><td>12,000.00</td></tr><tr><td>711.17</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <p class="small muted">ย่อ/ขยายหน้าต่างเบราว์เซอร์ ตัวหัวข้อทั้งสองจะขยับตามจอ ลองซูมตัวอักษร (Ctrl +) ดูว่าตัวไหนตอบสนอง</p>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock-good"><h4>แผนผ่อนชำระ 6 เดือน</h4><p class="small"><code>clamp(1.25rem, 1rem + 1.2vw, 1.75rem)</code> ขอบเป็น rem, vw เล็ก</p></div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock-bad"><h4>แผนผ่อนชำระ 6 เดือน</h4><p class="small"><code>font-size: 5vw</code> ซูมแล้วไม่โต จอเล็กอาจเล็กเกินอ่าน</p></div>
+    </div>
+  </div>
+
+  <h2>Variable fonts</h2>
+  <p>ฟอนต์ตัวแปรเก็บแกนต่อเนื่องไว้ในไฟล์เดียว แกนมาตรฐาน 5 ตัวตาม MDN คือ <code>wght</code> (1–1000), <code>wdth</code> (ปกติ 75–125%), <code>ital</code> (0–1), <code>slnt</code> (−90 ถึง 90 องศา) และ <code>opsz</code> ให้ใช้ property มาตรฐาน (<code>font-weight</code>, <code>font-stretch</code>, <code>font-optical-sizing</code>) ก่อน และใช้ <code>font-variation-settings</code> กับแกนพิเศษเท่านั้น ใน <code>@font-face</code> ต้องบอกช่วงเช่น <code>font-weight: 100 900;</code></p>
+  <p>เรื่องขนาดไฟล์ MDN บอกว่าไฟล์ variable ใหญ่กว่า static หนึ่งไฟล์ แต่ราวเท่ากับชุดสี่ไฟล์ที่ body ใช้ (regular, italic, bold, bold italic) ถ้าใช้ weight เดียวจริงๆ ฟอนต์ static อาจเบากว่า สำหรับภาษาไทย Noto Sans Thai มีแกน <code>wght</code> 100–900 และ <code>wdth</code> (ตาม Fontsource) ส่วนฟอนต์ไทยอื่นให้ตรวจก่อนว่าแกนครอบ glyph ไทยจริง</p>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li><strong>“ใช้ vw ล้วนก็พอ”</strong> ไม่ได้ เพราะผู้ใช้ที่ต้องขยายตัวอักษรจะติดขัด (F94)</li>
+    <li><strong>“fluid ทุกอย่างเลย”</strong> body ต่างกันแค่ 1–3px แทบไม่ได้ประโยชน์ Smashing แนะนำ fluid กับตัวใหญ่ที่ min–max ต่างกันมาก</li>
+    <li><strong>“clamp() แทน responsive”</strong> ไม่ได้ แก้แค่ขนาดข้อความ layout ยังต้องมี breakpoint หรือ container</li>
+    <li><strong>ratio ตามดนตรี</strong> เป็นแค่ชื่อเรียก ไม่มีงานวิจัยว่าอัตราไหนอ่านง่ายกว่า เลือกให้เข้ากับเนื้อหาและฟอนต์ไทยจริง</li>
+    <li>เพิ่ม <code>font-size</code> ธรรมดาไว้ก่อนบรรทัด <code>clamp()</code> เป็น fallback และหัวข้อไทยอย่าตั้ง line-height ต่ำจนวรรณยุกต์ชน</li>
+    <li>ตัวเลข text style ของ Apple และ Material ในโน้ตอ้างอิงยังไม่ยืนยันจากหน้าปฐมภูมิ จึงไม่นำมาสรุปเป็นกฎ</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ทุก <code>font-size</code> มาจาก scale ชุดเดียว (custom property) และไม่เกิน 5–6 ขนาดต่อหน้า</li>
+    <li>body ≥ 16px (1rem) และขอบ <code>clamp()</code> เป็น rem ทั้งสองข้าง ไม่มี <code>vw</code> ล้วน</li>
+    <li>ซูม 200% และตั้งฟอนต์เบราว์เซอร์ใหญ่แล้วไม่ล้น ไม่ถูกตัด</li>
+    <li>เฉพาะหัวข้อใหญ่เป็น fluid; มี <code>font-size</code> fallback ก่อน <code>clamp()</code></li>
+    <li>@font-face ของ variable font ระบุช่วง weight/stretch และ <code>font-display</code></li>
+    <li>ตัวเลขในตารางใช้ <code>font-variant-numeric: tabular-nums</code> และชิดขวา</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://utopia.fyi/blog/css-modular-scales/">CSS-only fluid modular type scales</a> — Trys Mudford, James Gilyead (Utopia)</li>
+    <li><a href="https://utopia.fyi/blog/clamp/">Fluid type with clamp()</a> — Utopia</li>
+    <li><a href="https://web.dev/articles/baseline-in-action-fluid-type">Responsive and fluid typography with Baseline CSS features</a> — web.dev (Google)</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html">Understanding SC 1.4.4 Resize Text</a> — W3C (แหล่งปฐมภูมิ)</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp">clamp()</a> — MDN</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fonts/Variable_fonts_guide">Variable fonts guide</a> — MDN</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric">font-variant-numeric</a> — MDN</li>
+    <li><a href="https://www.smashingmagazine.com/2022/01/modern-fluid-typography-css-clamp/">Modern Fluid Typography Using CSS Clamp</a> — Adrian Bece, Smashing Magazine, 2022</li>
+    <li><a href="https://fontsource.org/fonts/noto-sans-thai/install">Noto Sans Thai</a> — Fontsource (ฟอนต์ไทย)</li>
+    <li><a href="https://developer.android.com/reference/kotlin/androidx/compose/material3/Typography">Material 3 Typography</a> — Android Developers</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(n, d) { return String(+n.toFixed(d)); }
+  function update() {
+    var y1 = +$('miny').value, y2 = +$('maxy').value, x1 = +$('minx').value, x2 = +$('maxx').value, w = +$('vp').value;
+    $('vpv').textContent = w;
+    if (!(x2 > x1) || !(y2 > 0) || !(y1 > 0)) { $('css').textContent = 'ใส่ค่าให้ถูก: จอกว้างสุดต้องมากกว่าจอแคบสุด'; return; }
+    var slope = (y2 - y1) / (x2 - x1);
+    var inter = y1 - x1 * slope;
+    var raw = inter + slope * w;
+    var size = Math.max(Math.min(y1, y2), Math.min(raw, Math.max(y1, y2)));
+    $('css').textContent = 'font-size: clamp(' + fmt(y1 / 16, 4) + 'rem, ' + fmt(inter / 16, 4) + 'rem + ' + fmt(slope * 100, 4) + 'vw, ' + fmt(y2 / 16, 4) + 'rem);';
+    $('res').textContent = 'ที่จอ ' + w + ' px ได้ ' + fmt(size, 1) + ' px';
+    $('sample').style.fontSize = size + 'px';
+    $('stage').style.width = Math.min(w, 1000) + 'px';
+    $('warn').textContent = y2 / y1 > 2.5 ? 'เตือน: max มากกว่า 2.5 เท่าของ min (web.dev) ต้องทดสอบซูม 200% ให้ดี' : (y2 / y1 < 2 ? 'หมายเหตุ: max น้อยกว่า 2 เท่าของ min (MDN แนะนำ ≥ 2 เมื่อซูม) ต้องทดสอบซูมจริง' : 'อัตรา max/min อยู่ในช่วง 2–2.5 ที่ทั้งสองแหล่งยอมรับ');
+  }
+  ['miny', 'maxy', 'minx', 'maxx', 'vp'].forEach(function (id) { $(id).addEventListener('input', update); });
+  $('tn').addEventListener('change', function () { $('nt').classList.toggle('tab', this.checked); });
+  update();
+})();
+</script>
+</body>
+</html>

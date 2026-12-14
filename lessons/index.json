@@ -9,6 +9,15 @@
     "summary": "เลือก toast/inline/banner/modal ตามความด่วน, toast หายเองได้เมื่อมีข้อมูลที่อื่น (WCAG 2.2.1), role=status ไม่ย้าย focus, Undo ต้องนานกว่า, push ขอสิทธิ์เมื่อพร้อมและปิดได้ในแอป"
   },
   {
+    "file": "lessons/2026-12-13-mobile-patterns-gestures.html",
+    "track": "uxui",
+    "slug": "mobile-patterns-gestures",
+    "title": "Mobile patterns และ Gesture",
+    "category": "patterns",
+    "night": "2026-12-13",
+    "summary": "Gesture เป็นทางลัดเสริมที่ต้องมีปุ่ม/single-pointer คู่ (WCAG 2.5.1/2.5.7, Apple HIG) ไม่ชนท่าทางระบบ และเผื่อ safe area ด้วย viewport-fit=cover + env()"
+  },
+  {
     "file": "lessons/2026-12-13-modals-dialogs-sheets.html",
     "track": "uxui",
     "slug": "modals-dialogs-sheets",

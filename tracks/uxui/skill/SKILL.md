@@ -199,9 +199,7 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - analytics บอกว่า "อะไร" ไม่ใช่ "ทำไม" และต้องนิยามความสำเร็จก่อนแก้ ไม่ใช่นับ traffic อย่างเดียว
 
 ## 23. Usability testing ลงมือทำ: `references/usability-testing.md` (เลือกวิธี/จำนวนคนดู `user-research-methods.md`)
-- task = สถานการณ์จริง + ให้ "ลงมือทำ" + ไม่ใส่ชื่อเมนู/ปุ่ม/ขั้นตอน แต่ให้ข้อมูลที่ต้องใช้ครบ; กำหนดเกณฑ์สำเร็จก่อนทดสอบ และ pilot 1–2 รอบก่อนรอบจริง
-- think-aloud: ผู้ดำเนินการเงียบ ไม่ช่วย ไม่ถามนำ พูดได้แค่ "ตอนนี้คิดอะไรอยู่"; ถ้าเผลอชี้นำให้จดและตัดส่วนนั้นออก; ทดสอบ "ระบบ" ไม่ใช่ตัวผู้ใช้
-- SUS (10 ข้อ ไม่แก้คำ/ลำดับ): ข้อคี่ −1, ข้อคู่ 5−คะแนน, รวม ×2.5; 68 = ค่าเฉลี่ย ไม่ใช่เกณฑ์ผ่าน และไม่ใช่ %; น้อยกว่า ~20 คนห้ามชูตัวเลข; SUS ไม่บอกว่าแก้อะไร ต้องคู่กับ task success และ quote
+- task = สถานการณ์จริง + ให้ "ลงมือทำ" + ไม่ใส่ชื่อเมนู/ปุ่ม/ขั้นตอน แต่ให้ข้อมูลที่ต้องใช้ครบ; กำหนดเกณฑ์สำเร็จก่อนทดสอบ และ pilot 1–2 รอบก่อนรอบจริง; think-aloud: ผู้ดำเนินการเงียบ ไม่ช่วย ไม่ถามนำ พูดได้แค่ "ตอนนี้คิดอะไรอยู่"; ถ้าเผลอชี้นำให้จดและตัดส่วนนั้นออก; ทดสอบ "ระบบ" ไม่ใช่ตัวผู้ใช้; SUS (10 ข้อ ไม่แก้คำ/ลำดับ): ข้อคี่ −1, ข้อคู่ 5−คะแนน, รวม ×2.5; 68 = ค่าเฉลี่ย ไม่ใช่เกณฑ์ผ่าน และไม่ใช่ %; น้อยกว่า ~20 คนห้ามชูตัวเลข; SUS ไม่บอกว่าแก้อะไร ต้องคู่กับ task success และ quote
 - สรุปปัญหาเป็นข้อเท็จจริง (n/N คนเจอ) ให้ severity 0–4 (ความถี่, ผลกระทบ, ความถาวร) โดย ≥2–3 คนให้คะแนนแยกกัน; severity 4 แก้ก่อนปล่อย
 
 ## 24. Design tokens และ Design system: `references/design-tokens-systems.md` (สี/dark `color-theory-ui.md`, `dark-mode.md`)
@@ -260,6 +258,9 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ประกาศด้วย region `role="status"` ที่อยู่ใน DOM ตั้งแต่โหลดและไม่ย้าย focus; `role="alert"` เฉพาะ error ด่วน (ใช้กับเรื่องไม่สำคัญ = failure 4.1.3)
 - push: ขอสิทธิ์หลังผู้ใช้เห็นคุณค่า + บอกว่าจะส่งอะไร, รวมกลุ่มเมื่อมีหลายอัน, ส่งเฉพาะที่เกี่ยวข้อง, ตั้งค่า/ปิดได้ในแอป
 
+## 32. Mobile gesture และ safe area: `references/mobile-patterns-gestures.md` (sheet `modals-dialogs-sheets.md`, เป้ากด `fitts-law.md`)
+- ทุก swipe/drag/pinch ต้องมีปุ่ม/วิธี single-pointer ที่เห็นได้ (WCAG 2.5.1/2.5.7); destructive ต้อง undo; ไม่แย่งปัดจากขอบจอ (ชน back); safe area: `viewport-fit=cover` + `max(ระยะปกติ, env(safe-area-inset-*))`; sheet: `overscroll-behavior: contain`, grabber + ปัดลงปิด (HIG)
+
 ## Final pass (ตรวจก่อนส่งงาน)
 - [ ] action หลักเด่นที่สุดและมีแค่ 1 อย่าง และ squint test ผ่าน
 - [ ] เป้ากด ≥ 44px บนมือถือ และปุ่มอันตรายแยกออกจากปุ่มอื่น
@@ -284,13 +285,10 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - [ ] first-run: ทำ action แรกได้โดยไม่ต้องสมัคร/tutorial, flow นำ (ถ้ามี) ข้ามได้, empty state มีสถานะ + คำสอน + ปุ่มหลัก 1 อัน, permission ขอตามบริบท
 - [ ] search/filter: label จริง, combobox ใช้คีย์บอร์ดได้, จำนวนผลประกาศได้, no-results มีทางไปต่อ, ค้นไทยตัดคำได้
 - [ ] component: ใช้ชื่อ/ชนิดตามกฎคู่สับสนในหมวด 28 (ไม่ใช้ tooltip/toast กับข้อมูลจำเป็น, link/button ถูกชนิด)
-- [ ] modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน
+- [ ] modal/sheet: จำเป็นจริง, ใช้ `showModal()`/inert, มีปุ่มปิด+Esc, focus เข้า/คืนถูก, ไม่ซ้อน; gesture มีปุ่มคู่ + เผื่อ safe area
 - [ ] landing page: hero ผ่านทดสอบ 5 วินาที, CTA หลัก 1 ปุ่ม, proof จริงและเจาะจง, ภาพ hero ไม่ lazy และ LCP ≤ 2.5 วิ
 - [ ] notification: error ไม่อยู่แค่ใน toast, toast ที่หายเองมีข้อมูลซ้ำที่อื่น/ขยายเวลาได้, ประกาศผ่าน `role="status"` โดยไม่ย้าย focus, push ปิดได้ในแอป
 - [ ] ไม่มีลักษณะของ AI template (ดู unslop)
-
-## References
-ดัชนีโน้ตทั้งหมดอยู่ที่ `references/INDEX.md` (agent กลางคืนอัปเดตไฟล์นี้)
 
 ## 23. Progress, checklist และเป้าหมาย (Goal-Gradient / Zeigarnik): `references/goal-gradient-zeigarnik.md`
 - progress bar/step ต้อง**ตรงความจริง** บอก "ขั้นที่ x จาก y" เป็นข้อความ ใช้ `<progress>` + label; ห้ามเติมเร็วแล้วค้าง, ถอยหลัง, ค้างที่ 100% ถ้าวัดไม่ได้ใช้ indeterminate
@@ -298,3 +296,5 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - ให้ความคืบหน้าเริ่มต้น (endowed progress) ได้เฉพาะที่ **เสร็จจริง** ห้ามแต่งแถบ
 - ห้ามอ้างว่า Zeigarnik "พิสูจน์ว่าจำงานค้างได้ดีกว่า" (meta-analysis 2025 ไม่พบ) ใช้ Ovsiankina: บันทึก draft + ปุ่ม "ทำต่อ"; ห้าม nag, แถบปลอม, เป้าที่ไม่มีวันครบ (dark pattern ดูหมวด 21)
 
+## References
+ดัชนีโน้ตทั้งหมดอยู่ที่ `references/INDEX.md` (agent กลางคืนอัปเดตไฟล์นี้)

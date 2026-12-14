@@ -496,10 +496,12 @@
       "title": "Mobile patterns และ Gesture",
       "category": "patterns",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "Apple HIG vs Material, bottom sheet, swipe ที่ต้องมีทางเลือก, safe area",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:03Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-mobile-patterns-gestures.html"
+      ]
     },
     {
       "slug": "ux-writing",

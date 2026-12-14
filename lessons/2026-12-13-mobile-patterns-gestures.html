@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobile patterns และ Gesture · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .phone { width: 100%; max-width: 320px; border: 2px solid var(--ink); border-radius: 28px; background: var(--card); padding: var(--s3); margin: var(--s3) 0; position: relative; overflow: hidden; }
+  .phone .row { position: relative; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: var(--s2); background: var(--paper); overflow: hidden; }
+  .phone .row .face { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: 0 var(--s3); min-height: 48px; background: var(--paper); transition: transform .15s; touch-action: pan-y; }
+  .phone .row .del { position: absolute; inset: 0 0 0 auto; width: 96px; background: var(--bad); color: #fff; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  .phone .row.open .face { transform: translateX(-96px); }
+  .phone .btn-del { min-height: 44px; min-width: 44px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); font: inherit; cursor: pointer; }
+  .phone .bar { margin: var(--s3) calc(var(--s3) * -1) calc(var(--s3) * -1); padding: var(--s3); border-top: 1px solid var(--line); background: var(--paper-2); display: flex; gap: var(--s2); }
+  .phone .bar.safe { padding-bottom: calc(var(--s3) + 24px); }
+  .phone .bar button { flex: 1; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); font: inherit; }
+  .phone .home { position: absolute; left: 50%; bottom: 8px; width: 96px; height: 5px; margin-left: -48px; border-radius: 3px; background: var(--ink); }
+  .demo .btn-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s2) 0; }
+  .demo .btn-row button { font: inherit; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: var(--radius); cursor: pointer; }
+  .demo .btn-row button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+  table.t { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: var(--s2) var(--s3); text-align: left; vertical-align: top; }
+  .mock { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); background: var(--paper); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · รูปแบบบนมือถือ · คืนวันที่ 2026-12-13</p>
+  <h1>Mobile patterns และ Gesture</h1>
+  <p class="lede">Swipe, pinch, ลาก ฟังดูเนียนและประหยัดที่ แต่มันมองไม่เห็นและเดายาก กฎหลักบนมือถือจึงมีข้อเดียว: gesture คือทางลัดของคนชำนาญ ทุกอย่างที่ปัดได้ต้องมีปุ่มหรือทางกดธรรมดาคู่กันเสมอ และต้องไม่ไปชนท่าทางของระบบ (ปัดย้อนกลับ, ขอบล่าง) หรือรอยบากของจอ (safe area)</p>
+
+  <h2>หลักการ</h2>
+  <p><strong>1. Gesture ต้องไม่ใช่ทางเดียว.</strong> Apple HIG ระบุว่า custom gesture ต้อง "ไม่ใช่วิธีเดียวที่ทำ action สำคัญ" และให้ใช้ shortcut gesture เสริม ไม่ใช่แทน ตัวอย่างของ Apple เองคือปุ่ม Back ยังอยู่ แม้จะปัดจากขอบเพื่อย้อนได้ ฝั่ง WCAG ก็เป็นข้อบังคับ: SC 2.5.1 (Level A) ให้ทุกอย่างที่ใช้ swipe/pinch ทำได้ด้วย pointer จุดเดียวแบบไม่ต้องลากเป็นเส้น เช่น carousel ต้องมีปุ่มถัดไป/ก่อนหน้า, แผนที่ต้องมีปุ่ม +/- และ SC 2.5.7 (Level AA) ให้ทุกอย่างที่ต้อง "ลาก" ทำได้โดยไม่ลาก เช่น แตะบน track ของ slider</p>
+  <p><strong>2. อย่าชนระบบ.</strong> Android 10+ ใช้การปัดเข้าจากขอบซ้าย/ขวาเป็น Back ส่วนขอบล่างเป็น Home/สลับแอป และแอป <em>opt-out ขอบล่างไม่ได้</em> iOS ก็มี home indicator ด้านล่าง ดังนั้นห้ามแย่งขอบเหล่านี้ และอย่าวางปุ่มสำคัญชิดขอบล่าง</p>
+  <p><strong>3. เผื่อพื้นที่ปลอดภัย (safe area).</strong> รอยบาก มุมโค้ง และแถบ home ทำให้บางส่วนของจอบังเนื้อหา CSS มี <code>env(safe-area-inset-*)</code> บอกระยะที่ต้องเว้น</p>
+  <div class="formula">gesture = ทางลัด · ปุ่ม = ทางหลักที่เห็นได้ · ขอบจอ = ของระบบ</div>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p><strong>มองไม่เห็นจึงไม่ถูกใช้.</strong> Smashing Magazine (2016) บอกว่า gesture "ถูกซ่อนเสมอ" ค้นพบยาก และ NN/g (บทความ iPhone X) ว่าสิ่งที่ซ่อนอยู่ "out of sight is out of mind" gesture เหมาะเป็นทางลัดของคนชำนาญ ฟังก์ชันจำเป็นต้องมีทางเข้าที่เห็น</p>
+  <p><strong>ข้อมูลจริงจาก Android.</strong> Google รายงานว่าผู้ใช้ราว 3-7% (แล้วแต่แอปของ Google) ปัดเปิด navigation drawer ที่เหลือกดปุ่ม hamburger และ Back ถูกใช้มากกว่า Home ราว 50% เลยให้สิทธิ์ขอบซ้าย/ขวากับ Back แม้จะชน drawer ผู้ใช้ใช้เวลาเฉลี่ย 1-3 วันปรับตัวกับ gesture navigation</p>
+  <p><strong>ไม่สม่ำเสมอข้ามแอป.</strong> ปัดซ้ายที่เมลที่ยังไม่อ่าน: Apple Mail = delete, Gmail = mark unread (Smashing 2016) ผู้ใช้เดาผลไม่ได้ ต้องมีป้ายหรือปุ่มกำกับ</p>
+
+  <h2>Bottom sheet และ safe area แบบสั้น</h2>
+  <table class="t">
+    <tr><th>เรื่อง</th><th>กฎ</th><th>แหล่ง</th></tr>
+    <tr><td>Sheet บน iOS</td><td>มี detent large และ medium (~ครึ่ง), grabber แตะวน detent ได้และใช้กับ VoiceOver, ปัดลงปิดได้ (ถ้ามีข้อมูลค้างให้ถามก่อน), Cancel ซ้าย/Done ขวา</td><td>Apple HIG: Sheets</td></tr>
+    <tr><td>Drag handle บน Android</td><td>ขนาดขั้นต่ำ 48x48 dp และกดสลับสถานะได้เมื่อเปิด accessibility</td><td>Android docs</td></tr>
+    <tr><td>Safe area</td><td><code>viewport-fit=cover</code> แล้วใช้ <code>max(12px, env(safe-area-inset-bottom))</code> เพราะ inset เป็น 0 ในหลายกรณี</td><td>WebKit, MDN</td></tr>
+    <tr><td>Sheet เลื่อนได้</td><td><code>overscroll-behavior: contain</code> ที่เนื้อหา ไม่ให้เลื่อนลามไปหน้าหลัง</td><td>MDN</td></tr>
+  </table>
+  <p class="small muted">หมายเหตุ: ตัวเลขสเปกของ Material 3 (ความสูง, มุมโค้ง) ยังไม่ได้ยืนยันจากหน้าต้นฉบับ จึงไม่นำมาสรุป</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>ลองกับ "แถวลิสต์" ด้านล่าง เลือกโหมด แล้วลองลบอีเมล A โดยใช้เมาส์/นิ้วปัดซ้าย หรือใช้คีย์บอร์ด Tab ไปที่ปุ่ม สังเกตว่าโหมด "ปัดอย่างเดียว" ใช้ไม่ได้เลยถ้าคุณเข้าถึงด้วยคีย์บอร์ดหรือปัดไม่ได้</p>
+    <div class="btn-row" role="group" aria-label="โหมดของแถว">
+      <button type="button" data-mode="swipe" aria-pressed="true">ปัดอย่างเดียว</button>
+      <button type="button" data-mode="both" aria-pressed="false">ปัด + ปุ่ม</button>
+      <button type="button" data-mode="safe" aria-pressed="false">สลับ safe area (แถบล่าง)</button>
+    </div>
+    <div class="phone" id="phone">
+      <div class="row" id="rowA" data-label="อีเมล A"><div class="face"><span>อีเมล A</span><span id="btnSlot"></span></div><button class="del" type="button" tabindex="-1" aria-hidden="true">ลบ</button></div>
+      <div class="row" id="rowB"><div class="face"><span>อีเมล B</span></div></div>
+      <div class="bar" id="bar"><button type="button">ย้อนกลับ</button><button type="button">ยืนยัน</button></div>
+      <div class="home" aria-hidden="true"></div>
+    </div>
+    <div id="out" role="status" aria-live="polite">เลือกโหมดแล้วลองลบอีเมล A (ปัดซ้ายที่แถวเพื่อเผยปุ่มลบ)</div>
+    <p class="small muted">แถบล่างในโหมด safe area จะดันปุ่มขึ้นเหนือขีด home ของจอจำลอง เปรียบกับโหมดปกติที่ปุ่มชิดขอบล่างและเสี่ยงโดนท่าทางของระบบ</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock"><strong>อีเมล A</strong> <button type="button" style="min-height:44px;min-width:44px" aria-label="ลบ: อีเมล A">ลบ</button><br><span class="small muted">ปัดซ้ายก็ลบได้ แต่ปุ่มมีอยู่แล้ว และมีปุ่ม "เลิกทำ" หลังลบ</span></div></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock"><strong>อีเมล A</strong><br><span class="small muted">ลบได้ด้วยการปัดซ้ายเท่านั้น ไม่มีปุ่ม ไม่มีเมนู ไม่มีเลิกทำ ผู้ใช้คีย์บอร์ด/Switch Control ใช้ไม่ได้ (ละเมิด WCAG 2.5.1)</span></div></div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>"Gesture ทำให้ UI สะอาดกว่า" ได้พื้นที่แต่เสียการค้นพบ ใช้เป็นทางลัด ไม่ใช่ทางหลัก</li>
+    <li>"มีคีย์บอร์ดแล้วผ่าน" ไม่ผ่าน 2.5.1/2.5.7 ต้องมีทางเลือกแบบ pointer จุดเดียวด้วย</li>
+    <li>ข้อยกเว้น: gesture ที่จำเป็นจริง (เซ็นชื่อ), gesture ของ OS/browser, scroll ของ browser (แต่เสียข้อยกเว้นถ้าเขียน scroll เอง)</li>
+    <li>ถ้าตั้ง <code>touch-action</code> กว้างเกินไปจะปิด scroll native ตั้งเฉพาะ handle เท่านั้น</li>
+    <li>อย่าอ้างว่า bottom sheet "เอื้อมง่ายกว่า" เป็นเหตุผลเดียว (ดู NN/g ในบทเรียน modal)</li>
+    <li>หาแหล่งภาษาไทยเฉพาะเรื่องนี้ไม่พบ และสเปก Material 3 โดยตรงยังเปิดอ่านไม่ได้</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ทุก swipe/drag/pinch/long-press มีปุ่มหรือเมนูที่เห็นได้ทำสิ่งเดียวกัน</li>
+    <li>action ทำลายข้อมูลมี undo หรือยืนยัน</li>
+    <li>ไม่ตั้ง swipe-from-edge ของแอปที่ขอบซ้าย/ขวา/ล่าง; เปิด drawer ด้วยปุ่มเป็นหลัก</li>
+    <li>ปุ่มที่มาแทน gesture เป้ากด ≥ 44 px (≥ 24 px ขั้นต่ำ WCAG 2.5.8) และมี accessible name</li>
+    <li>มี <code>viewport-fit=cover</code> และ <code>max(..., env(safe-area-inset-*))</code> ที่แถบล่าง/ข้าง</li>
+    <li>sheet: มี handle + ปุ่มปิด, ปัดลงปิดได้, Cancel ซ้าย/Done ขวา, <code>overscroll-behavior: contain</code></li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/gestures">Gestures</a> — Apple Human Interface Guidelines</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/sheets">Sheets</a> — Apple Human Interface Guidelines</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html">SC 2.5.1 Pointer Gestures</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html">SC 2.5.7 Dragging Movements</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav">Gesture navigation</a> — Android Developers</li>
+    <li><a href="https://android-developers.googleblog.com/2019/08/gesture-navigation-backstory.html">Gesture navigation backstory</a> — Android Developers Blog, 2019</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/env">env()</a> — MDN</li>
+    <li><a href="https://webkit.org/blog/7929/designing-websites-for-iphone-x/">Designing Websites for iPhone X</a> — WebKit, 2017</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior">overscroll-behavior</a> — MDN</li>
+    <li><a href="https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/swipe-to-remove.md.txt">Swipe to remove</a> — Chrome for Developers</li>
+    <li><a href="https://www.nngroup.com/articles/iphone-x/">iPhone X</a> — Nielsen Norman Group</li>
+    <li><a href="https://www.smashingmagazine.com/2016/10/in-app-gestures-and-mobile-app-user-experience">In-App Gestures And Mobile App User Experience</a> — Smashing Magazine, 2016</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var mode = 'swipe', safe = false;
+  var rowA = document.getElementById('rowA'), out = document.getElementById('out');
+  var slot = document.getElementById('btnSlot'), bar = document.getElementById('bar');
+  var del = rowA.querySelector('.del');
+  var buttons = document.querySelectorAll('.demo .btn-row button');
+  function render() {
+    slot.innerHTML = '';
+    if (mode === 'both') {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn-del'; b.textContent = 'ลบ';
+      b.setAttribute('aria-label', 'ลบ: อีเมล A');
+      b.addEventListener('click', remove);
+      slot.appendChild(b);
+    }
+    bar.classList.toggle('safe', safe);
+  }
+  function remove() {
+    rowA.hidden = true;
+    out.textContent = 'ลบอีเมล A แล้ว';
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = btn.dataset.mode;
+      if (m === 'safe') {
+        safe = !safe;
+        btn.setAttribute('aria-pressed', String(safe));
+        out.textContent = safe ? 'แถบล่างเผื่อ safe area แล้ว ปุ่มอยู่เหนือขีด home' : 'แถบล่างชิดขอบ เสี่ยงชนท่าทางของระบบ';
+      } else {
+        mode = m;
+        rowA.hidden = false; rowA.classList.remove('open');
+        buttons.forEach(function (x) { if (x.dataset.mode !== 'safe') x.setAttribute('aria-pressed', String(x === btn)); });
+        out.textContent = mode === 'swipe'
+          ? 'โหมดปัดอย่างเดียว: ปัดซ้ายที่แถวเพื่อเผยปุ่มลบ (คีย์บอร์ดทำไม่ได้)'
+          : 'โหมดปัด + ปุ่ม: กดปุ่ม "ลบ" ในแถวได้ด้วยคีย์บอร์ดหรือการแตะ';
+      }
+      render();
+    });
+  });
+  var sx = null;
+  var face = rowA.querySelector('.face');
+  face.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+  face.addEventListener('pointerup', function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx; sx = null;
+    if (dx < -40) rowA.classList.add('open');
+    else if (dx > 40) rowA.classList.remove('open');
+  });
+  del.addEventListener('click', remove);
+  render();
+})();
+</script>
+</body>
+</html>

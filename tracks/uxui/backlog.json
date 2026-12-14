@@ -632,10 +632,12 @@
       "title": "Type scale และ fluid typography",
       "category": "type",
       "priority": 3,
-      "status": "in-progress",
+      "status": "done",
       "hint": "modular scale, clamp(), responsive type, ตัวเลขในตาราง, variable fonts",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T06:34:30Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-type-scale-fluid.html"
+      ]
     },
     {
       "slug": "touch-gestures-haptics",

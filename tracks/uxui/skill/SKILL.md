@@ -63,9 +63,9 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - สร้าง palette (`references/color-palette-building.md`): ตรึงตาราง L ร่วมทุก hue (50≈.97 … 600≈.54 … 900≈.30) ลด chroma ปลายสว่าง/มืด, เฉดชุดเดียวคงที่ ไม่ lighten/darken สด; ตัวอักษรขาวบน solid ใช้ L ≤ ~0.54 (ผ่าน 4.5 ใน 5 hue ที่คำนวณ), semantic = bg อ่อน + text เข้ม + solid; **ตรวจ ratio จริงเป็นตารางคู่ที่ใช้ทั้งชุด ทั้งสว่าง/มืด** (L ไม่ใช่ WCAG; ขอบ n300 บนขาว 1.69 ไม่ผ่าน) | HSL `l` เท่ากันไม่เท่ากันสว่าง | ข้อความเหลือง/warning บนขาวผ่านยาก ใช้พื้นอ่อน + ตัวเข้ม
 - **Dark mode** (`references/dark-mode.md`): ออกแบบแยก ไม่ invert; พื้นเทาเข้ม (เช่น #121212) ไม่ใช้ #000/#fff สนิทกับข้อความ; elevation = พื้นชั้นบนสว่างขึ้น (3–4 ชั้น) ไม่พึ่งเงา; accent ใช้โทนสว่างและอิ่มน้อยลง และสลับสีตัวอักษรบนปุ่มเป็นสีเข้ม; ข้อความหลัก ~87%/รอง ~60% ของขาว แล้ว**วัดซ้ำทุกคู่ในโหมดมืด** (ชั้นสว่างสุด, ขอบ input ≥ 3:1); map token ตามบทบาท (`--surface`, `--text`) สองชุด + `color-scheme: light dark`; ตามค่าระบบและให้ผู้ใช้สลับได้ | ลักษณะที่ทำให้ดูเป็นงาน AI template ห้ามใช้: gradient ม่วง-น้ำเงิน, ข้อความ gradient, glow, glassmorphism ทุกจุด (ดู unslop)
 
-## 7. Typography: `references/typography-basics.md`, `references/thai-typography.md`
+## 7. Typography: `references/typography-basics.md`, `references/thai-typography.md`, `references/type-scale-fluid.md`
 - body text บนจอขนาด **16px ขึ้นไป** ความยาวบรรทัด (measure) ประมาณ **45–75 ตัวอักษร**
-- type scale ใช้อัตราส่วนคงที่ (1.2–1.333) และใช้ไม่เกิน 5–6 ขนาดต่อหน้า
+- type scale ใช้อัตราส่วนคงที่ (1.2–1.333) ไม่เกิน 5–6 ขนาดต่อหน้า; fluid type ใช้เฉพาะหัวข้อใหญ่ `clamp(<min>rem, <rem> + <vw>, <max>rem)` ขอบเป็น rem ห้าม `vw` ล้วน (F94) ทดสอบซูม 200% (max ≤ ~2.5× min); variable font ระบุช่วงใน `@font-face`
 - ขนาดเป็น `rem` (root 100%) ไม่ล็อก px/`vw` ล้วน; line-height เป็นเลขไม่มีหน่วย ≥ 1.5; เพดาน measure 80 (`max-width: 65ch`); ห้ามใช้ weight บาง (≤300) กับ body; กล่องข้อความต้องไม่พังเมื่อผู้ใช้ปรับ text spacing (WCAG 1.4.12)
 - line-height: ภาษาอังกฤษประมาณ 1.5 ส่วน**ภาษาไทยใช้ 1.6–1.8** เพราะสระบน สระล่าง และวรรณยุกต์ซ้อนกันได้ หัวข้อใช้ค่าต่ำกว่า body ได้ แต่ต้องไม่ทำให้วรรณยุกต์ชนกัน
 - **ห้ามใส่ letter-spacing กับข้อความไทย** และห้ามใช้ uppercase หรือ tracked label กับข้อความไทย

@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-type-scale-fluid.html",
+    "track": "uxui",
+    "slug": "type-scale-fluid",
+    "title": "Type scale และ fluid typography",
+    "category": "type",
+    "night": "2026-12-13",
+    "summary": "type scale = base×ratio^n; fluid type ด้วย clamp() ที่ขอบเป็น rem และ vw เล็ก ทดสอบซูม 200% (WCAG 1.4.4), variable fonts และ tabular-nums"
+  },
+  {
     "file": "lessons/2026-12-13-color-palette-building.html",
     "track": "uxui",
     "slug": "color-palette-building",

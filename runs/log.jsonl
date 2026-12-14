@@ -50,4 +50,4 @@
 {"ts": "2026-12-14T05:21:13+00:00", "night": "2026-12-13", "track": "uxui", "slug": "shadow-elevation-depth", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-shadow-elevation-depth.html", "sources": 10, "model": "sonnet"}
 {"ts": "2026-12-14T05:21:31+00:00", "night": "2026-12-13", "track": "uxui", "slug": "teslers-law-postel", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-teslers-law-postel.html", "sources": 9, "model": "sonnet"}
 {"ts": "2026-12-14T06:37:34+00:00", "night": "2026-12-13", "track": "uxui", "slug": "color-palette-building", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-color-palette-building.html", "sources": 10, "model": "sonnet"}
-{"ts": "2026-12-14T06:38:33+00:00", "night": "2026-12-13", "track": "uxui", "slug": "settings-preferences", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-settings-preferences.html", "sources": 12, "model": "sonnet"}
+{"ts": "2026-12-14T06:40:54+00:00", "night": "2026-12-13", "track": "uxui", "slug": "type-scale-fluid", "units": 1, "status": "done", "lesson": "lessons/2026-12-13-type-scale-fluid.html", "sources": 10, "model": "sonnet"}

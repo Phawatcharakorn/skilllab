@@ -355,7 +355,7 @@
       "status": "in-progress",
       "hint": "progress bar, checklist onboarding, ข้อควรระวังเรื่อง dark pattern",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:05:46Z"
+      "claimed_at": "2026-12-14T05:00:38Z"
     },
     {
       "slug": "dark-patterns-ethics",
@@ -537,7 +537,7 @@
       "status": "in-progress",
       "hint": "ใช้เมื่อไหร่/ไม่ควรใช้, focus trap, ปิดด้วย Esc/คลิกนอก, non-modal vs modal, sheet บนมือถือ",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:06:11Z"
+      "claimed_at": "2026-12-14T05:00:38Z"
     },
     {
       "slug": "notifications-toasts",
@@ -547,7 +547,7 @@
       "status": "in-progress",
       "hint": "ระดับความสำคัญ, เวลาแสดง (WCAG 2.2.1), role=status, undo ใน toast, push notification ไม่รบกวน",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:06:11Z"
+      "claimed_at": "2026-12-14T05:00:38Z"
     },
     {
       "slug": "loading-skeleton-perceived-performance",
@@ -557,7 +557,7 @@
       "status": "in-progress",
       "hint": "spinner vs skeleton vs progress, optimistic UI, Core Web Vitals (LCP/INP/CLS) มุม UX",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:06:11Z"
+      "claimed_at": "2026-12-14T05:00:38Z"
     },
     {
       "slug": "cards-lists-content-layout",
@@ -567,7 +567,7 @@
       "status": "in-progress",
       "hint": "card vs list vs table, scanning pattern F/Z, ความยาวบรรทัด, density",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:06:11Z"
+      "claimed_at": "2026-12-14T05:00:38Z"
     },
     {
       "slug": "visual-rhythm-alignment",
@@ -577,7 +577,7 @@
       "status": "in-progress",
       "hint": "grid ที่มองเห็น, optical alignment, vertical rhythm, whitespace เป็นเครื่องมือจัดกลุ่ม",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:06:11Z"
+      "claimed_at": "2026-12-14T05:00:38Z"
     },
     {
       "slug": "shadow-elevation-depth",
@@ -587,7 +587,7 @@
       "status": "in-progress",
       "hint": "ระบบ elevation, เงาสมจริง, depth ใน dark mode, ไม่ใช้เงาเป็นของตกแต่ง",
       "prev_status": "todo",
-      "claimed_at": "2026-12-13T22:06:11Z"
+      "claimed_at": "2026-12-14T05:00:38Z"
     },
     {
       "slug": "color-palette-building",

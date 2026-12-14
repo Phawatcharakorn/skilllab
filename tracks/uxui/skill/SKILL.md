@@ -133,11 +133,11 @@ description: UX/UI rules to apply on every UI task. Use whenever designing, buil
 - voice คงที่ tone ตามบริบท (จริงจังตอนเงิน/ความปลอดภัย อุ่นตอนสำเร็จ) ไม่สลับ "ฉัน/คุณ" เลี่ยง "เรา" ใน error เลือกระดับสุภาพ (ลงท้ายค่ะ/ครับ หรือไม่ใช้) แล้วคงที่ทั้งแอป
 - ไม่ใช้ emoji เป็นป้ายหรือ icon
 
-## 13. ตรวจงานด้วย Nielsen's 10 heuristics: `references/nielsen-10-heuristics.md`
+## 13. ตรวจงานด้วย Nielsen's 10 heuristics: `references/nielsen-10-heuristics.md` และรีวิวงานดีไซน์ `design-critique-checklist.md`
 - ก่อนส่งงานหรือรีวิวหน้าเดิม ไล่ 10 ข้อกับ flow หลัก: status, ภาษาผู้ใช้, undo/ทางออก, consistency, ป้องกัน error, recognition, shortcut, minimalism, error ที่บอกวิธีแก้, help
 - จดผลเป็น `ข้อที่ฝ่าฝืน / ที่ไหน / severity 0–4 / ข้อเสนอแก้` เรียงงานแก้ตาม severity (4 ต้องแก้ก่อนปล่อย)
-- เป็น rules of thumb ไม่ใช่ pass/fail: ฝ่าฝืนโดยมีเหตุผลได้ (เช่น hamburger บนมือถือ) แต่ต้องบอกเหตุผล และไม่แทน usability test
-- ถ้ารีวิวจริงให้ใช้ผู้ตรวจ 3–5 คนแยกกัน อย่าอ้างว่า "5 คนหาได้ 85%" กับ HE (ตัวเลขนั้นเป็นของ test user)
+- เป็น rules of thumb ไม่ใช่ pass/fail: ฝ่าฝืนโดยมีเหตุผลได้ (เช่น hamburger บนมือถือ) แต่ต้องบอกเหตุผล ไม่แทน usability test | รีวิวจริงใช้ผู้ตรวจ 3–5 คนแยกกัน อย่าอ้าง "5 คนหาได้ 85%" กับ HE (เป็นของ test user)
+- รีวิวงานดีไซน์ (`design-critique-checklist.md`): วัดกับเป้าหมาย/ผู้ใช้ที่ตกลงไว้ ไม่ใช่ "ชอบ/ไม่ชอบ"; ความเห็นเขียนเป็น `ที่ไหน → เป้าหมาย → ผลต่อผู้ใช้ → ทิศทาง` ห้ามคำคลุมเครือ (clean/pop); ลำดับแก้: เป้าหมาย/โครง → hierarchy → spacing → สี → type → รายละเอียด (a11y/ข้อมูลหายแก้ก่อนเสมอ)
 
 ## 14. ตารางข้อมูลและ Dashboard: `references/data-tables-dashboards.md`
 - ใช้ `<table>` จริง มี `caption` และ `th scope` ตัวเลขเชิงปริมาณชิดขวา (หัวคอลัมน์ด้วย) + `tabular-nums` + ทศนิยมเท่ากัน ส่วน ID/เบอร์โทร/รหัสไปรษณีย์ชิดซ้ายได้

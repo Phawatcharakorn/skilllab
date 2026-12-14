@@ -9,6 +9,15 @@
     "summary": "เลือก card/list/table ตามงานเปรียบเทียบหรือเรียกดู จัดเนื้อความให้สแกนแบบ layer-cake และคุมความยาวบรรทัด 50–75 ตัวอักษร ไม่ออกแบบตาม F/Z"
   },
   {
+    "file": "lessons/2026-12-13-design-critique-checklist.html",
+    "track": "uxui",
+    "slug": "design-critique-checklist",
+    "title": "วิธีรีวิวงานดีไซน์ (Design critique)",
+    "category": "research",
+    "night": "2026-12-13",
+    "summary": "รีวิวงานดีไซน์วัดกับเป้าหมายไม่ใช่รสนิยม ใช้รูปแบบความเห็น ที่ไหน→เป้าหมาย→ผล→ทิศทาง และแก้ตามลำดับ โครง→hierarchy→spacing→สี→type"
+  },
+  {
     "file": "lessons/2026-12-13-loading-skeleton-perceived-performance.html",
     "track": "uxui",
     "slug": "loading-skeleton-perceived-performance",

@@ -532,10 +532,12 @@
       "title": "วิธีรีวิวงานดีไซน์ (Design critique)",
       "category": "research",
       "priority": 2,
-      "status": "in-progress",
+      "status": "done",
       "hint": "รีวิวตามเป้าหมายไม่ใช่รสนิยม, checklist ก่อนส่งงาน, ลำดับการแก้ (spacing → color → type → ...)",
-      "prev_status": "todo",
-      "claimed_at": "2026-12-14T05:00:03Z"
+      "last_studied": "2026-12-13",
+      "lessons": [
+        "lessons/2026-12-13-design-critique-checklist.html"
+      ]
     },
     {
       "slug": "modals-dialogs-sheets",

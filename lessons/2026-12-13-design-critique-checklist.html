@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิธีรีวิวงานดีไซน์ (Design critique) · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .cm { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: var(--s3) var(--s4); margin-bottom: var(--s3); }
+  .cm p { margin: 0 0 var(--s2); }
+  .cm .row { display: flex; gap: var(--s2); flex-wrap: wrap; }
+  .cm button { font: inherit; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); cursor: pointer; }
+  .cm button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .cm .fb { margin: var(--s2) 0 0; color: var(--ink-2); }
+  .score { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · งานวิจัยและกระบวนการ · คืนวันที่ 2026-12-13</p>
+  <h1>วิธีรีวิวงานดีไซน์ (Design critique)</h1>
+  <p class="lede">รีวิวงานดีไซน์ที่ดีคือการถามว่า "งานนี้ตอบเป้าหมายที่เราตกลงกันไว้ไหม" ไม่ใช่ "ฉันชอบไหม" เมื่อความเห็นผูกกับเป้าหมาย คนรับงานเอาไปแก้ได้เลย และเถียงกันน้อยลงมาก</p>
+
+  <h2>หลักการ</h2>
+  <p>NN/g (Sarah Gibbons, 2016) นิยาม critique ว่าเป็นบทสนทนากลุ่มที่ประเมินว่างานบรรลุ objective หรือไม่ เพื่อ "ปรับปรุง" ไม่ใช่ตัดสินให้ผ่านหรือตก ต่างจาก design review ที่เทียบกับ heuristic หรือขออนุมัติ</p>
+  <ul>
+    <li><strong>ตกลงเป้าหมายก่อน</strong>: objective, ผู้ใช้, ขอบเขต ถ้าไม่ตกลง ความเห็นทั้งหมดจะกลายเป็นรสนิยม</li>
+    <li><strong>รสนิยม vs ปัญหา</strong>: "ไม่ชอบสีนี้" คือรสนิยม "สีนี้ขัดกับโทนแบรนด์" หรือ "ตัวอักษร contrast 2.8:1 ต่ำกว่า 4.5:1" คือปัญหาที่ผูกกับเกณฑ์</li>
+    <li><strong>กฎ 4 ข้อ</strong> (Connor &amp; Irizarry, 2015): ทุกคนเท่ากัน, ทุกคนเป็นผู้วิจารณ์, อย่าเพิ่งแก้ปัญหา, อย่ารีบตัดสินใจเรื่องการแก้</li>
+    <li><strong>ถามก่อนสรุป</strong>: ถามเหตุผลของคนออกแบบก่อนปัดทิ้ง</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ความเห็นแนวรสนิยมให้ข้อมูลน้อยและทำให้คนรับงานป้องกันตัว ส่วนความเห็นที่ผูกกับเป้าหมายให้ "เกณฑ์" ที่ทั้งสองฝ่ายตรวจได้ Amy Ko ชี้ว่าคำคลุมเครืออย่าง "intuitive" หรือ "user-friendly" ใช้วิจารณ์ให้แม่นไม่ได้ และคนมักเกรงใจจนไม่ติ (participant response bias) จึงควรมี facilitator และให้ทุกคนพูดตามรอบ (round robin)</p>
+  <p>ข้อจำกัด: ความเห็นในห้องยังเป็นความเห็น ถ้าเถียงกันไม่จบ ให้ทดสอบกับผู้ใช้จริง</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>อ่านความเห็นแต่ละข้อ แล้วเลือกว่าเป็น "รสนิยม" หรือ "ผูกกับเป้าหมาย" (เป้าหมายของงาน: ผู้ใช้ใหม่สมัครเสร็จใน 1 flow บนมือถือ)</p>
+    <div id="cms"></div>
+    <p class="score" id="score" role="status" aria-live="polite">ตอบแล้ว 0 / 4</p>
+  </div>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <p>"ปุ่มหลักกับปุ่มรองหน้าตาเท่ากัน (ฟอร์มสมัคร) → เป้าคือสมัครให้เสร็จ → ผู้ใช้ไม่รู้ว่าอันไหนไปต่อ ลองแยกด้วยหลายสัญญาณ ป้ายปุ่มที่เป็นกริยาอยู่แล้ว เก็บไว้"</p></div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <p>"ปุ่มดูไม่สวย ทำให้ modern หน่อย ฉันไม่ชอบสีฟ้า"</p></div>
+  </div>
+  <p>รูปแบบความเห็น: <code>ที่ไหน → เป้าหมาย → ผลต่อผู้ใช้ → ทิศทาง (ไม่ใช่ pixel)</code> และบอกสิ่งที่ควรเก็บไว้ด้วย</p>
+
+  <h2>ลำดับการแก้</h2>
+  <p>ลำดับที่แนะนำ: <strong>เป้าหมาย/โครง → hierarchy → spacing → สี → type → รายละเอียด</strong> เพราะปัญหาต้นน้ำเปลี่ยนผลของปลายน้ำ และ spacing/hierarchy แก้ครั้งเดียวกระทบทั้งหน้า แนวคิดออกแบบแบบเทาก่อนเติมสีทีหลังมาจาก Refactoring UI นี่คือแนวปฏิบัติ ไม่ใช่ผลวิจัย ข้อยกเว้น: ปัญหา a11y หรือข้อมูลหาย แก้ก่อนเสมอ</p>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>critique ไม่ใช่ direction ความเห็นคนอาวุโสไม่ใช่ข้อเท็จจริง แต่เจ้าของงานเป็นผู้ตัดสินใจ</li>
+    <li>ผู้ตรวจ heuristic ควรมี 3–5 คนตรวจแยกกัน (NN/g 2023) อย่าเอาเลข "5 คน 85%" ของ usability test มาใช้</li>
+    <li>ไม่มีตัวเลขวิจัยเรื่องสัดส่วนข้อดี:ข้อเสียที่เหมาะสม เป็นแนวปฏิบัติเท่านั้น</li>
+    <li>ไม่พบแหล่งภาษาไทยต้นฉบับเรื่องนี้ แหล่งทั้งหมดเป็นภาษาอังกฤษ</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>เขียนเป้าหมาย 1–3 ข้อ + ผู้ใช้ + ขอบเขตก่อนเริ่ม</li>
+    <li>ทุกความเห็นบอกได้ว่าผูกกับเป้าหมายหรือเกณฑ์ข้อไหน</li>
+    <li>ไม่ใช้คำคลุมเครือ (clean, pop, intuitive) เป็นเหตุผล</li>
+    <li>ข้อความปกติ contrast ≥ 4.5:1, ข้อความใหญ่ ≥ 3:1</li>
+    <li>จดผลเป็น ที่ไหน / เป้าหมาย / ผล / severity 0–4 / ทิศทาง และสิ่งที่ควรเก็บ</li>
+    <li>แก้ตามลำดับ โครง → hierarchy → spacing → สี → type → รายละเอียด</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://www.nngroup.com/articles/design-critiques/">What Is a Critique?</a> — Sarah Gibbons, NN/g, 2016</li>
+    <li><a href="https://oreilly.com/ideas/understanding-the-rules-of-critique">Understanding the rules of critique</a> — Adam Connor &amp; Aaron Irizarry, O'Reilly, 2015</li>
+    <li><a href="https://faculty.washington.edu/ajko/books/design-methods/critique">Critique (Design Methods)</a> — Amy J. Ko, University of Washington</li>
+    <li><a href="https://digital.georgia.gov/blog-post/2019-06-04/how-successfully-critique-design">How to Successfully Critique Design</a> — Dominic Distretti, Georgia Digital Services, 2019</li>
+    <li><a href="https://www.lyssna.com/blog/design-feedback">Expert tips for objective and actionable UX design feedback</a> — Meagan Philpot, Lyssna, 2023</li>
+    <li><a href="https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/">How to Conduct a Heuristic Evaluation</a> — Kate Moran &amp; Kelley Gordon, NN/g, 2023</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding SC 1.4.3 Contrast (Minimum)</a> — W3C, WCAG 2.2</li>
+    <li><a href="https://www.refactoringui.com/previews/building-your-color-palette">Building your color palette (preview)</a> — Adam Wathan &amp; Steve Schoger, Refactoring UI</li>
+  </ol>
+</article>
+<script>
+(function () {
+  var items = [
+    { t: "ฉันไม่ชอบสีฟ้าของปุ่มนี้", goal: false, fb: "รสนิยม: ไม่ผูกกับเป้าหมายหรือเกณฑ์ใด ถามว่าสีนี้ทำให้ผู้ใช้พลาดอะไร" },
+    { t: "ป้ายใต้ช่องกรอกอีเมลมี contrast 2.8:1 ผู้ใช้อ่านบนมือถือกลางแดดไม่ออก ทำให้สมัครไม่จบ", goal: true, fb: "ผูกกับเป้าหมาย (สมัครเสร็จ) และเกณฑ์ที่วัดได้ (ต้อง ≥ 4.5:1)" },
+    { t: "ทำให้มัน modern หน่อย", goal: false, fb: "คลุมเครือ ไม่บอกว่าอะไรผิดหรือเป้าหมายอะไร" },
+    { t: "ปุ่มสมัครกับปุ่มข้ามหน้าตาเท่ากัน ผู้ใช้อาจไม่รู้ว่าอันไหนไปต่อ จะลองแยกน้ำหนักภาพได้ไหม", goal: true, fb: "ที่ไหน + เป้าหมาย + ผลต่อผู้ใช้ + ทิศทาง ครบ และเป็นคำถาม ไม่ใช่คำสั่ง" }
+  ];
+  var box = document.getElementById("cms"), score = document.getElementById("score"), done = 0, ok = 0;
+  items.forEach(function (it, i) {
+    var d = document.createElement("div"); d.className = "cm";
+    var p = document.createElement("p"); p.textContent = "“" + it.t + "”";
+    var row = document.createElement("div"); row.className = "row";
+    var fb = document.createElement("p"); fb.className = "fb"; fb.setAttribute("role", "status");
+    var answered = false;
+    [["รสนิยม", false], ["ผูกกับเป้าหมาย", true]].forEach(function (o) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = o[0]; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        if (answered) return; answered = true; done++;
+        var right = o[1] === it.goal; if (right) ok++;
+        b.setAttribute("aria-pressed", "true");
+        fb.textContent = (right ? "ถูก: " : "ยังไม่ใช่: ") + it.fb;
+        score.textContent = "ตอบแล้ว " + done + " / " + items.length + " · ถูก " + ok;
+      });
+      row.appendChild(b);
+    });
+    d.appendChild(p); d.appendChild(row); d.appendChild(fb); box.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

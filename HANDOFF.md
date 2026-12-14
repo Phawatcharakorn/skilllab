@@ -8,6 +8,8 @@
 - เพิ่มเมื่อ 2026-12-14: ระบบจองหัวข้อ (`plan_run.py --claim`, ทำได้ครั้งเดียวต่อ sandbox ผ่าน `.claimed.json`), `--check` ก่อนเริ่มหัวข้อถัดไป (หยุดก่อน blackout 20 นาที), งานนอกช่วงเวลานับเป็นของคืนก่อนหน้า, ตรวจ conflict marker ก่อน push
 - ระวัง: ถ้ารันขนานกัน อาจเกิด conflict ใน SKILL.md (เคยเกิด 1 ครั้งแล้วแก้มือแล้ว) และ SKILL.md ใกล้เพดาน 300 บรรทัด ต้องคอยดูว่า agent ย่อแล้วยังรักษาคุณภาพไหม
 
+- 2026-12-14 09:10: เพิ่มหัวข้อ `ui-component-vocabulary` (priority 1 คืนนี้ทำก่อน) ไอเดียจากโพสต์ IG breakfastz.dev "ชื่อ UI 60 ชิ้นไว้สั่ง AI" รูปต้นฉบับ 19 สไลด์เก็บไว้ดูในเครื่องที่ `inbox/breakfastz_ui60/` (gitignore ไม่ขึ้น repo public) agent ต้องเขียนเองจากแหล่งน่าเชื่อถือ ห้ามใช้รูป/ข้อความโพสต์ ตอนนี้รวม 61 หัวข้อ
+
 ## สถานะเริ่มต้น (2026-12-13)
 - repo public: https://github.com/Phawatcharakorn/skilllab · เว็บ: https://phawatcharakorn.github.io/skilllab/ (เปิดได้ ตรวจหน้าตาแล้ว)
 - เสร็จแล้ว:

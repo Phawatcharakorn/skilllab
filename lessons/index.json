@@ -1,5 +1,14 @@
 [
   {
+    "file": "lessons/2026-12-13-checkout-payment-ux.html",
+    "track": "uxui",
+    "slug": "checkout-payment-ux",
+    "title": "Checkout และ payment UX",
+    "category": "patterns",
+    "night": "2026-12-13",
+    "summary": "Checkout: ค่าส่งเห็นก่อน, guest เด่น, ไม่กรอกซ้ำ, ความไว้ใจช่องบัตร และ PromptPay QR บริบทไทย"
+  },
+  {
     "file": "lessons/2026-12-13-touch-gestures-haptics.html",
     "track": "uxui",
     "slug": "touch-gestures-haptics",

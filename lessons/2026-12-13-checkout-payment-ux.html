@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout และ payment UX · SkillLab</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.co{max-width:30rem}
+.co fieldset{border:1px solid var(--line,#ccc);border-radius:6px;padding:.75rem 1rem;margin:0 0 .75rem}
+.co label.opt{display:flex;gap:.6rem;align-items:center;min-height:44px}
+.co .tot{display:flex;justify-content:space-between;padding:.4rem 0;border-top:1px solid var(--line,#ccc);font-variant-numeric:tabular-nums}
+.co .cardbox{border:2px solid currentColor}
+.qr{display:grid;grid-template-columns:repeat(9,1fr);width:9rem;border:1.5rem solid #fff;outline:1px solid #888}
+.qr i{aspect-ratio:1;background:#000}.qr i.w{background:#fff}
+</style>
+</head>
+<body>
+<article class="lesson">
+  <nav class="back"><a href="../index.html#lessons">← บทเรียนทั้งหมด</a></nav>
+  <p class="meta">UX/UI · patterns · คืนวันที่ 2026-12-13</p>
+  <h1>Checkout และ payment UX</h1>
+  <p class="lede">checkout คือหน้าที่คนตัดสินใจจ่ายเงินจริง ปัญหาส่วนใหญ่ไม่ใช่ปุ่มสวยหรือไม่สวย แต่เป็นเรื่องที่ผู้ซื้อ "เจอเซอร์ไพรส์": ค่าส่งโผล่ทีหลัง ถูกบังคับสมัคร ต้องกรอกซ้ำ หรือไม่ไว้ใจช่องบัตร บทนี้สรุปว่าอะไรมีหลักฐานรองรับ และอะไรเป็นแค่ความเชื่อ</p>
+
+  <h2>หลักการ</h2>
+  <ul>
+    <li><strong>ราคาจริงต้องเห็นก่อน</strong> Baymard รายงานว่าคนที่ทิ้ง checkout (ไม่นับคนแค่ดูของ) 40% เพราะค่าใช้จ่ายเพิ่ม และอีก 12% เพราะมองไม่เห็นยอดรวมก่อนเริ่ม</li>
+    <li><strong>Guest checkout เด่นที่สุด</strong> 18% เคยทิ้งเพราะถูกบังคับสร้างบัญชี ให้ชวนสมัครหลังสั่งเสร็จที่หน้ายืนยัน</li>
+    <li><strong>อย่าถามซ้ำ</strong> WCAG 3.3.7 (Level A) ให้กรอกให้หรือให้เลือกข้อมูลที่เคยกรอกแล้วใน process เดียวกัน เช่น checkbox "ที่อยู่ใบเสร็จเหมือนที่อยู่จัดส่ง"</li>
+    <li><strong>ความไว้ใจมาจากสิ่งที่เห็น</strong> ผู้ใช้ตัดสินความปลอดภัยจากหน้าตา ไม่ใช่ encryption จริง ช่องบัตรคือจุดที่กังวลที่สุด (19% ทิ้งเพราะไม่ไว้ใจให้กรอกบัตร)</li>
+  </ul>
+
+  <h2>ทำไมถึงได้ผล</h2>
+  <p>ผู้ซื้อวางแผนงบไว้ในหัวแล้ว พอยอดเพิ่มตอนท้าย ความรู้สึกคือถูกหลอก ไม่ใช่แค่แพงขึ้น และทุกช่องที่ต้องกรอกคือแรงที่ต้องจ่าย (Tesler: ย้ายภาระไปให้ระบบ) checkout เฉลี่ยมี 19.9 form element ส่วนแบบที่ปรับแล้วเหลือราว 12 (Baymard) ข้อควรจำ: ตัวเลขทั้งหมดเป็นผลสำรวจ/ทดสอบของ Baymard กับผู้ใช้สหรัฐฯ และ Baymard บอกเองว่ากำลังทดสอบงานวิจัย checkout ใหม่ทั้งชุด ใช้เป็นทิศทาง</p>
+
+  <h2>ลองเอง</h2>
+  <div class="demo">
+    <p>เลือกวิธีส่งด้วยคีย์บอร์ด (ลูกศร) ดูว่ายอดรวมเปลี่ยนทันที และเห็นวันที่ถึง ไม่ต้องคำนวณ "3–5 วันทำการ" เอง</p>
+    <form class="co" onsubmit="return false">
+      <fieldset>
+        <legend>วิธีจัดส่ง</legend>
+        <label class="opt"><input type="radio" name="s" value="0|18 ธ.ค." checked> ส่งธรรมดา: ฟรี (ถึง 18 ธ.ค.)</label>
+        <label class="opt"><input type="radio" name="s" value="60|16 ธ.ค."> ส่งด่วน: 60 บาท (ถึง 16 ธ.ค.)</label>
+        <label class="opt"><input type="radio" name="s" value="120|15 ธ.ค."> ส่งภายในวัน: 120 บาท (ถึง 15 ธ.ค.)</label>
+      </fieldset>
+      <div class="tot"><span>สินค้า</span><span>1,190 บาท</span></div>
+      <div class="tot"><span>ค่าส่ง</span><span id="ship">0 บาท</span></div>
+      <div class="tot"><strong>ยอดรวม</strong><strong id="sum" role="status">1,190 บาท</strong></div>
+      <p class="small" id="eta">ถึงภายใน 18 ธ.ค.</p>
+    </form>
+  </div>
+  <script>
+  (function(){
+    var f=document.querySelector('.co');
+    f.addEventListener('change',function(){
+      var v=f.querySelector('input[name=s]:checked').value.split('|');
+      var n=+v[0];
+      document.getElementById('ship').textContent=n+' บาท';
+      document.getElementById('sum').textContent=(1190+n).toLocaleString('en-US')+' บาท';
+      document.getElementById('eta').textContent='ถึงภายใน '+v[1];
+    });
+  })();
+  </script>
+
+  <h2>PromptPay / QR ในบริบทไทย</h2>
+  <p>ผู้ใช้ไทยคุ้นกับ QR (PromptPay มีประมาณ 80 ล้านบัญชีลงทะเบียน ม.ค. 2025 ตามที่ Stripe รายงาน) ส่วนแบ่งของ PromptPay/บัตร/COD ในอีคอมเมิร์ซไทยแต่ละแหล่งให้ตัวเลขไม่ตรงกัน (COD ราว 16–19%) จึงควรเสนอหลายทางเลือก หน้า QR ที่ดีต้องมี:</p>
+  <ul>
+    <li>QR ใหญ่และมีขอบขาวรอบ (quiet zone) ไม่ครอปขอบ</li>
+    <li>ยอดเงินและชื่อผู้รับอยู่ใกล้ QR</li>
+    <li>เวลาหมดอายุ + สถานะ "รอชำระ/ชำระแล้ว" ที่ประกาศผ่าน <code>role="status"</code></li>
+    <li>ปุ่ม "บันทึก QR" และ "เปิดแอปธนาคาร" เพราะบนมือถือสแกนหน้าจอตัวเองไม่ได้</li>
+  </ul>
+
+  <h2>ตัวอย่างดีและแย่</h2>
+  <div class="compare">
+    <div class="good"><p class="lab">ทำแบบนี้</p>
+      <div class="mock">
+        <p><strong>ชำระด้วย PromptPay</strong></p>
+        <div class="qr" aria-hidden="true"><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i></div>
+        <p>ยอด 1,190 บาท ผู้รับ ร้านตัวอย่าง</p>
+        <p role="status">รอชำระ · QR หมดอายุใน 14:59</p>
+        <div class="btn-row"><button type="button">บันทึก QR</button> <button type="button">เปิดแอปธนาคาร</button></div>
+      </div>
+    </div>
+    <div class="bad"><p class="lab">อย่าทำแบบนี้</p>
+      <div class="mock">
+        <p>ที่หน้า review: "ค่าบริการชำระเงิน +45 บาท" โผล่ใหม่</p>
+        <p>ปุ่ม "ถัดไป" ไม่บอกว่าจะถูกตัดเงินเมื่อไหร่</p>
+        <p>ต้องสมัครสมาชิกก่อนจึงจะเห็นปุ่มจ่าย</p>
+        <p>ตรา "ปลอดภัย 100%" ที่ไม่มีที่มา</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>ข้อควรระวังและความเข้าใจผิด</h2>
+  <ul>
+    <li>อัตราทิ้งตะกร้าเฉลี่ย 70.22% (Baymard, 50 การศึกษา) รวมคนแค่ดูของ 42% จึงไม่ใช่ตัวชี้วัดความแย่ของ UX ล้วนๆ</li>
+    <li>trust badge ไม่ได้เพิ่มยอดขายเสมอไป Baymard ชี้ว่า seal ส่วนใหญ่ไม่ได้การันตีความปลอดภัยจริง และแนะให้ A/B ทดสอบ</li>
+    <li>ตัวเลขของ Baymard แต่ละบทความไม่ตรงกันบ้าง (guest ไม่เด่น 47% หรือ 62%) เพราะ benchmark ถูกอัปเดต อ้างพร้อมปีเสมอ</li>
+    <li>PCI DSS และ 3-D Secure อยู่นอกขอบเขตบทนี้ ใช้ hosted fields ของ gateway แทนเก็บเลขบัตรเอง</li>
+  </ul>
+
+  <h2>Checklist นำไปใช้</h2>
+  <ul class="checklist">
+    <li>ค่าส่ง ภาษี ยอดรวมเห็นก่อนกรอกที่อยู่ และไม่มีค่าใหม่ที่หน้า review</li>
+    <li>guest checkout เป็นตัวเลือกที่เห็นชัดที่สุด ชวนสมัครหลังสั่งเสร็จ</li>
+    <li>ที่อยู่ใบเสร็จ = ที่อยู่จัดส่ง เป็น checkbox (WCAG 3.3.7)</li>
+    <li>ใช้ <code>autocomplete</code> shipping/billing และ cc-number, cc-exp, cc-csc; เลขบัตร <code>type="text"</code> + <code>inputmode="numeric"</code></li>
+    <li>OTP paste และ autofill ได้ (WCAG 3.3.8)</li>
+    <li>ช่องบัตรอยู่ในกรอบเฉพาะ มีโลโก้จริง 1–2 อัน</li>
+    <li>แสดงวันที่ส่งถึง ไม่ใช่แค่จำนวนวัน</li>
+    <li>หน้า QR มีเวลาหมดอายุ สถานะ ปุ่มเปิดแอป และสร้าง QR ใหม่ได้</li>
+    <li>ปุ่มสุดท้ายบอกผลลัพธ์พร้อมยอด เช่น "ชำระ 1,190 บาท"</li>
+  </ul>
+
+  <h2>แหล่งอ้างอิง</h2>
+  <ol class="sources">
+    <li><a href="https://baymard.com/lists/cart-abandonment-rate">Cart Abandonment Rate Statistics</a> — Baymard Institute</li>
+    <li><a href="https://baymard.com/blog/current-state-of-checkout-ux">Checkout UX 2026: 10 Pitfalls and Best Practices</a> — Baymard Institute, 2024 (อัปเดต 2026)</li>
+    <li><a href="https://baymard.com/learn/checkout-flow-ux-optimization">The Checkout UX Guide</a> — Baymard Institute, 2026</li>
+    <li><a href="https://baymard.com/blog/perceived-security-of-payment-form">Perceived Security of Payment Form</a> — Baymard Institute, 2016 (อัปเดตถึง 2025)</li>
+    <li><a href="https://web.dev/articles/payment-and-address-form-best-practices">Payment and address form best practices</a> — Sam Dutton, web.dev</li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete">autocomplete attribute</a> — MDN</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html">SC 3.3.7 Redundant Entry</a> — W3C WCAG 2.2</li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html">SC 3.3.8 Accessible Authentication (Minimum)</a> — W3C WCAG 2.2</li>
+    <li><a href="https://stripe.com/en-th/resources/more/payments-in-thailand">Payments in Thailand</a> — Stripe, 2025</li>
+    <li><a href="https://en.thairath.co.th/money/tech_innovation/digital_transformation/2933875">รายงานอีคอมเมิร์ซไทย 2024</a> — Thairath Online (ผ่านผลค้นหา)</li>
+    <li><a href="https://2c2p.com/blog/thailand-payment-methods">Thailand payment methods</a> — 2C2P อ้าง IDC (ผ่านผลค้นหา)</li>
+  </ol>
+</article>
+</body>
+</html>
